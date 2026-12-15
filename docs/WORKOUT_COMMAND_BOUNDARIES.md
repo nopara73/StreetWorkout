@@ -15,9 +15,10 @@ and reopening therefore work through a fresh service instance. Preparation worke
 do not require a hidden call to `Initialize` before editing an existing session.
 Initialization remains responsible for explicit migrations and normalization.
 
-An explicit End archives the existing session log and clears active checkpoints.
-It neither replans unfinished selections nor invents completed work or rejection
-feedback. An incomplete future lineup cannot prevent ending a logged session.
+An explicit End archives the existing session as interrupted, even during the
+last rest. It settles any accepted response once, commits the hearts recorded
+in that session and clears active checkpoints. An unanswered rest stays
+unrated. An incomplete future lineup cannot prevent ending a logged session.
 Android commits this bounded operation before returning from the confirmation
 callback, so leaving or rotating the activity cannot discard a background End.
 Legacy sessions without a session log retain their existing finalization path.
@@ -27,6 +28,14 @@ controls. Completed blocks and every set/side/direction of the current selection
 set the minimum. The planner allocates only the remaining budget. Applying an edit
 preserves stable slot IDs, checkpoints, earned preferences and actual work, and
 records the duration change in the same session history.
+If shortening removes future sets from a circuit, an earlier unrated set stays
+neutral on reopen. Only an explicit heart earns a Keep.
+
+Starting the same rest again leaves its first deadline, paused time, response
+and recovery timestamp intact. Timer teardown changes only the UI. The workout
+command replaces the movement checkpoint with the next durable state. Leaving
+during media loading or an automatic side transition requires a manual resume.
+Opening settings releases the workout's swipe handlers until the workout returns.
 
 `WorkoutCommandBoundaryTests` and `web/tests/command-boundary.test.js` cover Ready,
 paused movement and rest through independent workers, duration edits, explicit

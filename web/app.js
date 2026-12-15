@@ -978,7 +978,7 @@ function showDuration({ preserveSelection = false } = {}) {
 }
 
 function showActiveWorkoutSetup() {
-  if (activeWorkoutSetup || !session || !currentGroup ||
+  if (activeWorkoutSetup || feedbackView.busy || feedbackExpiring || !session || !currentGroup ||
       session.state.activeWorkoutMinutes === 0 ||
       session.state.workoutCompleted) {
     return;
@@ -1010,6 +1010,10 @@ function showActiveWorkoutSetup() {
     workoutSetupReturnPhase = "ready";
   }
 
+  // Feedback listens across the document. Release the gesture surface before
+  // hiding the workout so a swipe in settings cannot rate the paused exercise.
+  feedbackView.stop();
+  reactionDrillView?.setPreviewEnabled(false);
   elements.video.pause();
   releaseWakeLock();
   activeWorkoutSetup = true;
@@ -1073,7 +1077,7 @@ function restoreWorkoutAfterSetup() {
     if (!pendingGroup) {
       throw new Error("The paused rest could not be restored.");
     }
-    if (shouldResume && session.state.pendingRestPausedByUser) {
+    if (shouldResume && !document.hidden && session.state.pendingRestPausedByUser) {
       const now = Date.now();
       const remaining = session.getPendingRestMillisecondsRemaining(now);
       session.resumeRest(pendingGroup, now + remaining);
@@ -1352,7 +1356,7 @@ function cancelQueuedWorkoutStart() {
   startupControls?.cancelStartRequest();
 }
 
-function showNextExercise({ preservePendingMovement = false } = {}) {
+function showNextExercise() {
   if (!session) {
     return;
   }
@@ -1382,7 +1386,7 @@ function showNextExercise({ preservePendingMovement = false } = {}) {
   elements.status.textContent =
     `Exercise ${position} of ${total}. ${currentExercise.name}.`;
 
-  stopRuntimeTimers(preservePendingMovement);
+  stopRuntimeTimers();
   resetMovementVisuals();
   showReadyPanel();
   showScreen("workout");
@@ -1413,7 +1417,7 @@ function restorePendingMovement() {
     return false;
   }
 
-  showNextExercise({ preservePendingMovement: true });
+  showNextExercise();
   if (!currentGroup || currentGroup.id !== pendingGroup.id || !currentExercise) {
     throw new Error("The persisted movement is not the next workout round.");
   }
@@ -1421,7 +1425,7 @@ function restorePendingMovement() {
   movementRemaining = session.getPendingMovementMillisecondsRemaining(Date.now());
   movementEndsAt = 0;
   movementRunning = false;
-  movementPauseReason = session.state.pendingMovementPausedByUser
+  movementPauseReason = session.state.pendingMovementPausedByUser || document.hidden
     ? "user"
     : "restore";
   automaticSequenceStartPending =
@@ -2186,10 +2190,16 @@ function pauseMovement(reason) {
 }
 
 function resumeMovement() {
-  if (!movementPauseReason || movementRemaining <= 0 || !mediaReady || document.hidden) {
+  if (!movementPauseReason || movementRemaining <= 0 || !mediaReady || document.hidden || activeWorkoutSetup) {
     return;
   }
+  // Resuming an existing phase skips its entry handler. Continue the video
+  // from its paused frame without replaying the whistle or restarting a hold.
+  const resumeVideo = lastMovementPhase === "Continuous" &&
+    !reactionDrillView && elements.holdFrame.hidden &&
+    elements.video.paused && !elements.video.ended;
   setMovementDeadline(movementRemaining);
+  if (resumeVideo && movementRunning && (!reactionCueActive || reactionCueMoving)) playVideo();
 }
 
 function resumePausedMovementWhenVisible() {
@@ -2302,7 +2312,7 @@ function completeMovement() {
   if (!movementRunning || !session || !currentGroup) {
     return;
   }
-  stopMovementTimer(true, true);
+  stopMovementTimer(true);
   elements.movementCountdown.value = "0";
   elements.movementCountdown.textContent = "0";
   elements.movementProgressFill.style.transform = "scaleX(0)";
@@ -2522,7 +2532,9 @@ function closeCompletion() {
   showDuration();
 }
 
-function stopMovementTimer(clearPendingMovement = true, preserveFinalFrame = false) {
+// Only the workout command clears a persisted movement. A transient UI reset
+// must never save a Ready screen between a movement and its outcome or rest.
+function stopMovementTimer(preserveFinalFrame = false) {
   clearInterval(movementTimer);
   movementTimer = null;
   movementRunning = false;
@@ -2530,18 +2542,14 @@ function stopMovementTimer(clearPendingMovement = true, preserveFinalFrame = fal
   movementEndsAt = 0;
   movementRemaining = 0;
   clearReactionCue(preserveFinalFrame);
-  if (clearPendingMovement && session?.state.pendingMovementGroupId) {
-    session.clearPendingMovement();
-    persistState();
-  }
   setPlaybackControlsEnabled(false);
   renderPlaybackToggle();
 }
 
-function stopRuntimeTimers(preservePendingMovement = false) {
+function stopRuntimeTimers() {
   feedbackView.stop();
   feedbackExpiring = false;
-  stopMovementTimer(!preservePendingMovement);
+  stopMovementTimer();
   restActive = false;
   clearInterval(restTimer);
   restTimer = null;
@@ -2614,15 +2622,19 @@ function movementCueDescription(sideCue, directionCue) {
 }
 
 function playVideo() {
+  if (document.hidden || activeWorkoutSetup) return;
   if (reactionDrillView) {
     elements.video.pause();
     reactionDrillView.setPreviewEnabled(!document.hidden && !movementRunning &&
       (!elements.readyPanel.hidden || (restActive && previewingUpcomingSequenceBlock)));
     return;
   }
+  const generation = mediaGeneration;
   const playback = elements.video.play();
   if (playback && typeof playback.catch === "function") {
     playback.catch(() => {
+      if (generation !== mediaGeneration || document.hidden || activeWorkoutSetup ||
+          movementPauseReason === "user" || restActive) return;
       if (movementRunning) {
         pauseMovement("buffering");
       }
@@ -2656,6 +2668,16 @@ function pauseActiveWorkoutForBackground() {
   else { reactionDrillView?.setPreviewEnabled(false); reactionDrillView?.reset(); }
   if (movementRunning) {
     pauseMovement("user");
+  } else if (!activeWorkoutSetup && movementPauseReason && movementPauseReason !== "user" &&
+      session && currentGroup && movementRemaining > 0) {
+    // Buffering and automatic side transitions are already paused internally.
+    // A later media callback must not restart them after the user leaves.
+    movementPauseReason = "user";
+    automaticSequenceStartPending = false;
+    session.pauseMovement(currentGroup, Math.max(1, Math.trunc(movementRemaining)), true);
+    persistState();
+    setPlaybackControlsEnabled(mediaReady);
+    renderPlaybackToggle();
   }
 
   if (

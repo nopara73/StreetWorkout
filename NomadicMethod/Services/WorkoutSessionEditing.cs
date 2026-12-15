@@ -240,22 +240,27 @@ public sealed partial class ExerciseSessionService
         UseWorkoutCatalog(state);
         if (state.ActiveWorkoutMinutes == 0 || state.WorkoutCompleted)
             return;
-        if (state.ActiveWorkoutSession is null)
+        if (state.ActiveWorkoutSession is not { } session)
         {
             FinalizeCurrentWorkout(state);
             return;
         }
         // A swipe is already an explicit decision, even while its rest clock runs.
         // Ending without one must still never manufacture a dislike.
+        long endedAt = GetCurrentUnixTimeMilliseconds();
         if (GetPendingRestFeedback(state) is { } feedback &&
-            GetValidPendingRestGroup(state) is { IsFinalSequenceRound: true } pending)
+            GetPendingRestGroup(state) is { IsFinalSequenceRound: true } pending)
         {
-            ApplySequenceOutcome(state, pending, feedback == ExerciseOutcome.Tick, explicitOutcome: feedback);
-            ClearPendingRest(state);
-            ApplyRecordedWorkoutKeeps(state);
+            RecordSequenceFeedback(state, pending, feedback, endedAt);
         }
-        // Stop archives recorded work; it never needs to solve the unfinished lineup.
-        FinalizeActiveWorkoutSession(state, WorkoutSessionStatus.Interrupted);
+        // Commit the session's hearts without requiring the unfinished lineup.
+        foreach (var decision in session.Decisions)
+            if (decision.Outcome == ExerciseOutcome.Tick &&
+                _exercisesById.TryGetValue(decision.RootExerciseId, out var root) &&
+                IsValidPreferenceRoot(decision.SelectionGroupId, root.Id))
+                KeepSequenceInSlot(state, decision.SelectionGroupId, root);
+        RemoveDifficultyKeeps(state);
+        FinalizeActiveWorkoutSession(state, WorkoutSessionStatus.Interrupted, endedAt);
         ResetToDurationSelection(state);
     }
 

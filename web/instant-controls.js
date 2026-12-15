@@ -250,9 +250,13 @@
         raw.workoutHistory, selectedMinutes, Date.now(),
         raw.legacyCompletedTrainingDayUnixMilliseconds,
       );
-      const automaticLightMode = globalThis.nomadicMethodLightCadence.isDue(
-        raw.workoutHistory, Date.now(), raw.legacyCompletedTrainingDayUnixMilliseconds,
-      );
+      const active = raw.activeWorkoutSession;
+      const automaticLightMode = active?.status === "InProgress" &&
+          typeof active.automaticLightRequiredAtStart === "boolean"
+        ? active.automaticLightRequiredAtStart
+        : globalThis.nomadicMethodLightCadence.isDue(
+          raw.workoutHistory, Date.now(), raw.legacyCompletedTrainingDayUnixMilliseconds,
+        );
       return {
         selectedMinutes,
         selectedModifiers: automaticLightMode

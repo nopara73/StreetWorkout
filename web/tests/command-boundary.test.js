@@ -70,3 +70,103 @@ test("Stop remains available when unfinished selections are missing", () => {
   assert.equal(session.state.activeWorkoutMinutes, 0);
   assert.deepEqual(session.state.workoutHistory[0].blocks, blocks);
 });
+
+test("repeated rest start leaves completed work and pending feedback untouched", () => {
+  const session = worker(createDefaultState());
+  session.initialize();
+  session.startWorkout(3, M.None);
+  const group = session.getNextGroup();
+  session.beginRest(group, now + 15_000);
+  session.pauseRest(group, 7500);
+  assert.ok(session.setPendingRestFeedback("hard"));
+  session.state.pendingRestMediaPositionMilliseconds = 4200;
+  const later = worker(session.state);
+  later.nowProvider = () => now + 3 * 3_600_000;
+  later.beginRest(group, later.nowProvider() + 15_000);
+  assert.deepEqual(later.state, session.state);
+});
+
+for (const automatic of [true, false]) {
+  test(`automatic Light = ${automatic} survives a full rest date and settings edits`, () => {
+    const start = new Date(2026, 9, 21, 12).getTime();
+    const day = 86_400_000;
+    const state = createDefaultState();
+    if (automatic) state.workoutHistory = [1, 2, 3].map(sessionId => ({
+      sessionId, startedAtUnixMilliseconds: start + (sessionId - 4) * day,
+      endedAtUnixMilliseconds: start + (sessionId - 4) * day + 3_600_000,
+      workoutMinutes: 60, status: "Completed",
+    }));
+    const session = new WorkoutSession(catalog, state, () => .4, () => start);
+    session.initialize();
+    session.startWorkout(3, automatic ? M.None : M.Light);
+    assert.equal(session.state.activeWorkoutSession.automaticLightRequiredAtStart, automatic);
+    const restored = new WorkoutSession(catalog, JSON.parse(JSON.stringify(session.state)), () => .4, () => start + 3 * day);
+    restored.restoreAfterReopen();
+    assert.equal(restored.isAutomaticLightDayDue(), automatic);
+    assert.equal(!!(restored.getDefaultWorkoutModifiers() & M.Light), automatic);
+    restored.reconfigureActiveWorkout(M.None, restored.getNextGroup().id);
+    assert.equal(!!(restored.state.activeWorkoutModifiers & M.Light), automatic);
+    restored.endActiveWorkout();
+    assert.equal(restored.isAutomaticLightDayDue(), false);
+    assert.equal(restored.getDefaultWorkoutModifiers() & M.Light, 0);
+  });
+}
+
+test("End honors recorded hearts even without the unfinished lineup", () => {
+  const session = worker(createDefaultState());
+  session.initialize();
+  session.startWorkout(3, M.None);
+  const group = session.getNextGroup();
+  session.beginRest(group, now + 15_000);
+  session.recordOutcome(group, "tick");
+  session.clearPendingRest();
+  const [decision] = session.state.activeWorkoutSession.decisions;
+  assert.deepEqual(session.state.keptExerciseRootIdsBySelectionGroupId, {});
+  session.state.selectedExerciseIds = {};
+  session.state.activeSetCountsBySelectionGroupId = {};
+  session.endActiveWorkout();
+  const restored = worker(session.state);
+  restored.restoreAfterReopen();
+  assert.deepEqual(restored.state.keptExerciseRootIdsBySelectionGroupId,
+    { [decision.selectionGroupId]: [decision.rootExerciseId] });
+  assert.ok(restored.state.lastKeptExerciseIds.includes(decision.rootExerciseId));
+  assert.deepEqual(restored.state.workoutHistory[0].decisions, [decision]);
+  assert.equal(restored.state.workoutHistory[0].status, "Interrupted");
+});
+
+for (const response of ["tick", "x", "easy", "hard", null]) {
+  test(`End during final rest preserves previous hearts and ${response} exactly once as interrupted`, () => {
+    const session = worker(createDefaultState());
+    session.initialize();
+    session.startWorkout(3, M.None);
+    for (let index = 0; index < 3; index++) {
+      const group = session.getNextGroup();
+      session.beginRest(group, now + 15_000);
+      if (index === 2) {
+        session.pauseRest(group, 8200);
+        if (response) assert.ok(session.setPendingRestFeedback(response));
+      } else {
+        session.recordOutcome(group, "tick");
+        session.clearPendingRest();
+      }
+    }
+    const log = structuredClone(session.state.activeWorkoutSession);
+    const ending = worker(session.state);
+    ending.endActiveWorkout();
+    const restored = new WorkoutSession(catalog, JSON.parse(JSON.stringify(ending.state)), () => .4, () => now);
+    restored.restoreAfterReopen();
+    restored.endActiveWorkout();
+    const state = restored.state;
+    assert.equal(state.workoutHistory.length, 1);
+    const [archived] = state.workoutHistory;
+    assert.equal(archived.status, "Interrupted");
+    assert.deepEqual(archived.blocks, log.blocks);
+    assert.deepEqual(archived.decisions.map(d => d.outcome), ["tick", "tick", ...(response ? [response] : [])]);
+    assert.deepEqual(state.keptExerciseRootIdsBySelectionGroupId, Object.fromEntries(archived.decisions
+      .filter(d => d.outcome === "tick").map(d => [d.selectionGroupId, [d.rootExerciseId]])));
+    assert.deepEqual(Object.values(state.exerciseScoreAdjustmentsByPhase).flatMap(Object.values),
+      response === "x" || response === "easy" ? [-1] : []);
+    assert.equal(state.activeWorkoutMinutes, 0);
+    assert.equal(state.completionFitnessProfileSnapshot, null);
+  });
+}

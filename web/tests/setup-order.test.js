@@ -340,6 +340,9 @@ test("shortening a circuit keeps completed sets and all sets of the paused exerc
   const blocks = structuredClone(session.state.activeWorkoutSession.blocks);
 
   assert.equal(session.getMinimumActiveWorkoutMinutes(), 7);
+  const outcomes = { ...session.state.outcomes };
+  const unrated = before[3];
+  assert.equal(outcomes[unrated.id], "neutral");
   session.resizeActiveWorkout(10);
   const after = session.getActiveGroups();
   assert.equal(after.length, 10);
@@ -356,6 +359,11 @@ test("shortening a circuit keeps completed sets and all sets of the paused exerc
   assert.deepEqual(session.getActiveGroups(), after);
   assert.equal(session.getNextGroup().id, current.id);
   assert.equal(session.state.pendingMovementMillisecondsRemaining, 25_000);
+  assert.deepEqual(session.state.outcomes, outcomes);
+  assert.equal(session.isIntermediateSequenceBlock(after.find(round => round.id === unrated.id)), false);
+  while (!session.state.workoutCompleted) completeBlock(session);
+  assert.ok(!session.state.workoutHistory.at(-1).decisions.some(d => d.selectionGroupId === getSelectionKey(unrated)));
+  assert.equal(session.state.keptExerciseRootIdsBySelectionGroupId[getSelectionKey(unrated)], undefined);
 });
 
 test("turning off Floor keeps completed circuit work and regroups future sets", () => {

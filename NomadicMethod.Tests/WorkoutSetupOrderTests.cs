@@ -217,6 +217,9 @@ public sealed class WorkoutSetupOrderTests
         service.BeginMovement(state, current, 25_000, DateTimeOffset.UtcNow.AddSeconds(25).ToUnixTimeMilliseconds());
         service.PauseMovement(state, current, 25_000, pausedByUser: true);
         string blocks = JsonSerializer.Serialize(state.ActiveWorkoutSession!.Blocks);
+        var outcomes = state.Outcomes.ToArray();
+        var unrated = before[3];
+        Assert.Equal(ExerciseOutcome.Neutral, state.Outcomes[unrated.Id]);
 
         Assert.Equal(7, service.GetMinimumActiveWorkoutMinutes(state));
         service.ResizeActiveWorkout(state, 10);
@@ -235,6 +238,11 @@ public sealed class WorkoutSetupOrderTests
         Assert.Equal(after, service.GetActiveGroups(state));
         Assert.Equal(current.Id, service.GetNextGroup(state)?.Id);
         Assert.Equal(25_000, state.PendingMovementMillisecondsRemaining);
+        Assert.Equal(outcomes, state.Outcomes.ToArray());
+        Assert.True(after.Single(round => round.Id == unrated.Id).IsFinalSequenceRound);
+        while (!state.WorkoutCompleted) CompleteBlock(service, state);
+        Assert.DoesNotContain(state.WorkoutHistory[^1].Decisions, d => d.SelectionGroupId == unrated.SelectionKey);
+        Assert.DoesNotContain(unrated.SelectionKey, state.KeptExerciseRootIdsBySelectionGroupId.Keys);
     }
 
     [Fact]

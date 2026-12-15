@@ -333,7 +333,7 @@ public sealed partial class ExerciseSessionService
             // so installing the update on day four takes effect immediately.
             EnableLightModeForExistingActiveWorkout(state);
             RemoveDifficultyKeeps(state);
-        CarrySlotPreferencesForward(state);
+            CarrySlotPreferencesForward(state);
         }
         state.ActiveWorkoutIsLightDay = state.ActiveWorkoutModifiers
             .HasFlag(WorkoutModifiers.Light);
@@ -1128,6 +1128,11 @@ public sealed partial class ExerciseSessionService
                 nameof(endsAtUnixMilliseconds));
         }
 
+        // Replaying a completion callback must not reset a frozen rest, erase
+        // its feedback, or move a muscle's recovery timestamp forward.
+        if (state.PendingRestGroupId == group.Id && HasValidPendingRestTiming(state))
+            return;
+
         ClearPendingMovement(state);
         state.PendingRestGroupId = group.Id;
         state.PendingRestEndsAtUnixMilliseconds = endsAtUnixMilliseconds;
@@ -1381,7 +1386,7 @@ public sealed partial class ExerciseSessionService
         }
 
         ClearPendingMovement(state);
-        return ApplySequenceOutcome(state, group, feedback == ExerciseOutcome.Tick, explicitOutcome: feedback);
+        return ApplySequenceOutcome(state, group, feedback);
     }
 
     public RecordedWorkoutOutcome RejectCurrentSequenceWithScoreUpdates(
@@ -1415,7 +1420,7 @@ public sealed partial class ExerciseSessionService
         return ApplySequenceOutcome(
             state,
             decisionRound,
-            keep: false,
+            ExerciseOutcome.X,
             feedbackPhase: GetExercisePhase(group));
     }
 
@@ -1446,14 +1451,43 @@ public sealed partial class ExerciseSessionService
     private RecordedWorkoutOutcome ApplySequenceOutcome(
         WorkoutState state,
         WorkoutGroup group,
-        bool keep,
-        WorkoutExercisePhase? feedbackPhase = null,
-        ExerciseOutcome? explicitOutcome = null)
+        ExerciseOutcome outcome,
+        WorkoutExercisePhase? feedbackPhase = null)
+    {
+        long decidedAt = GetCurrentUnixTimeMilliseconds();
+        RecordedWorkoutOutcome result = RecordSequenceFeedback(state, group, outcome, decidedAt, feedbackPhase);
+        var rounds = GetActiveGroups(state);
+        if (state.ActiveModifierProtectedSelectionGroupId == group.SelectionKey &&
+            rounds.Where(activeGroup => activeGroup.SelectionKey == group.SelectionKey)
+                .All(activeGroup => state.Outcomes.ContainsKey(activeGroup.Id)))
+        {
+            state.ActiveModifierProtectedSelectionGroupId = null;
+        }
+        state.WorkoutCompleted = rounds.All(activeGroup => state.Outcomes.ContainsKey(activeGroup.Id));
+        state.CompletionAcknowledged = false;
+        if (state.WorkoutCompleted)
+        {
+            ApplyRecordedWorkoutKeeps(state);
+            if (state.FitnessProfileEvidenceVersion != FitnessProfilePolicy.EvidenceVersion)
+                state.ActiveFitnessProfileBaseline = null;
+            state.FitnessProfileEvidenceVersion = FitnessProfilePolicy.EvidenceVersion;
+            state.CompletionFitnessProfileSnapshot = FitnessProfilePolicy.Calculate(
+                _catalogExercises, state, _fitnessRatings);
+            FinalizeActiveWorkoutSession(state, WorkoutSessionStatus.Completed, decidedAt);
+        }
+        return result;
+    }
+
+    // End can settle a swipe without advancing the workout or awarding completion.
+    private RecordedWorkoutOutcome RecordSequenceFeedback(
+        WorkoutState state,
+        WorkoutGroup group,
+        ExerciseOutcome outcome,
+        long decidedAtUnixMilliseconds,
+        WorkoutExercisePhase? feedbackPhase = null)
     {
         Exercise exercise = GetSelectedExercise(state, group);
         Exercise root = GetSequenceRoot(exercise);
-        Exercise[] sequenceExercises = GetSequenceExercises(root);
-        ExerciseOutcome outcome = explicitOutcome ?? (keep ? ExerciseOutcome.Tick : ExerciseOutcome.X);
         WorkoutExercisePhase exercisePhase =
             feedbackPhase ?? GetExercisePhase(group);
         int selectionScoreBeforeDecision = GetSelectionScore(
@@ -1466,7 +1500,6 @@ public sealed partial class ExerciseSessionService
             DownvoteSequenceInPhase(state, exercisePhase, root);
         }
 
-        long decidedAtUnixMilliseconds = GetCurrentUnixTimeMilliseconds();
         RecordWorkoutDecision(
             state,
             group,
@@ -1476,34 +1509,13 @@ public sealed partial class ExerciseSessionService
             exercisePhase,
             decidedAtUnixMilliseconds);
         state.Outcomes[group.Id] = outcome;
-        if (outcome is ExerciseOutcome.TooEasy or ExerciseOutcome.TooHard) RemoveDifficultyKeeps(state);
-        if (state.ActiveModifierProtectedSelectionGroupId == group.SelectionKey &&
-            GetActiveGroups(state)
-                .Where(activeGroup =>
-                    activeGroup.SelectionKey == group.SelectionKey)
-                .All(activeGroup => state.Outcomes.ContainsKey(activeGroup.Id)))
+        if (outcome is ExerciseOutcome.TooEasy or ExerciseOutcome.TooHard)
         {
-            state.ActiveModifierProtectedSelectionGroupId = null;
-        }
-        state.WorkoutCompleted = GetActiveGroups(state)
-            .All(activeGroup => state.Outcomes.ContainsKey(activeGroup.Id));
-        state.CompletionAcknowledged = false;
-        if (state.WorkoutCompleted)
-        {
-            ApplyRecordedWorkoutKeeps(state);
-            if (state.FitnessProfileEvidenceVersion != FitnessProfilePolicy.EvidenceVersion)
-                state.ActiveFitnessProfileBaseline = null;
-            state.FitnessProfileEvidenceVersion = FitnessProfilePolicy.EvidenceVersion;
-            state.CompletionFitnessProfileSnapshot = FitnessProfilePolicy.Calculate(
-                _catalogExercises, state, _fitnessRatings);
-            FinalizeActiveWorkoutSession(
-                state,
-                WorkoutSessionStatus.Completed,
-                decidedAtUnixMilliseconds);
+            RemoveDifficultyKeeps(state);
         }
         return new RecordedWorkoutOutcome(
             exercise,
-            downvote ? Array.AsReadOnly(sequenceExercises) : []);
+            downvote ? Array.AsReadOnly(GetSequenceExercises(root)) : []);
     }
 
     private void ApplyShuffleRejection(
@@ -1580,11 +1592,8 @@ public sealed partial class ExerciseSessionService
                 }
                 else
                 {
-                    bool keep = state.PendingRestKept;
                     scoreUpdates = ApplySequenceOutcome(
-                            state,
-                            pendingGroup,
-                            keep, explicitOutcome: GetPendingRestFeedback(state))
+                            state, pendingGroup, GetPendingRestFeedback(state) ?? ExerciseOutcome.X)
                         .ScoreUpdates;
                 }
             }
@@ -4804,28 +4813,14 @@ public sealed partial class ExerciseSessionService
 
     private void NormalizeOutcomes(WorkoutState state)
     {
-        Dictionary<string, WorkoutGroup> activeGroups = GetActiveGroups(state)
-            .ToDictionary(group => group.Id, StringComparer.Ordinal);
-
+        // A shortened circuit can leave a completed, unrated set as the last one.
+        // Its neutral checkpoint is never evidence of a heart.
+        var activeIds = GetActiveGroups(state).Select(group => group.Id).ToHashSet(StringComparer.Ordinal);
         foreach (string groupId in state.Outcomes.Keys
-                     .Where(groupId => !activeGroups.ContainsKey(groupId))
+                     .Where(groupId => !activeIds.Contains(groupId))
                      .ToArray())
         {
             state.Outcomes.Remove(groupId);
-        }
-
-        foreach (string groupId in state.Outcomes
-                     .Where(entry => entry.Value == ExerciseOutcome.Neutral)
-                     .Select(entry => entry.Key)
-                     .ToArray())
-        {
-            WorkoutGroup group = activeGroups[groupId];
-            if (IsIntermediateSequenceBlock(state, group))
-            {
-                continue;
-            }
-
-            state.Outcomes[groupId] = ExerciseOutcome.Tick;
         }
     }
 

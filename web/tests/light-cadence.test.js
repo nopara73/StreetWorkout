@@ -199,7 +199,7 @@ const cadenceSource = await readFile(new URL("../light-cadence.js", import.meta.
 
 // Exercise the real early-loading controls with a minimal DOM. This runs before
 // the catalog/module loads, when a stale or bypassable toggle would be visible.
-function startup(history = [], duration = 10, now = atDay(4)) {
+function startup(history = [], duration = 10, now = atDay(4), activeWorkoutSession = null) {
   const elements = new Map();
   const timers = new Map();
   let timerId = 0;
@@ -231,7 +231,7 @@ function startup(history = [], duration = 10, now = atDay(4)) {
     Date: ClockDate,
     document: { getElementById: element, createElement: () => element(`created-${elements.size}`) },
     localStorage: { getItem: () => JSON.stringify({
-      workoutHistory: history, lastWorkoutMinutes: duration,
+      workoutHistory: history, lastWorkoutMinutes: duration, activeWorkoutSession,
       lastWorkoutModifiers: 0,
     }) },
     performance: { mark() {} },
@@ -280,6 +280,16 @@ test("startup locks due Light before module loading and never shows a zero badge
   controls.setActiveWorkoutSetup(true);
   element("light-workout-modifier").fire("click");
   assert.equal(controls.selectedModifiers & light, light);
+});
+
+test("instant controls preserve a frozen decision until the workout ends", () => {
+  const active = { status: "InProgress", automaticLightRequiredAtStart: true };
+  assertLockedTile(startup([], 10, atDay(8), active).element);
+  const history = nearlyCompletedHourHistory();
+  const manual = { ...active, automaticLightRequiredAtStart: false };
+  assert.equal(startup(history, 10, atDay(4), manual).controls.automaticLightMode, false);
+  assertLockedTile(startup(history, 10, atDay(4), { status: "InProgress" }).element);
+  assert.equal(startup([], 10, atDay(8), { ...active, status: "Completed" }).controls.automaticLightMode, false);
 });
 
 test("startup locks Light for the existing nearly completed hour history", () => {

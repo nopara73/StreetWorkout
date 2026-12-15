@@ -4608,6 +4608,8 @@ function normalizeWorkoutSessionLog(raw) {
       : 0,
     modifiers: normalizeWorkoutModifiers(session.modifiers),
     isLightDay: session.isLightDay === true,
+    ...(typeof session.automaticLightRequiredAtStart === "boolean"
+      ? { automaticLightRequiredAtStart: session.automaticLightRequiredAtStart } : {}),
     status: session.status === "Completed" || session.status === "Interrupted"
       ? session.status
       : "InProgress",
@@ -5144,13 +5146,8 @@ export class WorkoutSession {
   }
 
   getDefaultWorkoutModifiers() {
-    this.useWorkoutCatalog();
-    return getDefaultWorkoutModifiers(
-      this.state.lastWorkoutModifiers,
-      this.state.workoutHistory,
-      this.getCurrentUnixTimeMilliseconds(),
-      this.state.legacyCompletedTrainingDayUnixMilliseconds,
-    );
+    const setup = getPersistentSetupModifiers(this.state.lastWorkoutModifiers);
+    return this.isAutomaticLightDayDue() ? setup | WORKOUT_MODIFIERS.Light : setup;
   }
 
   getWorkoutsUntilLightWorkout(prospectiveWorkoutMinutes) {
@@ -5162,11 +5159,14 @@ export class WorkoutSession {
     );
   }
 
-  isAutomaticLightDayDue() {
+  isAutomaticLightDayDue(now = this.getCurrentUnixTimeMilliseconds()) {
     this.useWorkoutCatalog();
+    const active = this.state.activeWorkoutSession;
+    if (active?.status === "InProgress" && typeof active.automaticLightRequiredAtStart === "boolean")
+      return active.automaticLightRequiredAtStart;
     return isLightWorkoutDayDue(
       this.state.workoutHistory,
-      this.getCurrentUnixTimeMilliseconds(),
+      now,
       this.state.legacyCompletedTrainingDayUnixMilliseconds,
     );
   }
@@ -5637,7 +5637,7 @@ export class WorkoutSession {
     this.useWorkoutCatalog();
     const workoutStartedAtUnixMilliseconds = this.getCurrentUnixTimeMilliseconds();
     if ((this.state.activeWorkoutModifiers & WORKOUT_MODIFIERS.Light) === 0 &&
-        this.isAutomaticLightDayDue()) {
+        this.isAutomaticLightDayDue(workoutStartedAtUnixMilliseconds)) {
       enableLightModeForExistingActiveWorkout(this.state);
       this.repairActiveLineup(false, true);
       this.setActiveLongWorkoutAllocation();
@@ -5817,18 +5817,25 @@ export class WorkoutSession {
   endActiveWorkout() {
     this.useWorkoutCatalog();
     if (!this.state.activeWorkoutMinutes || this.state.workoutCompleted) return;
-    if (!this.state.activeWorkoutSession) {
+    const session = this.state.activeWorkoutSession;
+    if (!session) {
       this.finalizeCurrentWorkout();
       return;
     }
+    const endedAt = this.getCurrentUnixTimeMilliseconds();
     const feedback = this.getPendingRestFeedback();
     const pending = feedback ? this.getPendingRestGroup() : null;
     if (pending && isFinalSequenceRound(pending) && feedback) {
-      this.applySequenceOutcome(pending, feedback);
-      this.clearPendingRest();
-      this.applyRecordedWorkoutKeeps();
+      this.recordSequenceFeedback(pending, feedback, endedAt);
     }
-    this.finalizeActiveWorkoutSession("Interrupted");
+    // Commit the session's hearts without requiring the unfinished lineup.
+    for (const { outcome, selectionGroupId, rootExerciseId } of session.decisions) {
+      const root = this.exercisesById.get(rootExerciseId);
+      if (outcome === "tick" && root && this.isValidPreferenceRoot(selectionGroupId, rootExerciseId))
+        this.keepSequenceInSlot(selectionGroupId, root);
+    }
+    this.removeDifficultyKeeps();
+    this.finalizeActiveWorkoutSession("Interrupted", endedAt);
     this.resetTransientState();
   }
 
@@ -6838,6 +6845,8 @@ export class WorkoutSession {
     if (!Number.isSafeInteger(endsAtUnixMilliseconds) || endsAtUnixMilliseconds <= 0) {
       throw new RangeError("Rest deadline must be positive Unix milliseconds.");
     }
+    // A repeated completion must leave the original rest, feedback and recovery intact.
+    if (this.state.pendingRestGroupId === group.id && this.hasValidPendingRestTiming()) return;
     this.clearPendingMovement();
     this.state.pendingRestGroupId = group.id;
     this.state.pendingRestEndsAtUnixMilliseconds = Math.trunc(endsAtUnixMilliseconds);
@@ -7015,10 +7024,34 @@ export class WorkoutSession {
 
   applySequenceOutcome(group, keep, feedbackPhase = null) {
     const outcome = typeof keep === "boolean" ? (keep ? "tick" : "x") : keep;
+    const decidedAt = this.getCurrentUnixTimeMilliseconds();
+    const exercise = this.recordSequenceFeedback(group, outcome, decidedAt, feedbackPhase);
+    const selectionGroupId = getSelectionKey(group);
+    const rounds = this.getActiveGroups();
+    if (this.state.activeModifierProtectedSelectionGroupId === selectionGroupId &&
+        rounds.filter(activeGroup => getSelectionKey(activeGroup) === selectionGroupId)
+          .every(activeGroup => this.state.outcomes[activeGroup.id] !== undefined)) {
+      this.state.activeModifierProtectedSelectionGroupId = null;
+    }
+    this.state.workoutCompleted = rounds.every(activeGroup => this.state.outcomes[activeGroup.id] !== undefined);
+    this.state.completionAcknowledged = false;
+    if (this.state.workoutCompleted) {
+      this.applyRecordedWorkoutKeeps();
+      if (this.state.fitnessProfileEvidenceVersion !== FITNESS_EVIDENCE_VERSION)
+        this.state.activeFitnessProfileBaseline = null;
+      this.state.fitnessProfileEvidenceVersion = FITNESS_EVIDENCE_VERSION;
+      this.state.completionFitnessProfileSnapshot = calculateFitnessProfile(
+        this.catalogExercises, this.state, this.fitnessRatings);
+      this.finalizeActiveWorkoutSession("Completed", decidedAt);
+    }
+    return exercise;
+  }
+
+  // End can settle a swipe without advancing the workout or awarding completion.
+  recordSequenceFeedback(group, outcome, decidedAtUnixMilliseconds, feedbackPhase = null) {
     if (!["tick", "x", "easy", "hard"].includes(outcome)) throw new Error("Invalid exercise feedback.");
     const exercise = this.getSelectedExercise(group);
     const root = this.getSequenceRoot(exercise);
-    const selectionGroupId = getSelectionKey(group);
     const exercisePhase = feedbackPhase ?? this.getExercisePhase(group);
     const selectionScoreBeforeDecision = this.getSelectionScore(
       root,
@@ -7027,7 +7060,6 @@ export class WorkoutSession {
     if (outcome === "x" || outcome === "easy") {
       this.downvoteSequenceInPhase(exercisePhase, root);
     }
-    const decidedAtUnixMilliseconds = this.getCurrentUnixTimeMilliseconds();
     this.recordWorkoutDecision(
       group,
       root,
@@ -7037,27 +7069,8 @@ export class WorkoutSession {
       decidedAtUnixMilliseconds,
     );
     this.state.outcomes[group.id] = outcome;
-    if (["easy", "hard"].includes(outcome)) this.removeDifficultyKeeps();
-    if (this.state.activeModifierProtectedSelectionGroupId ===
-          selectionGroupId &&
-        this.getActiveGroups()
-          .filter((activeGroup) => getSelectionKey(activeGroup) === selectionGroupId)
-          .every((activeGroup) =>
-            this.state.outcomes[activeGroup.id] !== undefined)) {
-      this.state.activeModifierProtectedSelectionGroupId = null;
-    }
-    this.state.workoutCompleted = this.getActiveGroups().every(
-      (activeGroup) => this.state.outcomes[activeGroup.id] !== undefined,
-    );
-    this.state.completionAcknowledged = false;
-    if (this.state.workoutCompleted) {
-      this.applyRecordedWorkoutKeeps();
-      if (this.state.fitnessProfileEvidenceVersion !== FITNESS_EVIDENCE_VERSION)
-        this.state.activeFitnessProfileBaseline = null;
-      this.state.fitnessProfileEvidenceVersion = FITNESS_EVIDENCE_VERSION;
-      this.state.completionFitnessProfileSnapshot = calculateFitnessProfile(
-        this.catalogExercises, this.state, this.fitnessRatings);
-      this.finalizeActiveWorkoutSession("Completed", decidedAtUnixMilliseconds);
+    if (["easy", "hard"].includes(outcome)) {
+      this.removeDifficultyKeeps();
     }
     return exercise;
   }
@@ -9922,17 +9935,12 @@ export class WorkoutSession {
   }
 
   normalizeOutcomes() {
-    const activeGroups = new Map(this.getActiveGroups().map((group) =>
-      [group.id, group]));
+    // A shortened circuit can leave a completed, unrated set as the last one.
+    // Its neutral checkpoint is never evidence of a heart.
+    const activeGroups = new Set(this.getActiveGroups().map(group => group.id));
     for (const groupId of Object.keys(this.state.outcomes)) {
       if (!activeGroups.has(groupId)) {
         delete this.state.outcomes[groupId];
-      }
-    }
-    for (const [groupId, outcome] of Object.entries(this.state.outcomes)) {
-      if (outcome === "neutral" &&
-          !this.isIntermediateSequenceBlock(activeGroups.get(groupId))) {
-        this.state.outcomes[groupId] = "tick";
       }
     }
   }
@@ -10681,6 +10689,9 @@ export class WorkoutSession {
       modifiers: this.state.activeWorkoutModifiers,
       isLightDay:
         (this.state.activeWorkoutModifiers & WORKOUT_MODIFIERS.Light) !== 0,
+      ...(!startedBeforeLogging ? {
+        automaticLightRequiredAtStart: this.isAutomaticLightDayDue(startedAtUnixMilliseconds),
+      } : {}),
       status: "InProgress",
       startedBeforeLogging: startedBeforeLogging === true,
       keptExerciseIdsAtStart: normalizedKeptExerciseIdsAtStart,

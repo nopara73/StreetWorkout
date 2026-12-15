@@ -2102,7 +2102,7 @@ public partial class MainActivity : Activity
     {
         _manualLightModeRequested = _state.ActiveWorkoutModifiers.HasFlag(WorkoutModifiers.Light) &&
             _state.ActiveWorkoutSession?.AutomaticLightRequiredAtStart != true;
-        if (_editingActiveWorkoutSetup ||
+        if (_editingActiveWorkoutSetup || _feedbackSettling || _feedbackExpiring ||
             _appScreen != AppScreen.Workout ||
             _currentWorkoutGroup is null ||
             _state.ActiveWorkoutMinutes == 0 ||
@@ -2146,6 +2146,8 @@ public partial class MainActivity : Activity
             PauseRestCountdown();
         }
 
+        CancelExerciseFeedback();
+        _reactionDrillView?.SetPreviewEnabled(false);
         _exerciseVideo.Pause();
         _editingActiveWorkoutSetup = true;
         _selectedWorkoutMinutes = _state.ActiveWorkoutMinutes;
@@ -2250,6 +2252,8 @@ public partial class MainActivity : Activity
 
     private bool IsAutomaticLightModeLocked()
     {
+        if (_state.ActiveWorkoutSession is { Status: WorkoutSessionStatus.InProgress,
+                AutomaticLightRequiredAtStart: bool required }) return required;
         long nowUnixMilliseconds = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         bool lightDayDue = _sessionService is not null
             ? _sessionService.IsAutomaticLightDayDue(
@@ -2444,7 +2448,7 @@ public partial class MainActivity : Activity
             WorkoutGroup pendingGroup = _sessionService.GetPendingRestGroup(_state)
                 ?? throw new InvalidOperationException(
                     "The paused rest could not be restored.");
-            if (shouldResume && _state.PendingRestPausedByUser)
+            if (shouldResume && _activityResumed && _state.PendingRestPausedByUser)
             {
                 long remaining = _sessionService
                     .GetPendingRestMillisecondsRemaining(
@@ -3852,7 +3856,7 @@ public partial class MainActivity : Activity
         _countdownPaused = true;
         _countdownMillisecondsRemaining = millisecondsRemaining;
         _countdownEndsAtElapsedMilliseconds = 0;
-        _countdownPausedByUser = _state.PendingMovementPausedByUser;
+        _countdownPausedByUser = _state.PendingMovementPausedByUser || !_activityResumed;
         _automaticSequenceStartPending =
             !_countdownPausedByUser &&
             _sessionService.IsSequenceContinuationBlock(_state, pendingGroup) &&
@@ -3871,6 +3875,9 @@ public partial class MainActivity : Activity
         SetPlaybackControlsAvailability(
             _mediaReady && _countdownPausedByUser);
         UpdatePlaybackActionVisual();
+        // Still demonstrations can be ready synchronously, before the saved
+        // timer is bound. They have no later video callback to resume it.
+        if (_mediaReady && !_countdownPausedByUser) ResumeCountdown();
     }
 
     private void RestorePendingRest(WorkoutGroup pendingGroup)
@@ -4212,6 +4219,17 @@ public partial class MainActivity : Activity
             SetPlaybackControlsAvailability(available: _mediaReady);
             UpdatePlaybackActionVisual();
         }
+        else if (_countdownPaused && !_countdownPausedByUser && _countdownMillisecondsRemaining > 0)
+        {
+            // A pending media retry or automatic side transition must stay
+            // paused when the activity returns to the foreground.
+            _countdownPausedByUser = true;
+            _countdownPausedForMediaError = _automaticSequenceStartPending = false;
+            _sessionService.PauseMovement(_state, _currentWorkoutGroup, _countdownMillisecondsRemaining, true);
+            _stateStore.Save(_state);
+            SetPlaybackControlsAvailability(available: _mediaReady);
+            UpdatePlaybackActionVisual();
+        }
 
         if (!_restActive ||
             _state.PendingRestGroupId != _currentWorkoutGroup.Id ||
@@ -4239,7 +4257,8 @@ public partial class MainActivity : Activity
 
     private void ResumeCountdown()
     {
-        if (!_countdownPaused || _countdownMillisecondsRemaining <= 0)
+        if (!_activityResumed || _editingActiveWorkoutSetup ||
+            !_countdownPaused || _countdownMillisecondsRemaining <= 0)
         {
             return;
         }
@@ -4382,6 +4401,8 @@ public partial class MainActivity : Activity
         SetExerciseMediaMirrored(presentation.MirrorMedia);
         RenderFullWorkoutPhase(Resource.Color.move_surface);
         AnimateMediaPhase(resting: false);
+        // A restored paused phase needs its visuals without a start cue or motion.
+        if (!_countdownActive) return;
         if (previousPhase is null or MovementPhase.Preparation)
         {
             RestartExerciseMediaForPhase(state.Phase);
@@ -4653,7 +4674,7 @@ public partial class MainActivity : Activity
 
     private bool ShouldExerciseVideoBePlaying()
     {
-        if (!_activityResumed || !_mediaReady ||
+        if (!_activityResumed || _editingActiveWorkoutSetup || !_mediaReady ||
             _holdFrameImage.Visibility == ViewStates.Visible)
         {
             return false;
@@ -4689,7 +4710,7 @@ public partial class MainActivity : Activity
             if (_restActive && !_previewingUpcomingSequenceBlock && _reactionDrillView.Frozen) return;
             if (_reactionDrill is not null || !_reactionDrillView.PreviewEnabled)
                 _reactionDrillView.Render(_reactionDrill, mirrorMedia);
-            _reactionDrillView.SetPreviewEnabled(_activityResumed &&
+            _reactionDrillView.SetPreviewEnabled(_activityResumed && !_editingActiveWorkoutSetup &&
                 (_workoutPhase == WorkoutPhase.Ready ||
                  (_workoutPhase == WorkoutPhase.Rest && _previewingUpcomingSequenceBlock)));
             return;
@@ -4858,10 +4879,9 @@ public partial class MainActivity : Activity
             _state,
             _currentWorkoutGroup,
             DateTimeOffset.UtcNow.AddSeconds(RestSeconds).ToUnixTimeMilliseconds());
-        _stateStore.Save(_state);
-
         _restActive = true;
         _exerciseVideo.Pause();
+        // Save the block and its frozen frame together in one durable checkpoint.
         _state.PendingRestMediaPositionMilliseconds = _exerciseVideo.PositionMilliseconds;
         _stateStore.Save(_state);
         if (_currentExercise?.Mode == ExerciseMode.Hold)
@@ -5150,11 +5170,6 @@ public partial class MainActivity : Activity
             pausedByUser: false);
         _stateStore.Save(_state);
         RestorePendingMovement(nextBlock);
-        if (_mediaReady && _activityResumed)
-        {
-            _countdownPausedForMediaError = false;
-            ResumeCountdown();
-        }
     }
 
     private void FinalizeCurrentRound(ExerciseOutcome feedback)
