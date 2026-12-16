@@ -98,6 +98,7 @@ test("Street Workout has one canonical URL, share card and install name", async 
   for (const field of ["id", "start_url", "scope"]) assert.equal(new URL(manifest[field], url).href, url);
   assert.ok(manifest.icons.some(icon => icon.purpose === "maskable"));
   await checkPng("tools/branding/share.png", 1200, 630);
+  await checkPng("tools/branding/github.png", 1280, 640);
   await checkPng("tools/branding/apple-touch-icon.png", 180, 180);
   await checkPng("tools/branding/icon-512.png", 512, 512);
   await checkPng("tools/branding/maskable-512.png", 512, 512);

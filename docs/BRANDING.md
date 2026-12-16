@@ -16,6 +16,12 @@ Run `node tools/branding/render.mjs` with ImageMagick 7 after changing the
 artwork. Check the result on light and dark backgrounds, then run the
 branding tests and review the Android and web parity lock.
 
+The renderer exports two cards from the same SVG. The web build fingerprints
+[the 1200 × 630 card](../tools/branding/share.png) for shared app links.
+Upload [the 1280 × 640 card](../tools/branding/github.png) under **Settings →
+General → Social preview** when the repository artwork changes. GitHub stores
+that image separately from the files in the repository.
+
 ## Upgrading from Nomadic Method
 
 Install the signed Debug build in place. Android recognizes an update by

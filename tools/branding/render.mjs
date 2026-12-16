@@ -52,4 +52,11 @@ raster("apple-touch-icon.png", square, 180);
 raster("icon-512.png", icon, 512);
 raster("maskable-512.png", square.replace('viewBox="0 0 160 160"', 'viewBox="-10 -10 180 180"')
   .replace('<rect width="160" height="160"', '<rect x="-10" y="-10" width="180" height="180"'), 512);
-raster("share.png", readFileSync(here("share.svg"), "utf8"), 1200, 630);
+const card = readFileSync(here("share.svg"), "utf8");
+raster("share.png", card, 1200, 630);
+// GitHub uses a 2:1 canvas. Trim the same amount of background above and
+// below the lettering so the mark retains its original proportions.
+const github = card.replace('width="1200" height="630" viewBox="0 0 1200 630"',
+  'width="1280" height="640" viewBox="0 15 1200 600"');
+if (github === card) throw new Error("Check the GitHub crop against the share card viewBox.");
+raster("github.png", github, 1280, 640);
