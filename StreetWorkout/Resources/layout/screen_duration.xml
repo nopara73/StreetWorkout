@@ -51,7 +51,7 @@
                         android:layout_height="56dp"
                         android:contentDescription="@string/app_name"
                         android:scaleType="fitCenter"
-                        android:src="@drawable/street_workout_badge" />
+                        android:src="@mipmap/street_workout_appicon" />
 
                     <LinearLayout
                         android:id="@+id/duration_light_status"

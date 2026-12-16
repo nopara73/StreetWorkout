@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
 const root = new URL("../../", import.meta.url);
@@ -40,30 +41,66 @@ test("instant controls and the loaded app both reopen the existing browser sessi
   assert.doesNotMatch([html, app, startup].join("\n"), /Nomadic Method|\bFlux\b/i);
 });
 
-test("the setup badge, Android launcher variants and browser icon use the same SW paths", async () => {
+test("retired names are absent from product files except for update and storage identifiers", async () => {
+  const retired = /nomad(?:ic)?[ _.-]*method|\bflux\b/i;
+  const stable = new Map([
+    ["StreetWorkout/StreetWorkout.csproj", "com.local.nomadicmethod"],
+    ["StreetWorkout/MainActivity.cs", "com.local.nomadicmethod.MainActivity"],
+    ["StreetWorkout/RecoveryPrivacyActivity.cs", "com.local.nomadicmethod.RecoveryPrivacyActivity"],
+    ["StreetWorkout/Data/SharedPreferencesWorkoutStateStore.cs", "nomadic_method_workout_state"],
+    ["StreetWorkout/Data/SqliteExerciseDatabase.cs", "nomadic_method_exercises.db"],
+    ["web/app.js", "nomadic-method.workout.state.v1"],
+    ["web/instant-controls.js", "nomadic-method.workout.state.v1"],
+  ]);
+  async function check(folder) {
+    for (const entry of await readdir(new URL(folder + "/", root), { withFileTypes: true })) {
+      const file = folder + "/" + entry.name;
+      if (entry.isDirectory() && ["bin", "obj", "dist", "node_modules", "tests"].includes(entry.name)) continue;
+      assert.ok(!retired.test(entry.name), file);
+      if (entry.isDirectory()) await check(file);
+      else if (/\.(?:cs|csproj|xml|html|css|m?js|webmanifest|json|svg)$/i.test(file)) {
+        let contents = await source(file);
+        if (stable.has(file)) contents = contents.replace(stable.get(file), "");
+        assert.ok(!retired.test(contents), file);
+      }
+    }
+  }
+  for (const folder of ["StreetWorkout", "web", "tools/branding"]) await check(folder);
+});
+
+test("the setup screen, Android launcher, browser and cards retain the original ribbon logo", async () => {
   const resources = "StreetWorkout/Resources";
-  const [manifest, setup, icon, badge, foreground, monochrome, share] = await Promise.all([
+  const [manifest, setup, icon, foreground, monochrome, share, colors] = await Promise.all([
     source("StreetWorkout/AndroidManifest.xml"),
     source(`${resources}/layout/screen_duration.xml`),
     source("tools/branding/street-workout.svg"),
-    source(`${resources}/drawable/street_workout_badge.xml`),
     source(`${resources}/drawable/street_workout_icon_foreground.xml`),
     source(`${resources}/drawable/street_workout_icon_monochrome.xml`),
     source("tools/branding/share.svg"),
+    source(`${resources}/values/colors.xml`),
   ]);
   assert.ok(manifest.includes('android:label="@string/app_name"'));
-  assert.ok(setup.includes('android:src="@drawable/street_workout_badge"'));
+  assert.ok(setup.includes('android:src="@mipmap/street_workout_appicon"'));
   assert.ok(setup.includes('android:contentDescription="@string/app_name"'));
-  const shapes = [...icon.matchAll(/<path fill="(#[A-F0-9]{6})" d="([^"]+)"/g)];
-  assert.equal(shapes.length, 3);
-  for (const [, color, path] of shapes) {
-    assert.ok(badge.includes(`android:fillColor="${color}" android:pathData="${path}"`));
-  }
-  for (const [, color, path] of shapes.slice(1)) {
-    assert.ok(foreground.includes(`android:fillColor="${color}" android:pathData="${path}"`));
-    assert.ok(monochrome.includes(`android:fillColor="#FFFFFF" android:pathData="${path}"`));
-    assert.ok(share.includes(`fill="${color}" d="${path}"`));
-  }
+  // The pre-rename SVG is the reference. Normalize text checkouts on Windows.
+  const svg = icon.replaceAll("\r\n", "\n");
+  assert.equal(createHash("sha256").update(svg).digest("hex"),
+    "06c67c4bc8a6bbfda21f5c666dc423f9655a1a0184031522ac76fc7dbc077137");
+  const emblem = svg.match(/<g transform="[^"]+">[\s\S]*?<\/g>/)[0];
+  const round = await source("tools/branding/street-workout-round.svg");
+  assert.ok(round.replaceAll("\r\n", "\n").includes(emblem));
+  assert.ok(share.replaceAll("\r\n", "\n").includes(emblem));
+  const shapes = [...emblem.matchAll(/<path d="([^"]+)" fill="(#[A-F0-9]{6})"/g)];
+  assert.equal(shapes.length, 4);
+  const androidPaths = xml => [...xml.matchAll(/android:fillColor="([^"]+)"\s+android:pathData="([^"]+)"/g)]
+    .map(([, fill, path]) => ({ fill, path }));
+  const expected = shapes.map(([, path, color]) => {
+    const resource = color === "#F5EFE7" ? "brand_bone" : "brand_chartreuse";
+    assert.ok(colors.includes(`name="${resource}">${color}</color>`));
+    return { fill: `@color/${resource}`, path };
+  });
+  assert.deepEqual(androidPaths(foreground), expected);
+  assert.deepEqual(androidPaths(monochrome), expected.map(({ path }) => ({ fill: "#FFFFFFFF", path })));
   for (const name of ["street_workout_appicon", "street_workout_appicon_round"]) {
     assert.ok(manifest.includes(`"@mipmap/${name}"`));
     for (const api of [26, 33]) {

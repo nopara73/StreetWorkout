@@ -8,13 +8,19 @@ managed namespaces. Use `street-workout` for browser assets and
 
 ## Artwork
 
-[The SW mark](../tools/branding/street-workout.svg) uses bone and chartreuse
-on graphite. The setup screen, legacy launcher icons, adaptive foreground,
-themed silhouette, favicon, home-screen icons and
-[link preview](../tools/branding/share.svg) share the same letter shapes.
-Run `node tools/branding/render.mjs` with ImageMagick 7 after changing the
-artwork. Check the result on light and dark backgrounds, then run the
-branding tests and review the Android and web parity lock.
+Street Workout keeps the [original ribbon logo](../tools/branding/street-workout.svg)
+in bone and chartreuse on graphite. Both the [source image](../tools/branding/street-workout-reference.png)
+and the [round icon](../tools/branding/street-workout-round.svg) retain
+the artwork that shipped before the rename. Android uses its original launcher
+resources on the setup screen, including adaptive and themed variants.
+The browser uses the original SVG for setup and the favicon, and the
+192-pixel Android icon for installation.
+
+Run `node tools/branding/render.mjs` with ImageMagick 7 to regenerate the
+additional home-screen icons and [link preview](../tools/branding/share.svg).
+The renderer leaves the original Android resources and web SVG intact.
+The branding tests check the original SVG digest, the matching paths on
+both platforms and the name used throughout the app.
 
 The renderer exports two cards from the same SVG. The web build fingerprints
 [the 1200 × 630 card](../tools/branding/share.png) for shared app links.
