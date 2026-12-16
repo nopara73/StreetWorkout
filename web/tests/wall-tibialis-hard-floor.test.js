@@ -5,7 +5,7 @@ import { WorkoutSession, createDefaultState, getResolution, getWorkoutCatalog,
   isCompatibleWithWorkoutModifiers, WORKOUT_MODIFIERS as M } from "../workout.js";
 
 const read = name => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
-const catalog = read("../../NomadicMethod/Assets/exercises.json");
+const catalog = read("../../StreetWorkout/Assets/exercises.json");
 const tibialis = catalog.find(exercise => exercise.id === 165);
 const cases = read("./fixtures/wall-tibialis-hard-floor-cases.json");
 const now = () => Date.parse("2026-10-26T00:00:00Z");

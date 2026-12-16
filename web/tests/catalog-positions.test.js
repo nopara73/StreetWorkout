@@ -7,7 +7,7 @@ import { checkFixedPositionReviews, findPositionCoverageDeficiencies } from "../
 import { frozenWorkoutProtocols } from "../workout-protocol-history.js";
 import { WorkoutSession, createDefaultState, WORKOUT_MODIFIERS as M, getWorkoutCatalog, getSequenceBlockCount, getWorkoutBlockAccent, canUseSingleDirection } from "../workout.js";
 
-const catalog = JSON.parse(readFileSync(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
+const catalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 const cases = JSON.parse(readFileSync(new URL("./fixtures/catalog-position-cases.json", import.meta.url), "utf8"));
 
 test("seated double-leg circles keep both filmed directions in short workouts", () => {

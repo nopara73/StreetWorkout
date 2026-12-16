@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { MINIMUM_SESSION_MOVEMENTS_PER_ANATOMICAL_GROUP, getAnatomicalGroupVarietyInventory, findAnatomicalGroupVarietyDeficiencies, ANATOMICAL_VARIETY_EXERCISE_IDS, getWorkoutCatalog, WorkoutSession, createDefaultState, WORKOUT_MODIFIERS as M, CURRENT_CATALOG_REVISION } from '../workout.js';
-const catalog = JSON.parse(readFileSync(new URL('../../NomadicMethod/Assets/exercises.json', import.meta.url), 'utf8'));
+const catalog = JSON.parse(readFileSync(new URL('../../StreetWorkout/Assets/exercises.json', import.meta.url), 'utf8'));
 const cases = JSON.parse(readFileSync(new URL('./fixtures/anatomical-variety-cases.json', import.meta.url), 'utf8'));
 for (const fixture of cases) test('global anatomical variety: ' + fixture.name, () => {
   const template = catalog.find(e => e.id === fixture.templateId);

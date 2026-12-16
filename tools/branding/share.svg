@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<title>Street Workout</title>
+<rect width="1200" height="630" fill="#121416"/>
+<g fill="none" stroke="#222529" stroke-width="3">
+<path d="M-100 370L230 -200M825 800L1375 -100"/>
+<path d="M-100 336L210 -200M845 800L1375 -66"/>
+<path d="M-100 302L190 -200M865 800L1375 -32"/>
+<path d="M-100 268L170 -200M885 800L1375 2"/>
+<path d="M-100 234L150 -200M905 800L1375 36"/>
+<path d="M-100 200L130 -200M925 800L1375 70"/>
+<path d="M-100 166L110 -200M945 800L1375 104"/>
+<path d="M-100 132L90 -200M965 800L1375 138"/>
+</g>
+<path fill="#CBED46" d="M-80 216L45 0H81L-44 216ZM-26 216L99 0H112L-13 216ZM1155 630L1280 414H1316L1191 630ZM1124 630L1249 414H1262L1137 630Z"/>
+<g transform="translate(83 218) scale(2.75) translate(-22 -45)">
+<path fill="#F5EFE7" d="M58 45H129L119 62H67L63 69H83L57 115H22L32 98H47L54 86H34Z"/>
+<path fill="#CBED46" d="M89 69H107L95 90L105 83L108 90L120 69H138L112 115H96L92 106L79 115H63Z"/>
+</g>
+<g transform="translate(490 177) scale(1.17 1.3) skewX(-12)" fill="#F5EFE7">
+<path transform="translate(0 0)" d="M16 0H68V21H24V39H54L68 53V85L53 100H0V79H44V61H14L0 47V16Z"/>
+<path transform="translate(76 0)" d="M0 0H66V22H45V100H21V22H0Z"/>
+<path transform="translate(150 0)" d="M0 0H54L68 14V50L56 62L72 100H46L33 66H24V100H0ZM24 21V46H44V21Z"/>
+<path transform="translate(228 0)" d="M0 0H62V21H24V39H56V60H24V79H62V100H0Z"/>
+<path transform="translate(298 0)" d="M0 0H62V21H24V39H56V60H24V79H62V100H0Z"/>
+<path transform="translate(368 0)" d="M0 0H66V22H45V100H21V22H0Z"/>
+</g>
+<g transform="translate(458 321) scale(1.17 1.3) skewX(-12)" fill="#CBED46">
+<path transform="translate(0 0)" d="M0 0H24L29 61L40 14H58L69 61L74 0H98L86 100H60L49 56L38 100H12Z"/>
+<path transform="translate(106 0)" d="M15 0H55L70 15V85L55 100H15L0 85V15ZM24 22V78H46V22Z"/>
+<path transform="translate(184 0)" d="M0 0H54L68 14V50L56 62L72 100H46L33 66H24V100H0ZM24 21V46H44V21Z"/>
+<path transform="translate(262 0)" d="M0 0H24V39L46 0H73L44 46L73 100H45L29 66L24 74V100H0Z"/>
+<path transform="translate(342 0)" d="M15 0H55L70 15V85L55 100H15L0 85V15ZM24 22V78H46V22Z"/>
+<path transform="translate(420 0)" d="M0 0H24V78H46V0H70V85L55 100H15L0 85Z"/>
+<path transform="translate(498 0)" d="M0 0H66V22H45V100H21V22H0Z"/>
+</g>
+</svg>

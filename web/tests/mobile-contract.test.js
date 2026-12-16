@@ -6,7 +6,7 @@ import test from "node:test";
 
 test("feedback swipes cover the screen while controls and bounded emoji sizes remain equivalent", async () => {
   const root = new URL("../../", import.meta.url);
-  const native = await readFile(new URL("NomadicMethod/MainActivity.ExerciseFeedback.cs", root), "utf8");
+  const native = await readFile(new URL("StreetWorkout/MainActivity.ExerciseFeedback.cs", root), "utf8");
   const view = await readFile(new URL("web/exercise-feedback.js", root), "utf8");
   const css = await readFile(new URL("web/styles.css", root), "utf8");
   assert.match(native, /override bool DispatchTouchEvent[\s\S]*!IsFeedbackControlAt[\s\S]*HandleExerciseFeedbackTouch\(e\)/);
@@ -26,8 +26,8 @@ test("feedback swipes cover the screen while controls and bounded emoji sizes re
 
 test("feedback confirms through a full-screen emoji and advances independently of remaining rest", async () => {
   const root = new URL("../../", import.meta.url);
-  const native = await readFile(new URL("NomadicMethod/MainActivity.ExerciseFeedback.cs", root), "utf8");
-  const activity = await readFile(new URL("NomadicMethod/MainActivity.cs", root), "utf8");
+  const native = await readFile(new URL("StreetWorkout/MainActivity.ExerciseFeedback.cs", root), "utf8");
+  const activity = await readFile(new URL("StreetWorkout/MainActivity.cs", root), "utf8");
   const app = await readFile(new URL("web/app.js", root), "utf8");
   const view = await readFile(new URL("web/exercise-feedback.js", root), "utf8");
   assert.match(native, /private void AnimateFeedbackSelection[\s\S]*ExerciseFeedbackPolicy.StampMilliseconds[\s\S]*CompleteRest\(\);/);
@@ -43,16 +43,16 @@ test("feedback confirms through a full-screen emoji and advances independently o
 
 test("moving videos and held poses support the same mirrored side on both platforms", async () => {
   const root = new URL("../../", import.meta.url);
-  const nativeView = await readFile(new URL("NomadicMethod/ExerciseVideoView.cs", root), "utf8");
-  const nativeActivity = await readFile(new URL("NomadicMethod/MainActivity.cs", root), "utf8");
-  const layout = await readFile(new URL("NomadicMethod/Resources/layout/screen_workout.xml", root), "utf8");
+  const nativeView = await readFile(new URL("StreetWorkout/ExerciseVideoView.cs", root), "utf8");
+  const nativeActivity = await readFile(new URL("StreetWorkout/MainActivity.cs", root), "utf8");
+  const layout = await readFile(new URL("StreetWorkout/Resources/layout/screen_workout.xml", root), "utf8");
   assert.match(nativeView, /class ExerciseVideoView : TextureView/);
   assert.match(nativeView, /player\.SetSurface\(_surface\)/);
   const parity = await readFile(new URL("web/scripts/check-mobile-parity.mjs", root), "utf8");
-  assert.ok(parity.includes("NomadicMethod/ExerciseVideoView.cs"));
+  assert.ok(parity.includes("StreetWorkout/ExerciseVideoView.cs"));
   assert.match(nativeActivity, /HardwareAccelerated = true/);
-  assert.match(layout, /<NomadicMethod\.ExerciseVideoView/);
-  assert.doesNotMatch(layout.match(/<NomadicMethod\.ExerciseVideoView[\s\S]*?\/>/)[0], /android:background=/);
+  assert.match(layout, /<StreetWorkout\.ExerciseVideoView/);
+  assert.doesNotMatch(layout.match(/<StreetWorkout\.ExerciseVideoView[\s\S]*?\/>/)[0], /android:background=/);
   assert.doesNotMatch(layout, /<VideoView\b/);
   assert.match(nativeActivity, /_exerciseVideo\.ScaleX = scale;[\s\S]*_holdFrameImage\.ScaleX = scale;/);
   assert.match(nativeActivity, /SurfaceLost[\s\S]*_mediaReady = false;[\s\S]*PauseCountdown\(\)/);
@@ -64,13 +64,13 @@ test("moving videos and held poses support the same mirrored side on both platfo
 
 test("Oura is an explicit Android-only capability with a read-only private bridge", async () => {
   const root = new URL("../../", import.meta.url);
-  const manifest = await readFile(new URL("NomadicMethod/AndroidManifest.xml", root), "utf8");
+  const manifest = await readFile(new URL("StreetWorkout/AndroidManifest.xml", root), "utf8");
   assert.equal((manifest.match(/android.permission.health.READ_/g) ?? []).length, 3);
   assert.doesNotMatch(manifest, /android.permission.health.WRITE_|READ_HEALTH_DATA_IN_BACKGROUND/);
   const lock = await readFile(new URL("web/scripts/check-mobile-parity.mjs", root), "utf8");
-  for (const file of ["NomadicMethod/MainActivity.Recovery.cs", "NomadicMethod/AndroidManifest.xml", "NomadicMethod/RecoveryPrivacyActivity.cs"])
+  for (const file of ["StreetWorkout/MainActivity.Recovery.cs", "StreetWorkout/AndroidManifest.xml", "StreetWorkout/RecoveryPrivacyActivity.cs"])
     assert.ok(lock.includes(file));
-  const native = await readFile(new URL("NomadicMethod/MainActivity.Recovery.cs", root), "utf8");
+  const native = await readFile(new URL("StreetWorkout/MainActivity.Recovery.cs", root), "utf8");
   assert.match(native, /NoBackupFilesDir/);
   assert.match(native, /HasOuraPermission \? _ouraCache\.Snapshot : null/);
   assert.match(manifest, /<package android:name="com\.ouraring\.oura"/);
@@ -78,9 +78,9 @@ test("Oura is an explicit Android-only capability with a read-only private bridg
   assert.match(native, /_appScreen == AppScreen\.Duration && _state\.ActiveWorkoutSession is null/);
   assert.match(native, /RequestPermissions\(OuraHealthConnectReader\.Permissions, OuraPermissionRequest\)/);
   assert.doesNotMatch(native, /AlertDialog|Toast|Disconnect|\.Enabled|oura_recovery_button/);
-  const layout = await readFile(new URL("NomadicMethod/Resources/layout/screen_duration.xml", root), "utf8");
+  const layout = await readFile(new URL("StreetWorkout/Resources/layout/screen_duration.xml", root), "utf8");
   assert.doesNotMatch(layout, /oura_recovery_button|ic_recovery_link/);
-  const store = await readFile(new URL("NomadicMethod/Data/OuraRecoveryStore.cs", root), "utf8");
+  const store = await readFile(new URL("StreetWorkout/Data/OuraRecoveryStore.cs", root), "utf8");
   assert.doesNotMatch(store, /bool Enabled|Disconnect/);
   const page = await readFile(new URL("web/index.html", root), "utf8");
   assert.doesNotMatch(page, /oura-recovery|oura-import|Connect Oura/);
@@ -203,62 +203,62 @@ const [
   lightWorkoutCountdownBadge,
   lightCadenceModule,
 ] = await Promise.all([
-  source("NomadicMethod", "Services", "ExerciseSessionService.cs"),
-  source("NomadicMethod", "Models", "WorkoutState.cs"),
-  source("NomadicMethod", "Models", "WorkoutGroup.cs"),
-  source("NomadicMethod", "Services", "MassGroupingTaxonomy.cs"),
-  source("NomadicMethod", "Services", "MovementPhaseSchedule.cs"),
-  source("NomadicMethod", "MainActivity.cs"),
+  source("StreetWorkout", "Services", "ExerciseSessionService.cs"),
+  source("StreetWorkout", "Models", "WorkoutState.cs"),
+  source("StreetWorkout", "Models", "WorkoutGroup.cs"),
+  source("StreetWorkout", "Services", "MassGroupingTaxonomy.cs"),
+  source("StreetWorkout", "Services", "MovementPhaseSchedule.cs"),
+  source("StreetWorkout", "MainActivity.cs"),
   source("web", "app.js"),
   source("web", "workout-preparation-worker.js"),
   source("web", "instant-controls.js"),
   source("web", "workout.js"),
-  source("NomadicMethod", "Services", "CatalogMigrationRules.cs"),
-  source("NomadicMethod", "Assets", "exercises.json"),
-  source("NomadicMethod", "Models", "WorkoutModifiers.cs"),
-  source("NomadicMethod", "Models", "Exercise.cs"),
-  source("NomadicMethod", "Services", "WorkoutModifierPolicy.cs"),
-  source("NomadicMethod", "Services", "WorkoutMuscleBalancePolicy.cs"),
-  source("NomadicMethod", "Services", "WorkoutRecoveryPolicy.cs"),
-  source("NomadicMethod", "Services", "WorkoutRecoveryLightPolicy.cs"),
-  source("NomadicMethod", "Services", "ReactionCuePolicy.cs"),
-  source("NomadicMethod", "Services", "WorkoutLightDayPolicy.cs"),
+  source("StreetWorkout", "Services", "CatalogMigrationRules.cs"),
+  source("StreetWorkout", "Assets", "exercises.json"),
+  source("StreetWorkout", "Models", "WorkoutModifiers.cs"),
+  source("StreetWorkout", "Models", "Exercise.cs"),
+  source("StreetWorkout", "Services", "WorkoutModifierPolicy.cs"),
+  source("StreetWorkout", "Services", "WorkoutMuscleBalancePolicy.cs"),
+  source("StreetWorkout", "Services", "WorkoutRecoveryPolicy.cs"),
+  source("StreetWorkout", "Services", "WorkoutRecoveryLightPolicy.cs"),
+  source("StreetWorkout", "Services", "ReactionCuePolicy.cs"),
+  source("StreetWorkout", "Services", "WorkoutLightDayPolicy.cs"),
   Promise.all(["SqliteExerciseDatabase.cs", "ExerciseCatalogValidator.cs", "ExerciseDatabaseMigrationSql.cs"]
-    .map(file => source("NomadicMethod", "Data", file))).then(parts => parts.join("\n")),
-  source("NomadicMethod.Tests", "CatalogInvariantTests.cs"),
-  source("NomadicMethod", "Data", "ExerciseDatabaseVersionPolicy.cs"),
-  source("NomadicMethod", "Models", "WorkoutSessionLog.cs"),
-  source("NomadicMethod", "Models", "WorkoutExercisePhase.cs"),
-  source("NomadicMethod", "Resources", "layout", "screen_duration.xml"),
-  source("NomadicMethod", "Resources", "layout", "screen_workout.xml"),
-  source("NomadicMethod", "Resources", "values", "colors.xml"),
-  source("NomadicMethod", "Resources", "values", "styles.xml"),
-  source("NomadicMethod", "Resources", "values", "strings.xml"),
+    .map(file => source("StreetWorkout", "Data", file))).then(parts => parts.join("\n")),
+  source("StreetWorkout.Tests", "CatalogInvariantTests.cs"),
+  source("StreetWorkout", "Data", "ExerciseDatabaseVersionPolicy.cs"),
+  source("StreetWorkout", "Models", "WorkoutSessionLog.cs"),
+  source("StreetWorkout", "Models", "WorkoutExercisePhase.cs"),
+  source("StreetWorkout", "Resources", "layout", "screen_duration.xml"),
+  source("StreetWorkout", "Resources", "layout", "screen_workout.xml"),
+  source("StreetWorkout", "Resources", "values", "colors.xml"),
+  source("StreetWorkout", "Resources", "values", "styles.xml"),
+  source("StreetWorkout", "Resources", "values", "strings.xml"),
   source("web", "index.html"),
   source("web", "styles.css"),
   source("web", "scripts", "build.mjs"),
-  source("NomadicMethod", "Models", "MirrorEquipment.cs"),
-  source("NomadicMethod", "Models", "WallEquipment.cs"),
-  source("NomadicMethod", "Models", "ExerciseMirrorCoverage.cs"),
-  source("NomadicMethod", "Models", "ExerciseHardFloorCompatibility.cs"),
-  source("NomadicMethod", "Models", "ExerciseUpperBodyClothingRequirement.cs"),
-  source("NomadicMethod", "Models", "ExerciseShyCompatibility.cs"),
-  source("NomadicMethod", "Models", "ExerciseSequenceBlock.cs"),
-  source("NomadicMethod", "Services", "MovementPhasePresentationPolicy.cs"),
-  source("NomadicMethod", "Services", "WorkoutDisplayPolicy.cs"),
-  source("NomadicMethod", "WorkoutBlockTimelineView.cs"),
-  source("NomadicMethod", "Resources", "drawable", "ic_mirror_compact.xml"),
-  source("NomadicMethod", "Resources", "drawable", "ic_mirror_tall.xml"),
-  binarySource("NomadicMethod", "Resources", "drawable-xxhdpi", "ic_hard_floor.png"),
-  source("NomadicMethod", "Resources", "drawable", "ic_upper_body_clothing.xml"),
-  source("NomadicMethod", "Resources", "drawable", "ic_shy.xml"),
-  binarySource("NomadicMethod", "Resources", "drawable-xxhdpi", "ic_light_workout.png"),
-  source("NomadicMethod", "Resources", "drawable", "ic_wall.xml"),
-  binarySource("NomadicMethod", "Resources", "drawable-xxhdpi", "ic_wall_no_sole.png"),
-  source("NomadicMethod", "Services", "AtomicSequenceLineupSolver.cs"),
-  source("NomadicMethod", "Services", "WorkoutSequencePolicy.cs"),
-  source("NomadicMethod", "Services", "WorkoutSchedulePolicy.cs"),
-  source("NomadicMethod", "Resources", "drawable", "light_workout_countdown_badge.xml"),
+  source("StreetWorkout", "Models", "MirrorEquipment.cs"),
+  source("StreetWorkout", "Models", "WallEquipment.cs"),
+  source("StreetWorkout", "Models", "ExerciseMirrorCoverage.cs"),
+  source("StreetWorkout", "Models", "ExerciseHardFloorCompatibility.cs"),
+  source("StreetWorkout", "Models", "ExerciseUpperBodyClothingRequirement.cs"),
+  source("StreetWorkout", "Models", "ExerciseShyCompatibility.cs"),
+  source("StreetWorkout", "Models", "ExerciseSequenceBlock.cs"),
+  source("StreetWorkout", "Services", "MovementPhasePresentationPolicy.cs"),
+  source("StreetWorkout", "Services", "WorkoutDisplayPolicy.cs"),
+  source("StreetWorkout", "WorkoutBlockTimelineView.cs"),
+  source("StreetWorkout", "Resources", "drawable", "ic_mirror_compact.xml"),
+  source("StreetWorkout", "Resources", "drawable", "ic_mirror_tall.xml"),
+  binarySource("StreetWorkout", "Resources", "drawable-xxhdpi", "ic_hard_floor.png"),
+  source("StreetWorkout", "Resources", "drawable", "ic_upper_body_clothing.xml"),
+  source("StreetWorkout", "Resources", "drawable", "ic_shy.xml"),
+  binarySource("StreetWorkout", "Resources", "drawable-xxhdpi", "ic_light_workout.png"),
+  source("StreetWorkout", "Resources", "drawable", "ic_wall.xml"),
+  binarySource("StreetWorkout", "Resources", "drawable-xxhdpi", "ic_wall_no_sole.png"),
+  source("StreetWorkout", "Services", "AtomicSequenceLineupSolver.cs"),
+  source("StreetWorkout", "Services", "WorkoutSequencePolicy.cs"),
+  source("StreetWorkout", "Services", "WorkoutSchedulePolicy.cs"),
+  source("StreetWorkout", "Resources", "drawable", "light_workout_countdown_badge.xml"),
   source("web", "light-cadence.js"),
 ]);
 const catalog = JSON.parse(catalogJson);
@@ -275,7 +275,7 @@ test("accepted coverage exceptions have the exact same native and web conditions
 });
 
 test("web duration choices match the mobile workout contract", async () => {
-  const contract = JSON.parse(await source("NomadicMethod", "Assets", "workout_durations.json"));
+  const contract = JSON.parse(await source("StreetWorkout", "Assets", "workout_durations.json"));
   assert.deepEqual(SUPPORTED_MINUTES, contract.minutes);
   assert.deepEqual([...RESOLUTIONS.keys()], integerArray(taxonomy, "SupportedMinutes"));
   assert.match(sessionService, /SupportedWorkoutMinutes =>\s*WorkoutDurationPolicy.Minutes/);
@@ -331,9 +331,9 @@ test("web and mobile persist the same complete workout audit trail", () => {
     LIGHT_DAY_REGULAR_MINUTES_BEFORE_LIGHT,
     integerConstant(lightDayPolicy, "RegularMinutesBeforeLightDay"),
   );
-  assert.equal(globalThis.nomadicMethodLightCadence.dailyCap, LIGHT_DAY_DAILY_REGULAR_MINUTES_CAP);
-  assert.equal(globalThis.nomadicMethodLightCadence.threshold, LIGHT_DAY_REGULAR_MINUTES_BEFORE_LIGHT);
-  assert.equal(globalThis.nomadicMethodLightCadence.fullCreditCompletionPercent,
+  assert.equal(globalThis.streetWorkoutLightCadence.dailyCap, LIGHT_DAY_DAILY_REGULAR_MINUTES_CAP);
+  assert.equal(globalThis.streetWorkoutLightCadence.threshold, LIGHT_DAY_REGULAR_MINUTES_BEFORE_LIGHT);
+  assert.equal(globalThis.streetWorkoutLightCadence.fullCreditCompletionPercent,
     integerConstant(lightDayPolicy, "MinimumRegularCompletionPercentForFullCredit"));
   assert.equal(
     MINIMUM_LEGACY_HARD_PRIMARY_MUSCLES,
@@ -1183,7 +1183,7 @@ test("web and mobile persist one combined duration and modifier selection contex
   );
   assert.match(
     instantControls,
-    /readPersistedSetup[\s\S]*nomadicMethodLightCadence\.workoutsRemaining[\s\S]*nomadicMethodLightCadence\.isDue/,
+    /readPersistedSetup[\s\S]*streetWorkoutLightCadence\.workoutsRemaining[\s\S]*streetWorkoutLightCadence\.isDue/,
   );
   assert.match(
     lightDayPolicy,
@@ -1516,7 +1516,7 @@ test("runtime media and the deployable web shell are content-addressed", () => {
 });
 
 test("movement and intermediate rest retain phase accents; feedback uses the exercise card", async () => {
-  const feedbackNative = await source("NomadicMethod", "MainActivity.ExerciseFeedback.cs");
+  const feedbackNative = await source("StreetWorkout", "MainActivity.ExerciseFeedback.cs");
   for (const [name, value] of [
     ["move_surface", "#F0C7CC"],
     ["move_text", "#681E27"],
@@ -1544,7 +1544,7 @@ test("movement and intermediate rest retain phase accents; feedback uses the exe
   assert.match(mainActivity, /phase_move_chip_background/);
   assert.match(
     androidStyles,
-    /NomadicMethodKeepButton[\s\S]*@drawable\/rest_button_background/,
+    /StreetWorkoutKeepButton[\s\S]*@drawable\/rest_button_background/,
   );
   assert.doesNotMatch(workoutLayout, /@\+id\/keep_button/);
   assert.match(feedbackNative, /RenderFullWorkoutPhase\(Resource\.Color\.screen_background\)/);
@@ -1727,12 +1727,12 @@ test("literal work-block timelines and logical exercise progress match", () => {
 });
 
 test("Android device builds embed their managed assemblies", async () => {
-  const project = await source("NomadicMethod", "NomadicMethod.csproj");
+  const project = await source("StreetWorkout", "StreetWorkout.csproj");
   assert.match(project, /<EmbedAssembliesIntoApk>true<\/EmbedAssembliesIntoApk>/);
 });
 
 test("phone Debug builds use optimized JIT with dynamic native registration", async () => {
-  const project = await source("NomadicMethod", "NomadicMethod.csproj");
+  const project = await source("StreetWorkout", "StreetWorkout.csproj");
   const debugProperties = project.match(/<PropertyGroup Condition="[^\"]*Debug[^\"]*">([\s\S]*?)<\/PropertyGroup>/)?.[1];
   assert.ok(debugProperties, "The phone's Debug runtime policy must be explicit.");
   assert.match(debugProperties, /<Optimize>true<\/Optimize>/);
@@ -1742,11 +1742,11 @@ test("phone Debug builds use optimized JIT with dynamic native registration", as
   // Optimized Debug can select native marshal methods. The debug runtime needs
   // dynamic registration or MainActivity.n_onCreate cannot bind.
   assert.match(debugProperties, /<AndroidEnableMarshalMethods>false<\/AndroidEnableMarshalMethods>/);
-  assert.match(debugProperties, /<NomadicDebuggable>true<\/NomadicDebuggable>/);
-  assert.match(project, /<NomadicDebuggable>false<\/NomadicDebuggable>/);
-  assert.match(project, /nomadicDebuggable=\$\(NomadicDebuggable\)/);
-  const manifest = await source("NomadicMethod", "AndroidManifest.xml");
-  assert.match(manifest, /android:debuggable="\$\{nomadicDebuggable\}"/);
+  assert.match(debugProperties, /<StreetWorkoutDebuggable>true<\/StreetWorkoutDebuggable>/);
+  assert.match(project, /<StreetWorkoutDebuggable>false<\/StreetWorkoutDebuggable>/);
+  assert.match(project, /streetWorkoutDebuggable=\$\(StreetWorkoutDebuggable\)/);
+  const manifest = await source("StreetWorkout", "AndroidManifest.xml");
+  assert.match(manifest, /android:debuggable="\$\{streetWorkoutDebuggable\}"/);
 });
 
 test("duration controls do not wait for catalog startup on either platform", () => {
@@ -1781,7 +1781,7 @@ test("duration controls do not wait for catalog startup on either platform", () 
   assert.match(webIndex, /<script src="\.\/instant-controls\.js"><\/script>/);
   assert.match(
     instantControls,
-    /nomadic-method-controls-ready[\s\S]*durationDecrease|duration-decrease[\s\S]*requestStart/,
+    /street-workout-controls-ready[\s\S]*durationDecrease|duration-decrease[\s\S]*requestStart/,
   );
   assert.match(
     instantControls,
@@ -1798,7 +1798,7 @@ test("duration controls do not wait for catalog startup on either platform", () 
 });
 
 test("Start activates an off-thread prepared workout on Android and web", async () => {
-  const preparationQueue = await source("NomadicMethod", "Services", "WorkoutPreparationQueue.cs");
+  const preparationQueue = await source("StreetWorkout", "Services", "WorkoutPreparationQueue.cs");
   assert.match(
     sessionService,
     /StartWorkout\([\s\S]*PrepareWorkout\(state, minutes, modifiers\);[\s\S]*ActivatePreparedWorkout\(state\);/,
@@ -1833,7 +1833,7 @@ test("Start activates an off-thread prepared workout on Android and web", async 
 });
 
 test("prepared Android state retains its planner and cancellation survives rapid setup changes", async () => {
-  const preparationQueue = await source("NomadicMethod", "Services", "WorkoutPreparationQueue.cs");
+  const preparationQueue = await source("StreetWorkout", "Services", "WorkoutPreparationQueue.cs");
   const preparation = methodBody(mainActivity, "private void QueueWorkoutPreparation()",
     "private async Task ObserveWorkoutPreparationAsync(");
   const start = methodBody(mainActivity, "private async void StartSelectedWorkout()",
@@ -1851,7 +1851,7 @@ test("prepared Android state retains its planner and cancellation survives rapid
 
 test("Android persistence rejects malformed stored shapes without crashing launch", async () => {
   const stateStore = await source(
-    "NomadicMethod",
+    "StreetWorkout",
     "Data",
     "SharedPreferencesWorkoutStateStore.cs",
   );
@@ -1867,7 +1867,7 @@ test("Android persistence rejects malformed stored shapes without crashing launc
 });
 
 test("workout transport controls are functional and muscle labels stay hidden", async () => {
-  const workoutLayout = await source("NomadicMethod", "Resources", "layout", "screen_workout.xml");
+  const workoutLayout = await source("StreetWorkout", "Resources", "layout", "screen_workout.xml");
   const startControl = [...workoutLayout.matchAll(/<ImageButton[\s\S]*?\/>/g)]
     .map((match) => match[0])
     .find((control) => control.includes('android:id="@+id/start_button"')) ?? "";
@@ -2094,7 +2094,7 @@ test("mid-workout modifiers revalidate the active exercise on both platforms", (
 });
 
 test("session continuity, editable duration, and explicit end stay in parity", async () => {
-  const editing = await readFile(new URL("../../NomadicMethod/Services/WorkoutSessionEditing.cs", import.meta.url), "utf8");
+  const editing = await readFile(new URL("../../StreetWorkout/Services/WorkoutSessionEditing.cs", import.meta.url), "utf8");
   assert.match(mainActivity, /sessionService\.RestoreAfterReopen\(_state\)/);
   const startup = methodBody(mainActivity, "private ApplicationStartupResult InitializeApplication(", "private void CompleteApplicationStartup(");
   assert.doesNotMatch(startup, /FinishInterruptedWorkout|FinalizeCurrentWorkout|PrepareWorkout/);
@@ -2158,7 +2158,7 @@ test("setup categories and the binary Floor icon match across platforms", async 
   assert.deepEqual([...webIndex.matchAll(/floor-contact-glyph floor-contact-([a-z-]+)/g)]
     .map(match => match[1]), ["on"]);
   for (const state of ["on"]) {
-    const native = await source("NomadicMethod", "Resources", "drawable", `ic_floor_${state}.xml`);
+    const native = await source("StreetWorkout", "Resources", "drawable", `ic_floor_${state}.xml`);
     const web = webIndex.match(new RegExp('floor-contact-' + state + '">([\\s\\S]*?)</g>'))[1];
     const normalize = path => path.replaceAll(",", " ").trim().replace(/\s+/g, " ");
     const nativePaths = [...native.matchAll(/android:pathData="([^"]+)"/g)].slice(1).map(match => normalize(match[1]));
@@ -2173,8 +2173,8 @@ test("setup categories and the binary Floor icon match across platforms", async 
 
 test("active movement checkpoints and invalid media recovery match across platforms", async () => {
   const [stateStoreContract, stateStore] = await Promise.all([
-    source("NomadicMethod", "Data", "IWorkoutStateStore.cs"),
-    source("NomadicMethod", "Data", "SharedPreferencesWorkoutStateStore.cs"),
+    source("StreetWorkout", "Data", "IWorkoutStateStore.cs"),
+    source("StreetWorkout", "Data", "SharedPreferencesWorkoutStateStore.cs"),
   ]);
   assert.match(workoutState, /PendingMovementGroupId/);
   assert.match(workoutState, /PendingMovementMillisecondsRemaining/);

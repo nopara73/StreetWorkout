@@ -253,7 +253,7 @@ button:disabled {
   align-items: center;
 }
 
-.nomadic-method-icon {
+.street-workout-icon {
   display: block;
   width: 56px;
   height: 56px;
@@ -1740,7 +1740,7 @@ input:focus-visible {
     flex: 0 0 216px;
   }
 
-  .nomadic-method-icon {
+  .street-workout-icon {
     width: 40px;
     height: 40px;
   }
@@ -1908,7 +1908,7 @@ input:focus-visible {
     flex-basis: 160px;
   }
 
-  .nomadic-method-icon {
+  .street-workout-icon {
     width: 32px;
     height: 32px;
   }
@@ -2002,7 +2002,7 @@ input:focus-visible {
   .duration-action-bar { order: 1; }
   .fitness-profile { order: 2; flex: 0 0 auto; }
 
-  .nomadic-method-icon {
+  .street-workout-icon {
     width: clamp(44px, 7dvh, 68px);
     height: clamp(44px, 7dvh, 68px);
   }
@@ -2348,7 +2348,7 @@ input:focus-visible {
     padding-top: calc(12px + env(safe-area-inset-top));
   }
 
-  .nomadic-method-icon {
+  .street-workout-icon {
     width: 44px;
     height: 44px;
   }

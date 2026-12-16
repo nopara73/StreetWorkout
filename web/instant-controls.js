@@ -1,6 +1,7 @@
 (() => {
+  // Read the same saved session as app.js before the catalog finishes loading.
   const storageKey = "nomadic-method.workout.state.v1";
-  const durationPolicy = globalThis.nomadicMethodDuration;
+  const durationPolicy = globalThis.streetWorkoutDuration;
   const durationOptions = durationPolicy.minutes;
   const modifierFlags = Object.freeze({
     insect: 1,
@@ -93,7 +94,7 @@
 
   renderDuration();
   renderModifiers();
-  performance.mark?.("nomadic-method-controls-ready");
+  performance.mark?.("street-workout-controls-ready");
 
   const controller = {
     get selectedMinutes() {
@@ -194,7 +195,7 @@
       }
     },
   };
-  window.nomadicMethodStartupControls = controller;
+  window.streetWorkoutStartupControls = controller;
 
   function readInitialModifiers() {
     let modifiers = 0;
@@ -246,7 +247,7 @@
         storedModifiers |= modifierFlags.elevation;
       if ((storedModifiers & modifierFlags.elevation) === 0)
         storedModifiers &= ~modifierFlags.jumpPlatform;
-      const lightWorkoutsRemaining = globalThis.nomadicMethodLightCadence.workoutsRemaining(
+      const lightWorkoutsRemaining = globalThis.streetWorkoutLightCadence.workoutsRemaining(
         raw.workoutHistory, selectedMinutes, Date.now(),
         raw.legacyCompletedTrainingDayUnixMilliseconds,
       );
@@ -254,7 +255,7 @@
       const automaticLightMode = active?.status === "InProgress" &&
           typeof active.automaticLightRequiredAtStart === "boolean"
         ? active.automaticLightRequiredAtStart
-        : globalThis.nomadicMethodLightCadence.isDue(
+        : globalThis.streetWorkoutLightCadence.isDue(
           raw.workoutHistory, Date.now(), raw.legacyCompletedTrainingDayUnixMilliseconds,
         );
       return {
@@ -290,7 +291,7 @@
     selectedMinutes = minutes;
     selectionChanged = true;
     const raw = persistedSetup?.cadenceState ?? {};
-    lightWorkoutsRemaining = globalThis.nomadicMethodLightCadence.workoutsRemaining(
+    lightWorkoutsRemaining = globalThis.streetWorkoutLightCadence.workoutsRemaining(
       raw.workoutHistory, selectedMinutes, Date.now(),
       raw.legacyCompletedTrainingDayUnixMilliseconds,
     );

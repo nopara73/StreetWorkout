@@ -1,6 +1,6 @@
 # Explicitly reviewed fixed positions, even when the main movement alternates.
 # The source demonstration shows the first listed position;
-# NomadicMethod mirrors that same human demonstration for the second 45-second side.
+# StreetWorkout mirrors that same human demonstration for the second 45-second side.
 # Review the complete pose, including a fixed supporting arm, crossed-arm
 # order, held target, or lead stance; primary-limb alternation is not enough.
 @{

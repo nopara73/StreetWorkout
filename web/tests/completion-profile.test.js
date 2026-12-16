@@ -7,8 +7,8 @@ import { WorkoutSession, createDefaultState, WORKOUT_MODIFIERS as M } from "../w
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 const fixture = JSON.parse(read("./fixtures/completion-profile-cases.json"));
-const catalog = JSON.parse(read("../../NomadicMethod/Assets/exercises.json"));
-const ratings = parseFitnessRatings(JSON.parse(read("../../NomadicMethod/Assets/fitness_ratings.json")));
+const catalog = JSON.parse(read("../../StreetWorkout/Assets/exercises.json"));
+const ratings = parseFitnessRatings(JSON.parse(read("../../StreetWorkout/Assets/fitness_ratings.json")));
 const now = Date.parse("2026-10-23T04:00:00Z");
 const reload = state => JSON.parse(JSON.stringify(state));
 const create = (state = createDefaultState(), profileRatings = ratings) =>
@@ -123,9 +123,9 @@ test("legacy and explicit end never invent a comparison", () => {
 });
 
 test("both completion surfaces consume frozen snapshots and expose the same concise list", () => {
-  const native = read("../../NomadicMethod/MainActivity.cs");
+  const native = read("../../StreetWorkout/MainActivity.cs");
   const app = read("../app.js");
-  const layout = read("../../NomadicMethod/Resources/layout/screen_completion.xml");
+  const layout = read("../../StreetWorkout/Resources/layout/screen_completion.xml");
   const html = read("../index.html").split('id="completion-screen"')[1];
   assert.match(native, /CompletionProfilePolicy.Changes\([\s\S]*?_state.FitnessProfileEvidenceVersion == FitnessProfilePolicy.EvidenceVersion \? _state.ActiveFitnessProfileBaseline : null,\s*_state.CompletionFitnessProfileSnapshot/);
   assert.match(app, /renderCompletionProfile\(elements.completionChanges,\s*session.state.fitnessProfileEvidenceVersion === FITNESS_EVIDENCE_VERSION \? session.state.activeFitnessProfileBaseline : null,\s*session.state.completionFitnessProfileSnapshot/);

@@ -20,7 +20,7 @@ Examples: easy at 2 and hard at 4 agree on 3. Love at 2 and love at 4 disagree, 
 
 These are provisional training-level estimates under the owner's feedback interpretation, not measured ability. In particular, the chosen whole-range rule deliberately maps a full-range self-resisted exercise marked easy to 5 and hard to 1; the app does not measure applied resistance.
 
-The canonical ratings asset remains `NomadicMethod/Assets/fitness_ratings.json`. Existing reviewed training levels are preserved; complete minimum ratings do not create additional training claims. Shared `fitness-difficulty-cases.json` fixtures verify both platforms' ranges, noncontiguous sets, conflicts, ties, endpoint saturation, unknowns, latest-response replacement and movement deduplication.
+The canonical ratings asset remains `StreetWorkout/Assets/fitness_ratings.json`. Existing reviewed training levels are preserved; complete minimum ratings do not create additional training claims. Shared `fitness-difficulty-cases.json` fixtures verify both platforms' ranges, noncontiguous sets, conflicts, ties, endpoint saturation, unknowns, latest-response replacement and movement deduplication.
 
 ## Completion changes
 

@@ -6,7 +6,7 @@ import test from 'node:test';
 import { getWorkoutCatalog, getAnatomicalGroupVarietyInventory, getSessionMovementId } from '../workout.js';
 
 const load = name => JSON.parse(readFileSync(new URL(name, import.meta.url), 'utf8'));
-const catalog = load('../../NomadicMethod/Assets/exercises.json');
+const catalog = load('../../StreetWorkout/Assets/exercises.json');
 const admissions = load('../../docs/catalog-audit/anatomical-variety-admissions-2026-10-26.json');
 // Historical anatomy evidence keeps its reviewed protocol; the later pose audit owns revision 100.
 const anatomyReviewCatalog = getWorkoutCatalog(catalog, 99).map(e => beforeSurfaceReview(e, 98));
@@ -45,7 +45,7 @@ test('every changed exercise has an explicit current review and complete workout
     const assets = [e.video, ...(e.mode === 'Hold' ? [`exercise_hold_frames/exercise_${e.id}.png`] : [])];
     assert.deepEqual(Object.keys(entry.assets).sort(), assets.sort());
     for (const [asset, expected] of Object.entries(entry.assets))
-      assert.equal(hash(readFileSync(new URL('../../NomadicMethod/Assets/' + asset, import.meta.url))), expected, asset);
+      assert.equal(hash(readFileSync(new URL('../../StreetWorkout/Assets/' + asset, import.meta.url))), expected, asset);
     assert.ok(entry.method.length > 0 && entry.observedAction.length > 0 && entry.anatomySources.length > 0);
     assert.ok(Number.isFinite(Date.parse(entry.reviewedAt)));
     assert.deepEqual(Object.keys(entry.checks).sort(), [...dimensions].sort());

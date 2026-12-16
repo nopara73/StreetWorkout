@@ -124,7 +124,7 @@
       accumulatedMinutes(history, now, legacyDays)) / Math.min(duration, dailyCap));
   }
 
-  globalThis.nomadicMethodLightCadence = Object.freeze({
+  globalThis.streetWorkoutLightCadence = Object.freeze({
     dailyCap, threshold, fullCreditCompletionPercent, isDue, workoutsRemaining,
   });
 })();

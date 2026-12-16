@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { WorkoutSession, createDefaultState, WORKOUT_MODIFIERS as M } from "../workout.js";
 
-const currentCatalog = JSON.parse(await readFile(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
+const currentCatalog = JSON.parse(await readFile(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 // These standalone one-choice regressions exercise historical 20–90-minute
 // plans, including extensions no longer offered by setup. Freeze their prior
 // catalog pool; current five-choice application behavior and real inventory

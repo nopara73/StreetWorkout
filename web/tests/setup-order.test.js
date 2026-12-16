@@ -8,7 +8,7 @@ import {
 } from "../workout.js";
 
 const cases = JSON.parse(readFileSync(new URL("./fixtures/setup-order-cases.json", import.meta.url)));
-const catalog = JSON.parse(readFileSync(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url)));
+const catalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url)));
 function makeExercise(spec) {
   return { ...catalog[0], id: spec.id, muscularDemand: spec.demand ?? 1,
     wallRequired: spec.wall ?? false, soleWallContactRequired: spec.soleWall ?? false,

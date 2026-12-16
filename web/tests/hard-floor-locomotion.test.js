@@ -8,7 +8,7 @@ import { WorkoutSession, createDefaultState, WORKOUT_MODIFIERS as M,
 
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
 const review = read('../../docs/catalog-audit/hard-floor-locomotion-review-2026-10-31.json');
-const catalog = read('../../NomadicMethod/Assets/exercises.json');
+const catalog = read('../../StreetWorkout/Assets/exercises.json');
 const byId = new Map(catalog.map(exercise => [exercise.id, exercise]));
 const reviewedCatalog = new Map(getWorkoutCatalog(catalog, review.catalogRevision).map(exercise => [exercise.id, exercise]));
 const restrictedIds = [119, 194];
@@ -34,7 +34,7 @@ for (const entry of review.entries) {
       (profile & ~M.HardFloor) | M.UpperBodyClothing), true);
     if (entry.compatibility === 'Compatible')
       assert.equal(isCompatibleWithWorkoutModifiers(exercise, profile & ~M.Floor), exercise.onlyFeetTouchGround);
-    const footage = readFileSync(new URL(`../../NomadicMethod/Assets/${entry.video}`, import.meta.url));
+    const footage = readFileSync(new URL(`../../StreetWorkout/Assets/${entry.video}`, import.meta.url));
     assert.equal(createHash('sha256').update(footage).digest('hex'), entry.videoSha256,
       'A changed packaged demonstration requires a fresh surface review');
   });

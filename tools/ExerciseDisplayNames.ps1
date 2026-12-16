@@ -1,4 +1,4 @@
-$namePolicyPath = Join-Path $PSScriptRoot '..\NomadicMethod\Assets\exercise_names.json'
+$namePolicyPath = Join-Path $PSScriptRoot '..\StreetWorkout\Assets\exercise_names.json'
 $namePolicy = Get-Content -LiteralPath $namePolicyPath -Raw | ConvertFrom-Json
 if ($namePolicy.version -ne 1) { throw 'Unsupported exercise-name policy.' }
 $script:ReviewedExerciseDisplayNames = @{}

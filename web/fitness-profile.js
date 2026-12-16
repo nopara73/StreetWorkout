@@ -303,16 +303,17 @@ export class FitnessProfileView {
     this.axes = document.createElement("div");
     this.axes.className = "fitness-axes";
     this.axes.append(...this.buttons);
-    const fontProbe = document.createElement("span");
-    fontProbe.style.cssText = "position:absolute;width:1em;height:1em;visibility:hidden;pointer-events:none";
-    fontProbe.setAttribute("aria-hidden", "true");
-    host.append(this.chart, this.axes, fontProbe);
+    // Chart height changes during render. Observe just the available width
+    // and the label font size so drawing the chart cannot trigger itself.
+    const sizeProbe = document.createElement("span");
+    sizeProbe.style.cssText = "position:absolute;top:0;left:0;width:100%;height:1em;visibility:hidden;pointer-events:none";
+    sizeProbe.setAttribute("aria-hidden", "true");
+    host.append(this.chart, this.axes, sizeProbe);
     host.setAttribute("role", "group");
     host.setAttribute("aria-label", "Fitness profile from difficulty feedback");
     host.setAttribute("aria-busy", "true");
     this.observer = new ResizeObserver(() => this.render());
-    this.observer.observe(host);
-    this.observer.observe(fontProbe);
+    this.observer.observe(sizeProbe);
     this.render();
   }
 

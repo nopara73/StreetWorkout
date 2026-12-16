@@ -34,7 +34,7 @@ function Assert-PreciseAdmissionFitnessRatings {
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'CatalogReviewEvidence.ps1')
 $root = Split-Path -Parent $PSScriptRoot
-$assets = Join-Path $root 'NomadicMethod/Assets'
+$assets = Join-Path $root 'StreetWorkout/Assets'
 $catalog = @(Get-Content (Join-Path $assets 'exercises.json') -Raw | ConvertFrom-Json)
 $audit = Get-Content (Join-Path $root "docs/catalog-audit/$Admission.json") -Raw | ConvertFrom-Json -AsHashtable
 $expectedCount = if ($Admission -eq 'ability-admissions-2026-10-23') { 1 } elseif ($Admission -eq 'zopd-admissions-2026-10-24') { 2 } else { 16 }

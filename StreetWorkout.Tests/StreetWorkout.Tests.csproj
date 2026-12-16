@@ -1,0 +1,176 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\web\tests\fixtures\atomic-lineup-bounds.json" Link="Assets\atomic-lineup-bounds.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\context-response-cases.json" Link="Assets\context-response-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\docs\catalog-audit\context-response-coverage-2026-10-31.json" Link="Assets\context-response-coverage-2026-10-31.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\docs\catalog-audit\reaction-protocols-through106.json" Link="Assets\reaction-protocols-through106.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\catalog-display-title-case.json" Link="Assets\catalog-display-title-case.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\fitness-selection-preferences.json" Link="Assets\fitness-selection-preferences.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\docs\catalog-audit\hard-floor-locomotion-review-2026-10-31.json" Link="Assets\hard-floor-locomotion-review.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\arm-pulses.json" Link="Assets\arm-pulses.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\complete-fitness-ratings-cases.json" Link="Assets\complete-fitness-ratings-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\sided-budget-cases.json" Link="Assets\sided-budget-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\workout-variety-cases.json" Link="Assets\workout-variety-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutVarietyPolicy.cs" Link="Production\Services\WorkoutVarietyPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\ExerciseSessionService.Variety.cs" Link="Production\Services\ExerciseSessionService.Variety.cs" />
+    <None Include="..\web\tests\fixtures\post-filter-variety-cases.json" Link="Assets\post-filter-variety-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\post-filter-variety-profiles.json" Link="Assets\post-filter-variety-profiles.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\catalog-position-cases.json" Link="Assets\catalog-position-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\fixed-position-cases.json" Link="Assets\fixed-position-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\shared-coverage-cases.json" Link="Assets\shared-coverage-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\anatomical-variety-cases.json" Link="Assets\anatomical-variety-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\fitness-precision-cases.json" Link="Assets\fitness-precision-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\wall-tibialis-hard-floor-cases.json" Link="Assets\wall-tibialis-hard-floor-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\exercise-feedback-cases.json" Link="Assets\exercise-feedback-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\reaction-drill-trace.json" Link="Assets\reaction-drill-trace.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\reaction-stop-only-trace.json" Link="Assets\reaction-stop-only-trace.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\continuous-reaction-trace.json" Link="Assets\continuous-reaction-trace.json" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.8.1" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.11" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!--
+    The Android app has a single net10.0-android target. Link its platform-neutral
+    domain sources so these tests run as ordinary .NET tests without an emulator.
+  -->
+  <ItemGroup>
+    <Compile Include="..\StreetWorkout\Data\ExerciseCatalogValidator.cs" Link="Production\Data\ExerciseCatalogValidator.cs" />
+    <Compile Include="..\StreetWorkout\Data\ExerciseCatalogJsonContext.cs" Link="Production\Data\ExerciseCatalogJsonContext.cs" />
+    <Compile Include="..\StreetWorkout\Data\IExerciseDatabase.cs" Link="Production\Data\IExerciseDatabase.cs" />
+    <Compile Include="..\StreetWorkout\Data\OuraRecoveryStore.cs" Link="Production\Data\OuraRecoveryStore.cs" />
+    <Compile Include="..\StreetWorkout\Models\OuraRecoverySnapshot.cs" Link="Production\Models\OuraRecoverySnapshot.cs" />
+    <Compile Include="..\StreetWorkout\Services\OuraRecoveryPolicy.cs" Link="Production\Services\OuraRecoveryPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\RestFeedback.cs" Link="Production\Services\RestFeedback.cs" />
+    <Compile Include="..\StreetWorkout\Services\FitnessProfilePolicy.cs" Link="Production\Services\FitnessProfilePolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\CompletionProfilePolicy.cs" Link="Production\Services\CompletionProfilePolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\FitnessSelectionPolicy.cs" Link="Production\Services\FitnessSelectionPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\ReactionCuePolicy.cs" Link="Production\Services\ReactionCuePolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\ReactionDrillPolicy.cs" Link="Production\Services\ReactionDrillPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\OuraNightBuilder.cs" Link="Production\Services\OuraNightBuilder.cs" />
+    <Compile Include="..\StreetWorkout\Data\ExerciseDatabaseMigrationSql.cs" Link="Production\Data\ExerciseDatabaseMigrationSql.cs" />
+    <Compile Include="..\StreetWorkout\Data\ExerciseDatabaseVersionPolicy.cs" Link="Production\Data\ExerciseDatabaseVersionPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Data\IWorkoutStateStore.cs" Link="Production\Data\IWorkoutStateStore.cs" />
+    <Compile Include="..\StreetWorkout\Models\CanonicalMuscleGroup.cs" Link="Production\Models\CanonicalMuscleGroup.cs" />
+    <Compile Include="..\StreetWorkout\Models\Exercise.cs" Link="Production\Models\Exercise.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseSequenceBlock.cs" Link="Production\Models\ExerciseSequenceBlock.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseInsectCompatibility.cs" Link="Production\Models\ExerciseInsectCompatibility.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseHardFloorCompatibility.cs" Link="Production\Models\ExerciseHardFloorCompatibility.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseUpperBodyClothingRequirement.cs" Link="Production\Models\ExerciseUpperBodyClothingRequirement.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseShyCompatibility.cs" Link="Production\Models\ExerciseShyCompatibility.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseMirrorCoverage.cs" Link="Production\Models\ExerciseMirrorCoverage.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseMirrorRelationship.cs" Link="Production\Models\ExerciseMirrorRelationship.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseMode.cs" Link="Production\Models\ExerciseMode.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExercisePresentation.cs" Link="Production\Models\ExercisePresentation.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseDirectionSequence.cs" Link="Production\Models\ExerciseDirectionSequence.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseSideSequence.cs" Link="Production\Models\ExerciseSideSequence.cs" />
+    <Compile Include="..\StreetWorkout\Services\ExerciseFeedbackPolicy.cs" Link="Production\Services\ExerciseFeedbackPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseOutcome.cs" Link="Production\Models\ExerciseOutcome.cs" />
+    <Compile Include="..\StreetWorkout\Models\RecordedWorkoutOutcome.cs" Link="Production\Models\RecordedWorkoutOutcome.cs" />
+    <Compile Include="..\StreetWorkout\Models\LegacyWorkoutState.cs" Link="Production\Models\LegacyWorkoutState.cs" />
+    <Compile Include="..\StreetWorkout\Models\WorkoutGroup.cs" Link="Production\Models\WorkoutGroup.cs" />
+    <Compile Include="..\StreetWorkout\Models\WorkoutExercisePhase.cs" Link="Production\Models\WorkoutExercisePhase.cs" />
+    <Compile Include="..\StreetWorkout\Models\WorkoutModifiers.cs" Link="Production\Models\WorkoutModifiers.cs" />
+    <Compile Include="..\StreetWorkout\Models\WorkoutSessionLog.cs" Link="Production\Models\WorkoutSessionLog.cs" />
+    <Compile Include="..\StreetWorkout\Models\MirrorEquipment.cs" Link="Production\Models\MirrorEquipment.cs" />
+    <Compile Include="..\StreetWorkout\Models\WallEquipment.cs" Link="Production\Models\WallEquipment.cs" />
+    <Compile Include="..\StreetWorkout\Models\ElevationEquipment.cs" Link="Production\Models\ElevationEquipment.cs" />
+    <Compile Include="..\StreetWorkout\Models\LocomotionSpace.cs" Link="Production\Models\LocomotionSpace.cs" />
+    <Compile Include="..\StreetWorkout\Models\ExerciseFloorContact.cs" Link="Production\Models\ExerciseFloorContact.cs" />
+    <Compile Include="..\StreetWorkout\Services\FloorContactPolicy.cs" Link="Production\Services\FloorContactPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutCatalogPolicy.cs" Link="Production\Services\WorkoutCatalogPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutProtocolHistory.cs" Link="Production\Services\WorkoutProtocolHistory.cs" />
+    <Compile Include="..\StreetWorkout\Services\ExerciseNamePolicy.cs" Link="Production\Services\ExerciseNamePolicy.cs" />
+    <Compile Include="..\StreetWorkout\Models\WorkoutState.cs" Link="Production\Models\WorkoutState.cs" />
+    <Compile Include="..\StreetWorkout\Services\ExerciseSessionService.cs" Link="Production\Services\ExerciseSessionService.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutSessionEditing.cs" Link="Production\Services\WorkoutSessionEditing.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutEligibilityPlanning.cs" Link="Production\Services\WorkoutEligibilityPlanning.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutHardFloorPlanning.cs" Link="Production\Services\WorkoutHardFloorPlanning.cs" />
+    <Compile Include="..\StreetWorkout\Data\WorkoutJsonContext.cs" Link="Production\Data\WorkoutJsonContext.cs" />
+    <None Include="..\web\tests\fixtures\eligibility-planning-cases.json" Link="Assets\eligibility-planning-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="..\StreetWorkout\Services\AtomicSequenceLineupSolver.cs" Link="Production\Services\AtomicSequenceLineupSolver.cs" />
+    <Compile Include="..\StreetWorkout\Services\LegacyWorkoutStateMigration.cs" Link="Production\Services\LegacyWorkoutStateMigration.cs" />
+    <Compile Include="..\StreetWorkout\Services\CatalogMigrationRules.cs" Link="Production\Services\CatalogMigrationRules.cs" />
+    <Compile Include="..\StreetWorkout\Services\MassGroupingTaxonomy.cs" Link="Production\Services\MassGroupingTaxonomy.cs" />
+    <Compile Include="..\StreetWorkout\Services\MovementPhaseSchedule.cs" Link="Production\Services\MovementPhaseSchedule.cs" />
+    <Compile Include="..\StreetWorkout\Services\MovementPhasePresentationPolicy.cs" Link="Production\Services\MovementPhasePresentationPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutCoveragePolicy.cs" Link="Production\Services\WorkoutCoveragePolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutDurationPolicy.cs" Link="Production\Services\WorkoutDurationPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutPreparationQueue.cs" Link="Production\Services\WorkoutPreparationQueue.cs" />
+    <EmbeddedResource Include="..\StreetWorkout\Assets\workout_durations.json" LogicalName="StreetWorkout.WorkoutDurations" />
+    <EmbeddedResource Include="..\StreetWorkout\Assets\catalog_protocol_history.json" LogicalName="StreetWorkout.WorkoutProtocolHistory" />
+    <EmbeddedResource Include="..\StreetWorkout\Assets\exercise_names.json" LogicalName="StreetWorkout.ExerciseNames" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutDisplayPolicy.cs" Link="Production\Services\WorkoutDisplayPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutLightDayPolicy.cs" Link="Production\Services\WorkoutLightDayPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutModifierPolicy.cs" Link="Production\Services\WorkoutModifierPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutMuscleBalancePolicy.cs" Link="Production\Services\WorkoutMuscleBalancePolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutRecoveryPolicy.cs" Link="Production\Services\WorkoutRecoveryPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutRecoveryLightPolicy.cs" Link="Production\Services\WorkoutRecoveryLightPolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutSchedulePolicy.cs" Link="Production\Services\WorkoutSchedulePolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutSequencePolicy.cs" Link="Production\Services\WorkoutSequencePolicy.cs" />
+    <Compile Include="..\StreetWorkout\Services\WorkoutVarietyPlanning.cs" Link="Production\Services\WorkoutVarietyPlanning.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\web\tests\fixtures\elevation-admission.json" Link="Assets\elevation-admission.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\execution-protocol-cases.json" Link="Assets\execution-protocol-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\body-circle-admission.json" Link="Assets\body-circle-admission.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\legacy-execution-session.json" Link="Assets\legacy-execution-session.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\single-direction-cases.json" Link="Assets\single-direction-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\slot-variety-cases.json" Link="Assets\slot-variety-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\legacy-slot-variety-sessions.json" Link="Assets\legacy-slot-variety-sessions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\floor-contact-cases.json" Link="Assets\floor-contact-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\legacy-adaptive-session.json" Link="Assets\legacy-adaptive-session.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\accepted-materiality-exception.json" Link="Assets\accepted-materiality-exception.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\workout-planning-cases.json"
+          Link="Assets\workout-planning-cases.json"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\rejected-slot-fallback-cases.json" Link="Assets\rejected-slot-fallback-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\rejected-squat.json" Link="Assets\rejected-squat.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\trained-muscle-membership-cases.json"
+          Link="Assets\trained-muscle-membership-cases.json"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\docs\catalog-audit\training-claim-corrections-2026-09-05.json"
+          Link="Assets\training-claim-corrections-2026-09-05.json"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\docs\catalog-audit\migration-2026-09-05.json"
+          Link="Assets\migration-2026-09-05.json"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\StreetWorkout\Assets\exercises.json"
+          Link="Assets\exercises.json"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\StreetWorkout\Assets\reaction_drills.json" Link="Assets\reaction_drills.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\StreetWorkout\Assets\fitness_ratings.json" Link="Assets\fitness_ratings.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\fitness-difficulty-cases.json" Link="Assets\fitness-difficulty-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\fitness-profile-cases.json" Link="Assets\fitness-profile-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\completion-profile-cases.json" Link="Assets\completion-profile-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\fitness-profile-admissions.json" Link="Assets\fitness-profile-admissions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\fitness-zone-admissions.json" Link="Assets\fitness-zone-admissions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\fitness-ability-admissions.json" Link="Assets\fitness-ability-admissions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\fitness-precise-admissions.json" Link="Assets\fitness-precise-admissions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\fitness-selection-cases.json" Link="Assets\fitness-selection-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\oura-recovery-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\StreetWorkout\Assets\exercise_hold_frames\*.png"
+          Link="Assets\exercise_hold_frames\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\web\tests\fixtures\setup-order-cases.json" Link="Assets\setup-order-cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\circuit-schedule.json" Link="Assets\circuit-schedule.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\hard-floor-schedule.json" Link="Assets\hard-floor-schedule.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\web\tests\fixtures\hard-floor-variety.json" Link="Assets\hard-floor-variety.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

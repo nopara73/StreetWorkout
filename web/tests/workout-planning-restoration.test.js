@@ -6,7 +6,7 @@ import {
   isCompatibleWithWorkoutModifiers, WORKOUT_MODIFIERS as M,
 } from "../workout.js";
 
-const catalog = JSON.parse(await readFile(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
+const catalog = JSON.parse(await readFile(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 const cases = JSON.parse(await readFile(new URL("fixtures/workout-planning-cases.json", import.meta.url), "utf8"));
 const rejectedSlotCases = JSON.parse(await readFile(new URL("fixtures/rejected-slot-fallback-cases.json", import.meta.url), "utf8"));
 const profile = M.Mirror | M.TallMirror | M.HardFloor | M.Wall;

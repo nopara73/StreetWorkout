@@ -6,7 +6,7 @@ import test from "node:test";
 import { resolveReactionDrills } from "../reaction-drills.js";
 import { WorkoutSession, createDefaultState, WORKOUT_MODIFIERS as M, getWorkoutCatalog, getResolution, getMaximumDistinctLineupSize, CURRENT_CATALOG_REVISION } from "../workout.js";
 
-const catalog = JSON.parse(readFileSync(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
+const catalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 // Historical anatomy evidence predates the pose audit and the explicit arm-pulse
 // clarity correction. Rewind only those reviewed name/profile fields for 264;
 // the remaining metadata and media must still match the original evidence.
@@ -17,7 +17,7 @@ const anatomyReviewCatalog = getWorkoutCatalog(catalog, 99).map(exercise =>
   .map(exercise => beforeSurfaceReview(exercise, 99));
 const review = JSON.parse(readFileSync(new URL("../../docs/catalog-audit/anatomical-region-review-2026-10-26.json", import.meta.url), "utf8"));
 const laterReview = JSON.parse(readFileSync(new URL("../../docs/catalog-audit/anatomical-variety-review-2026-10-26.json", import.meta.url), "utf8"));
-const reactionDocument = beforeReactionLabelReview(JSON.parse(readFileSync(new URL("../../NomadicMethod/Assets/reaction_drills.json", import.meta.url), "utf8")));
+const reactionDocument = beforeReactionLabelReview(JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/reaction_drills.json", import.meta.url), "utf8")));
 const now = () => Date.parse("2026-10-26T00:00:00Z");
 
 test("anatomy corrections remain bound to reviewed movements and media", () => {
@@ -55,7 +55,7 @@ test("anatomy corrections remain bound to reviewed movements and media", () => {
     assert.deepEqual(entry.workoutReplay.errors, []);
     assert.ok(entry.workoutReplay.blocks.some(block => block.id === entry.id));
     for (const [asset, expected] of Object.entries(entry.assets)) {
-      const data = readFileSync(new URL("../../NomadicMethod/Assets/" + asset, import.meta.url));
+      const data = readFileSync(new URL("../../StreetWorkout/Assets/" + asset, import.meta.url));
       const content = asset === "reaction_drills.json" ? beforeReactionLabelReviewSource(data.toString("utf8").replaceAll("\r\n", "\n")) : data;
       assert.equal(createHash("sha256").update(content).digest("hex"), expected, asset);
     }

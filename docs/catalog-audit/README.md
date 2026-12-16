@@ -1,6 +1,6 @@
 # Exercise catalog audit artifacts
 
-Nomadic Method includes beginner through advanced and expert exercises. Prior
+Street Workout includes beginner through advanced and expert exercises. Prior
 skill, strength, balance, or mobility is allowed; immediate execution by a
 first-time user is not an admission requirement. Apply each movement's declared
 space, ground-contact, and equipment restrictions. The final packaged silent human demonstration is authoritative for

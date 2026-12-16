@@ -1,10 +1,10 @@
-// Generated from NomadicMethod/Assets/workout_durations.json.
+// Generated from StreetWorkout/Assets/workout_durations.json.
 // Regenerate with: node web/scripts/workout-duration-policy.mjs --write
 (() => {
-  if (globalThis.nomadicMethodDuration) return;
+  if (globalThis.streetWorkoutDuration) return;
   const minutes = Object.freeze([3,5,7,10,15,20,30,45,60,90]);
   const defaultMinutes = 10;
-  globalThis.nomadicMethodDuration = Object.freeze({
+  globalThis.streetWorkoutDuration = Object.freeze({
     minutes,
     defaultMinutes,
     normalize(value) {

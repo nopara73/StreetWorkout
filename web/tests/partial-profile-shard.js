@@ -4,8 +4,8 @@ import test from "node:test";
 import { WorkoutSession, createDefaultState, WORKOUT_MODIFIER_VALIDATION_PROFILES } from "../workout.js";
 import { FITNESS_DIMENSIONS, parseFitnessRatings, isFitnessSequenceEligible } from "../fitness-profile.js";
 
-const catalog = JSON.parse(readFileSync(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
-const ratings = parseFitnessRatings(JSON.parse(readFileSync(new URL("../../NomadicMethod/Assets/fitness_ratings.json", import.meta.url), "utf8")));
+const catalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
+const ratings = parseFitnessRatings(JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/fitness_ratings.json", import.meta.url), "utf8")));
 
 export function registerPartialProfileShard(shard, total) {
   FITNESS_DIMENSIONS.forEach((characteristic, dimension) => {

@@ -4,12 +4,12 @@ $root = Split-Path $PSScriptRoot -Parent
 $corrections = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'ExerciseExecutionCorrections.psd1')
 $cases = @(Get-Content (Join-Path $root 'web/tests/fixtures/execution-protocol-cases.json') -Raw | ConvertFrom-Json)
 $poseCases = @(Get-Content (Join-Path $root 'web/tests/fixtures/catalog-position-cases.json') -Raw | ConvertFrom-Json)
-$catalog = @(Get-Content (Join-Path $root 'NomadicMethod/Assets/exercises.json') -Raw | ConvertFrom-Json)
+$catalog = @(Get-Content (Join-Path $root 'StreetWorkout/Assets/exercises.json') -Raw | ConvertFrom-Json)
 $expectedIds = @($cases.id) + @($poseCases.id)
 if (@(Compare-Object @($corrections.Keys | ForEach-Object { [int]$_ } | Sort-Object) @($expectedIds | Sort-Object)).Count) {
     throw 'Reviewed execution corrections differ from the shared Android/web contract.'
 }
-$archive = Join-Path $root 'NomadicMethod/Assets/exercise_videos/revision82'
+$archive = Join-Path $root 'StreetWorkout/Assets/exercise_videos/revision82'
 $expectedNames = @($cases | ForEach-Object { 'exercise_{0:D4}.mp4' -f [int]$_.id })
 $actualNames = @(Get-ChildItem $archive -File | Select-Object -ExpandProperty Name)
 if (@(Compare-Object ($expectedNames | Sort-Object) ($actualNames | Sort-Object)).Count) {

@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 import "../light-cadence.js";
 
-const cadence = globalThis.nomadicMethodLightCadence;
+const cadence = globalThis.streetWorkoutLightCadence;
 const minute = 60_000;
 const light = 256;
 const atDay = (day, hour = 8, minutes = 0) =>
@@ -243,7 +243,7 @@ function startup(history = [], duration = 10, now = atDay(4), activeWorkoutSessi
   vm.runInContext(cadenceSource, context);
   vm.runInContext(durationSource, context);
   vm.runInContext(instantSource, context);
-  return { controls: context.nomadicMethodStartupControls, element, timers };
+  return { controls: context.streetWorkoutStartupControls, element, timers };
 }
 
 function assertLockedTile(element) {

@@ -1,5 +1,5 @@
 param(
-    [string]$AssetsRoot = (Join-Path $PSScriptRoot '..\NomadicMethod\Assets'),
+    [string]$AssetsRoot = (Join-Path $PSScriptRoot '..\StreetWorkout\Assets'),
     [int[]]$ExerciseIds = @()
 )
 
@@ -241,7 +241,7 @@ foreach ($exercise in $directionExercises) {
 }
 
 $tempRoot = Join-Path ([IO.Path]::GetTempPath()) (
-    'NomadicMethodVideoVerification-' + [Guid]::NewGuid().ToString('N'))
+    'StreetWorkoutVideoVerification-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $tempRoot | Out-Null
 $checkedCount = 0
 $renderedVideoHashes = [System.Collections.Generic.List[object]]::new(

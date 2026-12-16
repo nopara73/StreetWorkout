@@ -7,8 +7,8 @@ import {
   FITNESS_COVERAGE_EXERCISE_IDS, getWorkoutCatalog, LEGACY_REACTION_CHOICE_IDS, REVISION_112_EXERCISE_IDS,
 } from '../workout.js';
 const json = relative => JSON.parse(readFileSync(new URL(relative, import.meta.url), 'utf8'));
-const catalog = json('../../NomadicMethod/Assets/exercises.json');
-const document = json('../../NomadicMethod/Assets/reaction_drills.json');
+const catalog = json('../../StreetWorkout/Assets/exercises.json');
+const document = json('../../StreetWorkout/Assets/reaction_drills.json');
 const trace = json('./fixtures/reaction-drill-trace.json');
 const plans = resolveReactionDrills(document, catalog);
 const stopTrace = json('./fixtures/reaction-stop-only-trace.json');

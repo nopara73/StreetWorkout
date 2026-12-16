@@ -7,7 +7,7 @@ import { getWorkoutCatalog, EXECUTION_CORRECTION_EXERCISE_IDS, BODY_CIRCLE_EXERC
   WorkoutSession, createDefaultState } from "../workout.js";
 import { exerciseIdentityName } from "../exercise-names.js";
 
-const catalog = JSON.parse(await readFile(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
+const catalog = JSON.parse(await readFile(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 const cases = JSON.parse(await readFile(new URL("./fixtures/execution-protocol-cases.json", import.meta.url), "utf8"));
 
 test("seated bent-knee demo enters one sustained hold and retains feedback identity", () => {
@@ -79,7 +79,7 @@ test("unfinished revision 82 workouts retain original phases and media", async (
       assert.deepEqual(e.sequenceBlocks, [{ exerciseId: c.id, sideCue: "None",
         directionCue: "None", mirrorMedia: false, mediaSegment: "Full" }]);
       assert.equal(e.video, `exercise_videos/revision82/exercise_${String(c.id).padStart(4, "0")}.mp4`);
-      const original = await readFile(new URL(`../../NomadicMethod/Assets/${e.video}`, import.meta.url));
+      const original = await readFile(new URL(`../../StreetWorkout/Assets/${e.video}`, import.meta.url));
       assert.equal(createHash("sha256").update(original).digest("hex"), c.previousVideoSha256);
     }
   }

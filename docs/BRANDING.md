@@ -1,10 +1,35 @@
-# Nomadic Method identity
+# Street Workout identity
 
-The product, repository, solution, projects, namespaces, resources, tooling,
-and public web address use Nomadic Method.
+[Street Workout](https://nopara73.github.io/StreetWorkout/) is the name on
+Android and the web. Use `StreetWorkout` for the
+[repository](https://github.com/nopara73/StreetWorkout), solution, projects and
+managed namespaces. Use `street-workout` for browser assets and
+`street_workout` for Android resources.
 
-- Repository: https://github.com/nopara73/NomadicMethod
-- Web app: https://nopara73.github.io/NomadicMethod/
+## Artwork
+
+[The SW mark](../tools/branding/street-workout.svg) uses bone and chartreuse
+on graphite. The setup screen, legacy launcher icons, adaptive foreground,
+themed silhouette, favicon, home-screen icons and
+[link preview](../tools/branding/share.svg) share the same letter shapes.
+Run `node tools/branding/render.mjs` with ImageMagick 7 after changing the
+artwork. Check the result on light and dark backgrounds, then run the
+branding tests and review the Android and web parity lock.
+
+## Upgrading from Nomadic Method
+
+Install the signed Debug build in place. Android recognizes an update by
+the package and signer. Keeping the launcher and privacy component names
+stable also protects shortcuts and the system health-permission entry point.
+Android continues to own health-data consent.
+
+The account [Pages site](https://github.com/nopara73/nopara73.github.io)
+forwards both `/Flux/` and `/NomadicMethod/` to `/StreetWorkout/`, carrying
+the query string and fragment. All three paths use the same HTTPS origin.
+Both the instant controls and the fully loaded app open the same saved data
+in the same browser profile. Changing the storage key would split the user's
+workout history. Do not create repositories at the old names and break
+GitHub's repository redirects.
 
 | Surface | Identifier |
 | --- | --- |
@@ -14,15 +39,13 @@ and public web address use Nomadic Method.
 | Android workout preferences | `nomadic_method_workout_state` |
 | Android exercise database | `nomadic_method_exercises.db` |
 | Browser workout storage | `nomadic-method.workout.state.v1` |
-| Downloaded exercise-source cache | `NomadicMethodExerciseSourceCache` |
+| Downloaded exercise-source cache | `StreetWorkoutExerciseSourceCache` |
 
-The application uses these identifiers directly, without aliases for earlier
-package or storage names. This is a separate Android installation and browser
-storage namespace. Existing data is not automatically imported. Android owns
-health-data consent for the new installation.
+## Exercise integrity
 
-Current documentation, audit records, and source GIF comments use the current
-product name. The GIF comment update preserves every image, palette, frame delay,
-and loop block byte for byte; source-file checksums reflect the updated comments.
-Exercise IDs, catalog revisions, review measurements, packaged runtime media,
-and the flowing emblem are unchanged.
+The rename preserves the catalog revision, exercise IDs, saved sessions,
+demonstration video, sound and timing. The source GIFs carry Street Workout
+in their comment blocks. Their checksums include those comments. The image
+data, palettes, frame delays and loop blocks are unchanged. Historical logs,
+recorded accessibility trees and file hashes retain the names actually
+observed during those reviews.

@@ -4,7 +4,7 @@ import test from "node:test";
 import { WorkoutSession, createDefaultState, getWorkoutCatalog, canUseSingleDirection,
   getSequenceBlockCount, WORKOUT_MODIFIERS as M } from "../workout.js";
 
-const catalog = JSON.parse(await readFile(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
+const catalog = JSON.parse(await readFile(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 const contract = JSON.parse(await readFile(new URL("./fixtures/single-direction-cases.json", import.meta.url), "utf8"));
 const now = Date.UTC(2026, 9, 20, 4);
 const sessionFor = (minutes) => {

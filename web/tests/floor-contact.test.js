@@ -31,7 +31,7 @@ test("only explicit legacy feet-only metadata can omit contact points", () => {
 });
 
 const baseExercise = JSON.parse(readFileSync(new URL(
-  "../../NomadicMethod/Assets/exercises.json", import.meta.url)))[0];
+  "../../StreetWorkout/Assets/exercises.json", import.meta.url)))[0];
 function floorExercise(id, changes = {}) {
   return { ...baseExercise, id, sessionMovementId: id,
     onlyFeetTouchGround: false, floorContactPoints: "Feet, Hands",
@@ -105,7 +105,7 @@ test("both equipment switches and sole permission are enforced independently", (
 });
 
 const catalog = JSON.parse(readFileSync(new URL(
-  "../../NomadicMethod/Assets/exercises.json", import.meta.url)));
+  "../../StreetWorkout/Assets/exercises.json", import.meta.url)));
 test("the admitted catalog satisfies all distinct floor minimums", () => {
   assert.deepEqual(findFloorCatalogDeficiencies(catalog), []);
   assert.deepEqual(findFloorAndWallCatalogDeficiencies(catalog), []);

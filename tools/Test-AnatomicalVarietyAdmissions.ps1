@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'CatalogReviewEvidence.ps1')
 $repositoryRoot = Split-Path $PSScriptRoot
-$assetsRoot = Join-Path $repositoryRoot 'NomadicMethod/Assets'
+$assetsRoot = Join-Path $repositoryRoot 'StreetWorkout/Assets'
 $documentPath = Join-Path $repositoryRoot 'docs/catalog-audit/anatomical-variety-review-2026-10-26.json'
 $document = Get-Content -LiteralPath $documentPath -Raw | ConvertFrom-Json -AsHashtable
 $reviews = Read-CatalogReviewEvidence -Path $documentPath

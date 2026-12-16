@@ -5,7 +5,7 @@ import { feedbackDirection, feedbackThreshold, feedbackDistance, feedbackSymbols
 import { WorkoutSession, createDefaultState, WORKOUT_MODIFIERS as M } from "../workout.js";
 
 const fixtures = JSON.parse(await readFile(new URL("./fixtures/exercise-feedback-cases.json", import.meta.url)));
-const catalog = JSON.parse(await readFile(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url)));
+const catalog = JSON.parse(await readFile(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url)));
 test("direction emoji agree with Android's shared feedback vocabulary", () => assert.deepEqual(feedbackSymbols, fixtures.symbols));
 
 // A controllable animation clock checks the real view's completion/lifecycle

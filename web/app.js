@@ -49,6 +49,7 @@ import {
   withLocomotionSpace,
 } from "./workout.js";
 
+// Both Pages paths share one origin. Keep existing sessions in this key.
 const STORAGE_KEY = "nomadic-method.workout.state.v1";
 const fitnessProfileView = new FitnessProfileView(document.getElementById("fitness-profile"));
 let fitnessRatings = new Map();
@@ -150,11 +151,11 @@ const sounds = Object.fromEntries(
   }),
 );
 
-const startupControls = window.nomadicMethodStartupControls ?? null;
+const startupControls = window.streetWorkoutStartupControls ?? null;
 let session = null;
 let exerciseCatalog = null;
 let assetVersions = Object.freeze({});
-let selectedMinutes = startupControls?.selectedMinutes ?? globalThis.nomadicMethodDuration.defaultMinutes;
+let selectedMinutes = startupControls?.selectedMinutes ?? globalThis.streetWorkoutDuration.defaultMinutes;
 let selectedModifiers = startupControls?.selectedModifiers ??
   DEFAULT_WORKOUT_MODIFIERS;
 let startupSelectionChanged = startupControls?.selectionChanged ?? false;
@@ -249,7 +250,7 @@ async function bootstrap() {
       assetVersionsResponse.json(),
     ]);
     if (!Array.isArray(exercises)) {
-      throw new Error("Reload Nomadic Method to use the current exercise catalog.");
+      throw new Error("Reload Street Workout to use the current exercise catalog.");
     }
     exerciseCatalog = exercises;
     if (!fitnessResponse.ok) throw new Error("Fitness rating request failed.");
@@ -288,7 +289,7 @@ async function bootstrap() {
     renderDuration(selectedMinutes, false);
     renderWorkoutModifiers();
     startupControls?.setSelection(selectedMinutes, selectedModifiers);
-    performance.mark?.("nomadic-method-session-ready");
+    performance.mark?.("street-workout-session-ready");
 
     if (session.state.workoutCompleted && !session.state.completionAcknowledged) {
       cancelQueuedWorkoutStart();
@@ -308,8 +309,8 @@ async function bootstrap() {
   } catch (error) {
     console.error(error);
     elements.beginWorkout.disabled = true;
-    elements.status.textContent = "Nomadic Method is unavailable.";
-    startupControls?.fail("Nomadic Method is unavailable.");
+    elements.status.textContent = "Street Workout is unavailable.";
+    startupControls?.fail("Street Workout is unavailable.");
   }
 }
 
@@ -514,7 +515,7 @@ function persistState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(session.state));
   } catch (error) {
-    console.error("Unable to save Nomadic Method state.", error);
+    console.error("Unable to save Street Workout state.", error);
   }
 }
 
@@ -1145,7 +1146,7 @@ function queueWorkoutPreparation(
     workoutPreparationWorker = null;
     preparedWorkout = result;
     if (result) {
-      performance.mark?.("nomadic-method-workout-prepared");
+      performance.mark?.("street-workout-prepared");
     }
     workoutPreparationResolve?.(result);
     workoutPreparationResolve = null;
@@ -1292,7 +1293,7 @@ function cloneWorkoutState(state) {
 }
 
 async function startWorkout() {
-  performance.mark?.("nomadic-method-workout-start-requested");
+  performance.mark?.("street-workout-start-requested");
   if (!session) {
     startWorkoutWhenReady = true;
     elements.beginWorkout.disabled = true;
@@ -1335,11 +1336,11 @@ async function startWorkout() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(nextSession.state));
     session = nextSession;
     showNextExercise();
-    performance.mark?.("nomadic-method-workout-visible");
+    performance.mark?.("street-workout-visible");
     performance.measure?.(
-      "nomadic-method-workout-start-latency",
-      "nomadic-method-workout-start-requested",
-      "nomadic-method-workout-visible",
+      "street-workout-start-latency",
+      "street-workout-start-requested",
+      "street-workout-visible",
     );
   } catch (error) {
     console.error(error);

@@ -7,10 +7,10 @@ import { SUPPORTED_MINUTES, normalizeMinutes, WorkoutSession, createDefaultState
 test("Android and both web startup paths consume one duration contract", async () => {
   await checkDurationPolicy();
   const contract = JSON.parse(await readFile(new URL(
-    "../../NomadicMethod/Assets/workout_durations.json", import.meta.url), "utf8"));
+    "../../StreetWorkout/Assets/workout_durations.json", import.meta.url), "utf8"));
   assert.deepEqual(SUPPORTED_MINUTES, [3, 5, 7, 10, 15, 20, 30, 45, 60, 90]);
   assert.deepEqual(SUPPORTED_MINUTES, contract.minutes);
-  assert.strictEqual(SUPPORTED_MINUTES, globalThis.nomadicMethodDuration.minutes);
+  assert.strictEqual(SUPPORTED_MINUTES, globalThis.streetWorkoutDuration.minutes);
   assert.equal(normalizeMinutes(NaN), contract.defaultMinutes);
   assert.equal(normalizeMinutes(25), 30);
   assert.equal(normalizeMinutes(-1), 3);
@@ -19,7 +19,7 @@ test("Android and both web startup paths consume one duration contract", async (
 });
 
 const catalog = JSON.parse(await readFile(new URL(
-  "../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
+  "../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 for (const minutes of [3, 5, 7, 10, 15, 20, 30, 45, 60, 90]) {
   test(`${minutes} minutes can be selected, started and restored without changing the plan`, () => {
     const state = createDefaultState();

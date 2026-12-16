@@ -9,17 +9,17 @@ import { parseFitnessRatings, serializeFitnessRatings } from '../fitness-profile
 import { CURRENT_CATALOG_REVISION, fitnessRatingsForSelection, getWorkoutCatalog } from '../workout.js';
 import { assertMinimumCoverage, buildAudit, coveragePolicy, dimensions, renderCoverageReport, renderScores } from '../../tools/generate-exercise-fitness-ceiling-scores.mjs';
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
-const catalogSource = read('../../NomadicMethod/Assets/exercises.json').replaceAll('\r\n', '\n');
+const catalogSource = read('../../StreetWorkout/Assets/exercises.json').replaceAll('\r\n', '\n');
 const catalog = JSON.parse(catalogSource);
 const assessment = JSON.parse(read('../../tools/ExerciseFitnessCeilingScores.json'));
-const protocols = resolveReactionDrills(JSON.parse(read('../../NomadicMethod/Assets/reaction_drills.json')), catalog);
+const protocols = resolveReactionDrills(JSON.parse(read('../../StreetWorkout/Assets/reaction_drills.json')), catalog);
 const context = { catalogRevision: assessment.catalogRevision,
   catalogSha256: createHash('sha256').update(catalogSource).digest('hex'), reactionProtocols: protocols };
 const audit = () => buildAudit(catalog, assessment, context);
 const profileFor = (document, id) => Object.values(document.profiles).find(p => p.exerciseIds.includes(id));
 
 test('only revision 112 selects squats and sweeps as random reaction drills', () => {
-  const ratings = parseFitnessRatings(JSON.parse(read('../../NomadicMethod/Assets/fitness_ratings.json')));
+  const ratings = parseFitnessRatings(JSON.parse(read('../../StreetWorkout/Assets/fitness_ratings.json')));
   const reaction = dimensions.indexOf('reactionTime');
   for (const id of [1754, 1755]) {
     const legacy = fitnessRatingsForSelection(ratings, 112);
@@ -68,7 +68,7 @@ test('coverage counts selectable reviewed levels and deduplicates within each ce
   assert.equal(renderCoverageReport(summary), read('../../docs/catalog-audit/acsm-fitness-ceiling-gaps.md').replaceAll('\r\n','\n'));
 });
 test('continuous cues augment selection while preserving historical training evidence', () => {
-  const source = JSON.parse(read('../../NomadicMethod/Assets/fitness_ratings.json'));
+  const source = JSON.parse(read('../../StreetWorkout/Assets/fitness_ratings.json'));
   const base = parseFitnessRatings(source);
   const carried = parseFitnessRatings(serializeFitnessRatings(base));
   const reaction = dimensions.indexOf('reactionTime');

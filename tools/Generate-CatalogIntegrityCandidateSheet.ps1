@@ -2,14 +2,14 @@ param(
     [Parameter(Mandatory = $true)]
     [int[]] $Ids,
 
-    [string] $OutputDirectory = (Join-Path $env:TEMP 'nomadic-method-catalog-integrity-candidates')
+    [string] $OutputDirectory = (Join-Path $env:TEMP 'street-workout-catalog-integrity-candidates')
 )
 
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
-$catalogPath = Join-Path $root 'NomadicMethod/Assets/exercises.json'
-$videoRoot = Join-Path $root 'NomadicMethod/Assets'
+$catalogPath = Join-Path $root 'StreetWorkout/Assets/exercises.json'
+$videoRoot = Join-Path $root 'StreetWorkout/Assets'
 $catalog = Get-Content -Raw -LiteralPath $catalogPath | ConvertFrom-Json
 
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null

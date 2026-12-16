@@ -55,15 +55,15 @@ for (const stem of ['workout-variety', 'exercise-names', 'workout-protocol-histo
   moduleOutputs.set(stem, name);
   await writeFile(path.join(outputRoot, name), source);
 }
-const reactionSource = await readFile(path.join(repositoryRoot, 'NomadicMethod/Assets/reaction_drills.json'), 'utf8');
+const reactionSource = await readFile(path.join(repositoryRoot, 'StreetWorkout/Assets/reaction_drills.json'), 'utf8');
 const reactionOutputName = fingerprintedName('reaction-drills', 'json', reactionSource);
 await mkdir(path.join(outputRoot, 'data'), { recursive: true });
 await writeFile(path.join(outputRoot, 'data', reactionOutputName), reactionSource);
-const fitnessSource = await readFile(path.join(repositoryRoot, 'NomadicMethod/Assets/fitness_ratings.json'), 'utf8');
+const fitnessSource = await readFile(path.join(repositoryRoot, 'StreetWorkout/Assets/fitness_ratings.json'), 'utf8');
 const fitnessOutputName = fingerprintedName('fitness-ratings', 'json', fitnessSource);
 await writeFile(path.join(outputRoot, 'data', fitnessOutputName), fitnessSource);
 for (const directory of ['reaction_videos', 'reaction_previews']) {
-  await copyDirectory(path.join(repositoryRoot, 'NomadicMethod/Assets', directory), path.join(outputRoot, 'assets', directory));
+  await copyDirectory(path.join(repositoryRoot, 'StreetWorkout/Assets', directory), path.join(outputRoot, 'assets', directory));
 }
 
 const durationSource = await readFile(path.join(webRoot, "workout-duration.js"), "utf8");
@@ -135,21 +135,21 @@ await writeFile(
 
 const hardFloorIconPath = path.join(
   repositoryRoot,
-  "NomadicMethod",
+  "StreetWorkout",
   "Resources",
   "drawable-xxhdpi",
   "ic_hard_floor.png",
 );
 const wallNoSoleIconPath = path.join(
   repositoryRoot,
-  "NomadicMethod",
+  "StreetWorkout",
   "Resources",
   "drawable-xxhdpi",
   "ic_wall_no_sole.png",
 );
 const lightWorkoutIconPath = path.join(
   repositoryRoot,
-  "NomadicMethod",
+  "StreetWorkout",
   "Resources",
   "drawable-xxhdpi",
   "ic_light_workout.png",
@@ -199,13 +199,13 @@ await copyInto(
 );
 
 const catalogSource = await readFile(
-  path.join(repositoryRoot, "NomadicMethod", "Assets", "exercises.json"),
+  path.join(repositoryRoot, "StreetWorkout", "Assets", "exercises.json"),
   "utf8",
 );
 const catalogVersion = contentFingerprint(catalogSource);
 const catalogOutputName = `exercises.${catalogVersion}.json`;
 await copyInto(
-  path.join(repositoryRoot, "NomadicMethod", "Assets", "exercises.json"),
+  path.join(repositoryRoot, "StreetWorkout", "Assets", "exercises.json"),
   path.join(outputRoot, "data", catalogOutputName),
 );
 // A cached pre-Floor runtime does not understand the new contact predicates.
@@ -213,24 +213,39 @@ await copyInto(
 await writeFile(path.join(outputRoot, "data", "exercises.json"),
   `${JSON.stringify({ reloadRequired: true, catalogRevision: CURRENT_CATALOG_REVISION })}\n`,
   "utf8");
-await copyInto(
-  path.join(repositoryRoot, "tools", "nomadic_method_appicon.svg"),
-  path.join(outputRoot, "assets", "nomadic_method_appicon.svg"),
-);
+const brandAssets = new Map();
+for (const file of ["street-workout.svg", "apple-touch-icon.png", "icon-192.png",
+  "icon-512.png", "maskable-512.png", "share.png"]) {
+  const input = file === "icon-192.png"
+    ? "StreetWorkout/Resources/mipmap-xxxhdpi/street_workout_appicon.png"
+    : `tools/branding/${file}`;
+  const bytes = await readFile(path.join(repositoryRoot, input));
+  const { name, ext } = path.parse(file);
+  const output = fingerprintedName(name, ext.slice(1), bytes);
+  await writeFile(path.join(outputRoot, "assets", output), bytes);
+  brandAssets.set(`assets/${file}`, `assets/${output}`);
+}
+function withBrandAssets(template) {
+  for (const [source, output] of brandAssets) template = template.replaceAll(source, output);
+  return template;
+}
+const manifest = withBrandAssets(await readFile(path.join(webRoot, "manifest.webmanifest"), "utf8"));
+const manifestName = fingerprintedName("manifest", "webmanifest", manifest);
+await writeFile(path.join(outputRoot, manifestName), manifest);
 await copyDirectory(
-  path.join(repositoryRoot, "NomadicMethod", "Assets", "exercise_videos"),
+  path.join(repositoryRoot, "StreetWorkout", "Assets", "exercise_videos"),
   path.join(outputRoot, "assets", "exercise_videos"),
 );
 await copyOptionalDirectory(
-  path.join(repositoryRoot, "NomadicMethod", "Assets", "exercise_direction_videos"),
+  path.join(repositoryRoot, "StreetWorkout", "Assets", "exercise_direction_videos"),
   path.join(outputRoot, "assets", "exercise_direction_videos"),
 );
 await copyDirectory(
-  path.join(repositoryRoot, "NomadicMethod", "Assets", "exercise_hold_frames"),
+  path.join(repositoryRoot, "StreetWorkout", "Assets", "exercise_hold_frames"),
   path.join(outputRoot, "assets", "exercise_hold_frames"),
 );
 await copyDirectory(
-  path.join(repositoryRoot, "NomadicMethod", "Resources", "raw"),
+  path.join(repositoryRoot, "StreetWorkout", "Resources", "raw"),
   path.join(outputRoot, "audio"),
 );
 await writeFile(path.join(outputRoot, ".nojekyll"), "", "utf8");
@@ -464,7 +479,8 @@ const instantControlsSource = await readFile(
 if (instantControlsSource.includes("</script") || lightCadenceSource.includes("</script") || durationSource.includes("</script")) {
   throw new Error("The inline startup controls contain a closing script tag.");
 }
-const fingerprintedIndex = indexSource
+const fingerprintedIndex = withBrandAssets(indexSource)
+  .replace('./manifest.webmanifest', `./${manifestName}`)
   .replace(
     '<script src="./workout-duration.js"></script>',
     `<script>\n${durationSource}\n</script>`,
@@ -488,6 +504,8 @@ const fingerprintedIndex = indexSource
     `<script>\n${instantControlsSource}\n</script>`,
   );
 if (fingerprintedIndex === indexSource ||
+    !fingerprintedIndex.includes(manifestName) ||
+    [...brandAssets.values()].some(asset => !fingerprintedIndex.includes(asset) && !manifest.includes(asset)) ||
     !fingerprintedIndex.includes(stylesOutputName) ||
     !fingerprintedIndex.includes(appOutputName) ||
     !fingerprintedIndex.includes(catalogOutputName) ||
@@ -503,7 +521,7 @@ if (fingerprintedIndex === indexSource ||
 await writeFile(path.join(outputRoot, "index.html"), fingerprintedIndex, "utf8");
 
 await copyInto(
-  path.join(repositoryRoot, "NomadicMethod/Assets/exercise-media-credits.txt"),
+  path.join(repositoryRoot, "StreetWorkout/Assets/exercise-media-credits.txt"),
   path.join(outputRoot, "exercise-media-credits.txt"),
 );
 

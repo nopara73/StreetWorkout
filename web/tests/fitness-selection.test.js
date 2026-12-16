@@ -9,8 +9,8 @@ import { WorkoutSession, createDefaultState, getResolution,
 
 const read = file => readFileSync(new URL(file, import.meta.url), "utf8");
 const fixture = JSON.parse(read("./fixtures/fitness-selection-cases.json"));
-const catalog = JSON.parse(read("../../NomadicMethod/Assets/exercises.json"));
-const ratings = parseFitnessRatings(JSON.parse(read("../../NomadicMethod/Assets/fitness_ratings.json")));
+const catalog = JSON.parse(read("../../StreetWorkout/Assets/exercises.json"));
+const ratings = parseFitnessRatings(JSON.parse(read("../../StreetWorkout/Assets/fitness_ratings.json")));
 const now = () => Date.parse("2026-10-22T08:00:00Z");
 const modifiers = M.Mirror | M.TallMirror | M.HardFloor | M.Wall;
 const planningCases = JSON.parse(read("./fixtures/workout-planning-cases.json"));

@@ -15,8 +15,8 @@ test("mean labels never cross the chart rounding boundary", () => {
 for (const fixtureName of ["fitness-profile-admissions.json", "fitness-precise-admissions.json", "fitness-ability-admissions.json", "fitness-zone-admissions.json"])
 test("reviewed catalog admissions contribute precise tiers and preserve the older workout catalog: " + fixtureName, () => {
   const admissions = JSON.parse(read("./fixtures/" + fixtureName));
-  const catalog = JSON.parse(read("../../NomadicMethod/Assets/exercises.json"));
-  const ratings = parseFitnessRatings(JSON.parse(read("../../NomadicMethod/Assets/fitness_ratings.json")));
+  const catalog = JSON.parse(read("../../StreetWorkout/Assets/exercises.json"));
+  const ratings = parseFitnessRatings(JSON.parse(read("../../StreetWorkout/Assets/fitness_ratings.json")));
   for (const entry of admissions.cases) {
     const state = { lastKeptExerciseIds: entry.kept };
     const before = JSON.stringify(state);
@@ -66,8 +66,8 @@ test("display and matching share half-up rounding while raw profiles remain frac
 });
 
 test("native and web use the app palette and fixed-size labels for the larger spiderweb", () => {
-  const native = read("../../NomadicMethod/FitnessProfileView.cs");
-  const colors = read("../../NomadicMethod/Resources/values/colors.xml");
+  const native = read("../../StreetWorkout/FitnessProfileView.cs");
+  const colors = read("../../StreetWorkout/Resources/values/colors.xml");
   const web = read("../fitness-profile.js");
   const css = read("../styles.css");
   for (const [resource, token] of [["brand_graphite", "graphite"], ["brand_chartreuse", "chartreuse"]]) {
@@ -108,8 +108,8 @@ for (const entry of fixture.cases) {
   });
 }
 test("canonical runtime fitness ratings cover every Android catalog identity", () => {
-  const catalog = JSON.parse(read("../../NomadicMethod/Assets/exercises.json"));
-  const ratings = parseFitnessRatings(JSON.parse(read("../../NomadicMethod/Assets/fitness_ratings.json")));
+  const catalog = JSON.parse(read("../../StreetWorkout/Assets/exercises.json"));
+  const ratings = parseFitnessRatings(JSON.parse(read("../../StreetWorkout/Assets/fitness_ratings.json")));
   assert.equal(ratings.size, catalog.length);
   assert.ok(catalog.every(exercise => ratings.has(exercise.id)));
   assert.deepEqual(FITNESS_DIMENSIONS, fixture.dimensions);
@@ -122,19 +122,32 @@ test("invalid fitness rating sets are rejected", () => {
       trainingCharacteristics:{1:FITNESS_DIMENSIONS.map(() => true)}}));
   }
 });
+test("the setup chart observes available width and font size independently of its rendered height", () => {
+  const view = read("../fitness-profile.js");
+  const probe = view.match(/sizeProbe\.style\.cssText = "([^"]+)"/)?.[1];
+  assert.ok(probe, "the profile needs an independent size probe");
+  const style = Object.fromEntries(probe.split(";").map(rule => rule.split(":")));
+  assert.equal(style.position, "absolute");
+  assert.equal(style.width, "100%");
+  assert.equal(style.height, "1em");
+  assert.equal(style.visibility, "hidden");
+  assert.equal(style["pointer-events"], "none");
+  assert.deepEqual([...view.matchAll(/this\.observer\.observe\((\w+)\)/g)].map(m => m[1]), ["sizeProbe"]);
+});
+
 test("homepage profile reads canonical data with the same native and web contract", () => {
-  const native = read("../../NomadicMethod/MainActivity.cs");
+  const native = read("../../StreetWorkout/MainActivity.cs");
   const app = read("../app.js");
-  const layout = read("../../NomadicMethod/Resources/layout/screen_duration.xml");
+  const layout = read("../../StreetWorkout/Resources/layout/screen_duration.xml");
   const html = read("../index.html");
   const build = read("../scripts/build.mjs");
   assert.ok(native.includes('Assets!.Open("fitness_ratings.json")'));
   assert.ok(native.includes("FitnessProfilePolicy.Inspect("));
-  assert.ok(layout.includes("NomadicMethod.FitnessProfileView"));
+  assert.ok(layout.includes("StreetWorkout.FitnessProfileView"));
   assert.ok(app.includes('parseFitnessRatings(await fitnessResponse.json())'));
   assert.ok(app.includes("inspectFitnessProfile(exerciseCatalog, session.state, fitnessRatings)"));
   assert.ok(html.indexOf('id="fitness-profile"') > html.indexOf('id="elevation-equipment"'));
   assert.ok(html.indexOf('id="fitness-profile"') < html.indexOf('class="duration-action-bar"'));
-  assert.ok(build.includes("NomadicMethod/Assets/fitness_ratings.json"));
+  assert.ok(build.includes("StreetWorkout/Assets/fitness_ratings.json"));
   assert.ok(build.includes('fingerprintedAppSource.includes(fitnessOutputName)'));
 });

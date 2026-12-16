@@ -5,7 +5,7 @@ import test from "node:test";
 import { beforeSurfaceReview } from "./catalog-review-history.js";
 import { WorkoutSession, createDefaultState, getWorkoutCatalog, getSessionMovementId, isCompatibleWithWorkoutModifiers as isExerciseCompatible, WORKOUT_MODIFIERS as M, CURRENT_CATALOG_REVISION } from "../workout.js";
 
-const catalog = JSON.parse(readFileSync(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
+const catalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 // The revision 100 protocol audit supersedes execution, preserving the reviewed anatomy and media.
 const anatomyReviewCatalog = getWorkoutCatalog(catalog, 99);
 const supersedingReview = JSON.parse(readFileSync(new URL("../../docs/catalog-audit/anatomical-region-review-2026-10-26.json", import.meta.url), "utf8"));
@@ -29,7 +29,7 @@ test("restored assignments remain bound to reviewed metadata and exact runtime m
     assert.equal(createHash("sha256").update(JSON.stringify(beforeSurfaceReview(exercise, 99))).digest("hex"), superseding?.metadataSha256 ?? entry.metadataSha256,
       `metadata ${entry.id}`);
     for (const [asset, expected] of Object.entries(entry.assets)) {
-      const data = readFileSync(new URL("../../NomadicMethod/Assets/" + asset, import.meta.url));
+      const data = readFileSync(new URL("../../StreetWorkout/Assets/" + asset, import.meta.url));
       assert.equal(createHash("sha256").update(data).digest("hex"), expected, asset);
     }
     for (const [dimension, check] of Object.entries(entry.checks)) {
@@ -60,7 +60,7 @@ test("follow-up assignments remain bound to reviewed metadata and exact runtime 
     assert.equal(createHash("sha256").update(JSON.stringify(beforeSurfaceReview(exercise, 99))).digest("hex"), superseding?.metadataSha256 ?? entry.metadataSha256,
       `metadata ${entry.id}`);
     for (const [asset, expected] of Object.entries(entry.assets)) {
-      const data = readFileSync(new URL("../../NomadicMethod/Assets/" + asset, import.meta.url));
+      const data = readFileSync(new URL("../../StreetWorkout/Assets/" + asset, import.meta.url));
       assert.equal(createHash("sha256").update(data).digest("hex"), expected, asset);
     }
     for (const [dimension, check] of Object.entries(entry.checks)) {

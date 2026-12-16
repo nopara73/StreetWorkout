@@ -6,7 +6,7 @@ import { exerciseDisplayName } from "../exercise-names.js";
 import { WorkoutSession, createDefaultState, getWorkoutCatalog, getSequenceBlockCount,
   canUseSingleDirection, WORKOUT_MODIFIERS as M } from "../workout.js";
 
-const catalog = JSON.parse(readFileSync(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
+const catalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 const c = JSON.parse(readFileSync(new URL("./fixtures/arm-pulses.json", import.meta.url), "utf8"));
 
 test("arm pulses complete both fixed stances before the two wheel directions", () => {
@@ -24,7 +24,7 @@ test("arm pulses complete both fixed stances before the two wheel directions", (
     assert.equal(previous.sideSequence, "Continuous");
     assert.deepEqual(previous.sequenceBlocks, c.previousBlocks);
   }
-  const video = readFileSync(new URL(`../../NomadicMethod/Assets/${c.video}`, import.meta.url));
+  const video = readFileSync(new URL(`../../StreetWorkout/Assets/${c.video}`, import.meta.url));
   assert.equal(createHash("sha256").update(video).digest("hex"), c.videoSha256);
 });
 

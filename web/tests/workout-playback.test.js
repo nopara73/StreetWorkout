@@ -106,7 +106,7 @@ test("Stopping the UI timer cannot clear or persist an intermediate Ready checkp
 });
 
 test("Android guards the same feedback, paused media and automatic transition boundaries", async () => {
-  const android = await readFile(new URL("../../NomadicMethod/MainActivity.cs", import.meta.url), "utf8");
+  const android = await readFile(new URL("../../StreetWorkout/MainActivity.cs", import.meta.url), "utf8");
   assert.match(android, /CancelExerciseFeedback\(\);\s*_reactionDrillView\?\.SetPreviewEnabled\(false\);\s*_exerciseVideo\.Pause\(\);\s*_editingActiveWorkoutSetup = true;/);
   assert.match(android, /void ResumeCountdown\(\)\s*\{\s*if \(!_activityResumed \|\| _editingActiveWorkoutSetup/);
   assert.match(android, /if \(!_countdownActive\) return;\s*if \(previousPhase is null or MovementPhase\.Preparation\)/);

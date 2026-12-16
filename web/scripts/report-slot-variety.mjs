@@ -13,7 +13,7 @@ import {
 } from "../workout.js";
 
 const root = new URL("../../", import.meta.url);
-const catalogSource = await readFile(new URL("NomadicMethod/Assets/exercises.json", root), "utf8");
+const catalogSource = await readFile(new URL("StreetWorkout/Assets/exercises.json", root), "utf8");
 const catalog = JSON.parse(catalogSource);
 const ledger = JSON.parse(await readFile(new URL(
   "docs/catalog-audit/modifier_coverage_deficits_current.json", root), "utf8"));

@@ -51,7 +51,7 @@ test("level labels retain noncontiguous gaps", () => {
 });
 
 test("the spiderweb draws fractional feedback estimates without snapping them to whole levels", () => {
-  const native = readFileSync(new URL("../../NomadicMethod/FitnessProfileView.cs", import.meta.url), "utf8");
+  const native = readFileSync(new URL("../../StreetWorkout/FitnessProfileView.cs", import.meta.url), "utf8");
   assert.match(native, /_levels = profile.Select\(axis => axis.Mean\).ToArray\(\)/);
   const profile = FITNESS_DIMENSIONS.map((_, index) => ({ mean: [0, 1.75, 2.025, 2.25, 5][index % 5] }));
   let renders = 0;
@@ -63,8 +63,8 @@ test("the spiderweb draws fractional feedback estimates without snapping them to
 });
 
 test("difficulty evidence drives selection eligibility while legacy favourites remain historical", () => {
-  const catalog = read("../../NomadicMethod/Assets/exercises.json");
-  const ratings = parseFitnessRatings(read("../../NomadicMethod/Assets/fitness_ratings.json"));
+  const catalog = read("../../StreetWorkout/Assets/exercises.json");
+  const ratings = parseFitnessRatings(read("../../StreetWorkout/Assets/fitness_ratings.json"));
   const exercise = catalog.find(e => ratings.get(e.id).some(set => set.length === 1 && set[0] === 4) &&
     Math.max(...ratings.get(e.id).flat()) === 4);
   assert.ok(exercise);

@@ -3,9 +3,9 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const policy = JSON.parse(await readFile(path.join(root, 'NomadicMethod/Assets/exercise_names.json'), 'utf8'));
-const catalog = JSON.parse(await readFile(path.join(root, 'NomadicMethod/Assets/exercises.json'), 'utf8'));
-const reactions = JSON.parse(await readFile(path.join(root, 'NomadicMethod/Assets/reaction_drills.json'), 'utf8'));
+const policy = JSON.parse(await readFile(path.join(root, 'StreetWorkout/Assets/exercise_names.json'), 'utf8'));
+const catalog = JSON.parse(await readFile(path.join(root, 'StreetWorkout/Assets/exercises.json'), 'utf8'));
+const reactions = JSON.parse(await readFile(path.join(root, 'StreetWorkout/Assets/reaction_drills.json'), 'utf8'));
 if (policy.version !== 1 || !Array.isArray(policy.names)) throw new Error('Invalid exercise-name policy.');
 const ids = new Set();
 for (const entry of policy.names) {

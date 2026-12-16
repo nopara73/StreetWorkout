@@ -1,5 +1,5 @@
 param(
-    [string]$CatalogPath = (Join-Path $PSScriptRoot '..\NomadicMethod\Assets\exercises.json'),
+    [string]$CatalogPath = (Join-Path $PSScriptRoot '..\StreetWorkout\Assets\exercises.json'),
     [string]$GraphPath = (Join-Path $PSScriptRoot '..\docs\supplementary\movement-practices\movement_practices_graph.json'),
     [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\docs')
 )
@@ -259,9 +259,9 @@ foreach ($capacity in $baselineStrong.Keys) {
 }
 
 $markdown = [Collections.Generic.List[string]]::new()
-$markdown.Add('# Nomadic Method movement-practice coverage audit')
+$markdown.Add('# Street Workout movement-practice coverage audit')
 $markdown.Add('')
-$markdown.Add('Generated from the runtime catalog and the supplementary movement-practices DAG. The DAG is used for provenance, discovery, and diversity review; Nomadic Method capacities remain the scheduling taxonomy.')
+$markdown.Add('Generated from the runtime catalog and the supplementary movement-practices DAG. The DAG is used for provenance, discovery, and diversity review; Street Workout capacities remain the scheduling taxonomy.')
 $markdown.Add('')
 $markdown.Add('## Outcome')
 $markdown.Add('')

@@ -4,8 +4,8 @@ import test from "node:test";
 
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 const [activity, layout, html, css] = await Promise.all([
-  read("../../NomadicMethod/MainActivity.cs"),
-  read("../../NomadicMethod/Resources/layout/screen_duration.xml"),
+  read("../../StreetWorkout/MainActivity.cs"),
+  read("../../StreetWorkout/Resources/layout/screen_duration.xml"),
   read("../index.html"), read("../styles.css"),
 ]);
 const nativeMethod = name => activity.match(new RegExp(`private void ${name}\\([\\s\\S]*?(?=\\n    private )`))[0];

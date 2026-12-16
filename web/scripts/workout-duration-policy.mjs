@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 
-const contractUrl = new URL("../../NomadicMethod/Assets/workout_durations.json", import.meta.url);
+const contractUrl = new URL("../../StreetWorkout/Assets/workout_durations.json", import.meta.url);
 const outputUrl = new URL("../workout-duration.js", import.meta.url);
 
 export async function durationPolicySource() {
@@ -10,13 +10,13 @@ export async function durationPolicySource() {
         (index > 0 && value <= minutes[index - 1])) || !minutes.includes(defaultMinutes)) {
     throw new Error("Invalid workout duration contract.");
   }
-  return `// Generated from NomadicMethod/Assets/workout_durations.json.
+  return `// Generated from StreetWorkout/Assets/workout_durations.json.
 // Regenerate with: node web/scripts/workout-duration-policy.mjs --write
 (() => {
-  if (globalThis.nomadicMethodDuration) return;
+  if (globalThis.streetWorkoutDuration) return;
   const minutes = Object.freeze(${JSON.stringify(minutes)});
   const defaultMinutes = ${defaultMinutes};
-  globalThis.nomadicMethodDuration = Object.freeze({
+  globalThis.streetWorkoutDuration = Object.freeze({
     minutes,
     defaultMinutes,
     normalize(value) {

@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $bilateral = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'BilateralExerciseNames.psd1') -SkipLimitCheck
 $replacements = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'CatalogExerciseReplacements.psd1') -SkipLimitCheck
 $catalog = @{}
-Get-Content -LiteralPath (Join-Path $RepositoryRoot 'NomadicMethod\Assets\exercises.json') -Raw |
+Get-Content -LiteralPath (Join-Path $RepositoryRoot 'StreetWorkout\Assets\exercises.json') -Raw |
     ConvertFrom-Json | ForEach-Object { $catalog[[int]$_.id] = $_ }
 $checked = 0
 foreach ($definition in Get-ExerciseCatalogDefinitions) {

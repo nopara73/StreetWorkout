@@ -6,21 +6,21 @@ import { CURRENT_CATALOG_REVISION, RESOLUTIONS, WORKOUT_MODIFIERS,
   WorkoutSession, createDefaultState, isSelectable } from '../workout.js';
 
 const load = async file => JSON.parse(await readFile(new URL(file, import.meta.url), 'utf8'));
-const catalog = await load('../../NomadicMethod/Assets/exercises.json');
-const policy = await load('../../NomadicMethod/Assets/exercise_names.json');
+const catalog = await load('../../StreetWorkout/Assets/exercises.json');
+const policy = await load('../../StreetWorkout/Assets/exercise_names.json');
 
 test('the Android app packages the reviewed name table used at startup', async () => {
-  const project = await readFile(new URL('../../NomadicMethod/NomadicMethod.csproj', import.meta.url), 'utf8');
+  const project = await readFile(new URL('../../StreetWorkout/StreetWorkout.csproj', import.meta.url), 'utf8');
   const resources = [...project.matchAll(/<EmbeddedResource\b([^>]+)>/g)].map(match => match[1]);
   assert.ok(resources.some(attributes =>
     /Include\s*=\s*["']Assets[\\/]exercise_names\.json["']/.test(attributes) &&
-    /LogicalName\s*=\s*["']NomadicMethod\.ExerciseNames["']/.test(attributes)),
+    /LogicalName\s*=\s*["']StreetWorkout\.ExerciseNames["']/.test(attributes)),
   'The production assembly must embed the same name table as the domain tests.');
 });
 
 test('Android stores unique exercise identities and restores reviewed display aliases', async () => {
-  const database = await readFile(new URL('../../NomadicMethod/Data/SqliteExerciseDatabase.cs', import.meta.url), 'utf8');
-  const validator = await readFile(new URL('../../NomadicMethod/Data/ExerciseCatalogValidator.cs', import.meta.url), 'utf8');
+  const database = await readFile(new URL('../../StreetWorkout/Data/SqliteExerciseDatabase.cs', import.meta.url), 'utf8');
+  const validator = await readFile(new URL('../../StreetWorkout/Data/ExerciseCatalogValidator.cs', import.meta.url), 'utf8');
   assert.equal([...database.matchAll(/values\.Put\("name", ExerciseNamePolicy\.IdentityName\(exercise\.Id, exercise\.Name\)\)/g)].length, 2,
     'Both insertion and metadata updates must persist stable identities, not duplicate display labels.');
   assert.match(database, /Name = ExerciseNamePolicy\.DisplayName\(id, cursor\.GetString\(1\)/);

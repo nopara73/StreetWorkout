@@ -1,33 +1,30 @@
-# Nomadic Method
+# <img src="tools/branding/street-workout.svg" alt="" width="46" height="46" align="center"> Street Workout
 
 **A whole-body workout for exactly the time you have.**
 
-Nomadic Method is a zero-admin workout app. Choose a duration, receive one standing
-exercise at a time, then keep or discard each movement. Exercises require no
-equipment by default; an ordinary wall and a compact or tall mirror can be
-declared available as optional modifiers. Nomadic Method
-uses those decisions to shape later sessions without allowing preference,
-randomness, or filters to destroy anatomical coverage.
+Choose how much time you have. Street Workout builds a session around the
+space and equipment you have, then shows one movement at a time. Keep your
+favorites or swap an exercise. Your choices shape the next workout.
 
-Try the web app: [Nomadic Method](https://nopara73.github.io/NomadicMethod/)
+[**Start a workout**](https://nopara73.github.io/StreetWorkout/) ·
+[How it works](#how-it-works) · [Android setup](#build-and-verify)
+
+No account or equipment is required. Progress stays on your device. The
+Android app runs offline on Android 7.0 (API 24) and newer. The web app saves
+your workouts in the current browser.
+
+Existing users can keep their unfinished workouts, history, scores and Keeps.
+See [how updates and old links work](docs/BRANDING.md).
 
 Created by [Ádám Ficsór (nopara73)](https://adamficsor.com/).
 
-The Android package and local storage use the Nomadic Method identity. See the
-[product identifiers](docs/BRANDING.md).
+## How it works
 
-Nomadic Method is also a private, offline Android app written in C# with .NET for Android.
-It supports Android 7.0 (API 24) and newer. No account is required.
-
-Catalog revision 107 adds context-choice reaction tasks for squats, hip hinges, heel raises and trunk movements, using sixteen existing approved human demonstrations. The physical families and all prior fitness ratings stay unchanged. See the [review and coverage result](docs/catalog-audit/context-response-review-2026-10-31.json).
-
-## The method
-
-Nomadic Method randomizes exercises, not workout structure.
+Street Workout varies the exercises within a consistent whole-body plan.
 
 ### Duration changes anatomical resolution
 
-The catalog uses 30 canonical muscle groups. Nomadic Method explicitly rolls those leaves
+The catalog uses 30 canonical muscle groups. Street Workout explicitly rolls those leaves
 up into seven complete anatomical partitions containing 3, 5, 7, 10, 15, 20,
 or 30 workout groups. Every canonical leaf belongs to exactly one group at each
 resolution.
@@ -91,7 +88,7 @@ make an exercise eligible.
 
 ### The lineup is solved as one constrained assignment
 
-Nomadic Method does not select each round independently. It solves the complete lineup as
+Street Workout does not select each round independently. It solves the complete lineup as
 a maximum-weight atomic assignment between workout groups and eligible exercise
 sequences. Most sequences occupy one base group. A sequence whose consecutive
 blocks genuinely have primary muscles in different workout groups may occupy all
@@ -209,7 +206,7 @@ current selections stay fixed. Reopening never triggers this regrouping.
 
 Modifier profiles share a logical slot, so a Keep made with Insect off remains
 the Keep for that same slot with Insect on whenever the exercise is eligible.
-When the duration changes anatomical resolution, Nomadic Method maps a Keep through the
+When the duration changes anatomical resolution, Street Workout maps a Keep through the
 kept sequence's primary canonical muscle into the corresponding slot at the new
 resolution. A multi-block sequence still stores one preference at its anchor;
 the other groups it covers cannot borrow that preference. Keeps survive Android
@@ -283,7 +280,7 @@ separately, and an actual repeated set counts again.
 The audit independently rolls those canonical loads into every existing 3-,
 5-, 7-, 10-, 15-, 20-, and 30-minute muscle resolution. At each resolution the
 weakest bucket is compared with the strongest; the soft goal is for every
-weakest bucket to reach at least 25% of its strongest. Nomadic Method repeatedly applies
+weakest bucket to reach at least 25% of its strongest. Street Workout repeatedly applies
 one legal replacement that improves the lexicographically sorted bucket shares
 (weakest first), recalculating all seven resolutions after every change. It
 stops when every resolution reaches the goal, no replacement improves the
@@ -349,9 +346,8 @@ slot with only one eligible movement must remain usable. The next preparation
 performs normal global assignment using its chosen duration, modifiers, current
 recovery and phase scores; no stale closing-time lineup overrides those choices.
 
-Nomadic Method currently provides eight composable controls in three visually separate
-groups: five workout conditions, one intensity choice, and two equipment
-choices. In UI order:
+Street Workout groups the setup controls by workout conditions, intensity
+and available equipment.
 
 - **Upper-body clothing**, enabled by default and shown first, is a real
   two-state setup constraint. ON excludes movements that require visible bare
@@ -488,7 +484,7 @@ arbitrary all-modifier intersections.
 
 ### Atomic exercise sequences
 
-Nomadic Method schedules one-block and multi-block exercise sequences as its only workout
+Street Workout schedules one-block and multi-block exercise sequences as its only workout
 unit. A block is always 45 seconds of the exact named exercise followed by 15
 seconds of rest. Blocks in one sequence are adjacent, cannot be divided between
 sessions, and share one Keep/reject decision after the final block.
@@ -612,7 +608,7 @@ If movement media buffers or the app is backgrounded, movement time pauses. The
 active round, exact remaining movement time, and user-pause state are committed
 locally; reopening after process death returns to that movement instead of
 discarding the workout. A live foreground deadline preserves elapsed time; if
-that deadline expired while Nomadic Method was absent, restoration uses the last safe
+that deadline expired while Street Workout was absent, restoration uses the last safe
 checkpoint instead of crediting unseen exercise time. Running Rest uses an
 absolute deadline and also restores after process death, advancing normally if
 its deadline already passed. Tapping its pause control instead persists the
@@ -625,36 +621,27 @@ still leaves the unreached exercise neutral.
 
 ## Exercise catalog
 
-Nomadic Method ships with 499 reviewed movements spanning compound strength and
+Street Workout includes reviewed movements spanning compound strength and
 conditioning, mobility, dynamic balance, active range of motion,
 rehabilitation-style movement, Pilates, yoga, tai chi, qigong, boxing, dance,
 martial arts, breathing, and isometrics.
 
-Every retained exercise must:
+Each exercise has a clear name and a silent demonstration of the full movement.
+Some exercises require prior skill, strength, mobility or balance. The planner
+checks floor contact, elevation, wall and mirror requirements and travel space
+against the selected setup. Movements work in ordinary shoes. Travel is allowed
+only when it is intrinsic to the named exercise.
 
-- be an established, plainly named movement or posture;
-- be immediately copyable from its name and silent demonstration;
-- show an actual person performing the complete natural movement;
-- keep all ground contact at the feet;
-- work in ordinary shoes or barefoot;
-- fit inside 2 m x 2 m without locomotion; intrinsically traveling movements
-  require the selected room-length or field-sized space;
-- require no chair, floor work, prop, or partner; the only admitted external
-  supports are an ordinary stable wall explicitly gated by Wall and a physical
-  mirror explicitly gated by Mirror; travel is permitted only when intrinsic
-  to the named exercise;
-- declare repetition or hold behavior and its exact side protocol;
-- derive its name, timing, direction, muscle associations, crop, and hold target
-  from the reviewed demonstration.
-
-All runtime demonstrations are offline 256 x 256 H.264 MP4s with audio removed.
-The catalog's `silent` field describes the sound of performing the exercise, not
-the media track. Placeholder, schematic, anatomical, synthetic, and 3D
-demonstrations are excluded.
+Each reviewed demonstration determines the exercise's timing, sides,
+directions, hold points and muscle associations. Demonstrations show people
+performing the movement. For an action that is invisible from the outside,
+only a specifically approved medical visualization of that action qualifies.
+The catalog's `silent` field describes the sound of doing the exercise. All
+demonstration videos play without audio.
 
 Catalog generation rejects missing or duplicate identities, unknown anatomical
 assignments, fake variation suffixes, incomplete modifier reviews, impossible
-lineups, constraint violations, non-human media, and movements without an
+lineups, constraint violations, unapproved media and movements without an
 explicit side decision. See [EXERCISE_CATALOG.md](EXERCISE_CATALOG.md) and
 [DEMONSTRATION_AUDIT.md](DEMONSTRATION_AUDIT.md). The complete current full-loop
 ledger is documented in
@@ -662,7 +649,7 @@ ledger is documented in
 
 ## Persistence and upgrades
 
-Unfinished workouts never expire. Reopening Nomadic Method restores the same session at
+Unfinished workouts never expire. Reopening Street Workout restores the same session at
 Ready, movement, or rest, paused at its saved checkpoint even years later.
 Elapsed time outside the app is never treated as performed work. Completed
 history, preferences and the session's frozen automatic-Light decision survive.
@@ -727,7 +714,7 @@ be mistaken for an older cached file.
 
 ## Android and web parity
 
-The Android implementation in `NomadicMethod/` is the canonical product contract. The web
+The Android implementation in `StreetWorkout/` is the canonical product contract. The web
 build copies its catalog, exercise videos, hold frames, and audio directly from
 the Android runtime assets.
 
@@ -745,13 +732,13 @@ a different set of installed workloads.
 Build the Android solution:
 
 ```powershell
-dotnet build .\NomadicMethod.slnx
+dotnet build .\StreetWorkout.slnx
 ```
 
 Run the Android-independent test suite:
 
 ```powershell
-dotnet test .\NomadicMethod.Tests\NomadicMethod.Tests.csproj
+dotnet test .\StreetWorkout.Tests\StreetWorkout.Tests.csproj
 ```
 
 Run and build the web app:
@@ -762,28 +749,46 @@ npm test
 npm run build
 ```
 
-Run the Android app on an authorized USB-debugging device:
+To update a connected Android device, first compare the signing certificate
+of the installed APK with the newly built Debug APK. Use the serial from
+`adb devices` and run the commands with the Android build tools on your path.
 
 ```powershell
 adb devices
-dotnet build .\NomadicMethod\NomadicMethod.csproj -c Debug -f net10.0-android
-adb install -r .\NomadicMethod\bin\Debug\net10.0-android\com.local.nomadicmethod-Signed.apk
-adb shell run-as com.local.nomadicmethod pwd
+dotnet build .\StreetWorkout\StreetWorkout.csproj -c Debug -f net10.0-android
+$serial = 'PHONE_SERIAL'
+$package = 'com.local.nomadicmethod'
+$apk = ".\StreetWorkout\bin\Debug\net10.0-android\$package-Signed.apk"
+$installed = (adb -s $serial shell pm path $package | Select-Object -First 1) -replace '^package:', ''
+$previous = Join-Path ([IO.Path]::GetTempPath()) "street-workout-$([guid]::NewGuid()).apk"
+adb -s $serial pull $installed $previous
+if ($LASTEXITCODE) { throw "Could not read the installed APK." }
+$before = (apksigner verify --print-certs $previous | Select-String 'certificate SHA-256 digest').Line
+if ($LASTEXITCODE -or !$before) { throw "Could not verify the installed APK." }
+$after = (apksigner verify --print-certs $apk | Select-String 'certificate SHA-256 digest').Line
+if ($LASTEXITCODE -or !$after -or $before -cne $after) { throw "Signing certificate mismatch." }
+adb -s $serial install -r $apk
+if ($LASTEXITCODE) { throw "Install failed." }
+adb -s $serial shell run-as $package pwd
+if ($LASTEXITCODE) { throw "Debug verification failed." }
+Remove-Item -LiteralPath $previous
 ```
 
-The connected development phone must always receive this debuggable build. Use
-an in-place replacement to preserve its saved workout state; never uninstall or
-clear the package during deployment. A successful `run-as` check verifies that
-the installed build is actually debuggable.
+The connected development phone always receives the debuggable build.
+Update it in place to preserve saved workouts. Never uninstall the app or
+clear its data during deployment.
 
 Verify usable startup on the phone, then inspect the saved screenshot:
 
 ```powershell
-node tools/check-android-startup.mjs --serial PHONE_SERIAL --expected-version 3.77
+$version = ([xml](Get-Content .\StreetWorkout\StreetWorkout.csproj -Raw)).SelectSingleNode('//ApplicationDisplayVersion').InnerText
+node tools/check-android-startup.mjs --serial $serial --expected-version $version
 ```
 
-This check requires an enabled setup or workout action and rejects the unavailable
-screen, caught initialization exceptions and fatal crashes. It saves the actual
+When verifying a restored workout, add `--expected-screen workout`. Startup
+briefly shows setup while the app restores the saved session. The check requires
+two consistent observations in the same process. It rejects unresponsive apps,
+the unavailable screen, initialization exceptions and fatal crashes. It saves the actual
 screen, accessibility hierarchy and startup log under `.artifacts/android-startup/`.
 The domain tests also run the production startup catalog validator with the
 production JSON context and test both fresh and upgraded SQLite schemas.
@@ -791,17 +796,17 @@ production JSON context and test both fresh and upgraded SQLite schemas.
 Create a release APK:
 
 ```powershell
-dotnet publish .\NomadicMethod\NomadicMethod.csproj -c Release -f net10.0-android
+dotnet publish .\StreetWorkout\StreetWorkout.csproj -c Release -f net10.0-android
 ```
 
-The APK is written below `NomadicMethod/bin/Release/net10.0-android/publish/`.
+The APK is written below `StreetWorkout/bin/Release/net10.0-android/publish/`.
 
 ## Catalog maintenance
 
 Regenerate the catalog and runtime media from reviewed sources:
 
 ```powershell
-.\tools\Generate-ExerciseCatalog.ps1 -OutputRoot .\NomadicMethod\Assets -Force
+.\tools\Generate-ExerciseCatalog.ps1 -OutputRoot .\StreetWorkout\Assets -Force
 ```
 
 Verify assignments, media encoding, silence, duplicate renders, and hold targets:
@@ -823,13 +828,13 @@ Regenerate the human-media and muscle-group audit:
 
 ## Scope
 
-Nomadic Method is designed for broad, frequent, low-friction movement—not for maximizing
+Street Workout is designed for broad, frequent, low-friction movement—not for maximizing
 one specialized adaptation. It does not replace progressive resistance training
 for maximal strength or hypertrophy, sport-specific practice, measured endurance
 programming, diagnosis, rehabilitation, or individualized medical guidance.
 
 Its narrower promise is concrete: for the exact time and constraints selected,
-Nomadic Method constructs a varied workout while preserving anatomical targets, meaningful
+Street Workout constructs a varied workout while preserving anatomical targets, meaningful
 exercise-to-target assignments, bilateral execution, and the user's durable
 preferences.
 

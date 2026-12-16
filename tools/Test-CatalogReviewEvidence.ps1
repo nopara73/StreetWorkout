@@ -1,7 +1,7 @@
 param()
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'CatalogReviewEvidence.ps1')
-$testKey = 'nomadic-method-review-evidence-' + [Guid]::NewGuid().ToString('N')
+$testKey = 'street-workout-review-evidence-' + [Guid]::NewGuid().ToString('N')
 $testRoot = Join-Path ([IO.Path]::GetTempPath()) $testKey
 New-Item -ItemType Directory -Force -Path (Join-Path $testRoot 'exercise_videos') | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $testRoot 'exercise_hold_frames') | Out-Null
@@ -110,7 +110,7 @@ try {
     Assert-ReviewStatus 'STALE'
     [IO.File]::WriteAllText($definitionPath, $multiline)
     Assert-ReviewStatus 'PASS'
-    $realDefinition = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '../NomadicMethod/Assets/reaction_drills.json')).Replace("`r`n", "`n")
+    $realDefinition = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '../StreetWorkout/Assets/reaction_drills.json')).Replace("`r`n", "`n")
     $frozenDefinition = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '../docs/catalog-audit/reaction-protocols-through106.json')).Replace("`r`n", "`n")
     if ((Get-HistoricalReactionReviewText $realDefinition 1602) -cne $frozenDefinition) {
         throw 'Append-only admissions must preserve the exact older review definition.'

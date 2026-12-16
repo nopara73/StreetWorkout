@@ -8,7 +8,7 @@ import {
   normalizeWorkoutModifiers, findElevationCatalogDeficiencies, getWorkoutCatalog,
 } from "../workout.js";
 const source = file => readFileSync(new URL(file, import.meta.url), "utf8");
-const fixture = JSON.parse(source("../../NomadicMethod/Assets/exercises.json")).find(e => e.id === 701);
+const fixture = JSON.parse(source("../../StreetWorkout/Assets/exercises.json")).find(e => e.id === 701);
 const movement = (id, extra = {}) => ({...fixture, id, sessionMovementId: id,
   elevationRequired: true, jumpPlatformRequired: false, wallRequired: false, soleWallContactRequired: false, ...extra});
 
@@ -31,12 +31,12 @@ function instantControls(state = createDefaultState()) {
     document: { getElementById: element, createElement: () => element(Symbol()) },
     window: {}, performance: { mark() {} },
     localStorage: { getItem: () => JSON.stringify(state) },
-    nomadicMethodLightCadence: { workoutsRemaining: () => 18, isDue: () => false },
+    streetWorkoutLightCadence: { workoutsRemaining: () => 18, isDue: () => false },
     setTimeout: () => 1, clearTimeout() {}, requestAnimationFrame: (callback) => callback(),
   };
   vm.runInNewContext(source("../workout-duration.js"), context);
   vm.runInNewContext(source("../instant-controls.js"), context);
-  return { control: context.window.nomadicMethodStartupControls,
+  return { control: context.window.streetWorkoutStartupControls,
     button: element("elevation-equipment"), feedback: element("modifier-feedback") };
 }
 
@@ -69,8 +69,8 @@ test("elevation cycles Off, Support, Platform and hands the actual profile to st
 });
 
 test("each elevation capability has the same distinct feedback on Android, startup and the loaded web app", () => {
-  const strings = source("../../NomadicMethod/Resources/values/strings.xml");
-  const android = source("../../NomadicMethod/MainActivity.cs");
+  const strings = source("../../StreetWorkout/Resources/values/strings.xml");
+  const android = source("../../StreetWorkout/MainActivity.cs");
   const feedbackFunction = source("../app.js").match(/function elevationFeedbackLabel\(\) \{[\s\S]*?\n\}/)[0];
   const {control, button, feedback} = instantControls();
   for (const [equipment, resource, label] of [
@@ -148,7 +148,7 @@ test("old unfinished workouts retain their original catalog", () => {
 });
 
 test("reviewed catalog retains exact demos and independent floor and platform requirements", () => {
-  const catalog = JSON.parse(source("../../NomadicMethod/Assets/exercises.json"));
+  const catalog = JSON.parse(source("../../StreetWorkout/Assets/exercises.json"));
   const review = JSON.parse(source("./fixtures/elevation-admission.json"));
   assert.equal(catalog.filter(e => e.elevationRequired).length, 35);
   assert.deepEqual(findElevationCatalogDeficiencies(catalog), []);

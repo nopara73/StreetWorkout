@@ -4,7 +4,7 @@ import { exerciseIdentityName } from "../exercise-names.js";
 import { frozenWorkoutProtocols } from "../workout-protocol-history.js";
 
 const names = JSON.parse(readFileSync(new URL(
-  "../../NomadicMethod/Assets/exercise_names.json", import.meta.url), "utf8"));
+  "../../StreetWorkout/Assets/exercise_names.json", import.meta.url), "utf8"));
 const reactionLabels = new Map(names.reactionLabels.map(entry => [entry.name, entry.identityName]));
 const frozenReactionSource = readFileSync(new URL(
   '../../docs/catalog-audit/reaction-protocols-through106.json', import.meta.url), 'utf8').replaceAll('\r\n', '\n');

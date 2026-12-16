@@ -7,9 +7,9 @@ import {parseFitnessRatings,FITNESS_DIMENSIONS} from '../fitness-profile.js';
 import {resolveReactionDrills} from '../reaction-drills.js';
 
 const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
-const catalog=read('../../NomadicMethod/Assets/exercises.json');
-const ratings=parseFitnessRatings(read('../../NomadicMethod/Assets/fitness_ratings.json'));
-const document=read('../../NomadicMethod/Assets/reaction_drills.json');
+const catalog=read('../../StreetWorkout/Assets/exercises.json');
+const ratings=parseFitnessRatings(read('../../StreetWorkout/Assets/fitness_ratings.json'));
+const document=read('../../StreetWorkout/Assets/reaction_drills.json');
 const frozen=read('../../docs/catalog-audit/reaction-protocols-through106.json');
 const cases=read('./fixtures/context-response-cases.json');
 const plans=resolveReactionDrills(document,catalog);
@@ -35,7 +35,7 @@ for(const entry of cases.families) test(`context family ${entry.family} uses exa
   for(const action of plan.actions){
     const source=catalog.find(e=>e.id===action.sourceId);
     assert.ok(claims.every(group=>[source.primaryCanonicalGroup,...source.secondaryCanonicalGroups].includes(group)));
-    const bytes=readFileSync(new URL('../../NomadicMethod/Assets/'+source.video,import.meta.url));
+    const bytes=readFileSync(new URL('../../StreetWorkout/Assets/'+source.video,import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),action.sourceVideoSha256);
   }
   assert.deepEqual(ratings.get(entry.id)[8],[1,3,4,5]);

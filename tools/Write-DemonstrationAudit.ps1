@@ -1,5 +1,5 @@
 param(
-    [string]$CatalogPath = (Join-Path $PSScriptRoot '..\NomadicMethod\Assets\exercises.json'),
+    [string]$CatalogPath = (Join-Path $PSScriptRoot '..\StreetWorkout\Assets\exercises.json'),
     [string]$OutputPath = (Join-Path $PSScriptRoot '..\DEMONSTRATION_AUDIT.md')
 )
 
@@ -158,9 +158,9 @@ if ($assignmentDrift.Count -gt 0) {
 }
 
 $lines = [System.Collections.Generic.List[string]]::new()
-$lines.Add('# Nomadic Method demonstration quality audit')
+$lines.Add('# Street Workout demonstration quality audit')
 $lines.Add('')
-$lines.Add('Nomadic Method now ships a strictly human-demonstrated exercise catalog.')
+$lines.Add('Street Workout now ships a strictly human-demonstrated exercise catalog.')
 $lines.Add(('All **{0}** bundled exercises show an actual person performing the movement.' -f
         $catalog.Count))
 $lines.Add('Synthetic, schematic, anatomical, and 3D demonstrations are excluded from')

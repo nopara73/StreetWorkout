@@ -12,8 +12,8 @@ const stateFor = id => ({ workoutHistory: [{ sessionId: 1, decisions: [
 ] }] });
 
 test('every runtime exercise has ten explicit nonempty ratings from 1 through 5', () => {
-  const source = JSON.parse(readFileSync(new URL('../../NomadicMethod/Assets/fitness_ratings.json', import.meta.url), 'utf8'));
-  const catalog = JSON.parse(readFileSync(new URL('../../NomadicMethod/Assets/exercises.json', import.meta.url), 'utf8'));
+  const source = JSON.parse(readFileSync(new URL('../../StreetWorkout/Assets/fitness_ratings.json', import.meta.url), 'utf8'));
+  const catalog = JSON.parse(readFileSync(new URL('../../StreetWorkout/Assets/exercises.json', import.meta.url), 'utf8'));
   const ratings = parseFitnessRatings(source);
   assert.equal(source.schemaVersion, 2);
   assert.equal(ratings.size, catalog.length);

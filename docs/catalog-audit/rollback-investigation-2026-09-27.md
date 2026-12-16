@@ -64,7 +64,7 @@ Later commits also contain independently valuable fixes that a repository reset 
 | Finishing a workout does not crash while trying to prepare the next workout | `294d2d75`, integrated in `a476d087` |
 | Debug-only in-place phone installation and signing checks | `9bff7486` and current deployment contract |
 | Android/web synchronization and migration coverage | `65d77c6f`, `5458443b` and subsequent contract tests |
-| Current Nomadic Method package/storage identity | `df3ab5de`, `df04b5ca`, `613ee102`, `d841e563` |
+| Android and browser identifiers adopted in September 2026 | `df3ab5de`, `df04b5ca`, `613ee102`, `d841e563` |
 
 These are retention candidates with identifiable behavior, not a claim that every later change is good. Light/recovery policy, equipment options, ranking and presentation should be considered individually against the intended product; they should not all be carried over automatically.
 
@@ -82,4 +82,4 @@ No catalog rollback, mass retirement, score reset, anatomy restoration or histor
 
 ## Reproduction
 
-Historical inputs: `git show <ref>:Flux/Assets/exercises.json` and the matching `web/workout.js` / `web/light-cadence.js`; current inputs use `NomadicMethod/Assets/exercises.json`. Inventory comparisons filter roots to one `sequenceBlock`, use each historical engine's `isWorkoutSelectionCandidate`, and deduplicate by `sessionMovementId` (falling back to exercise ID). The local detailed snapshot comparisons and executable investigation are in ignored `TestResults/rollback-investigation/`; they contain no phone data. Private phone backups are separate under ignored `TestResults/release-2026-09-27/`.
+Historical inputs: `git show <ref>:Flux/Assets/exercises.json` and the matching `web/workout.js` / `web/light-cadence.js`; current inputs use `StreetWorkout/Assets/exercises.json`. Inventory comparisons filter roots to one `sequenceBlock`, use each historical engine's `isWorkoutSelectionCandidate`, and deduplicate by `sessionMovementId` (falling back to exercise ID). The local detailed snapshot comparisons and executable investigation are in ignored `TestResults/rollback-investigation/`; they contain no phone data. Private phone backups are separate under ignored `TestResults/release-2026-09-27/`.

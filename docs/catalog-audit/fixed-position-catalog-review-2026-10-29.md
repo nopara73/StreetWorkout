@@ -14,7 +14,7 @@ The catalog generator and production web build run [check-exercise-position-revi
 
 ## Existing workouts
 
-[The shared protocol snapshot](../../NomadicMethod/Assets/catalog_protocol_history.json) freezes the original side, direction and sequence geometry for every affected record in unfinished workouts predating revision 100. It composes with earlier revision policies. Both platforms infer a missing active revision from the saved catalog revision before reading or migrating a live workout; initialization persists that frozen revision. Read-only commands do not mutate state.
+[The shared protocol snapshot](../../StreetWorkout/Assets/catalog_protocol_history.json) freezes the original side, direction and sequence geometry for every affected record in unfinished workouts predating revision 100. It composes with earlier revision policies. Both platforms infer a missing active revision from the saved catalog revision before reading or migrating a live workout; initialization persists that frozen revision. Read-only commands do not mutate state.
 
 Regression cases cover Ready, movement and Rest checkpoints, the revision fallback before initialization, unchanged preferences/history, and duration edits that retain every existing set in the current atomic selection. The correction adds no catalog invalidation or feedback reset.
 

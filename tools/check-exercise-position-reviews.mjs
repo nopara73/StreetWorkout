@@ -8,7 +8,7 @@ import { resolveReactionDrills } from "../web/reaction-drills.js";
 import { frozenWorkoutProtocols } from "../web/workout-protocol-history.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const assets = path.join(root, "NomadicMethod/Assets");
+const assets = path.join(root, "StreetWorkout/Assets");
 const sha256 = async (directory, file) => createHash("sha256").update(await readFile(path.join(directory, file))).digest("hex");
 
 // Review the whole pose independently of the main action's Alternating label.

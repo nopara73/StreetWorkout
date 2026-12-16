@@ -32,7 +32,7 @@ test("every foreground, background and Android app factory requires five choices
     assert.doesNotMatch(text, /new WorkoutSession\(/);
     assert.match(text, /WorkoutSession\.createForApplication\(/);
   }
-  const native = readFileSync(new URL("../../NomadicMethod/MainActivity.cs", import.meta.url), "utf8");
+  const native = readFileSync(new URL("../../StreetWorkout/MainActivity.cs", import.meta.url), "utf8");
   assert.doesNotMatch(native, /new ExerciseSessionService\(/);
   assert.match(native, /ExerciseSessionService\.CreateForApplication\(/);
 });
@@ -120,8 +120,8 @@ for (const edit of ["settings","duration"]) test(`failed active ${edit} edit pre
 });
 
 const catalogProfiles = JSON.parse(readFileSync(new URL("./fixtures/post-filter-variety-profiles.json", import.meta.url), "utf8"));
-const actualCatalog = JSON.parse(readFileSync(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
-const actualRatingSource = JSON.parse(readFileSync(new URL("../../NomadicMethod/Assets/fitness_ratings.json", import.meta.url), "utf8"));
+const actualCatalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
+const actualRatingSource = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/fitness_ratings.json", import.meta.url), "utf8"));
 const actualRatings = parseFitnessRatings(actualRatingSource);
 
 test("all existing fitness ratings and training claims remain unchanged", () => {

@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ExerciseCanonicalSourceParity.ps1')
 
-$catalogPath = Join-Path $PSScriptRoot '../NomadicMethod/Assets/exercises.json'
+$catalogPath = Join-Path $PSScriptRoot '../StreetWorkout/Assets/exercises.json'
 $catalog = @(Get-Content -LiteralPath $catalogPath -Raw | ConvertFrom-Json)
 $assignments = Import-PowerShellDataFile -LiteralPath (
     Join-Path $PSScriptRoot 'ExerciseCanonicalGroups.psd1') -SkipLimitCheck

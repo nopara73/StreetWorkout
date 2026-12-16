@@ -1,0 +1,16 @@
+{
+  "name": "Street Workout",
+  "short_name": "Street Workout",
+  "description": "A whole-body workout for exactly the time you have.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f5efe7",
+  "background_color": "#f5efe7",
+  "icons": [
+    { "src": "./assets/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "./assets/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "./assets/maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

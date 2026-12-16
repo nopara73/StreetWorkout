@@ -5,8 +5,8 @@ import { WorkoutSession, createDefaultState, getSessionMovementId, getResolution
 import { FITNESS_DIMENSIONS, fitnessZones, inspectFitnessProfile, parseFitnessRatings, isFitnessSequenceEligible } from "../fitness-profile.js";
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
-const catalog = read("../../NomadicMethod/Assets/exercises.json");
-const ratings = parseFitnessRatings(read("../../NomadicMethod/Assets/fitness_ratings.json"));
+const catalog = read("../../StreetWorkout/Assets/exercises.json");
+const ratings = parseFitnessRatings(read("../../StreetWorkout/Assets/fitness_ratings.json"));
 const fixture = read("./fixtures/eligibility-planning-cases.json");
 const now = () => Date.parse("2026-10-31T08:00:00Z");
 const evidence = decisions => ({ ...createDefaultState(), workoutHistory: [{ sessionId: 1,

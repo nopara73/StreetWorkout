@@ -23,7 +23,7 @@ for(const item of cases.loadCases) test(item.name,()=>{
  assert.ok(low.numerator*high.denominator<high.numerator*low.denominator);
 });
 test('a kept compound credits both groups, keeps duration and survives reopen',async()=>{
- const catalog=JSON.parse(await readFile(new URL('../../NomadicMethod/Assets/exercises.json',import.meta.url),'utf8'));
+ const catalog=JSON.parse(await readFile(new URL('../../StreetWorkout/Assets/exercises.json',import.meta.url),'utf8'));
  const state=createDefaultState();state.keptExerciseRootIdsBySelectionGroupId={'r10.posterior-lower-leg-plantar-foot':[555]};
  const now=()=>Date.parse('2026-10-27T12:00:00Z');
  let session=new WorkoutSession(catalog,state,()=>0.5,now);session.initialize();
@@ -43,7 +43,7 @@ test('a kept compound credits both groups, keeps duration and survives reopen',a
 });
 
 test('one real compound can cover two groups without repeating its movement',async()=>{
- const catalog=JSON.parse(await readFile(new URL('../../NomadicMethod/Assets/exercises.json',import.meta.url),'utf8'));
+ const catalog=JSON.parse(await readFile(new URL('../../StreetWorkout/Assets/exercises.json',import.meta.url),'utf8'));
  const root=catalog.find(e=>e.id===555);
  const groups=getResolution(10).groups.filter(g=>g.id.includes('lower-leg'));
  assert.equal(getMaximumDistinctLineupSize([root],groups,M.None,10),2);

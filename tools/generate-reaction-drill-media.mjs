@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { resolveReactionDrills } from '../web/reaction-drills.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const assets = path.join(root, 'NomadicMethod/Assets');
+const assets = path.join(root, 'StreetWorkout/Assets');
 const definitionPath = path.join(assets, 'reaction_drills.json');
 const document = JSON.parse(readFileSync(definitionPath, 'utf8'));
 const catalog = JSON.parse(readFileSync(path.join(assets, 'exercises.json'), 'utf8'));

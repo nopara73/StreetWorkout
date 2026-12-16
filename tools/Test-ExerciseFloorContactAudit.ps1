@@ -1,5 +1,5 @@
 param(
-    [string]$CatalogPath = (Join-Path $PSScriptRoot '../NomadicMethod/Assets/exercises.json')
+    [string]$CatalogPath = (Join-Path $PSScriptRoot '../StreetWorkout/Assets/exercises.json')
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ExerciseFloorContacts.ps1')

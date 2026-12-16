@@ -50,14 +50,14 @@ The available original requests and Git history establish this sequence:
    explicitly listed bucket 10 as `Anterior/lateral lower leg and dorsal foot`.
    Bucket 9 was `Upper limbs`. This regional grouping was already present
    in the brief before the implementation began.
-3. Commit [`cf05cb13`, Add mass grouping ladder](https://github.com/nopara73/NomadicMethod/commit/cf05cb135a81b6ba56b104552484973cab2ed9ef)
+3. Commit [`cf05cb13`, Add mass grouping ladder](https://github.com/nopara73/StreetWorkout/commit/cf05cb135a81b6ba56b104552484973cab2ed9ef)
    on 3 August implemented those entries in
    `Flux/Services/MassGroupingTaxonomy.cs` and pinned them in its tests.
    An exact source comparison shows that **all seven grouping declaration
-   tables are unchanged** in today's `NomadicMethod/Services/MassGroupingTaxonomy.cs`.
-4. Commit [`8d489bc7`, Reverse workout order](https://github.com/nopara73/NomadicMethod/commit/8d489bc7db6ad78f06f05f45e00e4784adbc7efc)
+   tables are unchanged** in today's `StreetWorkout/Services/MassGroupingTaxonomy.cs`.
+4. Commit [`8d489bc7`, Reverse workout order](https://github.com/nopara73/StreetWorkout/commit/8d489bc7db6ad78f06f05f45e00e4784adbc7efc)
    on 4 August reversed traversal and reassigned order numbers. It did not
-   change bucket membership. The later Nomadic Method rename also retained
+   change bucket membership. The September 2026 rename also retained
    the tables. Web uses the same memberships.
 
 This is a change from the earlier twenty-group prefix model, introduced with

@@ -7,7 +7,7 @@ param(
         [System.IO.Path]::Combine(
             $PSScriptRoot,
             '..',
-            'NomadicMethod',
+            'StreetWorkout',
             'Assets',
             'exercises.json'))
 )

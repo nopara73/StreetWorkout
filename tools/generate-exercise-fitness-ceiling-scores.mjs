@@ -276,12 +276,12 @@ export function renderCoverageReport(summary) {
 function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const options = new Map([
-    ['--catalog', path.join(root, 'NomadicMethod/Assets/exercises.json')],
+    ['--catalog', path.join(root, 'StreetWorkout/Assets/exercises.json')],
     ['--assessments', path.join(root, 'tools/ExerciseFitnessCeilingScores.json')],
     ['--output', path.join(root, 'docs/catalog-audit/acsm-fitness-ceiling-scores.csv')],
     ['--coverage-output', path.join(root, 'docs/catalog-audit/acsm-fitness-ceiling-coverage.json')],
     ['--gap-output', path.join(root, 'docs/catalog-audit/acsm-fitness-ceiling-gaps.md')],
-    ['--runtime-output', path.join(root, 'NomadicMethod/Assets/fitness_ratings.json')],
+    ['--runtime-output', path.join(root, 'StreetWorkout/Assets/fitness_ratings.json')],
   ]);
   let check = false;
   let reportOnly = false;
@@ -301,7 +301,7 @@ function main() {
   const revision = workoutSource.match(/CURRENT_CATALOG_REVISION\s*=\s*(\d+)/);
   if (!revision) throw new Error('Could not read CURRENT_CATALOG_REVISION.');
   const catalog = JSON.parse(catalogSource);
-  const reactionPath = path.join(root, 'NomadicMethod/Assets/reaction_drills.json');
+  const reactionPath = path.join(root, 'StreetWorkout/Assets/reaction_drills.json');
   const reactionProtocols = fs.existsSync(reactionPath)
     ? resolveReactionDrills(JSON.parse(fs.readFileSync(reactionPath, 'utf8')), catalog) : new Map();
   const audit = buildAudit(

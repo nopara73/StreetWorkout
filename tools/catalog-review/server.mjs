@@ -6,11 +6,11 @@ import { fileURLToPath } from "node:url";
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const repository = path.resolve(directory, "..", "..");
-const assets = path.join(repository, "NomadicMethod", "Assets");
+const assets = path.join(repository, "StreetWorkout", "Assets");
 const reviewPath = path.join(repository, "docs", "catalog-audit", "user_exercise_reviews.json");
 const catalogPath = path.join(assets, "exercises.json");
 const revisionSource = await readFile(
-  path.join(repository, "NomadicMethod", "Services", "CatalogMigrationRules.cs"),
+  path.join(repository, "StreetWorkout", "Services", "CatalogMigrationRules.cs"),
   "utf8",
 );
 const catalogRevision = Number(
@@ -55,7 +55,7 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, "127.0.0.1", () => {
-  console.log(`Nomadic Method catalog review: http://127.0.0.1:${port}`);
+  console.log(`Street Workout catalog review: http://127.0.0.1:${port}`);
   console.log(`Reviews save to: ${reviewPath}`);
 });
 

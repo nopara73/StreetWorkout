@@ -14,7 +14,7 @@ const SIDED_BUDGET_PLANNING_VERSION = 3;
 const REPEATED_DOWNVOTE_THRESHOLD = 2;
 const SOFT_SURFACE_STATION = 32;
 
-export const SUPPORTED_MINUTES = globalThis.nomadicMethodDuration.minutes;
+export const SUPPORTED_MINUTES = globalThis.streetWorkoutDuration.minutes;
 export const WORKOUT_MODIFIERS = Object.freeze({
   None: 0,
   Insect: 1,
@@ -352,7 +352,7 @@ export function isAcceptedMaterialityDeficiency(deficiency) {
 }
 
 // Insect mode requires visible continuous whole-body movement. Pelvic-floor
-// isolation cannot honestly meet that contract under NomadicMethod's feet-only rules.
+// isolation cannot honestly meet that contract under StreetWorkout's feet-only rules.
 // Intrinsic-hand work can meet it only when a wall is available. Keep these
 // exceptions exact instead of manufacturing secondary claims or artificial
 // marching combinations.
@@ -1943,7 +1943,7 @@ function createDefaultWorkoutSetCounts(
 }
 
 export function normalizeMinutes(minutes) {
-  return globalThis.nomadicMethodDuration.normalize(minutes);
+  return globalThis.streetWorkoutDuration.normalize(minutes);
 }
 
 export function getCanonicalCoverage(exercise, group) {
@@ -4104,7 +4104,7 @@ export function createDefaultState() {
     pendingRestKept: false,
     pendingRestFeedback: null,
     pendingRestMediaPositionMilliseconds: 0,
-    lastWorkoutMinutes: globalThis.nomadicMethodDuration.defaultMinutes,
+    lastWorkoutMinutes: globalThis.streetWorkoutDuration.defaultMinutes,
     elevationEquipmentEnabled: false,
     lastWorkoutModifiers: DEFAULT_WORKOUT_MODIFIERS,
     activeCatalogRevision: 0,
@@ -4805,7 +4805,7 @@ export function isLightWorkoutDayDue(
   nowUnixMilliseconds,
   legacyCompletedTrainingDayUnixMilliseconds = [],
 ) {
-  return globalThis.nomadicMethodLightCadence.isDue(
+  return globalThis.streetWorkoutLightCadence.isDue(
     workoutHistory, nowUnixMilliseconds, legacyCompletedTrainingDayUnixMilliseconds,
   );
 }
@@ -4816,7 +4816,7 @@ export function getWorkoutsUntilLightWorkout(
   nowUnixMilliseconds,
   legacyCompletedTrainingDayUnixMilliseconds = [],
 ) {
-  return globalThis.nomadicMethodLightCadence.workoutsRemaining(
+  return globalThis.streetWorkoutLightCadence.workoutsRemaining(
     workoutHistory, prospectiveWorkoutMinutes, nowUnixMilliseconds,
     legacyCompletedTrainingDayUnixMilliseconds,
   );

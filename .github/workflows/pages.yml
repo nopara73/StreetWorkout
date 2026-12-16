@@ -1,4 +1,4 @@
-name: Deploy Nomadic Method web
+name: Deploy Street Workout web
 
 on:
   push:
@@ -6,27 +6,27 @@ on:
     paths:
       - ".github/workflows/pages.yml"
       - "web/**"
-      - "NomadicMethod/Assets/catalog_protocol_history.json"
+      - "StreetWorkout/Assets/catalog_protocol_history.json"
       - "tools/ExercisePositionReviews.json"
       - "tools/check-exercise-position-reviews.mjs"
       - "tools/map-concurrent.mjs"
       - "tools/check-android-startup.mjs"
       - "docs/catalog-audit/fixed-position-review-2026-10-29.json"
       - "docs/catalog-audit/hard-floor-locomotion-review-2026-10-31.json"
-      - "NomadicMethod/Assets/exercises.json"
-      - "NomadicMethod/Assets/exercise_names.json"
-      - "NomadicMethod/Assets/exercise-media-credits.txt"
+      - "StreetWorkout/Assets/exercises.json"
+      - "StreetWorkout/Assets/exercise_names.json"
+      - "StreetWorkout/Assets/exercise-media-credits.txt"
       - "tools/generate-exercise-names.mjs"
       - "tools/ExerciseDisplayNames.ps1"
       - "tools/Test-ExerciseDisplayNames.ps1"
       - "tools/BilateralExerciseNames.psd1"
-      - "NomadicMethod/Assets/workout_durations.json"
-      - "NomadicMethod/Assets/reaction_drills.json"
-      - "NomadicMethod/Assets/fitness_ratings.json"
-      - "NomadicMethod/FitnessProfileView.cs"
-      - "NomadicMethod/Assets/reaction_videos/**"
-      - "NomadicMethod/Assets/reaction_previews/**"
-      - "NomadicMethod/ReactionDrillView.cs"
+      - "StreetWorkout/Assets/workout_durations.json"
+      - "StreetWorkout/Assets/reaction_drills.json"
+      - "StreetWorkout/Assets/fitness_ratings.json"
+      - "StreetWorkout/FitnessProfileView.cs"
+      - "StreetWorkout/Assets/reaction_videos/**"
+      - "StreetWorkout/Assets/reaction_previews/**"
+      - "StreetWorkout/ReactionDrillView.cs"
       - "tools/generate-reaction-drill-media.mjs"
       - "tools/CatalogReviewEvidence.ps1"
       - "tools/Test-CatalogReviewEvidence.ps1"
@@ -58,28 +58,29 @@ on:
       - "tools/ExternalExerciseMedia.psd1"
       - "tools/VerifiedExerciseDemos.psd1"
       - "tools/ReviewedSourceMedia/variety-*-source.mp4"
-      - "NomadicMethod/Assets/exercise_videos/**"
-      - "NomadicMethod/Assets/exercise_direction_videos/**"
-      - "NomadicMethod/Assets/exercise_hold_frames/**"
-      - "NomadicMethod/Resources/raw/**"
-      - "NomadicMethod/NomadicMethod.csproj"
-      - "NomadicMethod/MainActivity*.cs"
-      - "NomadicMethod/ExerciseVideoView.cs"
-      - "NomadicMethod/RecoveryPrivacyActivity.cs"
-      - "NomadicMethod/AndroidManifest.xml"
-      - "NomadicMethod/Data/**"
-      - "NomadicMethod/Models/**"
-      - "NomadicMethod/Services/**"
-      - "NomadicMethod/Resources/color/**"
-      - "NomadicMethod/Resources/drawable/**"
-      - "NomadicMethod/Resources/drawable-xxhdpi/**"
-      - "NomadicMethod/Resources/layout/**"
-      - "NomadicMethod/Resources/values/**"
+      - "StreetWorkout/Assets/exercise_videos/**"
+      - "StreetWorkout/Assets/exercise_direction_videos/**"
+      - "StreetWorkout/Assets/exercise_hold_frames/**"
+      - "StreetWorkout/Resources/raw/**"
+      - "StreetWorkout/StreetWorkout.csproj"
+      - "StreetWorkout/MainActivity*.cs"
+      - "StreetWorkout/ExerciseVideoView.cs"
+      - "StreetWorkout/RecoveryPrivacyActivity.cs"
+      - "StreetWorkout/AndroidManifest.xml"
+      - "StreetWorkout/Data/**"
+      - "StreetWorkout/Models/**"
+      - "StreetWorkout/Services/**"
+      - "StreetWorkout/Resources/color/**"
+      - "StreetWorkout/Resources/drawable/**"
+      - "StreetWorkout/Resources/drawable-xxhdpi/**"
+      - "StreetWorkout/Resources/layout/**"
+      - "StreetWorkout/Resources/values/**"
       - "docs/catalog-audit/modifier_coverage_deficits_2026-08-29.json"
       - "docs/catalog-audit/modifier_coverage_deficits_current.json"
       - "docs/catalog-audit/migration-2026-09-05.json"
       - "docs/catalog-audit/training-claim-corrections-2026-09-05.json"
-      - "tools/nomadic_method_appicon.svg"
+      - "StreetWorkout/Resources/mipmap-*/**"
+      - "tools/branding/**"
       - "tools/ExerciseMirrorRelationships.psd1"
       - "tools/Test-ExerciseMirrorRelationshipAudit.ps1"
       - "tools/ExerciseSessionMovements.psd1"
@@ -142,27 +143,27 @@ jobs:
         with:
           sparse-checkout: |
             /web/**
-            /NomadicMethod/Assets/catalog_protocol_history.json
+            /StreetWorkout/Assets/catalog_protocol_history.json
             /tools/ExercisePositionReviews.json
             /tools/check-exercise-position-reviews.mjs
             /tools/map-concurrent.mjs
             /tools/check-android-startup.mjs
             /docs/catalog-audit/fixed-position-review-2026-10-29.json
             /docs/catalog-audit/hard-floor-locomotion-review-2026-10-31.json
-            /NomadicMethod/Assets/exercises.json
-            /NomadicMethod/Assets/exercise_names.json
-            /NomadicMethod/Assets/exercise-media-credits.txt
+            /StreetWorkout/Assets/exercises.json
+            /StreetWorkout/Assets/exercise_names.json
+            /StreetWorkout/Assets/exercise-media-credits.txt
             /tools/generate-exercise-names.mjs
             /tools/ExerciseDisplayNames.ps1
             /tools/Test-ExerciseDisplayNames.ps1
             /tools/BilateralExerciseNames.psd1
-            /NomadicMethod/Assets/workout_durations.json
-            /NomadicMethod/Assets/reaction_drills.json
-            /NomadicMethod/Assets/fitness_ratings.json
-            /NomadicMethod/FitnessProfileView.cs
-            /NomadicMethod/Assets/reaction_videos/**
-            /NomadicMethod/Assets/reaction_previews/**
-            /NomadicMethod/ReactionDrillView.cs
+            /StreetWorkout/Assets/workout_durations.json
+            /StreetWorkout/Assets/reaction_drills.json
+            /StreetWorkout/Assets/fitness_ratings.json
+            /StreetWorkout/FitnessProfileView.cs
+            /StreetWorkout/Assets/reaction_videos/**
+            /StreetWorkout/Assets/reaction_previews/**
+            /StreetWorkout/ReactionDrillView.cs
             /tools/generate-reaction-drill-media.mjs
             /tools/CatalogReviewEvidence.ps1
             /tools/Test-CatalogReviewEvidence.ps1
@@ -194,30 +195,31 @@ jobs:
             /tools/ExternalExerciseMedia.psd1
             /tools/VerifiedExerciseDemos.psd1
             /tools/ReviewedSourceMedia/variety-*-source.mp4
-            /NomadicMethod/Assets/exercise_videos/**
-            /NomadicMethod/Assets/exercise_direction_videos/**
-            /NomadicMethod/Assets/exercise_hold_frames/**
-            /NomadicMethod/Resources/raw/**
-            /NomadicMethod.Tests/CatalogInvariantTests.cs
-            /NomadicMethod/NomadicMethod.csproj
-            /NomadicMethod/MainActivity*.cs
-            /NomadicMethod/ExerciseVideoView.cs
-            /NomadicMethod/RecoveryPrivacyActivity.cs
-            /NomadicMethod/AndroidManifest.xml
-            /NomadicMethod/WorkoutBlockTimelineView.cs
-            /NomadicMethod/Data/**
-            /NomadicMethod/Models/**
-            /NomadicMethod/Services/**
-            /NomadicMethod/Resources/color/**
-            /NomadicMethod/Resources/drawable/**
-            /NomadicMethod/Resources/drawable-xxhdpi/**
-            /NomadicMethod/Resources/layout/**
-            /NomadicMethod/Resources/values/**
+            /StreetWorkout/Assets/exercise_videos/**
+            /StreetWorkout/Assets/exercise_direction_videos/**
+            /StreetWorkout/Assets/exercise_hold_frames/**
+            /StreetWorkout/Resources/raw/**
+            /StreetWorkout.Tests/CatalogInvariantTests.cs
+            /StreetWorkout/StreetWorkout.csproj
+            /StreetWorkout/MainActivity*.cs
+            /StreetWorkout/ExerciseVideoView.cs
+            /StreetWorkout/RecoveryPrivacyActivity.cs
+            /StreetWorkout/AndroidManifest.xml
+            /StreetWorkout/WorkoutBlockTimelineView.cs
+            /StreetWorkout/Data/**
+            /StreetWorkout/Models/**
+            /StreetWorkout/Services/**
+            /StreetWorkout/Resources/color/**
+            /StreetWorkout/Resources/drawable/**
+            /StreetWorkout/Resources/drawable-xxhdpi/**
+            /StreetWorkout/Resources/layout/**
+            /StreetWorkout/Resources/values/**
             /docs/catalog-audit/modifier_coverage_deficits_2026-08-29.json
             /docs/catalog-audit/modifier_coverage_deficits_current.json
             /docs/catalog-audit/migration-2026-09-05.json
             /docs/catalog-audit/training-claim-corrections-2026-09-05.json
-            /tools/nomadic_method_appicon.svg
+            /StreetWorkout/Resources/mipmap-*/**
+            /tools/branding/**
             /tools/ExerciseMirrorRelationships.psd1
             /tools/Test-ExerciseMirrorRelationshipAudit.ps1
             /tools/ExerciseSessionMovements.psd1

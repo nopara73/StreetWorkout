@@ -6,9 +6,9 @@ import { WorkoutSession, createDefaultState, SUPPORTED_MINUTES, SHORT_WORKOUT_CO
 import { FITNESS_DIMENSIONS, hasFitnessTrainingClaim, isFitnessSequenceEligible, parseFitnessRatings } from "../fitness-profile.js";
 
 const root = new URL("../../", import.meta.url);
-const source = await readFile(new URL("NomadicMethod/Assets/exercises.json", root), "utf8");
+const source = await readFile(new URL("StreetWorkout/Assets/exercises.json", root), "utf8");
 const catalog = JSON.parse(source);
-const ratingsSource = await readFile(new URL("NomadicMethod/Assets/fitness_ratings.json", root), "utf8");
+const ratingsSource = await readFile(new URL("StreetWorkout/Assets/fitness_ratings.json", root), "utf8");
 const ratings = parseFitnessRatings(JSON.parse(ratingsSource));
 const session = new WorkoutSession(catalog, createDefaultState(), () => 0.42, () => 1, ratings);
 session.state.activeWorkoutMinutes = 3;

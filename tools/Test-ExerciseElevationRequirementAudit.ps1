@@ -1,4 +1,4 @@
-param([string]$CatalogPath = (Join-Path $PSScriptRoot '../NomadicMethod/Assets/exercises.json'))
+param([string]$CatalogPath = (Join-Path $PSScriptRoot '../StreetWorkout/Assets/exercises.json'))
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ExerciseElevationRequirements.ps1')
 $catalog = @(Get-Content -LiteralPath $CatalogPath -Raw | ConvertFrom-Json)

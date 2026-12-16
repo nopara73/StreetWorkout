@@ -59,7 +59,7 @@ test("ordinary rest retains pause and countdown; the next rest restores its cont
 });
 
 test("Android also resumes accepted confirmation before creating a rest timer", async () => {
-  const android = await readFile(new URL("../../NomadicMethod/MainActivity.cs", import.meta.url), "utf8");
+  const android = await readFile(new URL("../../StreetWorkout/MainActivity.cs", import.meta.url), "utf8");
   const resume = android.slice(android.indexOf("private void ResumeRestCountdown()"),
     android.indexOf("private void UpdateRestCountdownText()"));
   assert.ok(resume.indexOf("AnimateFeedbackSelection(response)") >= 0);

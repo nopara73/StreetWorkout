@@ -4,7 +4,7 @@ import test from "node:test";
 import { WorkoutSession, createDefaultState, getResolution, getWorkoutCatalog, getSequenceBlockCount,
   canUseSingleDirection, getWorkoutBlockAccent, getSessionMovementId, getSidedBlockCount, WORKOUT_MODIFIERS as M } from "../workout.js";
 
-const catalog = JSON.parse(readFileSync(new URL("../../NomadicMethod/Assets/exercises.json", import.meta.url), "utf8"));
+const catalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 const cases = JSON.parse(readFileSync(new URL("./fixtures/fixed-position-cases.json", import.meta.url), "utf8"));
 const now = Date.parse("2026-10-29T00:00:00Z");
 
