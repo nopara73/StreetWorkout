@@ -6,9 +6,11 @@ export const FITNESS_LABELS = Object.freeze([
   ["cardio"], ["strength"], ["muscle", "endurance"], ["flexibility"],
   ["agility"], ["balance"], ["coordination"], ["power"], ["reaction"], ["speed"],
 ]);
-export const FITNESS_MAXIMUM_LEVEL = 5;
-export const FITNESS_WEB_BOUNDARY_LEVEL = 4;
-export const FITNESS_EVIDENCE_VERSION = 4;
+export const FITNESS_LEVELS = Object.freeze([1, 2, 3]);
+export const FITNESS_MAXIMUM_LEVEL = FITNESS_LEVELS.at(-1);
+export const FITNESS_RATING_SCHEMA = 3;
+// Old completion snapshots use a different scale, even when their values are <= 3.
+export const FITNESS_EVIDENCE_VERSION = 5;
 
 export function roundFitnessLevel(level) {
   return !Number.isFinite(level) || level <= 0 ? 0
@@ -74,7 +76,7 @@ export function fitnessProfileRadiusFraction(level) {
 }
 
 export function parseFitnessRatings(source) {
-  if (source?.schemaVersion !== 2 ||
+  if (source?.schemaVersion !== FITNESS_RATING_SCHEMA ||
       JSON.stringify(source.dimensions) !== JSON.stringify(FITNESS_DIMENSIONS) ||
       !source.ratings || typeof source.ratings !== "object" || Array.isArray(source.ratings) ||
       !source.trainingCharacteristics || typeof source.trainingCharacteristics !== "object" ||
@@ -87,12 +89,12 @@ export function parseFitnessRatings(source) {
     if (!Number.isSafeInteger(id) || id <= 0 || !Array.isArray(levels) ||
         levels.length !== FITNESS_DIMENSIONS.length || levels.some(set =>
           !Array.isArray(set) || set.length === 0 || set.some((value, index) =>
-            !Number.isInteger(value) || value < 1 || value > 5 ||
+            !Number.isInteger(value) || value < 1 || value > FITNESS_MAXIMUM_LEVEL ||
             (index > 0 && value <= set[index - 1]))) ||
         !Array.isArray(claims) || claims.length !== FITNESS_DIMENSIONS.length ||
         claims.some(value => typeof value !== "boolean") ||
         levels.some((set, dimension) => !claims[dimension] && (set.length !== 1 || set[0] !== 1))) {
-      throw new Error("Every exercise requires ten nonempty fitness ratings from 1 through 5 and reviewed training claims.");
+      throw new Error("Every exercise requires ten nonempty fitness ratings from 1 through 3 and reviewed training claims.");
     }
     ratings.set(id, levels);
     trainingCharacteristics.set(id, [...claims]);
@@ -113,7 +115,7 @@ export function parseFitnessRatings(source) {
       const claims = trainingCharacteristics.get(id);
       if (!points || claims[dimension] ||
           !Array.isArray(levels) || levels.length === 0 ||
-          levels.some((value, index) => !Number.isInteger(value) || value < 3 || value > 5 ||
+          levels.some((value, index) => !Number.isInteger(value) || value < 2 || value > FITNESS_MAXIMUM_LEVEL ||
             (index > 0 && value <= levels[index - 1]))) {
         throw new Error("A continuous reaction claim needs reviewed choice levels on an existing movement.");
       }
@@ -133,7 +135,7 @@ export function parseFitnessRatings(source) {
 export function serializeFitnessRatings(ratings) {
   if (!(ratings.trainingCharacteristics instanceof Map))
     throw new Error("Reviewed training characteristics are required for worker transport.");
-  return { schemaVersion: 2, dimensions: [...FITNESS_DIMENSIONS],
+  return { schemaVersion: FITNESS_RATING_SCHEMA, dimensions: [...FITNESS_DIMENSIONS],
     ratings: Object.fromEntries(ratings),
     trainingCharacteristics: Object.fromEntries(ratings.trainingCharacteristics),
     ...(ratings.continuousReactionLevels && {
@@ -170,19 +172,18 @@ export function inspectFitnessProfile(exercises, state, ratings) {
           !set.length || decision.outcome !== "easy" && set.at(-1) !== strongest) return;
       const supportedLevels = decision.outcome === "tick" ? [...set]
         : decision.outcome === "easy"
-          ? [1, 2, 3, 4, 5].filter(level => level >= Math.min(5, set.at(-1) + 1))
-          : [1, 2, 3, 4, 5].filter(level => level <= Math.max(1, set[0] - 1));
+          ? FITNESS_LEVELS.filter(level => level >= Math.min(FITNESS_MAXIMUM_LEVEL, set.at(-1) + 1))
+          : FITNESS_LEVELS.filter(level => level <= Math.max(1, set[0] - 1));
       profile[dimension].contributions.push({ movementId, exerciseId: exercise.id,
         name: exercise.name, ratedLevels: [...set], feedback: decision.outcome, supportedLevels });
     });
   }
   for (const axis of profile) {
     if (!axis.contributions.length) continue;
-    const candidates = [1, 2, 3, 4, 5];
-    const penalties = candidates.map(candidate => axis.contributions.reduce((sum, entry) =>
+    const penalties = FITNESS_LEVELS.map(candidate => axis.contributions.reduce((sum, entry) =>
       sum + Math.min(...entry.supportedLevels.map(level => (candidate - level) ** 2)), 0));
     const minimum = Math.min(...penalties);
-    axis.bestLevels = candidates.filter((_, index) => penalties[index] === minimum);
+    axis.bestLevels = FITNESS_LEVELS.filter((_, index) => penalties[index] === minimum);
     // Selection retains its discrete best-fit set; drawing keeps the fractional
     // estimate so new feedback need not cross an entire tier to move the chart.
     if (axis.bestLevels.length < FITNESS_MAXIMUM_LEVEL)
@@ -355,7 +356,7 @@ export class FitnessProfileView {
     const header = make("div", "fitness-details-header");
     header.append(title, close);
     const summary = make("p", "fitness-details-summary", axis.mean > 0
-      ? "level " + formatFitnessMean(this.values[index]) + " of 5" : "No evidence yet");
+      ? "level " + formatFitnessMean(this.values[index]) + " of " + FITNESS_MAXIMUM_LEVEL : "No evidence yet");
     summary.id = this.clipId + "-summary";
     dialog.setAttribute("aria-describedby", summary.id);
     const note = make("p", "fitness-details-note", axis.mean > 0
@@ -379,7 +380,7 @@ export class FitnessProfileView {
       list.append(row);
     }
     dialog.append(header, summary, note, list, make("p", "fitness-details-footnote",
-      "Too easy supports levels above the rated range; too hard below it; love within it. Best fit across each movement’s latest response, within 1–5. NM estimates, not measured ability."));
+      "Too easy points higher, too hard points lower, and love supports the rated levels. Each movement’s latest response counts once."));
     dialog.addEventListener("click", event => {
       const rect = dialog.getBoundingClientRect();
       if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right ||
@@ -409,32 +410,32 @@ export class FitnessProfileView {
     const style = getComputedStyle(this.host);
     const textSize = parseFloat(style.fontSize);
     const lineHeight = textSize * 1.25;
-    const labelGap = Math.max(12, textSize * 0.75);
+    const labelGap = Math.max(18, textSize);
     const measure = document.createElement("canvas").getContext("2d");
     measure.font = style.font;
-    let expertRadius = 180;
+    let chartRadius = 180;
     FITNESS_LABELS.forEach((lines, index) => {
       const horizontal = Math.abs(Math.cos(index * Math.PI / 5 - Math.PI / 2));
       if (horizontal < 0.01) return;
       const labelWidth = Math.max(...lines.map(line => measure.measureText(line).width));
-      expertRadius = Math.min(expertRadius, (width / 2 - labelWidth - 2) / horizontal - labelGap);
+      chartRadius = Math.min(chartRadius, (width / 2 - labelWidth - 2) / horizontal - labelGap);
     });
     const bounds = FITNESS_LABELS.map((lines, index) => {
       const horizontal = Math.cos(index * Math.PI / 5 - Math.PI / 2);
-      const x = width / 2 + horizontal * (expertRadius + labelGap);
+      const x = width / 2 + horizontal * (chartRadius + labelGap);
       const w = Math.max(48, ...lines.map(line => measure.measureText(line).width + 8));
       const h = Math.max(48, lineHeight * lines.length + 8);
       const left = Math.max(0, Math.min(width - w, Math.abs(horizontal) < 0.01
         ? x - w / 2 : horizontal > 0 ? x - 4 : x - w + 4));
       return { left, right: left + w, top: Math.sin(index * Math.PI / 5 - Math.PI / 2) *
-        (expertRadius + labelGap) - h / 2, height: h };
+        (chartRadius + labelGap) - h / 2, height: h };
     });
-    const stacked = expertRadius < 40 || bounds.some((a, i) => bounds.slice(i + 1).some(b =>
+    const stacked = chartRadius < 40 || bounds.some((a, i) => bounds.slice(i + 1).some(b =>
       a.left < b.right && b.left < a.right && a.top < b.top + b.height && b.top < a.top + a.height));
     this.host.classList.toggle("fitness-stacked", stacked);
-    expertRadius = stacked ? Math.min(120, width / 2 - 24) : Math.max(12, expertRadius);
-    const labelRadius = expertRadius + labelGap;
-    const height = Math.ceil(stacked ? expertRadius * 2 + 32 : Math.max(300, labelRadius * 2 + lineHeight * 3));
+    chartRadius = stacked ? Math.min(120, width / 2 - 24) : Math.max(12, chartRadius);
+    const labelRadius = chartRadius + labelGap;
+    const height = Math.ceil(stacked ? chartRadius * 2 + 32 : Math.max(300, labelRadius * 2 + lineHeight * 3));
     const cx = width / 2, cy = height / 2;
     const point = (index, distance) => {
       const angle = index * Math.PI / 5 - Math.PI / 2;
@@ -450,19 +451,19 @@ export class FitnessProfileView {
     svg.style.height = height + "px";
     const description = FITNESS_LABELS.map((label, index) =>
       label.join(" ") + ": " + (this.values[index] > 0
-        ? formatFitnessMean(this.values[index]) + " of 5"
+        ? formatFitnessMean(this.values[index]) + " of " + FITNESS_MAXIMUM_LEVEL
         : "no qualifying difficulty feedback")).join("; ");
     svg.append(make("desc", {}, description));
     const vertices = this.values.map((value, index) =>
-      point(index, expertRadius * fitnessProfileRadiusFraction(value)));
+      point(index, chartRadius * fitnessProfileRadiusFraction(value)));
     const shape = vertices.map(vertex => vertex.join(",")).join(" ");
     const appendWeb = (target, className) => {
-      for (let level = 1; level <= FITNESS_WEB_BOUNDARY_LEVEL; level++)
+      for (let level = 1; level <= FITNESS_MAXIMUM_LEVEL; level++)
         target.append(make("polygon", { points: FITNESS_DIMENSIONS.map((_, index) =>
-          point(index, expertRadius * fitnessProfileRadiusFraction(level)).join(",")).join(" "),
+          point(index, chartRadius * fitnessProfileRadiusFraction(level)).join(",")).join(" "),
           class: className, ...(className === "fitness-grid" ? { "data-web-level": level } : {}) }));
       FITNESS_DIMENSIONS.forEach((_, index) => {
-        const [x, y] = point(index, expertRadius * fitnessProfileRadiusFraction(FITNESS_WEB_BOUNDARY_LEVEL));
+        const [x, y] = point(index, chartRadius);
         target.append(make("line", { x1: cx, y1: cy, x2: x, y2: y, class: className }));
       });
     };
@@ -482,16 +483,15 @@ export class FitnessProfileView {
         svg.append(make("circle", { cx: x, cy: y, r: 3.5, class: "fitness-point", "data-profile-axis": index }));
     });
     FITNESS_DIMENSIONS.forEach((_, index) => {
-      const [x, y] = point(index, expertRadius * fitnessProfileRadiusFraction(FITNESS_WEB_BOUNDARY_LEVEL));
+      const [x, y] = point(index, chartRadius);
       svg.append(make("line", { x1: cx, y1: cy, x2: x, y2: y,
         class: "fitness-axis-ray" + (this.values[index] ? "" : " is-unknown"), "data-axis-ray": index }));
       if (!this.values[index]) svg.append(make("circle", { cx: x, cy: y, r: 4,
         class: "fitness-unknown", "data-unknown-axis": index }));
       // Touching the actual axis also opens its evidence. Native buttons provide
       // the equivalent keyboard and screen-reader interaction.
-      const hitEnd = point(index, expertRadius * fitnessProfileRadiusFraction(Math.max(FITNESS_WEB_BOUNDARY_LEVEL, this.values[index])));
       const hit = make("line", { x1: point(index, 18)[0], y1: point(index, 18)[1],
-        x2: hitEnd[0], y2: hitEnd[1], class: "fitness-axis-hit" });
+        x2: x, y2: y, class: "fitness-axis-hit" });
       hit.addEventListener("click", () => this.openDetails(index));
       svg.append(hit);
     });
@@ -501,7 +501,7 @@ export class FitnessProfileView {
       const button = this.buttons[index];
       button.classList.toggle("is-unknown", !this.values[index]);
       button.setAttribute("aria-label", lines.join(" ") + ": " + (this.values[index]
-        ? "level " + formatFitnessMean(this.values[index]) + " of 5" : "no evidence yet") + ". Show difficulty feedback");
+        ? "level " + formatFitnessMean(this.values[index]) + " of " + FITNESS_MAXIMUM_LEVEL : "no evidence yet") + ". Show difficulty feedback");
       if (stacked) { button.removeAttribute("style"); return; }
       const labelWidth = Math.max(...lines.map(line => measure.measureText(line).width));
       const buttonWidth = Math.max(48, labelWidth + 8);

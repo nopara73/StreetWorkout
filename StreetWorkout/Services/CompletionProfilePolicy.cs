@@ -12,10 +12,14 @@ public static class CompletionProfilePolicy
     }
 
     // Null is an unavailable baseline, unlike a valid all-zero (unknown-axis) profile.
-    public static double[]? CopySnapshot(double[]? values) =>
-        values is { Length: 10 } && values.All(value =>
-            double.IsFinite(value) && (value == 0 || value is >= 1 and <= 5))
+    public static double[]? CopySnapshot(double[]? values, int evidenceVersion = FitnessProfilePolicy.EvidenceVersion)
+    {
+        // Preserve older frozen values on reopen. Changes only accepts current-scale snapshots.
+        int maximum = evidenceVersion is >= 0 and <= 4 ? 5 : FitnessProfilePolicy.MaximumLevel;
+        return values is { Length: 10 } && values.All(value =>
+            double.IsFinite(value) && (value == 0 || value >= 1 && value <= maximum))
             ? [.. values] : null;
+    }
 
     public static IReadOnlyList<Change> Changes(double[]? before, double[]? after)
     {

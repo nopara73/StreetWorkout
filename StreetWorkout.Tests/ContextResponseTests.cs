@@ -24,7 +24,7 @@ public sealed class ContextResponseTests
     }
 
     [Fact]
-    public void PriorRatingsAndWholeReactionDefinitionsRemainUnchanged()
+    public void ThreeLevelRatingsAndWholeReactionDefinitionsMatchReviewedCatalog()
     {
         using var cases=JsonDocument.Parse(File.ReadAllText(Asset("context-response-cases.json")));
         var ratings=Ratings();
@@ -46,59 +46,6 @@ public sealed class ContextResponseTests
         Assert.True(JsonNode.DeepEquals(frozen,previous));
     }
 
-    private static WorkoutState FullyAssessed(Exercise[] catalog, FitnessRatingCatalog ratings, int level)
-    {
-        var feedback = new List<(int ExerciseId, ExerciseOutcome Outcome)>();
-        if (level == 4)
-        {
-            // Mixed feedback can settle on level four across the rated ranges.
-            feedback.AddRange([
-                (458, ExerciseOutcome.Tick), (1044, ExerciseOutcome.Tick),
-                (1049, ExerciseOutcome.TooEasy), (1052, ExerciseOutcome.TooHard),
-                (1534, ExerciseOutcome.TooEasy), (1603, ExerciseOutcome.Tick),
-                (1612, ExerciseOutcome.TooEasy), (1705, ExerciseOutcome.Tick),
-                (1713, ExerciseOutcome.Tick),
-            ]);
-        }
-        else
-        {
-            Assert.Equal(5, level);
-            var used = new HashSet<int>();
-            for (int axis = 0; axis < FitnessProfilePolicy.Dimensions.Length; axis++)
-            {
-                Exercise seed = catalog.First(exercise =>
-                    !used.Contains(WorkoutModifierPolicy.GetSessionMovementId(exercise)) &&
-                    ratings.HasTrainingClaim(exercise.Id, axis) &&
-                    (ratings[exercise.Id][axis][^1] == 4 || ratings[exercise.Id][axis].SequenceEqual(new[] { 5 })));
-                used.Add(WorkoutModifierPolicy.GetSessionMovementId(seed));
-                feedback.Add((seed.Id, ratings[seed.Id][axis][^1] == 4 ? ExerciseOutcome.TooEasy : ExerciseOutcome.Tick));
-            }
-        }
-
-        var state = new WorkoutState
-        {
-            CatalogRevision = 107,
-            WorkoutHistory = [new()
-            {
-                SessionId = 1,
-                Status = WorkoutSessionStatus.Interrupted,
-                StartedAtUnixMilliseconds = 1,
-                EndedAtUnixMilliseconds = feedback.Count + 2,
-                WorkoutMinutes = 3,
-                StartedBeforeLogging = true,
-                Decisions = feedback.Select((decision, index) => new WorkoutDecisionLog
-                {
-                    RootExerciseId = decision.ExerciseId,
-                    Outcome = decision.Outcome,
-                    DecidedAtUnixMilliseconds = index + 2,
-                }).ToList(),
-            }],
-        };
-        Assert.All(FitnessSelectionPolicy.Zones(FitnessProfilePolicy.Inspect(catalog, state, ratings)),
-            zone => Assert.Equal(new[] { level }, zone));
-        return state;
-    }
-
     [Fact]
     public void EveryClosedProfileHasFiveFeasibleChoicesAtEverySetupDuration()
     {
@@ -113,8 +60,13 @@ public sealed class ContextResponseTests
         foreach(var (profile,durations) in profiles)
         foreach(var duration in durations.EnumerateArray())
         {
-            int level=profile.GetProperty("level").GetInt32();
-            var state=FullyAssessed(catalog,ratings,level);
+            // The archived report's levels 4 and 5 are both in today's top band.
+            int level = profile.GetProperty("level").GetInt32() switch
+            {
+                3 or 4 or 5 => 3,
+                _ => throw new InvalidDataException("Expected a top-band profile."),
+            };
+            var state = WorkoutEligibilityPlanningTests.HighestLevelEvidence(catalog, ratings);
             var service=ExerciseSessionService.CreateForApplication(catalog,new Random(42),()=>DateTimeOffset.FromUnixTimeMilliseconds(1000000),fitnessRatings:ratings);
             int minutes=duration.GetInt32();var modifiers=(WorkoutModifiers)profile.GetProperty("modifiers").GetInt32();
             service.StartWorkout(state,minutes,modifiers);

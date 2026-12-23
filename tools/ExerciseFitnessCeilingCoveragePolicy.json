@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 2,
-  "minimumDistinctSessionMovements": 5,
-  "levels": [1, 2, 3, 4, 5],
+  "schemaVersion": 3,
+  "minimumDistinctSessionMovements": 7,
+  "levels": [1, 2, 3],
   "matching": "explicit-trained-levels",
   "identity": "sessionMovementId"
 }

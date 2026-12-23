@@ -27,6 +27,9 @@ for (const item of fixture.cases) test("completion profile: " + item.name, () =>
 test("malformed snapshots are absent, never measured zero", () => {
   for (const value of [undefined, [], [1], new Array(10).fill(null), new Array(10).fill(NaN),
     new Array(10).fill(-1), new Array(10).fill(0.5)]) assert.equal(copyProfileSnapshot(value), null);
+  const old = new Array(10).fill(5);
+  assert.deepEqual(copyProfileSnapshot(old, 4), old);
+  assert.equal(copyProfileSnapshot(old), null);
   const values = new Array(10).fill(2);
   assert.notEqual(copyProfileSnapshot(values), values);
 });
@@ -78,15 +81,19 @@ test("snapshots survive preparation, cold movement restore, duration and modifie
   assert.deepEqual(calculateFitnessProfile(catalog, session.state, ratings), final);
 });
 
-for (const version of [0, 1, 2, 3]) test(`evidence version ${version} is never compared with range feedback`, () => {
+for (const version of [0, 1, 2, 3, 4]) test(`evidence version ${version} is never compared with range feedback`, () => {
   let session = create();
   session.initialize();
   session.startWorkout(3);
   session.state.fitnessProfileEvidenceVersion = version;
-  session.state.activeFitnessProfileBaseline = new Array(10).fill(4);
+  const baseline = new Array(10).fill(version === 4 ? 2 : 4);
+  session.state.activeFitnessProfileBaseline = baseline;
+  const selections = structuredClone(session.state.selectedExerciseIds);
   session = create(reload(session.state));
   session.restoreAfterReopen();
-  assert.equal(session.state.activeFitnessProfileBaseline[0], 4);
+  assert.equal(session.state.fitnessProfileEvidenceVersion, version);
+  assert.deepEqual(session.state.activeFitnessProfileBaseline, baseline);
+  assert.deepEqual(session.state.selectedExerciseIds, selections);
   while (session.getNextGroup()) {
     const group = session.getNextGroup();
     if (session.isIntermediateSequenceBlock(group)) session.advanceSequence(group);

@@ -24,6 +24,14 @@ public sealed class CompletionProfileTests
     }
 
     [Fact]
+    public void OldUpperBoundIsValidOnlyForSavedLegacyValues()
+    {
+        double[] old = Enumerable.Repeat(5d, 10).ToArray();
+        Assert.Equal(old, CompletionProfilePolicy.CopySnapshot(old, 4));
+        Assert.Null(CompletionProfilePolicy.CopySnapshot(old));
+    }
+
+    [Fact]
     public void SharedFractionalComparisonContract()
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(
@@ -104,6 +112,7 @@ public sealed class CompletionProfileTests
     [InlineData(1)]
     [InlineData(2)]
     [InlineData(3)]
+    [InlineData(4)]
     public void PreviousEvidenceBaselinesAreNotComparedWithRangeFeedback(int version)
     {
         var service = new ExerciseSessionService(Catalog(), new Random(4), () => Now, fitnessRatings: Ratings());
@@ -111,10 +120,14 @@ public sealed class CompletionProfileTests
         service.Initialize(state);
         service.StartWorkout(state, 3);
         state.FitnessProfileEvidenceVersion = version;
-        state.ActiveFitnessProfileBaseline = Enumerable.Repeat(4d, 10).ToArray();
+        double[] baseline = Enumerable.Repeat(version == 4 ? 2d : 4d, 10).ToArray();
+        state.ActiveFitnessProfileBaseline = baseline;
+        var selections = state.SelectedExerciseIds.OrderBy(entry => entry.Key).ToArray();
         state = Reload(state);
         service.RestoreAfterReopen(state);
-        Assert.Equal(4d, state.ActiveFitnessProfileBaseline![0]); // Preserve saved state until final feedback.
+        Assert.Equal(version, state.FitnessProfileEvidenceVersion);
+        Assert.Equal(baseline, state.ActiveFitnessProfileBaseline);
+        Assert.Equal(selections, state.SelectedExerciseIds.OrderBy(entry => entry.Key).ToArray());
         while (service.GetNextGroup(state) is { } group)
         {
             if (service.IsIntermediateSequenceBlock(state, group)) service.AdvanceSequence(state, group);

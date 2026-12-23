@@ -29,67 +29,17 @@
       "rounded": 3
     },
     {
-      "level": 4.49,
-      "rounded": 4
+      "level": 3,
+      "rounded": 3
     },
     {
-      "level": 4.5,
-      "rounded": 5
-    },
-    {
-      "level": 5,
-      "rounded": 5
+      "level": 3.5,
+      "rounded": 3
     }
   ],
   "cases": [
     {
-      "name": "zone 3-4 with [[3]]",
-      "levels": [
-        [
-          3
-        ]
-      ],
-      "zones": [
-        [
-          3,
-          4
-        ]
-      ],
-      "eligible": true
-    },
-    {
-      "name": "zone 3-4 with [[4]]",
-      "levels": [
-        [
-          4
-        ]
-      ],
-      "zones": [
-        [
-          3,
-          4
-        ]
-      ],
-      "eligible": true
-    },
-    {
-      "name": "zone 3-4 with [[3, 4]]",
-      "levels": [
-        [
-          3,
-          4
-        ]
-      ],
-      "zones": [
-        [
-          3,
-          4
-        ]
-      ],
-      "eligible": true
-    },
-    {
-      "name": "zone 3-4 with [[2]]",
+      "name": "zone 2–3 with [2]",
       "levels": [
         [
           2
@@ -97,14 +47,29 @@
       ],
       "zones": [
         [
-          3,
-          4
+          2,
+          3
         ]
       ],
-      "eligible": false
+      "eligible": true
     },
     {
-      "name": "zone 3-4 with [[2, 3]]",
+      "name": "zone 2–3 with [3]",
+      "levels": [
+        [
+          3
+        ]
+      ],
+      "zones": [
+        [
+          2,
+          3
+        ]
+      ],
+      "eligible": true
+    },
+    {
+      "name": "zone 2–3 with [2, 3]",
       "levels": [
         [
           2,
@@ -113,67 +78,96 @@
       ],
       "zones": [
         [
-          3,
-          4
-        ]
-      ],
-      "eligible": true
-    },
-    {
-      "name": "zone 3-4 with [[4, 5]]",
-      "levels": [
-        [
-          4,
-          5
-        ]
-      ],
-      "zones": [
-        [
-          3,
-          4
-        ]
-      ],
-      "eligible": true
-    },
-    {
-      "name": "zone 3-4 with [[1, 2, 3, 4, 5]]",
-      "levels": [
-        [
-          1,
           2,
-          3,
-          4,
-          5
-        ]
-      ],
-      "zones": [
-        [
-          3,
-          4
+          3
         ]
       ],
       "eligible": true
     },
     {
-      "name": "zone 3-4 with None",
-      "levels": null,
+      "name": "zone 2–3 with [1]",
+      "levels": [
+        [
+          1
+        ]
+      ],
       "zones": [
         [
-          3,
-          4
+          2,
+          3
         ]
       ],
       "eligible": false
     },
     {
-      "name": "zone 3-4 with [[]]",
+      "name": "zone 2–3 with [1, 2]",
+      "levels": [
+        [
+          1,
+          2
+        ]
+      ],
+      "zones": [
+        [
+          2,
+          3
+        ]
+      ],
+      "eligible": true
+    },
+    {
+      "name": "zone 2–3 with [1, 3]",
+      "levels": [
+        [
+          1,
+          3
+        ]
+      ],
+      "zones": [
+        [
+          2,
+          3
+        ]
+      ],
+      "eligible": true
+    },
+    {
+      "name": "zone 2–3 with [1, 2, 3]",
+      "levels": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "zones": [
+        [
+          2,
+          3
+        ]
+      ],
+      "eligible": true
+    },
+    {
+      "name": "zone 2–3 with no rating",
+      "levels": null,
+      "zones": [
+        [
+          2,
+          3
+        ]
+      ],
+      "eligible": false
+    },
+    {
+      "name": "zone 2–3 with []",
       "levels": [
         []
       ],
       "zones": [
         [
-          3,
-          4
+          2,
+          3
         ]
       ],
       "eligible": false
@@ -201,7 +195,7 @@
       "name": "one match is sufficient",
       "levels": [
         [
-          5
+          3
         ],
         [
           2
@@ -282,28 +276,11 @@
       "eligible": true
     },
     {
-      "name": "level five accepts sprint-like three to five range",
+      "name": "level three accepts a two to three range",
       "levels": [
         [
-          3,
-          4,
-          5
-        ]
-      ],
-      "zones": [
-        [
-          5
-        ]
-      ],
-      "eligible": true
-    },
-    {
-      "name": "range shares its lower endpoint",
-      "levels": [
-        [
-          3,
-          4,
-          5
+          2,
+          3
         ]
       ],
       "zones": [
@@ -314,12 +291,41 @@
       "eligible": true
     },
     {
+      "name": "range shares its lower endpoint",
+      "levels": [
+        [
+          2,
+          3
+        ]
+      ],
+      "zones": [
+        [
+          2
+        ]
+      ],
+      "eligible": true
+    },
+    {
       "name": "levels outside a range still do not match",
       "levels": [
         [
-          3,
-          4,
-          5
+          2,
+          3
+        ]
+      ],
+      "zones": [
+        [
+          1
+        ]
+      ],
+      "eligible": false
+    },
+    {
+      "name": "disjoint noncontiguous levels do not match",
+      "levels": [
+        [
+          1,
+          3
         ]
       ],
       "zones": [
@@ -330,29 +336,11 @@
       "eligible": false
     },
     {
-      "name": "disjoint noncontiguous levels do not match",
-      "levels": [
-        [
-          1,
-          3,
-          5
-        ]
-      ],
-      "zones": [
-        [
-          2,
-          4
-        ]
-      ],
-      "eligible": false
-    },
-    {
       "name": "noncontiguous range can match one shared level",
       "levels": [
         [
           1,
-          3,
-          5
+          3
         ]
       ],
       "zones": [
@@ -366,14 +354,14 @@
       "name": "numbers on different characteristics do not match",
       "levels": [
         [
-          5
+          3
         ],
         []
       ],
       "zones": [
         [],
         [
-          5
+          3
         ]
       ],
       "eligible": false
@@ -663,7 +651,7 @@
         "levels": [
           [],
           [
-            4
+            3
           ],
           [],
           [],
@@ -725,7 +713,7 @@
       "dimension": 0,
       "eligible": true,
       "zone": [
-        5
+        3
       ]
     },
     {
@@ -733,7 +721,7 @@
       "dimension": 0,
       "eligible": false,
       "zone": [
-        2
+        1
       ]
     },
     {
@@ -741,15 +729,23 @@
       "dimension": 8,
       "eligible": true,
       "zone": [
-        5
+        3
       ]
     },
     {
       "id": 1604,
       "dimension": 8,
-      "eligible": false,
+      "eligible": true,
       "zone": [
         2
+      ]
+    },
+    {
+      "id": 1602,
+      "dimension": 8,
+      "eligible": false,
+      "zone": [
+        3
       ]
     }
   ]

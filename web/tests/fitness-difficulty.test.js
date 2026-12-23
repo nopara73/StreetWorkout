@@ -10,7 +10,7 @@ const fixture = read("./fixtures/fitness-difficulty-cases.json");
 for (const entry of fixture.cases) test("difficulty profile: " + entry.name, () => {
   const exercises = entry.exercises.map(e => ({ ...e, name: "movement " + e.id }));
   const ratings = new Map(exercises.map(e => [e.id, e.levels]));
-  ratings.set(999, FITNESS_DIMENSIONS.map(() => [5])); // Retired catalog identity.
+  ratings.set(999, FITNESS_DIMENSIONS.map(() => [3])); // Retired catalog identity.
   const before = JSON.stringify(entry);
   const profile = inspectFitnessProfile(exercises, entry.state, ratings);
   assert.deepEqual(calculateFitnessProfile(exercises, entry.state, ratings), entry.expected);
@@ -25,7 +25,7 @@ for (const entry of fixture.cases) test("difficulty profile: " + entry.name, () 
   assert.ok(inspectFitnessProfile(exercises, entry.state, new Map()).every(axis => !axis.mean));
   assert.deepEqual(inspectFitnessProfile(exercises, JSON.parse(JSON.stringify(entry.state)), ratings), profile);
   assert.equal(JSON.stringify(entry), before);
-  if (entry.expected.includes(3.5)) assert.equal(roundFitnessLevel(3.5), 4);
+  if (entry.expected.includes(2.5)) assert.equal(roundFitnessLevel(2.5), 3);
 });
 
 for (const entry of read("./fixtures/fitness-precision-cases.json").cases)
@@ -45,15 +45,15 @@ test("fractional feedback: " + entry.name, () => {
 });
 
 test("level labels retain noncontiguous gaps", () => {
-  assert.equal(formatFitnessLevels([1, 3, 4, 5]), "1, 3–5");
+  assert.equal(formatFitnessLevels([1, 3]), "1, 3");
   assert.equal(formatFitnessLevels([2, 3]), "2–3");
-  assert.equal(formatFitnessLevels([5]), "5");
+  assert.equal(formatFitnessLevels([3]), "3");
 });
 
 test("the spiderweb draws fractional feedback estimates without snapping them to whole levels", () => {
   const native = readFileSync(new URL("../../StreetWorkout/FitnessProfileView.cs", import.meta.url), "utf8");
   assert.match(native, /_levels = profile.Select\(axis => axis.Mean\).ToArray\(\)/);
-  const profile = FITNESS_DIMENSIONS.map((_, index) => ({ mean: [0, 1.75, 2.025, 2.25, 5][index % 5] }));
+  const profile = FITNESS_DIMENSIONS.map((_, index) => ({ mean: [0, 1.75, 2.025, 2.25, 3][index % 5] }));
   let renders = 0;
   const view = { host: { setAttribute() {} }, buttons: [{ disabled: true }], render() { renders++; } };
   FitnessProfileView.prototype.setProfile.call(view, profile);
@@ -65,8 +65,8 @@ test("the spiderweb draws fractional feedback estimates without snapping them to
 test("difficulty evidence drives selection eligibility while legacy favourites remain historical", () => {
   const catalog = read("../../StreetWorkout/Assets/exercises.json");
   const ratings = parseFitnessRatings(read("../../StreetWorkout/Assets/fitness_ratings.json"));
-  const exercise = catalog.find(e => ratings.get(e.id).some(set => set.length === 1 && set[0] === 4) &&
-    Math.max(...ratings.get(e.id).flat()) === 4);
+  const exercise = catalog.find(e => ratings.get(e.id).some(set => set.length === 1 && set[0] === 3) &&
+    Math.max(...ratings.get(e.id).flat()) === 3);
   assert.ok(exercise);
   const first = createDefaultState();
   first.lastKeptExerciseIds = [exercise.id];

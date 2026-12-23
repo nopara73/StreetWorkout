@@ -85,7 +85,7 @@ test("partial assessment completes without counting incidental ratings as traini
   const values = Object.fromEntries([...original].map(([id,levels])=>[id,levels.map(set=>set.length?set:[1])]));
   values[90000][1]=[1]; claims[90000][1]=true;
   values[90004][6]=[1];
-  const ratings=parseFitnessRatings({schemaVersion:2,dimensions:[...actualRatingSource.dimensions],ratings:values,trainingCharacteristics:claims});
+  const ratings=parseFitnessRatings({schemaVersion:3,dimensions:[...actualRatingSource.dimensions],ratings:values,trainingCharacteristics:claims});
   const session=WorkoutSession.createForApplication(exercises,state,()=>0,()=>1000,ratings);
   session.startWorkout(3,0);
   assert.equal(session.getActiveGroups().length,3);
@@ -124,7 +124,7 @@ const actualCatalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Asset
 const actualRatingSource = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/fitness_ratings.json", import.meta.url), "utf8"));
 const actualRatings = parseFitnessRatings(actualRatingSource);
 
-test("all existing fitness ratings and training claims remain unchanged", () => {
+test("reviewed exercises retain their three-level ratings and training claims", () => {
   const rows = catalogProfiles.existingRatingIds.map(id => [id, actualRatings.get(id), actualRatings.trainingCharacteristics.get(id)]);
   assert.equal(createHash("sha256").update(JSON.stringify(rows)).digest("hex"), catalogProfiles.existingRatingsSha256);
 });

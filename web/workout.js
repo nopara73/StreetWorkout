@@ -4,7 +4,7 @@ import { isContinuousTargetChoice, REVISION_112_LEG_TARGET_IDS } from "./reactio
 import {findWorkoutVarietyDeficiencies, REQUIRED_WORKOUT_MOVEMENT_CHOICES, WORKOUT_VARIETY_UNAVAILABLE_MESSAGE} from "./workout-variety.js";
 import "./light-cadence.js";
 import { copyProfileSnapshot } from "./completion-profile.js";
-import { calculateFitnessProfile, inspectFitnessProfile, FITNESS_EVIDENCE_VERSION, FITNESS_DIMENSIONS, fitnessZones,
+import { calculateFitnessProfile, inspectFitnessProfile, FITNESS_EVIDENCE_VERSION, FITNESS_DIMENSIONS, FITNESS_LEVELS, fitnessZones,
   isFitnessSequenceEligible, latestFitnessMovementDecisions, FITNESS_UNAVAILABLE_MESSAGE, orderFitnessCandidates } from "./fitness-profile.js";
 
 import "./workout-duration.js";
@@ -557,7 +557,7 @@ export function fitnessRatingsForSelection(ratings, revision) {
   const reaction = FITNESS_DIMENSIONS.indexOf("reactionTime");
   for (const id of REVISION_112_LEG_TARGET_IDS) {
     if (!current.has(id)) continue;
-    legacy.set(id, current.get(id).with(reaction, [1, 3, 4, 5]));
+    legacy.set(id, current.get(id).with(reaction, [...FITNESS_LEVELS]));
     claims.set(id, claims.get(id).with(reaction, true));
   }
   Object.defineProperty(legacy, "trainingCharacteristics", { value: claims });
@@ -1963,7 +1963,7 @@ export function isSelectable(exercise, group) {
   return getCanonicalCoverage(exercise, group) >= getRequiredCanonicalCoverage(group);
 }
 
-function getSequenceMembers(root, exercisesById) {
+export function getSequenceMembers(root, exercisesById) {
   if (!Array.isArray(root?.sequenceBlocks) || root.sequenceBlocks.length === 0) {
     return [];
   }
@@ -4176,9 +4176,11 @@ function normalizeStateShape(raw) {
   state.activeWorkoutIsLightDay = raw.activeWorkoutIsLightDay === true;
   state.workoutCompleted = raw.workoutCompleted === true;
   state.completionAcknowledged = raw.completionAcknowledged === true;
-  state.fitnessProfileEvidenceVersion = raw.fitnessProfileEvidenceVersion === FITNESS_EVIDENCE_VERSION ? FITNESS_EVIDENCE_VERSION : 0;
-  state.activeFitnessProfileBaseline = copyProfileSnapshot(raw.activeFitnessProfileBaseline);
-  state.completionFitnessProfileSnapshot = copyProfileSnapshot(raw.completionFitnessProfileSnapshot);
+  state.fitnessProfileEvidenceVersion = Number.isInteger(raw.fitnessProfileEvidenceVersion) &&
+    raw.fitnessProfileEvidenceVersion >= 0 && raw.fitnessProfileEvidenceVersion <= FITNESS_EVIDENCE_VERSION
+    ? raw.fitnessProfileEvidenceVersion : 0;
+  state.activeFitnessProfileBaseline = copyProfileSnapshot(raw.activeFitnessProfileBaseline, state.fitnessProfileEvidenceVersion);
+  state.completionFitnessProfileSnapshot = copyProfileSnapshot(raw.completionFitnessProfileSnapshot, state.fitnessProfileEvidenceVersion);
   state.pendingRestGroupId =
     typeof raw.pendingRestGroupId === "string" ? raw.pendingRestGroupId : null;
   state.pendingRestEndsAtUnixMilliseconds = Number.isFinite(raw.pendingRestEndsAtUnixMilliseconds)

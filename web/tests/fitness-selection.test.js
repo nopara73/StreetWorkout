@@ -63,9 +63,9 @@ function seededRandom(seed) {
 
 test("every sequence member must qualify, with bootstrap only for wholly unknown profiles", () => {
   assert.equal(isFitnessSequenceEligible([null, [[3]]], [[3]]), false);
-  assert.equal(isFitnessSequenceEligible([[[3]], [[3,4]]], [[3,4]]), true);
-  assert.equal(isFitnessSequenceEligible([[[3]], [[2,3]]], [[3,4]]), true);
-  assert.equal(isFitnessSequenceEligible([[[3]], [[1,2]]], [[3,4]]), false);
+  assert.equal(isFitnessSequenceEligible([[[2]], [[2,3]]], [[2,3]]), true);
+  assert.equal(isFitnessSequenceEligible([[[3]], [[1,2]]], [[2,3]]), true);
+  assert.equal(isFitnessSequenceEligible([[[3]], [[1]]], [[2,3]]), false);
   assert.equal(isFitnessSequenceEligible([null, [[]]], [[]]), true);
 });
 
@@ -129,8 +129,8 @@ for (const outcome of preferences.difficultyResponses) {
 test("loaded training claims reach foreground and worker-transported planning", () => {
   const {exercises, ratings, session} = discoveryFixture();
   ratings.get(1)[8] = [1];
-  ratings.set(6, FITNESS_DIMENSIONS.map((_, dimension) => dimension === 1 ? [4] : []));
-  const source = {schemaVersion:2, dimensions:[...FITNESS_DIMENSIONS],
+  ratings.set(6, FITNESS_DIMENSIONS.map((_, dimension) => dimension === 1 ? [3] : []));
+  const source = {schemaVersion:3, dimensions:[...FITNESS_DIMENSIONS],
     ratings:Object.fromEntries([...ratings].map(([id, axes]) => [id, axes.map(set => set.length ? set : [1])])),
     trainingCharacteristics:Object.fromEntries([...ratings].map(([id, axes]) => [id, axes.map(set => set.length > 0)]))};
   const loaded = parseFitnessRatings(source);
@@ -386,7 +386,7 @@ test("a coverage hole fails explicitly instead of admitting an out-of-zone or un
 
 test("overlapping ranges apply to duration and modifier edits while current work stays fixed", () => {
   const {session, ratings} = discoveryFixture();
-  ratings.get(20)[1] = [1,2,3,4,5];
+  ratings.get(20)[1] = [1,2,3];
   ratings.get(30)[1] = [2,3];
   session.startWorkout(3, 0);
   const current = session.getNextGroup(), id = session.getSelectedExercise(current).id;

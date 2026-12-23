@@ -18,7 +18,7 @@ public sealed class CompleteFitnessRatingTests
     }
 
     [Fact]
-    public void EveryRuntimeExerciseHasTenNonemptyRatingsFromOneThroughFive()
+    public void EveryRuntimeExerciseHasTenNonemptyRatingsFromOneThroughThree()
     {
         using FileStream source = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Assets", "fitness_ratings.json"));
         FitnessRatingCatalog ratings = FitnessProfilePolicy.Load(source);
@@ -32,8 +32,38 @@ public sealed class CompleteFitnessRatingTests
             Assert.All(levels, set =>
             {
                 Assert.NotEmpty(set);
-                Assert.All(set, level => Assert.InRange(level, 1, 5));
+                Assert.All(set, level => Assert.InRange(level, 1, 3));
             });
+        }
+    }
+
+    [Fact]
+    public void EveryAbilityAndLevelHasSevenDistinctCompleteTrainingChoices()
+    {
+        using var stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Assets", "fitness_ratings.json"));
+        const int revision = CatalogMigrationRules.CurrentCatalogRevision;
+        FitnessRatingCatalog ratings = FitnessProfilePolicy.Load(stream).ForSelection(revision);
+        Exercise[] catalog = JsonSerializer.Deserialize<Exercise[]>(File.ReadAllText(
+            Path.Combine(AppContext.BaseDirectory, "Assets", "exercises.json")),
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true,
+                Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() },
+            })!;
+        var selectable = WorkoutCatalogPolicy.ForWorkout(catalog, revision).ToDictionary(e => e.Id);
+        var choices = selectable.Values.Where(root => root.SequenceBlocks.Length > 0)
+            .Select(root => (Movement: WorkoutModifierPolicy.GetSessionMovementId(root),
+                Members: WorkoutSequencePolicy.GetMembers(root, selectable))).ToArray();
+        Assert.Equal(3, FitnessProfilePolicy.MaximumLevel);
+        Assert.Equal(10, FitnessProfilePolicy.Dimensions.Length);
+        for (int axis = 0; axis < FitnessProfilePolicy.Dimensions.Length; axis++)
+        for (int level = 1; level <= FitnessProfilePolicy.MaximumLevel; level++)
+        {
+            int count = choices.Where(choice => choice.Members.Length > 0 &&
+                choice.Members.All(member => ratings.HasTrainingClaim(member.Id, axis) &&
+                    ratings[member.Id][axis].Contains(level)))
+                .Select(choice => choice.Movement).Distinct().Count();
+            Assert.True(count >= 7, $"{FitnessProfilePolicy.Dimensions[axis]} level {level} has {count} choices.");
         }
     }
 
@@ -52,6 +82,8 @@ public sealed class CompleteFitnessRatingTests
             }
         }
         JsonNode legacy = JsonNode.Parse(valid)!;
+        legacy["schemaVersion"] = 2;
+        Assert.Throws<InvalidDataException>(() => Load(legacy.ToJsonString()));
         legacy["schemaVersion"] = 1;
         Assert.Throws<InvalidDataException>(() => Load(legacy.ToJsonString()));
         JsonNode missingClaims = JsonNode.Parse(valid)!;

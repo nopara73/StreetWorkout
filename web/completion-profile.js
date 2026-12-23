@@ -1,9 +1,11 @@
-import { FITNESS_LABELS } from "./fitness-profile.js";
+import { FITNESS_LABELS, FITNESS_MAXIMUM_LEVEL, FITNESS_EVIDENCE_VERSION } from "./fitness-profile.js";
 
 // Missing legacy evidence is different from ten known-to-be-unknown axes.
-export function copyProfileSnapshot(values) {
+export function copyProfileSnapshot(values, evidenceVersion = FITNESS_EVIDENCE_VERSION) {
+  // Preserve older frozen values on reopen. Comparisons use only current-scale snapshots.
+  const maximum = evidenceVersion >= 0 && evidenceVersion <= 4 ? 5 : FITNESS_MAXIMUM_LEVEL;
   return Array.isArray(values) && values.length === 10 && values.every(value =>
-    Number.isFinite(value) && (value === 0 || (value >= 1 && value <= 5)))
+    Number.isFinite(value) && (value === 0 || (value >= 1 && value <= maximum)))
     ? [...values] : null;
 }
 

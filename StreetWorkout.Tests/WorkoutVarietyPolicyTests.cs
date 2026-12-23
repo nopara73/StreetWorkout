@@ -142,7 +142,7 @@ public sealed class WorkoutVarietyPolicyTests
     }
 
     [Fact]
-    public void ExistingFitnessRatingsAreUnchanged()
+    public void ReviewedExercisesRetainThreeLevelRatingsAndTrainingClaims()
     {
         using var profiles = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Assets", "post-filter-variety-profiles.json")));
         var ratings = Ratings();

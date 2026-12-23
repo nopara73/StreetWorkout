@@ -30,23 +30,17 @@ public sealed class WorkoutEligibilityPlanningTests
             WorkoutMinutes = 3, StartedBeforeLogging = true, Decisions = decisions.ToList() }],
     };
 
-    private static WorkoutState LevelFiveEvidence(Exercise[] catalog, FitnessRatingCatalog ratings)
+    internal static WorkoutState HighestLevelEvidence(Exercise[] catalog, FitnessRatingCatalog ratings)
     {
-        var decisions = new List<WorkoutDecisionLog>();
-        var used = new HashSet<int>();
-        for (int axis = 0; axis < 10; axis++)
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(
+            AppContext.BaseDirectory, "Assets", "eligibility-planning-cases.json")));
+        var ids = fixture.RootElement.GetProperty("highestLevelEasyIds").Deserialize<int[]>()!;
+        var state = Evidence(ids.Select((id, index) => new WorkoutDecisionLog
         {
-            Exercise seed = catalog.First(exercise => !used.Contains(WorkoutModifierPolicy.GetSessionMovementId(exercise)) &&
-                ratings.HasTrainingClaim(exercise.Id, axis) &&
-                (ratings[exercise.Id][axis][^1] == 4 || ratings[exercise.Id][axis].SequenceEqual(new[] { 5 })));
-            used.Add(WorkoutModifierPolicy.GetSessionMovementId(seed));
-            decisions.Add(new() { RootExerciseId = seed.Id,
-                Outcome = ratings[seed.Id][axis][^1] == 4 ? ExerciseOutcome.TooEasy : ExerciseOutcome.Tick,
-                DecidedAtUnixMilliseconds = axis + 1 });
-        }
-        WorkoutState state = Evidence(decisions);
+            RootExerciseId = id, Outcome = ExerciseOutcome.TooEasy, DecidedAtUnixMilliseconds = index + 1,
+        }));
         Assert.All(FitnessSelectionPolicy.Zones(FitnessProfilePolicy.Inspect(catalog, state, ratings)),
-            zone => Assert.Equal(new[] { 5 }, zone));
+            zone => Assert.Equal(new[] { 3 }, zone));
         return state;
     }
 
@@ -95,7 +89,7 @@ public sealed class WorkoutEligibilityPlanningTests
     public void SavedKeepsAndPausedAtomicWorkSurviveCoverageResolutionAndExplicitEdits()
     {
         var (catalog, ratings) = Load();
-        WorkoutState probe = LevelFiveEvidence(catalog, ratings);
+        WorkoutState probe = HighestLevelEvidence(catalog, ratings);
         var service = new ExerciseSessionService(catalog, new Random(42),
             () => DateTimeOffset.FromUnixTimeMilliseconds(Now), fitnessRatings: ratings);
         service.StartWorkout(probe, 15, WorkoutModifiers.None);
@@ -107,7 +101,7 @@ public sealed class WorkoutEligibilityPlanningTests
             .First(root => !declined.Contains(WorkoutModifierPolicy.GetSessionMovementId(root)) &&
                 MassGroupingTaxonomy.GetResolution(15).Groups.Any(group => WorkoutSequencePolicy.IsSelectable(root, byId, group)));
         WorkoutGroup originalSlot = MassGroupingTaxonomy.GetResolution(15).Groups.First(group => WorkoutSequencePolicy.IsSelectable(kept, byId, group));
-        WorkoutState state = LevelFiveEvidence(catalog, ratings);
+        WorkoutState state = HighestLevelEvidence(catalog, ratings);
         state.KeptExerciseRootIdsBySelectionGroupId[originalSlot.Id] = [kept.Id];
         service = new ExerciseSessionService(catalog, new Random(43),
             () => DateTimeOffset.FromUnixTimeMilliseconds(Now), fitnessRatings: ratings);
@@ -133,19 +127,19 @@ public sealed class WorkoutEligibilityPlanningTests
     }
 
     [Fact]
-    public void EmptyFineSlotsResolveBeforeFailureAndReopenRetainsTheirPlan()
+    public void TopLevelWorkoutsUseExpectedResolutionAndReopenUnchanged()
     {
         using JsonDocument fixture = JsonDocument.Parse(File.ReadAllText(
             Path.Combine(AppContext.BaseDirectory, "Assets", "eligibility-planning-cases.json")));
-        foreach (JsonElement entry in fixture.RootElement.GetProperty("emptyKnownProfiles").EnumerateArray())
+        foreach (JsonElement entry in fixture.RootElement.GetProperty("highestLevelProfiles").EnumerateArray())
         {
             var (catalog, ratings) = Load();
-            WorkoutState state = LevelFiveEvidence(catalog, ratings);
+            WorkoutState state = HighestLevelEvidence(catalog, ratings);
             var service = new ExerciseSessionService(catalog, new Random(42), () => DateTimeOffset.FromUnixTimeMilliseconds(Now), fitnessRatings: ratings);
             int minutes = entry.GetProperty("minutes").GetInt32();
             service.StartWorkout(state, minutes, (WorkoutModifiers)entry.GetProperty("modifiers").GetInt32());
             AssertComplete(service, state, catalog, ratings, minutes);
-            Assert.NotNull(state.ActiveDurationSelectionGroupIds);
+            Assert.Equal(entry.GetProperty("regrouped").GetBoolean(), state.ActiveDurationSelectionGroupIds is not null);
             WorkoutGroup current = service.GetNextGroup(state)!;
             service.PauseMovement(state, current, 27000, pausedByUser: true);
             var selections = state.SelectedExerciseIds.OrderBy(entry => entry.Key).ToArray();

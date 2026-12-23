@@ -11,18 +11,18 @@ const stateFor = id => ({ workoutHistory: [{ sessionId: 1, decisions: [
   { rootExerciseId: id, outcome: 'easy', decidedAtUnixMilliseconds: 1000 },
 ] }] });
 
-test('every runtime exercise has ten explicit nonempty ratings from 1 through 5', () => {
+test('every runtime exercise has ten explicit nonempty ratings from 1 through 3', () => {
   const source = JSON.parse(readFileSync(new URL('../../StreetWorkout/Assets/fitness_ratings.json', import.meta.url), 'utf8'));
   const catalog = JSON.parse(readFileSync(new URL('../../StreetWorkout/Assets/exercises.json', import.meta.url), 'utf8'));
   const ratings = parseFitnessRatings(source);
-  assert.equal(source.schemaVersion, 2);
+  assert.equal(source.schemaVersion, 3);
   assert.equal(ratings.size, catalog.length);
   for (const exercise of catalog) {
     const levels = ratings.get(exercise.id);
     assert.equal(levels.length, 10);
     for (const set of levels) {
       assert.ok(set.length > 0, `${exercise.id} has an empty rating`);
-      assert.ok(set.every(level => Number.isInteger(level) && level >= 1 && level <= 5));
+      assert.ok(set.every(level => Number.isInteger(level) && level >= 1 && level <= 3));
     }
   }
 });
@@ -39,6 +39,8 @@ test('empty and invalid ratings fail on every characteristic instead of receivin
     assert.throws(() => parseFitnessRatings(JSON.parse(JSON.stringify(missing))));
   }
   const legacy = structuredClone(fixture.ratings);
+  legacy.schemaVersion = 2;
+  assert.throws(() => parseFitnessRatings(legacy), /schema/);
   legacy.schemaVersion = 1;
   assert.throws(() => parseFitnessRatings(legacy), /schema/);
   const missingClaims = structuredClone(fixture.ratings);

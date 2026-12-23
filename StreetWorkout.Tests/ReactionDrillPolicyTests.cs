@@ -101,12 +101,12 @@ public sealed class ReactionDrillPolicyTests
             Assert.Equal(new[] { 1 }, catalog[id][reaction]);
             Assert.False(catalog.HasTrainingClaim(id, reaction));
             Assert.Equal(new[] { 1 }, catalog.ForSelection(111)[id][reaction]);
-            Assert.Equal(new[] { 3, 4, 5 }, catalog.ForSelection(112)[id][reaction]);
+            Assert.Equal(new[] { 2, 3 }, catalog.ForSelection(112)[id][reaction]);
             Assert.True(catalog.ForSelection(112).HasTrainingClaim(id, reaction));
         }
         foreach (int id in new[] { 1754, 1755 })
         {
-            Assert.Equal(new[] { 1, 3, 4, 5 }, catalog.ForSelection(112)[id][reaction]);
+            Assert.Equal(new[] { 1, 2, 3 }, catalog.ForSelection(112)[id][reaction]);
             Assert.True(catalog.ForSelection(112).HasTrainingClaim(id, reaction));
             foreach (int revision in new[] { 0, CatalogMigrationRules.CurrentCatalogRevision })
             {

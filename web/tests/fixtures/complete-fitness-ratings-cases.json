@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "ratings": {
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "dimensions": [
       "cardiorespiratoryEndurance",
       "muscularStrength",
@@ -109,8 +109,8 @@
   },
   "expectedEasyProfile": [
     0,
-    4.5,
-    4,
+    3,
+    3,
     0,
     0,
     0,
@@ -123,6 +123,12 @@
     [],
     [
       0
+    ],
+    [
+      4
+    ],
+    [
+      5
     ],
     [
       6

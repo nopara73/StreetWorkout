@@ -55,11 +55,11 @@ public sealed class FitnessSelectionTests
     {
         var (exercises, ratings, state) = DiscoveryFixture();
         ratings[1][8] = [1];
-        ratings[6] = Enumerable.Range(0, 10).Select(axis => axis == 1 ? new[] { 4 } : Array.Empty<int>()).ToArray();
+        ratings[6] = Enumerable.Range(0, 10).Select(axis => axis == 1 ? new[] { 3 } : Array.Empty<int>()).ToArray();
         var claims = ratings.ToDictionary(entry => entry.Key, entry => entry.Value.Select(set => set.Length > 0).ToArray());
         var complete = ratings.ToDictionary(entry => entry.Key,
             entry => entry.Value.Select(set => set.Length > 0 ? set : new[] { 1 }).ToArray());
-        string json = JsonSerializer.Serialize(new { schemaVersion = 2, dimensions = FitnessProfilePolicy.Dimensions,
+        string json = JsonSerializer.Serialize(new { schemaVersion = 3, dimensions = FitnessProfilePolicy.Dimensions,
             ratings = complete, trainingCharacteristics = claims });
         using var source = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(json));
         FitnessRatingCatalog loaded = FitnessProfilePolicy.Load(source);
@@ -264,9 +264,9 @@ public sealed class FitnessSelectionTests
     public void EverySequenceMemberMustQualifyUnlessTheWholeProfileIsUnknown()
     {
         Assert.False(FitnessSelectionPolicy.IsSequenceEligible([null, [[3]]], [[3]]));
-        Assert.True(FitnessSelectionPolicy.IsSequenceEligible([[[3]], [[3,4]]], [[3,4]]));
-        Assert.True(FitnessSelectionPolicy.IsSequenceEligible([[[3]], [[2,3]]], [[3,4]]));
-        Assert.False(FitnessSelectionPolicy.IsSequenceEligible([[[3]], [[1,2]]], [[3,4]]));
+        Assert.True(FitnessSelectionPolicy.IsSequenceEligible([[[2]], [[2,3]]], [[2,3]]));
+        Assert.True(FitnessSelectionPolicy.IsSequenceEligible([[[3]], [[1,2]]], [[2,3]]));
+        Assert.False(FitnessSelectionPolicy.IsSequenceEligible([[[3]], [[1]]], [[2,3]]));
         Assert.True(FitnessSelectionPolicy.IsSequenceEligible([null, [[]]], [[]]));
     }
 
@@ -499,7 +499,7 @@ public sealed class FitnessSelectionTests
     public void OverlappingRangesApplyToDurationAndModifierEditsWithoutReplacingCurrentWork()
     {
         var (exercises, ratings, state) = DiscoveryFixture();
-        ratings[20][1] = [1,2,3,4,5];
+        ratings[20][1] = [1,2,3];
         ratings[30][1] = [2,3];
         var service = new ExerciseSessionService(exercises, new ZeroRandom(), () => Now, fitnessRatings: ratings);
         service.StartWorkout(state, 3, WorkoutModifiers.None);

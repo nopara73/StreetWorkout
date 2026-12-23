@@ -1,7 +1,7 @@
 {
-  "scoringVersion": 5,
+  "scoringVersion": 6,
   "status": "provisional",
-  "assessedOn": "2026-10-31",
+  "assessedOn": "2026-12-23",
   "blockSeconds": 45,
   "catalogRevision": 113,
   "catalogSha256": "255946795bf313740215ed4504e58b9471450349ec97e25de2be81d535c5b380",
@@ -165,8 +165,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -215,12 +214,10 @@
           1
         ],
         "muscularStrength": [
-          2,
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -273,8 +270,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -451,8 +447,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -574,8 +569,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -637,8 +631,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -776,8 +769,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -832,8 +824,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           2
@@ -887,11 +878,10 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
-          3
+          2
         ],
         "agility": [
           1
@@ -943,8 +933,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           2
@@ -1003,8 +992,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -1057,8 +1045,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -1108,22 +1095,21 @@
           1
         ],
         "muscularStrength": [
-          3,
-          4
-        ],
-        "muscularEndurance": [
           2,
           3
         ],
+        "muscularEndurance": [
+          2
+        ],
         "flexibility": [
-          3
+          2
         ],
         "agility": [
           1
         ],
         "balance": [
-          3,
-          4
+          2,
+          3
         ],
         "coordination": [
           2
@@ -1165,12 +1151,10 @@
           1
         ],
         "muscularStrength": [
-          2,
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -1218,12 +1202,10 @@
           1
         ],
         "muscularStrength": [
-          2,
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -1283,8 +1265,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           2
@@ -1294,8 +1275,7 @@
         ],
         "balance": [
           2,
-          3,
-          4
+          3
         ],
         "coordination": [
           2
@@ -1351,8 +1331,7 @@
         ],
         "balance": [
           2,
-          3,
-          4
+          3
         ],
         "coordination": [
           2
@@ -1498,13 +1477,11 @@
         ],
         "muscularStrength": [
           1,
-          2,
-          3
+          2
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -1954,7 +1931,7 @@
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           2
@@ -1964,8 +1941,7 @@
         ],
         "balance": [
           2,
-          3,
-          4
+          3
         ],
         "coordination": [
           2
@@ -2010,15 +1986,15 @@
           1
         ],
         "flexibility": [
-          3,
-          4
+          2,
+          3
         ],
         "agility": [
           1
         ],
         "balance": [
-          3,
-          4
+          2,
+          3
         ],
         "coordination": [
           1
@@ -2126,8 +2102,7 @@
         ],
         "balance": [
           2,
-          3,
-          4
+          3
         ],
         "coordination": [
           2
@@ -2181,8 +2156,7 @@
         ],
         "balance": [
           2,
-          3,
-          4
+          3
         ],
         "coordination": [
           2
@@ -2633,8 +2607,7 @@
           1
         ],
         "flexibility": [
-          2,
-          3
+          2
         ],
         "agility": [
           1
@@ -2692,8 +2665,7 @@
           1
         ],
         "flexibility": [
-          2,
-          3
+          2
         ],
         "agility": [
           1
@@ -2746,8 +2718,8 @@
           1
         ],
         "flexibility": [
-          3,
-          4
+          2,
+          3
         ],
         "agility": [
           1
@@ -3602,9 +3574,7 @@
         ],
         "speed": [
           2,
-          3,
-          4,
-          5
+          3
         ]
       },
       "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Practice the demonstrated full technical action with fresh fast efforts and deliberate resets. These are task-specific limb-speed claims, not a transfer to maximum running speed.",
@@ -3672,9 +3642,7 @@
         ],
         "speed": [
           2,
-          3,
-          4,
-          5
+          3
         ]
       },
       "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Practice the demonstrated full technical action with fresh fast efforts and deliberate resets. These are task-specific limb-speed claims, not a transfer to maximum running speed.",
@@ -3721,8 +3689,7 @@
         ],
         "coordination": [
           2,
-          3,
-          4
+          3
         ],
         "power": [
           1
@@ -3732,8 +3699,7 @@
         ],
         "speed": [
           2,
-          3,
-          4
+          3
         ]
       },
       "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Practice the complete actual sequence at a controllable pace, progressing its timing and consistency. No transfer to a different sequence is assumed.",
@@ -3887,8 +3853,7 @@
         ],
         "coordination": [
           2,
-          3,
-          4
+          3
         ],
         "power": [
           1
@@ -3927,7 +3892,7 @@
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -3978,7 +3943,7 @@
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           2
@@ -4032,8 +3997,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           2
@@ -4091,8 +4055,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -4207,8 +4170,7 @@
         ],
         "coordination": [
           2,
-          3,
-          4
+          3
         ],
         "power": [
           1
@@ -4260,9 +4222,7 @@
         ],
         "coordination": [
           2,
-          3,
-          4,
-          5
+          3
         ],
         "power": [
           1
@@ -4314,9 +4274,7 @@
         ],
         "coordination": [
           2,
-          3,
-          4,
-          5
+          3
         ],
         "power": [
           1
@@ -4369,8 +4327,7 @@
         ],
         "coordination": [
           2,
-          3,
-          4
+          3
         ],
         "power": [
           1
@@ -4563,12 +4520,10 @@
           1
         ],
         "muscularStrength": [
-          2,
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -4679,16 +4634,14 @@
         ],
         "agility": [
           2,
-          3,
-          4
+          3
         ],
         "balance": [
           1
         ],
         "coordination": [
           2,
-          3,
-          4
+          3
         ],
         "power": [
           1
@@ -4834,14 +4787,13 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4
+          3
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -4894,8 +4846,7 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4
+          3
         ],
         "muscularStrength": [
           1
@@ -5006,8 +4957,7 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4
+          3
         ],
         "muscularStrength": [
           1
@@ -5122,7 +5072,7 @@
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -5137,7 +5087,7 @@
           1
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
@@ -5168,13 +5118,13 @@
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
-          3
+          2
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -5189,7 +5139,7 @@
           2
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
@@ -5222,15 +5172,13 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4,
-          5
+          3
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -5245,7 +5193,7 @@
           2
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
@@ -5276,21 +5224,20 @@
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
-          3
+          2
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
         ],
         "agility": [
           2,
-          3,
-          4
+          3
         ],
         "balance": [
           2
@@ -5299,7 +5246,7 @@
           2
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
@@ -5389,15 +5336,14 @@
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
         ],
         "agility": [
           2,
-          3,
-          4
+          3
         ],
         "balance": [
           2
@@ -5406,7 +5352,7 @@
           2
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
@@ -5443,24 +5389,23 @@
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
         ],
         "agility": [
           2,
-          3,
-          4
+          3
         ],
         "balance": [
-          3
+          2
         ],
         "coordination": [
-          3
+          2
         ],
         "power": [
-          4
+          3
         ],
         "reactionTime": [
           1
@@ -5496,7 +5441,7 @@
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -5505,15 +5450,14 @@
           1
         ],
         "balance": [
-          3
+          2
         ],
         "coordination": [
           2
         ],
         "power": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "reactionTime": [
           1
@@ -5544,13 +5488,13 @@
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
-          3
+          2
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -5565,7 +5509,7 @@
           2
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
@@ -5651,13 +5595,13 @@
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
-          3
+          2
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -5672,15 +5616,14 @@
           2
         ],
         "power": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "reactionTime": [
           1
         ],
         "speed": [
-          3
+          2
         ]
       },
       "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Use fresh maximal-intent efforts with deliberate recovery inside and between repeated 45-second opportunities. Continuous fatigued maximal output is not required.",
@@ -5704,15 +5647,14 @@
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -5727,17 +5669,15 @@
           2
         ],
         "power": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "reactionTime": [
           1
         ],
         "speed": [
-          3,
-          4,
-          5
+          2,
+          3
         ]
       },
       "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Repeated vigorous bouts can support advanced conditioning; a single 45-second appearance does not establish aerobic adaptation. Use fresh maximal-intent efforts with deliberate recovery inside and between repeated 45-second opportunities. Continuous fatigued maximal output is not required. Use fresh sprint efforts with recovery; the demonstration does not prescribe continuous maximal sprinting for 45 seconds.",
@@ -5762,9 +5702,7 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4,
-          5
+          3
         ],
         "muscularStrength": [
           1
@@ -5791,7 +5729,7 @@
           1
         ],
         "speed": [
-          3
+          2
         ]
       },
       "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Cadence, clean repetitions and within-block recovery can scale the conditioning dose while preserving mechanics; repeated weekly exposure remains necessary.",
@@ -5929,8 +5867,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6077,8 +6014,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6130,12 +6066,10 @@
           1
         ],
         "muscularStrength": [
-          2,
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6183,12 +6117,10 @@
           1
         ],
         "muscularStrength": [
-          2,
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6248,8 +6180,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6302,12 +6233,10 @@
           1
         ],
         "muscularStrength": [
-          2,
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6409,10 +6338,10 @@
           1
         ],
         "muscularStrength": [
-          3
+          2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6427,9 +6356,8 @@
           1
         ],
         "power": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "reactionTime": [
           1
@@ -6459,13 +6387,13 @@
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
-          3
+          2
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6510,15 +6438,14 @@
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          4
+          3
         ],
         "flexibility": [
           1
@@ -6567,14 +6494,13 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4
+          3
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6626,7 +6552,7 @@
           1
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6672,14 +6598,13 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4
+          3
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          4
+          3
         ],
         "flexibility": [
           1
@@ -6793,12 +6718,10 @@
           1
         ],
         "muscularStrength": [
-          2,
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6868,8 +6791,7 @@
         ],
         "coordination": [
           2,
-          3,
-          4
+          3
         ],
         "power": [
           1
@@ -6905,12 +6827,10 @@
           1
         ],
         "muscularStrength": [
-          2,
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -6964,7 +6884,7 @@
           2
         ],
         "flexibility": [
-          3
+          2
         ],
         "agility": [
           1
@@ -7060,12 +6980,10 @@
           1
         ],
         "muscularStrength": [
-          2,
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -7116,7 +7034,7 @@
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -7177,7 +7095,7 @@
           1
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -7229,7 +7147,7 @@
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -7283,8 +7201,8 @@
           1
         ],
         "flexibility": [
-          3,
-          4
+          2,
+          3
         ],
         "agility": [
           1
@@ -7335,8 +7253,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -7389,8 +7306,7 @@
         ],
         "muscularEndurance": [
           1,
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -7435,15 +7351,14 @@
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "muscularStrength": [
           2
         ],
         "muscularEndurance": [
-          4
+          3
         ],
         "flexibility": [
           1
@@ -7458,7 +7373,7 @@
           2
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
@@ -7689,9 +7604,7 @@
         ],
         "speed": [
           2,
-          3,
-          4,
-          5
+          3
         ]
       },
       "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Practice the demonstrated full technical action with fresh fast efforts and deliberate resets. These are task-specific limb-speed claims, not a transfer to maximum running speed.",
@@ -7738,8 +7651,7 @@
         ],
         "coordination": [
           2,
-          3,
-          4
+          3
         ],
         "power": [
           1
@@ -7750,8 +7662,7 @@
         ],
         "speed": [
           2,
-          3,
-          4
+          3
         ]
       },
       "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Practice the complete actual sequence at a controllable pace, progressing its timing and consistency. No transfer to a different sequence is assumed.",
@@ -7847,8 +7758,7 @@
         ],
         "coordination": [
           2,
-          3,
-          4
+          3
         ],
         "power": [
           1
@@ -7940,16 +7850,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "flexibility": [
           1
@@ -7999,16 +7905,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "flexibility": [
           1
@@ -8058,16 +7960,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "flexibility": [
           1
@@ -8117,16 +8015,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "flexibility": [
           1
@@ -8176,16 +8070,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "flexibility": [
           1
@@ -8235,16 +8125,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "flexibility": [
           1
@@ -8294,16 +8180,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "flexibility": [
           1
@@ -8353,16 +8235,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "flexibility": [
           1
@@ -8412,16 +8290,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4,
-          5
+          3
         ],
         "flexibility": [
           1
@@ -8471,14 +8345,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4
+          3
         ],
         "flexibility": [
           1
@@ -8502,7 +8374,7 @@
           1
         ]
       },
-      "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Opposing force may scale, but the resisting limb, bracing or position can limit the load, so a specialist level-5 claim remains unassigned.",
+      "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Opposing force may scale, but the resisting limb, bracing or position can limit the load, so the upper limit depends on the demonstrated position.",
       "trainingCharacteristics": {
         "cardiorespiratoryEndurance": false,
         "muscularStrength": true,
@@ -8528,14 +8400,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4
+          3
         ],
         "flexibility": [
           1
@@ -8559,7 +8429,7 @@
           1
         ]
       },
-      "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Opposing force may scale, but the resisting limb, bracing or position can limit the load, so a specialist level-5 claim remains unassigned.",
+      "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Opposing force may scale, but the resisting limb, bracing or position can limit the load, so the upper limit depends on the demonstrated position.",
       "trainingCharacteristics": {
         "cardiorespiratoryEndurance": false,
         "muscularStrength": true,
@@ -8585,14 +8455,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4
+          3
         ],
         "flexibility": [
           1
@@ -8616,7 +8484,7 @@
           1
         ]
       },
-      "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Opposing force may scale, but the resisting limb, bracing or position can limit the load, so a specialist level-5 claim remains unassigned.",
+      "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Opposing force may scale, but the resisting limb, bracing or position can limit the load, so the upper limit depends on the demonstrated position.",
       "trainingCharacteristics": {
         "cardiorespiratoryEndurance": false,
         "muscularStrength": true,
@@ -8642,14 +8510,12 @@
         "muscularStrength": [
           1,
           2,
-          3,
-          4
+          3
         ],
         "muscularEndurance": [
           1,
           2,
-          3,
-          4
+          3
         ],
         "flexibility": [
           1
@@ -8673,7 +8539,7 @@
           1
         ]
       },
-      "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Opposing force may scale, but the resisting limb, bracing or position can limit the load, so a specialist level-5 claim remains unassigned.",
+      "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Opposing force may scale, but the resisting limb, bracing or position can limit the load, so the upper limit depends on the demonstrated position.",
       "trainingCharacteristics": {
         "cardiorespiratoryEndurance": false,
         "muscularStrength": true,
@@ -8713,8 +8579,7 @@
         ],
         "coordination": [
           2,
-          3,
-          4
+          3
         ],
         "power": [
           1
@@ -8724,9 +8589,7 @@
         ],
         "speed": [
           2,
-          3,
-          4,
-          5
+          3
         ]
       },
       "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Practice the complete actual sequence at a controllable pace, progressing its timing and consistency. No transfer to a different sequence is assumed.",
@@ -8769,8 +8632,7 @@
         ],
         "coordination": [
           2,
-          3,
-          4
+          3
         ],
         "power": [
           1
@@ -8781,9 +8643,7 @@
         ],
         "speed": [
           2,
-          3,
-          4,
-          5
+          3
         ]
       },
       "trainingConditions": "Use the demonstrated movement, support and resistance. Clean repetitions, shorter holds and deliberate resets may share the 45-second opportunity. Physical prerequisites still apply; omitted levels are not proven impossible. Practice the complete actual sequence at a controllable pace, progressing its timing and consistency. No transfer to a different sequence is assumed.",
@@ -8806,12 +8666,10 @@
           1
         ],
         "muscularStrength": [
-          4,
-          5
+          3
         ],
         "muscularEndurance": [
-          4,
-          5
+          3
         ],
         "flexibility": [
           1
@@ -8820,11 +8678,10 @@
           1
         ],
         "balance": [
-          4,
-          5
+          3
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
           1
@@ -8860,12 +8717,12 @@
           1
         ],
         "muscularStrength": [
-          3,
-          4
+          2,
+          3
         ],
         "muscularEndurance": [
-          3,
-          4
+          2,
+          3
         ],
         "flexibility": [
           1
@@ -8874,13 +8731,11 @@
           1
         ],
         "balance": [
-          4,
-          5
+          3
         ],
         "coordination": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "power": [
           1
@@ -8916,12 +8771,12 @@
           1
         ],
         "muscularStrength": [
-          3,
-          4
+          2,
+          3
         ],
         "muscularEndurance": [
-          3,
-          4
+          2,
+          3
         ],
         "flexibility": [
           1
@@ -8930,13 +8785,11 @@
           1
         ],
         "balance": [
-          4,
-          5
+          3
         ],
         "coordination": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "power": [
           1
@@ -8972,12 +8825,12 @@
           1
         ],
         "muscularStrength": [
-          3,
-          4
+          2,
+          3
         ],
         "muscularEndurance": [
-          3,
-          4
+          2,
+          3
         ],
         "flexibility": [
           1
@@ -8986,13 +8839,11 @@
           1
         ],
         "balance": [
-          4,
-          5
+          3
         ],
         "coordination": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "power": [
           1
@@ -9031,7 +8882,7 @@
           2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -9085,9 +8936,8 @@
           1
         ],
         "flexibility": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "agility": [
           1
@@ -9138,9 +8988,8 @@
           1
         ],
         "flexibility": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "agility": [
           1
@@ -9191,9 +9040,8 @@
           2
         ],
         "flexibility": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "agility": [
           1
@@ -9244,9 +9092,8 @@
           1
         ],
         "flexibility": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "agility": [
           1
@@ -9297,9 +9144,8 @@
           1
         ],
         "flexibility": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "agility": [
           1
@@ -9342,8 +9188,7 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4
+          3
         ],
         "muscularStrength": [
           1
@@ -9355,28 +9200,27 @@
           1
         ],
         "agility": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "balance": [
           2
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
         ],
         "speed": [
-          3,
-          4
+          2,
+          3
         ]
       },
-      "basis": "The established traveling drill requires braking and reacceleration from running momentum, with a gait/orientation change or repeated running cuts. It directly trains level-5 planned agility and level-4 complex movement speed; it is not a simple maximal-sprint speed claim.",
+      "basis": "The established traveling drill requires braking and reacceleration from running momentum, with a gait/orientation change or repeated running cuts. It directly trains level-3 planned agility and level-3 complex movement speed; it is not a simple maximal-sprint speed claim.",
       "trainingConditions": "Practice the exact demonstrated movement and support, with shorter clean repetitions/holds and resets inside the 45-second opportunity where needed. Meet the physical prerequisites; no added assistance, apparatus, closed eyes or harder variant is inferred. Training is specific to this pattern.",
       "exerciseIds": [
         1531
@@ -9398,8 +9242,7 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4
+          3
         ],
         "muscularStrength": [
           1
@@ -9411,28 +9254,27 @@
           1
         ],
         "agility": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "balance": [
           2
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
         ],
         "speed": [
-          3,
-          4
+          2,
+          3
         ]
       },
-      "basis": "The established traveling drill requires braking and reacceleration from running momentum, with a gait/orientation change or repeated running cuts. It directly trains level-5 planned agility and level-4 complex movement speed; it is not a simple maximal-sprint speed claim.",
+      "basis": "The established traveling drill requires braking and reacceleration from running momentum, with a gait/orientation change or repeated running cuts. It directly trains level-3 planned agility and level-3 complex movement speed; it is not a simple maximal-sprint speed claim.",
       "trainingConditions": "Practice the exact demonstrated movement and support, with shorter clean repetitions/holds and resets inside the 45-second opportunity where needed. Meet the physical prerequisites; no added assistance, apparatus, closed eyes or harder variant is inferred. Training is specific to this pattern.",
       "exerciseIds": [
         1532
@@ -9454,8 +9296,7 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4
+          3
         ],
         "muscularStrength": [
           1
@@ -9467,28 +9308,27 @@
           1
         ],
         "agility": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "balance": [
           2
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
         ],
         "speed": [
-          3,
-          4
+          2,
+          3
         ]
       },
-      "basis": "The established traveling drill requires braking and reacceleration from running momentum, with a gait/orientation change or repeated running cuts. It directly trains level-5 planned agility and level-4 complex movement speed; it is not a simple maximal-sprint speed claim.",
+      "basis": "The established traveling drill requires braking and reacceleration from running momentum, with a gait/orientation change or repeated running cuts. It directly trains level-3 planned agility and level-3 complex movement speed; it is not a simple maximal-sprint speed claim.",
       "trainingConditions": "Practice the exact demonstrated movement and support, with shorter clean repetitions/holds and resets inside the 45-second opportunity where needed. Meet the physical prerequisites; no added assistance, apparatus, closed eyes or harder variant is inferred. Training is specific to this pattern.",
       "exerciseIds": [
         1533
@@ -9510,8 +9350,7 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4
+          3
         ],
         "muscularStrength": [
           1
@@ -9523,28 +9362,27 @@
           1
         ],
         "agility": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "balance": [
           2
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
         ],
         "speed": [
-          3,
-          4
+          2,
+          3
         ]
       },
-      "basis": "The established traveling drill requires braking and reacceleration from running momentum, with a gait/orientation change or repeated running cuts. It directly trains level-5 planned agility and level-4 complex movement speed; it is not a simple maximal-sprint speed claim.",
+      "basis": "The established traveling drill requires braking and reacceleration from running momentum, with a gait/orientation change or repeated running cuts. It directly trains level-3 planned agility and level-3 complex movement speed; it is not a simple maximal-sprint speed claim.",
       "trainingConditions": "Practice the exact demonstrated movement and support, with shorter clean repetitions/holds and resets inside the 45-second opportunity where needed. Meet the physical prerequisites; no added assistance, apparatus, closed eyes or harder variant is inferred. Training is specific to this pattern.",
       "exerciseIds": [
         1534
@@ -9566,8 +9404,7 @@
       "levels": {
         "cardiorespiratoryEndurance": [
           2,
-          3,
-          4
+          3
         ],
         "muscularStrength": [
           1
@@ -9579,28 +9416,27 @@
           1
         ],
         "agility": [
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "balance": [
           2
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
         ],
         "speed": [
-          3,
-          4
+          2,
+          3
         ]
       },
-      "basis": "The established traveling drill requires braking and reacceleration from running momentum, with a gait/orientation change or repeated running cuts. It directly trains level-5 planned agility and level-4 complex movement speed; it is not a simple maximal-sprint speed claim.",
+      "basis": "The established traveling drill requires braking and reacceleration from running momentum, with a gait/orientation change or repeated running cuts. It directly trains level-3 planned agility and level-3 complex movement speed; it is not a simple maximal-sprint speed claim.",
       "trainingConditions": "Practice the exact demonstrated movement and support, with shorter clean repetitions/holds and resets inside the 45-second opportunity where needed. Meet the physical prerequisites; no added assistance, apparatus, closed eyes or harder variant is inferred. Training is specific to this pattern.",
       "exerciseIds": [
         1535
@@ -9624,12 +9460,10 @@
           1
         ],
         "muscularStrength": [
-          4,
-          5
+          3
         ],
         "muscularEndurance": [
-          4,
-          5
+          3
         ],
         "flexibility": [
           1
@@ -9638,8 +9472,7 @@
           1
         ],
         "balance": [
-          4,
-          5
+          3
         ],
         "coordination": [
           1
@@ -9700,13 +9533,13 @@
         ],
         "reactionTime": [
           1,
-          3
+          2
         ],
         "speed": [
           2
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires two response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires two response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1602
@@ -9752,14 +9585,14 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4
+          2,
+          3
         ],
         "speed": [
           2
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires four response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires four response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1603
@@ -9805,15 +9638,14 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           2
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires four response choices under a pre-displayed normal/reverse mapping. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires four response choices under a pre-displayed normal/reverse mapping. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1604
@@ -9859,13 +9691,13 @@
         ],
         "reactionTime": [
           1,
-          3
+          2
         ],
         "speed": [
           1
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires two response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action. All responses are established knee-lift patterns with direct hip-flexor work; no change-of-direction agility claim is made.",
+      "basis": "The implemented unpredictable numbered cue requires two response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping. All responses are established knee-lift patterns with direct hip-flexor work; no change-of-direction agility claim is made.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1612
@@ -9911,14 +9743,14 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4
+          2,
+          3
         ],
         "speed": [
           1
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires four response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action. All responses are established knee-lift patterns with direct hip-flexor work; no change-of-direction agility claim is made.",
+      "basis": "The implemented unpredictable numbered cue requires four response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping. All responses are established knee-lift patterns with direct hip-flexor work; no change-of-direction agility claim is made.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1613
@@ -9964,15 +9796,14 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           1
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires four response choices under a pre-displayed normal/reverse mapping. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action. All responses are established knee-lift patterns with direct hip-flexor work; no change-of-direction agility claim is made.",
+      "basis": "The implemented unpredictable numbered cue requires four response choices under a pre-displayed normal/reverse mapping. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping. All responses are established knee-lift patterns with direct hip-flexor work; no change-of-direction agility claim is made.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1614
@@ -10018,13 +9849,13 @@
         ],
         "reactionTime": [
           1,
-          3
+          2
         ],
         "speed": [
           1
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires two response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires two response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1622
@@ -10070,14 +9901,14 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4
+          2,
+          3
         ],
         "speed": [
           1
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires four response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires four response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1623
@@ -10123,15 +9954,14 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           1
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires four response choices under a pre-displayed normal/reverse mapping. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires four response choices under a pre-displayed normal/reverse mapping. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1624
@@ -10177,13 +10007,13 @@
         ],
         "reactionTime": [
           1,
-          3
+          2
         ],
         "speed": [
           2
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires two response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires two response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1632
@@ -10229,14 +10059,14 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4
+          2,
+          3
         ],
         "speed": [
           2
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires four response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires four response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1633
@@ -10282,15 +10112,14 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           2
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires four response choices under a pre-displayed normal/reverse mapping. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires four response choices under a pre-displayed normal/reverse mapping. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1634
@@ -10336,13 +10165,13 @@
         ],
         "reactionTime": [
           1,
-          3
+          2
         ],
         "speed": [
           1
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires two response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires two response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1642
@@ -10388,14 +10217,14 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4
+          2,
+          3
         ],
         "speed": [
           1
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires four response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires four response choices. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1643
@@ -10441,15 +10270,14 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           1
         ]
       },
-      "basis": "The implemented unpredictable numbered cue requires four response choices under a pre-displayed normal/reverse mapping. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Inhibition level 2 is omitted because every numbered cue requires an action.",
+      "basis": "The implemented unpredictable numbered cue requires four response choices under a pre-displayed normal/reverse mapping. All real response media are prepared before cueing; feedback follows the decision window. Wait/respond/reset dose supports only modest local conditioning, not the continuous source-loop endurance score. The same physical family is counted once per exact cell; no measured latency or universal transfer is claimed. The supported set includes initiation and the simpler response-selection tasks practiced by this protocol. Every numbered cue requires an action, so the drill does not train stopping.",
       "trainingConditions": "Learn the complete real response patterns from Ready previews. Respond to the unpredictable number using the currently displayed mapping before feedback. All media must be ready before cueing. No actual response latency or accuracy is measured by the app.",
       "exerciseIds": [
         1644
@@ -10524,11 +10352,11 @@
           1
         ],
         "muscularStrength": [
-          4
+          3
         ],
         "muscularEndurance": [
-          3,
-          4
+          2,
+          3
         ],
         "flexibility": [
           1
@@ -10552,7 +10380,7 @@
           1
         ]
       },
-      "basis": "The complete floor push-up is supported by one working arm, with the other arm held behind the back and the demonstrated wide foot base unchanged. This fixed unilateral press is provisionally tier 4 strength. Its clean repetition dose can train local endurance at tiers 3-4; no added load, narrower stance or one-leg variant is inferred.",
+      "basis": "The complete floor push-up is supported by one working arm, with the other arm held behind the back and the demonstrated wide foot base unchanged. This fixed unilateral press is provisionally tier 3 strength. Its clean repetition dose can train local endurance at tiers 2–3; no added load, narrower stance or one-leg variant is inferred.",
       "trainingConditions": "Keep the shown one-arm floor mechanics and wide foot support. Use clean repetitions or short attempts with recovery within 45 seconds. The opposite arm receives its own complete block; do not substitute knees or an incline.",
       "exerciseIds": [
         1701
@@ -10576,11 +10404,10 @@
           1
         ],
         "muscularStrength": [
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -10589,7 +10416,7 @@
           1
         ],
         "balance": [
-          3
+          2
         ],
         "coordination": [
           2
@@ -10604,7 +10431,7 @@
           1
         ]
       },
-      "basis": "The demonstrated floor tuck planche supports the entire body on two straight arms, with knees tucked but not resting on the elbows. The fixed short-lever unsupported hold is provisionally tier 3 strength and hand balance. It does not become an advanced tuck, straddle or full planche when hold duration increases.",
+      "basis": "The demonstrated floor tuck planche supports the entire body on two straight arms, with knees tucked but not resting on the elbows. The fixed short-lever unsupported hold is provisionally tier 2 strength and hand balance. It does not become an advanced tuck, straddle or full planche when hold duration increases.",
       "trainingConditions": "Practice the exact unsupported two-hand tuck shown. Short clean holds, controlled entries and deliberate recovery share the 45-second block. Keep straight arms and the tucked lever; lower the feet when the position is lost.",
       "exerciseIds": [
         1702
@@ -10631,8 +10458,7 @@
           2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -10641,7 +10467,7 @@
           1
         ],
         "balance": [
-          3
+          2
         ],
         "coordination": [
           2
@@ -10656,7 +10482,7 @@
           1
         ]
       },
-      "basis": "The actual crow uses bent elbows and a knee-on-upper-arm shelf with both feet lifted. This fixed hands-only support is provisionally tier 3 balance, with lower force demand than the unsupported straight-arm tuck planche. Longer clean holds support local endurance at tiers 2-3, not expert balance or a straight-arm crane.",
+      "basis": "The actual crow uses bent elbows and a knee-on-upper-arm shelf with both feet lifted. This fixed hands-only support is provisionally tier 2 balance, with lower force demand than the unsupported straight-arm tuck planche. Longer clean holds support local endurance at tier 2, not expert balance or a straight-arm crane.",
       "trainingConditions": "Keep knees supported above the elbows and both palms on the floor. Use tolerable clean holds and resets within 45 seconds. No straight-arm crane, inversion, closed eyes or extra support is inferred.",
       "exerciseIds": [
         1703
@@ -10680,11 +10506,11 @@
           1
         ],
         "muscularStrength": [
-          5
+          3
         ],
         "muscularEndurance": [
-          3,
-          4
+          2,
+          3
         ],
         "flexibility": [
           1
@@ -10693,11 +10519,11 @@
           1
         ],
         "balance": [
-          3,
-          4
+          2,
+          3
         ],
         "coordination": [
-          3
+          2
         ],
         "power": [
           1
@@ -10709,7 +10535,7 @@
           1
         ]
       },
-      "basis": "The reviewed continuous human excerpt enters and displays a full horizontal floor planche with straight arms, straight joined legs and no foot support. The fixed long lever is provisionally expert tier 5 straight-arm strength. Short maximal-quality holds and recovery do not establish expert muscular endurance, and no universal balance transfer is claimed.",
+      "basis": "The reviewed continuous human excerpt enters and displays a full horizontal floor planche with straight arms, straight joined legs and no foot support. The fixed long lever is provisionally expert tier 3 straight-arm strength. Short maximal-quality holds and recovery do not establish expert muscular endurance, and no universal balance transfer is claimed.",
       "trainingConditions": "Use the exact full floor planche, maintaining the straight joined-leg horizontal lever. Clean brief attempts and deliberate rest share the 45-second block. Tuck is the demonstrated entry, not a replacement for the named held position; no parallettes or assistance are used.",
       "exerciseIds": [
         1704
@@ -10733,11 +10559,11 @@
           1
         ],
         "muscularStrength": [
-          4
+          3
         ],
         "muscularEndurance": [
-          3,
-          4
+          2,
+          3
         ],
         "flexibility": [
           1
@@ -10746,10 +10572,10 @@
           1
         ],
         "balance": [
-          4
+          3
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
           1
@@ -10761,7 +10587,7 @@
           1
         ]
       },
-      "basis": "The footage shows a bent-arm press from two-foot support into a freestanding handstand, including a light head contact during the entry. It is not a straight-arm press. The fixed loaded press, unsupported inversion and controlled multistage transition are provisionally tier 4 strength, balance and coordination. Repeated clean attempts support endurance at tiers 3-4.",
+      "basis": "The footage shows a bent-arm press from two-foot support into a freestanding handstand, including a light head contact during the entry. It is not a straight-arm press. The fixed loaded press, unsupported inversion and controlled multistage transition are provisionally tier 3 strength, balance and coordination. Repeated clean attempts support endurance at tiers 2–3.",
       "trainingConditions": "Follow the actual bent-arm floor entry, complete elbow extension and freestanding inverted balance. Use clean attempts with deliberate recovery inside 45 seconds. Include the shown head contact in the floor restriction; do not label it a straight-arm press or require uninterrupted repetitions.",
       "exerciseIds": [
         1705
@@ -10800,7 +10626,7 @@
           2
         ],
         "coordination": [
-          3
+          2
         ],
         "power": [
           1
@@ -10812,7 +10638,7 @@
           1
         ]
       },
-      "basis": "The fixed two-hand, straight split-leg cartwheel coordinates sequential hand and foot contacts through a lateral inversion: competent tier 3 coordination. Its brief two-hand loading and transient inversion support only tier 1 strength and tier 2 dynamic balance. Travel in one direction is not a change-of-direction agility drill. These are provisional NM task categories, not validated physiological cutoffs.",
+      "basis": "The fixed two-hand, straight split-leg cartwheel coordinates sequential hand and foot contacts through a lateral inversion: competent tier 2 coordination. Its brief two-hand loading and transient inversion support only tier 1 strength and tier 2 dynamic balance. Travel in one direction is not a change-of-direction agility drill. These are provisional NM task categories, not validated physiological cutoffs.",
       "trainingConditions": "Practice only the exact demonstrated shape and support. Use brief clean attempts or short holds with deliberate recovery inside each 45-second opportunity. This is quality skill/range/power practice, not a sustained-to-fatigue endurance prescription; no duration-dependent endurance tier or unmeasured aerobic/speed tier is inferred. The opposite lead/side receives its own complete mirrored 45-second block.",
       "exerciseIds": [
         1706
@@ -10848,10 +10674,10 @@
           1
         ],
         "balance": [
-          3
+          2
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
           1
@@ -10863,7 +10689,7 @@
           1
         ]
       },
-      "basis": "Removing one hand changes the actual cartwheel support and timing. The fixed single-palm inverted rotation is provisionally tier 4 coordination and tier 3 dynamic balance, with tier 2 brief bodyweight support. This does not claim expert one-arm static hand balance. These are provisional NM task categories, not validated physiological cutoffs.",
+      "basis": "Removing one hand changes the actual cartwheel support and timing. The fixed single-palm inverted rotation is provisionally tier 3 coordination and tier 2 dynamic balance, with tier 2 brief bodyweight support. This does not claim expert one-arm static hand balance. These are provisional NM task categories, not validated physiological cutoffs.",
       "trainingConditions": "Practice only the exact demonstrated shape and support. Use brief clean attempts or short holds with deliberate recovery inside each 45-second opportunity. This is quality skill/range/power practice, not a sustained-to-fatigue endurance prescription; no duration-dependent endurance tier or unmeasured aerobic/speed tier is inferred. The opposite lead/side receives its own complete mirrored 45-second block.",
       "exerciseIds": [
         1707
@@ -10902,10 +10728,10 @@
           1
         ],
         "coordination": [
-          5
+          3
         ],
         "power": [
-          3
+          2
         ],
         "reactionTime": [
           1
@@ -10914,7 +10740,7 @@
           1
         ]
       },
-      "basis": "The actual side aerial has no hand support at any point in its airborne sideways inversion. Coordinating the launch, split-leg rotation and landing is provisionally expert tier 5 in this specific acrobatic pattern; tier 3 explosive takeoff and tier 2 lower-limb force are separate lower claims. It is not an assessed reaction, sprint or change-of-direction task. These are provisional NM task categories, not validated physiological cutoffs.",
+      "basis": "The actual side aerial has no hand support at any point in its airborne sideways inversion. Coordinating the launch, split-leg rotation and landing is provisionally expert tier 3 in this specific acrobatic pattern; tier 2 explosive takeoff and tier 2 lower-limb force are separate lower claims. It is not an assessed reaction, sprint or change-of-direction task. These are provisional NM task categories, not validated physiological cutoffs.",
       "trainingConditions": "Practice only the exact demonstrated shape and support. Use brief clean attempts or short holds with deliberate recovery inside each 45-second opportunity. This is quality skill/range/power practice, not a sustained-to-fatigue endurance prescription; no duration-dependent endurance tier or unmeasured aerobic/speed tier is inferred. The opposite lead/side receives its own complete mirrored 45-second block.",
       "exerciseIds": [
         1708
@@ -10944,16 +10770,16 @@
           1
         ],
         "flexibility": [
-          3
+          2
         ],
         "agility": [
           1
         ],
         "balance": [
-          3
+          2
         ],
         "coordination": [
-          3
+          2
         ],
         "power": [
           1
@@ -10965,7 +10791,7 @@
           1
         ]
       },
-      "basis": "The fixed full firefly balances on two palms with legs resting outside the upper arms and both knees straight. Its combined arm-balance, straight-leg compression range and entry pattern are provisionally tier 3 balance, flexibility and coordination; bent-arm bodyweight support is tier 2 strength. No straight-arm planche or harder lever is inferred. These are provisional NM task categories, not validated physiological cutoffs.",
+      "basis": "The fixed full firefly balances on two palms with legs resting outside the upper arms and both knees straight. Its combined arm-balance, straight-leg compression range and entry pattern are provisionally tier 2 balance, flexibility and coordination; bent-arm bodyweight support is tier 2 strength. No straight-arm planche or harder lever is inferred. These are provisional NM task categories, not validated physiological cutoffs.",
       "trainingConditions": "Practice only the exact demonstrated shape and support. Use brief clean attempts or short holds with deliberate recovery inside each 45-second opportunity. This is quality skill/range/power practice, not a sustained-to-fatigue endurance prescription; no duration-dependent endurance tier or unmeasured aerobic/speed tier is inferred.",
       "exerciseIds": [
         1709
@@ -10989,7 +10815,7 @@
           1
         ],
         "muscularStrength": [
-          3
+          2
         ],
         "muscularEndurance": [
           1
@@ -11001,10 +10827,10 @@
           1
         ],
         "balance": [
-          3
+          2
         ],
         "coordination": [
-          3
+          2
         ],
         "power": [
           1
@@ -11016,7 +10842,7 @@
           1
         ]
       },
-      "basis": "The actual eight-angle hold has crossed ankles and both extended legs to one side, supported on an upper-arm shelf above two bent arms. This fixed loaded asymmetric arm balance is provisionally tier 3 strength, balance and coordination, and tier 2 hip range. It is not the different tucked arm balance shown by rejected sources. These are provisional NM task categories, not validated physiological cutoffs.",
+      "basis": "The actual eight-angle hold has crossed ankles and both extended legs to one side, supported on an upper-arm shelf above two bent arms. This fixed loaded asymmetric arm balance is provisionally tier 2 strength, balance and coordination, and tier 2 hip range. It is not the different tucked arm balance shown by rejected sources. These are provisional NM task categories, not validated physiological cutoffs.",
       "trainingConditions": "Practice only the exact demonstrated shape and support. Use brief clean attempts or short holds with deliberate recovery inside each 45-second opportunity. This is quality skill/range/power practice, not a sustained-to-fatigue endurance prescription; no duration-dependent endurance tier or unmeasured aerobic/speed tier is inferred. The opposite lead/side receives its own complete mirrored 45-second block.",
       "exerciseIds": [
         1710
@@ -11040,7 +10866,7 @@
           1
         ],
         "muscularStrength": [
-          3
+          2
         ],
         "muscularEndurance": [
           1
@@ -11052,10 +10878,10 @@
           1
         ],
         "balance": [
-          4
+          3
         ],
         "coordination": [
-          3
+          2
         ],
         "power": [
           1
@@ -11067,7 +10893,7 @@
           1
         ]
       },
-      "basis": "The exact freestanding forearm stand balances a complete vertical inversion without head or wall support. Its fixed larger forearm base is provisionally tier 4 balance, with tier 3 shoulder force and coordinated entry/exit. This is neither a headstand nor an expert one-palm handstand. These are provisional NM task categories, not validated physiological cutoffs.",
+      "basis": "The exact freestanding forearm stand balances a complete vertical inversion without head or wall support. Its fixed larger forearm base is provisionally tier 3 balance, with tier 2 shoulder force and coordinated entry/exit. This is neither a headstand nor an expert one-palm handstand. These are provisional NM task categories, not validated physiological cutoffs.",
       "trainingConditions": "Practice only the exact demonstrated shape and support. Use brief clean attempts or short holds with deliberate recovery inside each 45-second opportunity. This is quality skill/range/power practice, not a sustained-to-fatigue endurance prescription; no duration-dependent endurance tier or unmeasured aerobic/speed tier is inferred.",
       "exerciseIds": [
         1711
@@ -11091,7 +10917,7 @@
           1
         ],
         "muscularStrength": [
-          5
+          3
         ],
         "muscularEndurance": [
           1
@@ -11103,10 +10929,10 @@
           1
         ],
         "balance": [
-          4
+          3
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
           1
@@ -11118,7 +10944,7 @@
           1
         ]
       },
-      "basis": "The complete floor 90-degree push-up lowers a straight-body free handstand to the bent-arm horizontal lever and presses back. That fixed full-lever press is provisionally tier 5 strength, with tier 4 inverted balance and multistage coordination. No parallettes, foot support, added load or ballistic power is inferred; possible light head contact is included in the floor restriction. These are provisional NM task categories, not validated physiological cutoffs.",
+      "basis": "The complete floor 90-degree push-up lowers a straight-body free handstand to the bent-arm horizontal lever and presses back. That fixed full-lever press is provisionally tier 3 strength, with tier 3 inverted balance and multistage coordination. No parallettes, foot support, added load or ballistic power is inferred; possible light head contact is included in the floor restriction. These are provisional NM task categories, not validated physiological cutoffs.",
       "trainingConditions": "Practice only the exact demonstrated shape and support. Use brief clean attempts or short holds with deliberate recovery inside each 45-second opportunity. This is quality skill/range/power practice, not a sustained-to-fatigue endurance prescription; no duration-dependent endurance tier or unmeasured aerobic/speed tier is inferred.",
       "exerciseIds": [
         1712
@@ -11148,7 +10974,7 @@
           1
         ],
         "flexibility": [
-          4
+          3
         ],
         "agility": [
           1
@@ -11169,7 +10995,7 @@
           1
         ]
       },
-      "basis": "The exact kneeling full pigeon combines full hip/spinal extension with overhead heel contact and a supported deep kneeling backbend. This specific range is provisionally tier 4 flexibility. The supported low-force stretch is not an assessed muscular-endurance, balance or maximal-strength task; no individual-toe grip is required. These are provisional NM task categories, not validated physiological cutoffs.",
+      "basis": "The exact kneeling full pigeon combines full hip/spinal extension with overhead heel contact and a supported deep kneeling backbend. This specific range is provisionally tier 3 flexibility. The supported low-force stretch is not an assessed muscular-endurance, balance or maximal-strength task; no individual-toe grip is required. These are provisional NM task categories, not validated physiological cutoffs.",
       "trainingConditions": "Practice only the exact demonstrated shape and support. Use brief clean attempts or short holds with deliberate recovery inside each 45-second opportunity. This is quality skill/range/power practice, not a sustained-to-fatigue endurance prescription; no duration-dependent endurance tier or unmeasured aerobic/speed tier is inferred.",
       "exerciseIds": [
         1713
@@ -11193,22 +11019,22 @@
           1
         ],
         "muscularStrength": [
-          3
+          2
         ],
         "muscularEndurance": [
           1
         ],
         "flexibility": [
-          5
+          3
         ],
         "agility": [
           1
         ],
         "balance": [
-          4
+          3
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
           1
@@ -11220,7 +11046,7 @@
           1
         ]
       },
-      "basis": "The actual handstand scorpion reaches both feet to the head while supported on flat palms. That fixed extreme backbend is provisionally expert tier 5 flexibility in the demonstrated action; two-hand inverted balance and coordination remain tier 4 and shoulder force tier 3. It is not labelled a forearm scorpion or a one-arm balance. These are provisional NM task categories, not validated physiological cutoffs.",
+      "basis": "The actual handstand scorpion reaches both feet to the head while supported on flat palms. That fixed extreme backbend is provisionally expert tier 3 flexibility in the demonstrated action; two-hand inverted balance and coordination remain tier 3 and shoulder force tier 2. It is not labelled a forearm scorpion or a one-arm balance. These are provisional NM task categories, not validated physiological cutoffs.",
       "trainingConditions": "Practice only the exact demonstrated shape and support. Use brief clean attempts or short holds with deliberate recovery inside each 45-second opportunity. This is quality skill/range/power practice, not a sustained-to-fatigue endurance prescription; no duration-dependent endurance tier or unmeasured aerobic/speed tier is inferred.",
       "exerciseIds": [
         1714
@@ -11259,10 +11085,10 @@
           1
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
-          5
+          3
         ],
         "reactionTime": [
           1
@@ -11271,7 +11097,7 @@
           1
         ]
       },
-      "basis": "The complete Aztec repetition launches both palms and feet, folds into a straight-leg airborne pike, touches the toes, and returns to plank. This fixed explosive whole-body action is provisionally tier 5 power and tier 4 coordination; the underlying floor press is tier 2 strength. An ordinary airborne tuck or clap would not establish the same claim. These are provisional NM task categories, not validated physiological cutoffs.",
+      "basis": "The complete Aztec repetition launches both palms and feet, folds into a straight-leg airborne pike, touches the toes, and returns to plank. This fixed explosive whole-body action is provisionally tier 3 power and tier 3 coordination; the underlying floor press is tier 2 strength. An ordinary airborne tuck or clap would not establish the same claim. These are provisional NM task categories, not validated physiological cutoffs.",
       "trainingConditions": "Practice only the exact demonstrated shape and support. Use brief clean attempts or short holds with deliberate recovery inside each 45-second opportunity. This is quality skill/range/power practice, not a sustained-to-fatigue endurance prescription; no duration-dependent endurance tier or unmeasured aerobic/speed tier is inferred.",
       "exerciseIds": [
         1715
@@ -11310,10 +11136,10 @@
           1
         ],
         "coordination": [
-          3
+          2
         ],
         "power": [
-          4
+          3
         ],
         "reactionTime": [
           1
@@ -11322,7 +11148,7 @@
           1
         ]
       },
-      "basis": "The demonstrated Superman push-up launches the entire body, reaches both arms fully forward in flight and catches the body on the palms. This fixed extended-flight push-up is provisionally tier 4 power, tier 3 coordination and tier 2 underlying pressing strength. No toe-touch, clap, longer flight or added load is inferred. These are provisional NM task categories, not validated physiological cutoffs.",
+      "basis": "The demonstrated Superman push-up launches the entire body, reaches both arms fully forward in flight and catches the body on the palms. This fixed extended-flight push-up is provisionally tier 3 power, tier 2 coordination and tier 2 underlying pressing strength. No toe-touch, clap, longer flight or added load is inferred. These are provisional NM task categories, not validated physiological cutoffs.",
       "trainingConditions": "Practice only the exact demonstrated shape and support. Use brief clean attempts or short holds with deliberate recovery inside each 45-second opportunity. This is quality skill/range/power practice, not a sustained-to-fatigue endurance prescription; no duration-dependent endurance tier or unmeasured aerobic/speed tier is inferred.",
       "exerciseIds": [
         1716
@@ -11601,7 +11427,7 @@
           1
         ],
         "muscularStrength": [
-          4
+          3
         ],
         "muscularEndurance": [
           1
@@ -11613,10 +11439,10 @@
           1
         ],
         "balance": [
-          4
+          3
         ],
         "coordination": [
-          4
+          3
         ],
         "power": [
           1
@@ -11628,7 +11454,7 @@
           1
         ]
       },
-      "basis": "The fixed straight-elbow, no-jump straddle press from grounded feet into a freestanding handstand requires advanced shoulder force, unsupported inverted balance and synchronized hip compression/extension: provisional NM tier 4 in those three tasks. It is mechanically distinct from the existing bent-arm/head-contact press; no hidden added resistance or easier tucked execution is assumed.",
+      "basis": "The fixed straight-elbow, no-jump straddle press from grounded feet into a freestanding handstand requires advanced shoulder force, unsupported inverted balance and synchronized hip compression/extension: provisional NM tier 3 in those three tasks. It is mechanically distinct from the existing bent-arm/head-contact press; no hidden added resistance or easier tucked execution is assumed.",
       "trainingConditions": "Practice the exact demonstrated skill as clean brief attempts with recovery inside the 45-second opportunity. No uninterrupted hold, repetition target, measured endurance, speed or aerobic tier is inferred. Existing assessments remain unchanged. The press uses floor palms and straight elbows without jumping or head contact.",
       "exerciseIds": [
         1717
@@ -11647,13 +11473,13 @@
       }
     },
     "v4-zone-gap-admission-1718": {
-      "basis": "The fixed straight-elbow, straight-knee straddle planche holds the trunk horizontally without foot or external support. Its shortened wide-leg lever sits between the existing tucked tier-3 and straight-joined-leg tier-5 planches: provisional NM strength tier 4. Horizontal two-palm equilibrium supports task-specific balance tier 3. The exact hold, not an easier tucked version or a full joined-leg planche, is prescribed.",
+      "basis": "The fixed straight-elbow, straight-knee straddle planche holds the trunk horizontally without foot or external support. Its shortened wide-leg lever sits between the existing tucked tier-2 and straight-joined-leg tier-3 planches: provisional NM strength tier 3. Horizontal two-palm equilibrium supports task-specific balance tier 2. The exact hold, not an easier tucked version or a full joined-leg planche, is prescribed.",
       "levels": {
         "cardiorespiratoryEndurance": [
           1
         ],
         "muscularStrength": [
-          4
+          3
         ],
         "muscularEndurance": [
           1
@@ -11665,7 +11491,7 @@
           1
         ],
         "balance": [
-          3
+          2
         ],
         "coordination": [
           1
@@ -11698,13 +11524,13 @@
       }
     },
     "v4-zone-gap-admission-1719": {
-      "basis": "The fixed unsupported tucked push-up lowers and raises the whole body through elbow flexion/extension while both feet remain airborne and the knees do not rest on the upper arms. This adds a complete loaded pressing cycle to the existing tier-3 static tuck planche, supporting provisional strength tier 4; equilibrium and coordinated reversal remain tier 3. The full straight-body floor 90-degree press remains a distinct tier-5 task.",
+      "basis": "The fixed unsupported tucked push-up lowers and raises the whole body through elbow flexion/extension while both feet remain airborne and the knees do not rest on the upper arms. This adds a complete loaded pressing cycle to the existing tier-2 static tuck planche, supporting provisional strength tier 3; equilibrium and coordinated reversal remain tier 2. The full straight-body floor 90-degree press remains a distinct, longer-lever pressing task.",
       "levels": {
         "cardiorespiratoryEndurance": [
           1
         ],
         "muscularStrength": [
-          4
+          3
         ],
         "muscularEndurance": [
           1
@@ -11716,10 +11542,10 @@
           1
         ],
         "balance": [
-          3
+          2
         ],
         "coordination": [
-          3
+          2
         ],
         "power": [
           1
@@ -11853,7 +11679,7 @@
       }
     },
     "context-response-1741": {
-      "basis": "The existing ContextChoice engine presents a normal/reverse mapping before an unpredictable numbered cue, with four visually distinct established human response patterns. Level 5 applies to contextual response selection only. The wait/respond/reset dose supports basic local muscular endurance at level 1 and learned movement sequencing at coordination level 2. General strength, balance, flexibility, agility, aerobic capacity, speed and power are not independently claimed. No measured reaction latency or universal transfer is inferred. Each response family retains its original physical SessionMovementId.",
+      "basis": "The existing ContextChoice engine presents a normal/reverse mapping before an unpredictable numbered cue, with four visually distinct established human response patterns. Level 3 applies to contextual response selection only. The wait/respond/reset dose supports basic local muscular endurance at level 1 and learned movement sequencing at coordination level 2. General strength, balance, flexibility, agility, aerobic capacity, speed and power are not independently claimed. No measured reaction latency or universal transfer is inferred. Each response family retains its original physical SessionMovementId.",
       "trainingConditions": "Learn all four complete human response patterns from Ready. Respond to the unpredictable number under the displayed normal/reverse mapping before feedback. Every response is preloaded; allow the complete natural response and reset within the remaining block. No accuracy or response latency is measured.",
       "exerciseIds": [
         1741
@@ -11885,9 +11711,8 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           1
@@ -11907,7 +11732,7 @@
       }
     },
     "context-response-1742": {
-      "basis": "The existing ContextChoice engine presents a normal/reverse mapping before an unpredictable numbered cue, with four visually distinct established human response patterns. Level 5 applies to contextual response selection only. The wait/respond/reset dose supports basic local muscular endurance at level 1 and learned movement sequencing at coordination level 2. General strength, balance, flexibility, agility, aerobic capacity, speed and power are not independently claimed. No measured reaction latency or universal transfer is inferred. Each response family retains its original physical SessionMovementId.",
+      "basis": "The existing ContextChoice engine presents a normal/reverse mapping before an unpredictable numbered cue, with four visually distinct established human response patterns. Level 3 applies to contextual response selection only. The wait/respond/reset dose supports basic local muscular endurance at level 1 and learned movement sequencing at coordination level 2. General strength, balance, flexibility, agility, aerobic capacity, speed and power are not independently claimed. No measured reaction latency or universal transfer is inferred. Each response family retains its original physical SessionMovementId.",
       "trainingConditions": "Learn all four complete human response patterns from Ready. Respond to the unpredictable number under the displayed normal/reverse mapping before feedback. Every response is preloaded; allow the complete natural response and reset within the remaining block. No accuracy or response latency is measured.",
       "exerciseIds": [
         1742
@@ -11939,9 +11764,8 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           1
@@ -11961,7 +11785,7 @@
       }
     },
     "context-response-1743": {
-      "basis": "The existing ContextChoice engine presents a normal/reverse mapping before an unpredictable numbered cue, with four visually distinct established human response patterns. Level 5 applies to contextual response selection only. The wait/respond/reset dose supports basic local muscular endurance at level 1 and learned movement sequencing at coordination level 2. General strength, balance, flexibility, agility, aerobic capacity, speed and power are not independently claimed. No measured reaction latency or universal transfer is inferred. Each response family retains its original physical SessionMovementId.",
+      "basis": "The existing ContextChoice engine presents a normal/reverse mapping before an unpredictable numbered cue, with four visually distinct established human response patterns. Level 3 applies to contextual response selection only. The wait/respond/reset dose supports basic local muscular endurance at level 1 and learned movement sequencing at coordination level 2. General strength, balance, flexibility, agility, aerobic capacity, speed and power are not independently claimed. No measured reaction latency or universal transfer is inferred. Each response family retains its original physical SessionMovementId.",
       "trainingConditions": "Learn all four complete human response patterns from Ready. Respond to the unpredictable number under the displayed normal/reverse mapping before feedback. Every response is preloaded; allow the complete natural response and reset within the remaining block. No accuracy or response latency is measured.",
       "exerciseIds": [
         1743
@@ -11993,9 +11817,8 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           1
@@ -12015,7 +11838,7 @@
       }
     },
     "context-response-1744": {
-      "basis": "The existing ContextChoice engine presents a normal/reverse mapping before an unpredictable numbered cue, with four visually distinct established human response patterns. Level 5 applies to contextual response selection only. The wait/respond/reset dose supports basic local muscular endurance at level 1 and learned movement sequencing at coordination level 2. General strength, balance, flexibility, agility, aerobic capacity, speed and power are not independently claimed. No measured reaction latency or universal transfer is inferred. Each response family retains its original physical SessionMovementId.",
+      "basis": "The existing ContextChoice engine presents a normal/reverse mapping before an unpredictable numbered cue, with four visually distinct established human response patterns. Level 3 applies to contextual response selection only. The wait/respond/reset dose supports basic local muscular endurance at level 1 and learned movement sequencing at coordination level 2. General strength, balance, flexibility, agility, aerobic capacity, speed and power are not independently claimed. No measured reaction latency or universal transfer is inferred. Each response family retains its original physical SessionMovementId.",
       "trainingConditions": "Learn all four complete human response patterns from Ready. Respond to the unpredictable number under the displayed normal/reverse mapping before feedback. Every response is preloaded; allow the complete natural response and reset within the remaining block. No accuracy or response latency is measured.",
       "exerciseIds": [
         1744
@@ -12047,9 +11870,8 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           1
@@ -12159,9 +11981,8 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           1
@@ -12191,11 +12012,10 @@
           1
         ],
         "muscularStrength": [
-          3
+          2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -12246,8 +12066,7 @@
           2
         ],
         "muscularEndurance": [
-          2,
-          3
+          2
         ],
         "flexibility": [
           1
@@ -12348,10 +12167,10 @@
           1
         ],
         "muscularStrength": [
-          3
+          2
         ],
         "muscularEndurance": [
-          3
+          2
         ],
         "flexibility": [
           1
@@ -12360,7 +12179,7 @@
           1
         ],
         "balance": [
-          3
+          2
         ],
         "coordination": [
           1
@@ -12422,9 +12241,8 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           1
@@ -12477,9 +12295,8 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           1
@@ -12532,9 +12349,8 @@
         ],
         "reactionTime": [
           1,
-          3,
-          4,
-          5
+          2,
+          3
         ],
         "speed": [
           1
@@ -12557,8 +12373,8 @@
   "representation": "complete-level-sets",
   "levelScale": {
     "minimum": 1,
-    "maximum": 5,
-    "minimumMeaning": "The lowest assessed demand on a characteristic, including minimal demand. Every characteristic has an explicit 1–5 level set. Training claims are reviewed separately and do not grant fitness eligibility exemptions."
+    "maximum": 3,
+    "minimumMeaning": "The lowest assessed demand on a characteristic, including minimal demand. Every characteristic has an explicit 1–3 level set. Training claims are reviewed separately and do not grant fitness eligibility exemptions."
   },
   "continuousReactionReview": {
     "exerciseIds": [
@@ -12571,9 +12387,8 @@
       960
     ],
     "levels": [
-      3,
-      4,
-      5
+      2,
+      3
     ],
     "basis": "An unpredictable cue chooses the leading side of the next complete left-right pair. Aligned dots support a straightforward direction choice, competing dots require ignoring the other track, and the solid track can change before the cue.",
     "trainingConditions": "The reviewed demonstration runs at normal speed throughout the work interval. A cue chooses only the next complete pair, and the workout gives no response-latency or accuracy measurement. The added levels apply to selection for workouts that can show these cues."

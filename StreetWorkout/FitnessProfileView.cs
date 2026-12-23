@@ -83,7 +83,7 @@ public sealed class FitnessProfileView : FrameLayout
         {
             _buttons[index].Enabled = true;
             _buttons[index].ContentDescription = string.Join(" ", FitnessProfilePolicy.Labels[index]) + ": " +
-                (_levels[index] > 0 ? "level " + FitnessProfilePolicy.FormatMean(_levels[index]) + " of 5" : "no evidence yet") +
+                (_levels[index] > 0 ? "level " + FitnessProfilePolicy.FormatMean(_levels[index]) + $" of {FitnessProfilePolicy.MaximumLevel}" : "no evidence yet") +
                 ". Show difficulty feedback";
             _buttons[index].SetTextColor(_levels[index] > 0 ? Graphite
                 : new Color(Context!.GetColor(Resource.Color.secondary_text)));
@@ -99,9 +99,9 @@ public sealed class FitnessProfileView : FrameLayout
     {
         int width = ResolveSize((int)Dp(520), widthMeasureSpec);
         _stacked = NeedsStackedLabels(width, FittedRadius(width));
-        float expertRadius = ExpertRadius(width);
-        _chartHeight = _stacked ? expertRadius * 2 + Dp(32)
-            : Math.Max(Dp(300), (expertRadius + LabelGap) * 2 + TextSize * 3.75f);
+        float chartRadius = ChartRadius(width);
+        _chartHeight = _stacked ? chartRadius * 2 + Dp(32)
+            : Math.Max(Dp(300), (chartRadius + LabelGap) * 2 + TextSize * 3.75f);
         float rowHeight = Math.Max(Dp(48), TextSize * 2.5f + Dp(8));
         int height = (int)Math.Ceiling(_chartHeight + (_stacked ? rowHeight * 5 : 0));
         SetMeasuredDimension(width, ResolveSize(height, heightMeasureSpec));
@@ -121,7 +121,7 @@ public sealed class FitnessProfileView : FrameLayout
 
     protected override void OnLayout(bool changed, int left, int top, int right, int bottom)
     {
-        float radius = ExpertRadius(Width) + LabelGap;
+        float radius = ChartRadius(Width) + LabelGap;
         for (int index = 0; index < 10; index++)
         {
             var button = _buttons[index];
@@ -138,31 +138,31 @@ public sealed class FitnessProfileView : FrameLayout
         }
     }
 
-    private float LabelGap => Math.Max(Dp(12), TextSize * 0.75f);
+    private float LabelGap => Math.Max(Dp(18), TextSize);
 
-    private bool NeedsStackedLabels(int width, float expertRadius)
+    private bool NeedsStackedLabels(int width, float chartRadius)
     {
-        if (expertRadius < Dp(40)) return true;
+        if (chartRadius < Dp(40)) return true;
         var bounds = new List<(float Left, float Top, float Right, float Bottom)>();
         for (int index = 0; index < 10; index++)
         {
             string[] lines = FitnessProfilePolicy.Labels[index];
             double angle = index * Math.PI / 5 - Math.PI / 2;
             double horizontal = Math.Cos(angle);
-            float x = width / 2f + (float)horizontal * (expertRadius + LabelGap);
+            float x = width / 2f + (float)horizontal * (chartRadius + LabelGap);
             float w = Math.Max(Dp(48), lines.Max(line => _paint.MeasureText(line)) + Dp(8));
             if (w > width) return true;
             float h = Math.Max(Dp(48), TextSize * 1.25f * lines.Length + Dp(8));
             float left = Math.Clamp(Math.Abs(horizontal) < 0.01 ? x - w / 2
                 : horizontal > 0 ? x - Dp(4) : x - w + Dp(4), 0, width - w);
-            float top = (float)Math.Sin(angle) * (expertRadius + LabelGap) - h / 2;
+            float top = (float)Math.Sin(angle) * (chartRadius + LabelGap) - h / 2;
             if (bounds.Any(b => left < b.Right && b.Left < left + w && top < b.Bottom && b.Top < top + h)) return true;
             bounds.Add((left, top, left + w, top + h));
         }
         return false;
     }
 
-    private float ExpertRadius(int width) => _stacked ? Math.Min(Dp(120), width / 2f - Dp(24)) : FittedRadius(width);
+    private float ChartRadius(int width) => _stacked ? Math.Min(Dp(120), width / 2f - Dp(24)) : FittedRadius(width);
 
     private float FittedRadius(int width)
     {
@@ -181,7 +181,7 @@ public sealed class FitnessProfileView : FrameLayout
     protected override void OnDraw(Canvas canvas)
     {
         base.OnDraw(canvas);
-        float expertRadius = ExpertRadius(Width);
+        float chartRadius = ChartRadius(Width);
         float cx = Width / 2f, cy = _chartHeight / 2f;
         (float X, float Y) Point(int index, double distance)
         {
@@ -194,7 +194,7 @@ public sealed class FitnessProfileView : FrameLayout
             _path.Reset();
             for (int index = 0; index < 10; index++)
             {
-                var p = Point(index, expertRadius * FitnessProfilePolicy.ChartRadiusFraction(values[index]));
+                var p = Point(index, chartRadius * FitnessProfilePolicy.ChartRadiusFraction(values[index]));
                 if (index == 0) _path.MoveTo(p.X, p.Y);
                 else _path.LineTo(p.X, p.Y);
             }
@@ -206,14 +206,14 @@ public sealed class FitnessProfileView : FrameLayout
             _paint.Alpha = alpha;
             _paint.SetStyle(Paint.Style.Stroke);
             _paint.StrokeWidth = Dp(1);
-            for (int level = 1; level <= FitnessProfilePolicy.WebBoundaryLevel; level++)
+            for (int level = 1; level <= FitnessProfilePolicy.MaximumLevel; level++)
             {
                 Polygon(Enumerable.Repeat((double)level, 10).ToArray());
                 canvas.DrawPath(_path, _paint);
             }
             for (int index = 0; index < 10; index++)
             {
-                var p = Point(index, expertRadius * FitnessProfilePolicy.ChartRadiusFraction(FitnessProfilePolicy.WebBoundaryLevel));
+                var p = Point(index, chartRadius);
                 canvas.DrawLine(cx, cy, p.X, p.Y, _paint);
             }
         }
@@ -239,7 +239,7 @@ public sealed class FitnessProfileView : FrameLayout
         _paint.SetStyle(Paint.Style.Fill);
         for (int index = 0; index < 10; index++)
         {
-            var p = Point(index, expertRadius * FitnessProfilePolicy.ChartRadiusFraction(_levels[index]));
+            var p = Point(index, chartRadius * FitnessProfilePolicy.ChartRadiusFraction(_levels[index]));
             if (_levels[index] <= 0) continue;
             _paint.Color = graphite;
             canvas.DrawCircle(p.X, p.Y, Dp(4.25f), _paint);
@@ -249,7 +249,7 @@ public sealed class FitnessProfileView : FrameLayout
         for (int index = 0; index < 10; index++)
         {
             bool unknown = _levels[index] <= 0;
-            var p = Point(index, expertRadius * FitnessProfilePolicy.ChartRadiusFraction(FitnessProfilePolicy.WebBoundaryLevel));
+            var p = Point(index, chartRadius);
             _paint.Color = graphite;
             _paint.Alpha = index == _highlighted ? 204 : 102;
             _paint.SetStyle(Paint.Style.Stroke);
@@ -278,7 +278,7 @@ public sealed class FitnessProfileView : FrameLayout
         {
             float x = e.GetX() - Width / 2f, y = e.GetY() - _chartHeight / 2;
             double distance = Math.Sqrt(x * x + y * y);
-            if (distance < Dp(18) || distance > ExpertRadius(Width) + Dp(12)) return false;
+            if (distance < Dp(18) || distance > ChartRadius(Width) + Dp(12)) return false;
             double axis = (Math.Atan2(y, x) + Math.PI / 2) / (Math.PI / 5);
             _touchAxis = ((int)Math.Round(axis) + 10) % 10;
             _touchX = e.GetX(); _touchY = e.GetY();
@@ -317,7 +317,7 @@ public sealed class FitnessProfileView : FrameLayout
         title.SetPadding((int)Dp(24), (int)Dp(20), (int)Dp(24), (int)Dp(8));
         var content = new LinearLayout(Context) { Orientation = Orientation.Vertical };
         content.SetPadding((int)Dp(24), 0, (int)Dp(24), (int)Dp(16));
-        content.AddView(Text(axis.Mean > 0 ? "level " + FitnessProfilePolicy.FormatMean(_levels[index]) + " of 5"
+        content.AddView(Text(axis.Mean > 0 ? "level " + FitnessProfilePolicy.FormatMean(_levels[index]) + $" of {FitnessProfilePolicy.MaximumLevel}"
             : "No evidence yet", 24, Green));
         Color secondary = new(195, 194, 187);
         content.AddView(Text(axis.Mean > 0
@@ -351,7 +351,7 @@ public sealed class FitnessProfileView : FrameLayout
             row.AddView(level, new LinearLayout.LayoutParams(LayoutParams.WrapContent, LayoutParams.WrapContent) { LeftMargin = (int)Dp(16) });
             content.AddView(row);
         }
-        content.AddView(Text("Too easy supports levels above the rated range; too hard below it; love within it. Best fit across each movement’s latest response, within 1–5. NM estimates, not measured ability.", 14, secondary));
+        content.AddView(Text("Too easy points higher, too hard points lower, and love supports the rated levels. Each movement’s latest response counts once.", 14, secondary));
         var scroll = new ScrollView(Context);
         scroll.AddView(content);
         var builder = new AlertDialog.Builder(Context!);

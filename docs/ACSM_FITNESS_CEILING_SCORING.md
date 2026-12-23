@@ -1,20 +1,21 @@
 # Provisional exercise training levels
 
-Version 5, 31 October 2026. Every exercise has **a nonempty explicit 1–5 rating
-on all ten characteristics**. Level 1 is the minimum assessed demand, including
-minimal demand. Reviewed training-characteristic flags separately identify actual
-training claims; a minimum rating does not invent a training stimulus or grant
-an eligibility exemption. A single maximum is insufficient for scalable work:
-an isometric palm press can use gentle or very strong opposing force without
-changing the exercise. Its strength and local-endurance sets are `[1,2,3,4,5]`.
-This corrects the earlier inference that unmeasured resistance meant low resistance.
+Version 6, 23 December 2026. Each exercise has an explicit, nonempty set of
+levels from 1 through 3 for each of the ten fitness characteristics. The
+[profile](FITNESS_PROFILE.md) and the workout planner use the same scale.
 
-The ten characteristics remain cardiorespiratory endurance, muscular strength,
+The first level covers the previous minimum. The middle level combines the
+previous levels 2 and 3. The top level combines the previous levels 4 and 5.
+The conversion maps only previously supported levels and removes duplicates.
+It preserves every reviewed training claim and the conditions for the movement.
+For example, an isometric palm press can use gentle or strong opposing force,
+so it supports `[1,2,3]` for strength and local endurance.
+
+The ten characteristics are cardiorespiratory endurance, muscular strength,
 muscular endurance, flexibility, agility, balance, coordination, power, reaction
-time and speed. Body composition and gait-speed biomarkers are not exercise
-scoring dimensions. ACSM supplies the component framework; the five NM ability
-tiers use the familiar Dreyfus names. **Neither source validates these exercise
-assignments or supplies physiological cutoffs for the NM numbers.**
+time and speed. ACSM supplies the component framework. These three levels
+are provisional training categories. The references do not supply validated
+physiological thresholds for the app's ratings.
 
 ## Single-movement reaction drills
 
@@ -25,9 +26,8 @@ and its cue version share a session movement identity. Saved earlier
 workouts retain the original response media and instructions.
 
 The directional task uses unpredictable onset for initiation (1), left/right
-choice (3), conflicting arrows for interference (4), and a pre-cued
-middle/outer rule that can change between trials (5). Each trial reveals its
-demonstration after the decision window. The training grades describe the
+choice (2), and a combination of conflicting arrows and changing rules (3).
+Each trial reveals its demonstration after the decision window. The training grades describe the
 implemented task. The app records usual workout feedback and does not
 measure latency or accuracy. The task design draws on the
 [flanker experiment](https://doi.org/10.3758/BF03203267) and
@@ -35,7 +35,7 @@ measure latency or accuracy. The task design draws on the
 
 ## Exercise replacements in revisions 112 and 113
 
-New workouts use seven distinct exercises. Pilates Roll-Over and Seated
+These revisions affect seven exercises. Pilates Roll-Over and Seated
 Double-Leg Circles use ordinary demonstrations. The seated circles play
 two adjacent 45-second blocks with separately filmed directions.
 
@@ -45,8 +45,7 @@ block limit. Only unfinished revision 112 workouts retain their original
 one-block target trials and reaction-time selection ratings.
 
 Standing Trunk Circles, Standing Trunk Bends and Lateral Squat Wave
-still use target trials. Before each trial a
-filled dot marks the track to watch. The active track can change between
+still use target trials. Before each trial a filled dot marks the track to watch. The active track can change between
 trials. When the dot turns green, it gives the direction for that repetition.
 The other dot may move in a different direction. After the response window
 the app plays the matching clip at the original movement speed. The app keeps the sequence
@@ -59,32 +58,26 @@ Earlier revisions retain their original reaction media and timing.
 Seven existing alternating movements also support cues during uninterrupted
 playback. A solid dot identifies the track to follow. When it turns green
 it chooses the first side of the next complete pair. The demonstration
-switches sides at its loop boundary. Levels 3–5 describe direction choice,
-competing directions, and changing track context. These levels apply to
-selection for workouts that show the cues. Prior Keeps still use the
-movement's original assessment.
+switches sides at its loop boundary. Level 2 covers direction choice and
+level 3 covers conflicting directions and changes of track. These selection
+ratings apply only in workouts that show the cues. Prior feedback keeps the
+original movement's assessment. The five playback cue densities are independent
+of the three training levels.
 
 ## Interpret a set
 
-Numbers 1–5 mean novice, advanced beginner, competent, proficient and expert
-capacity **in the directly trained action**. These are fixed, provisional ability
-categories, without age/sex percentiles. They are not entry requirements, current
-user abilities, workout preference scores, or guarantees of adaptation.
+The levels describe the challenge of the action being trained. They carry
+no age or sex percentiles. Every characteristic needs an explicit set of
+distinct ascending integers between 1 and 3. Null, zero and empty ratings fail
+validation.
 
-- Every characteristic requires a nonempty set of integers from 1 through 5.
-  Empty sets, null, zero and missing ratings are invalid.
-- `[1]`: the minimum assessed demand. An explicit boolean training-characteristic
-  verdict states whether the movement actually makes a reviewed training claim
-  on that axis; a static hold may have minimum speed demand without training speed.
-- `[1,2,3,4,5]`: the actual exercise can be scaled to meaningfully train all five.
-- `[3,4]`: two explicitly assessed useful levels; lower levels are not inferred.
-- `[1,3,4,5]`: a legitimate noncontiguous set. The context-choice reaction task
-  trains initiation and response selection, but contains no stop/no-go requirement
-  establishing inhibition level 2.
-
-The maximum can be derived for display. It must never be used to reconstruct the
-set or count unlisted lower levels. Omitting a level means its training claim is
-not established in this assessment, rather than proof of a biological impossibility.
+- `[1]` denotes the minimum assessed demand. The separate training flag
+  distinguishes genuine level-1 training from minimal incidental demand.
+- `[1,2,3]` indicates that the demonstrated exercise can train all three levels
+  under its documented conditions.
+- `[2,3]` supports the middle and top levels only.
+- `[1,3]` would leave a gap at 2. The maximum alone cannot establish which
+  lower levels are supported.
 
 ## Training conditions
 
@@ -102,18 +95,17 @@ prerequisites still matter even when an exercise supports several levels.
 | Mechanism | Meaningful scaling | Limit on the claim |
 | --- | --- | --- |
 | Opposing palms, contralateral resistance, or pushing against a fixed wall | Voluntary opposing force; brief high-effort contractions with recovery for strength, or lower sustained/repeated force for endurance | Not 45 seconds of uninterrupted maximal force. Force is not measured. Specialist capability in a different exercise is not guaranteed. |
-| Fixed bodyweight loading | Appropriate clean repetition/hold dose within the existing movement | A pistol squat is assessed at strength `[3,4]`; it does not automatically supply novice loading or become a weighted pistol. |
+| Fixed bodyweight loading | Appropriate clean repetition/hold dose within the existing movement | A pistol squat is assessed at strength `[2,3]`. Novice loading and added weights fall outside that assessment. |
 | Conditioning movements | Appropriate cadence and repeated weekly exposure | One breathless 45-second appearance does not establish aerobic adaptation. Breathing drills alone do not earn aerobic training claims. |
 | Power and speed | Fresh high-intent efforts with deliberate recovery | Continuous fatigued maximal output is not required; technical range and movement identity remain intact. |
 | Flexibility and balance | Practice the actual demonstrated range/support task using tolerable, clean attempts | Ordinary stretches do not silently become full splits; ordinary stance does not silently become inverted or eyes-closed balance. Transfer is task-specific. |
 | Coordination | Acquisition through fluent, precise execution of the actual pattern | Tutting and arm waves can support specialist coordination without requiring an aerial skill. No transfer to unrelated patterns is assumed. |
 | Reaction | An implemented unpredictable cue and its real response task | Cue density does not establish faster latency. The app does not measure response accuracy or reaction time. |
 
-Nine existing identities receive strength/endurance `[1,2,3,4,5]`: 241, 519,
-560, 614, 745, 149, 585, 586 and 587. IDs 269, 1001, 1105 and 1106 receive
-`[1,2,3,4]` because the resisting limb, bracing or position may limit the task.
-The four self-resisted neck exercises retain `[1,2,3]`; their current protocol
-does not establish a specialist maximal-loading prescription.
+IDs 241, 519, 560, 614, 745, 149, 585, 586 and 587 support `[1,2,3]` in
+strength and local endurance. IDs 269, 1001, 1105 and 1106 also reach all three
+bands under the new grouping. The resisting limb, bracing or position can still
+limit load. The four self-resisted neck exercises support `[1,2]`.
 
 Internally generated and isometric loading can produce training adaptations,
 but the studies do **not** validate the NM level assignments. See the primary
@@ -124,12 +116,23 @@ also cautions against treating task improvement as universal balance improvement
 
 ## Coverage and admissions
 
-Require **at least five distinct approved session movements that can train each
-characteristic-level combination**. One exercise may count at several supported
-levels and for several characteristics. Deduplicate `SessionMovementId`
-independently in every cell. Sides, directions, sets, aliases and renamed
-duplicates never multiply identity. This is a global catalog rule, not an
-additional quota for every modifier combination.
+Require **at least seven distinct selectable session movements for every
+ability at every level** across the current workout catalog. All 30 cells
+must pass. For a sequence to count, every distinct member must have a
+reviewed training claim and explicitly support the level on that axis.
+A movement can qualify for multiple levels and abilities. Deduplicate
+`SessionMovementId` within each cell. Sides, directions, sets, aliases,
+renames and members of one sequence cannot supply extra choices.
+
+This global rule is separate from contextual workout variety. A full-range
+movement contributes once to each of its supported levels even when a
+single love response cannot pin down one level for the radar.
+
+### Historical admissions on the five-level scale
+
+The following notes preserve the original grades used in the admission
+reviews. Use the [current coverage report](catalog-audit/acsm-fitness-ceiling-gaps.md)
+for the three-level counts.
 
 Reassessing the original 853 records reduced the deficits from 21 cells / 92
 placements to 7 cells / 33 placements before any admissions. Existing adjustable
@@ -236,15 +239,15 @@ still does not establish a precise profile value or justify an inflated rating.
   [readable report](catalog-audit/acsm-fitness-ceiling-gaps.md): supported-level
   membership, deduplicated identities and every remaining deficit.
 - [Coverage policy](../tools/ExerciseFitnessCeilingCoveragePolicy.json): minimum
-  five, explicit supported-level matching and session-movement identity.
+  seven, explicit supported-level matching and session-movement identity.
 - [Media and admission audit](catalog-audit/acsm-fitness-ceiling-candidates.json):
   source provenance, review results and deferred candidates.
 
-Historical filenames retain “ceiling” for continuity. Version 5 uses
-`representation: "complete-level-sets"`; runtime schema 2 carries complete ratings
+Historical filenames retain “ceiling” for continuity. Version 6 uses
+`representation: "complete-level-sets"`. Runtime schema 3 carries complete ratings
 and explicit training-characteristic booleans. Only reviewed training claims
 count toward training coverage and fitness evidence. Incidental minimum ratings
-cannot qualify advanced work; minimum-only movements must match every known
+cannot qualify advanced work. Minimum-only movements must match every known
 user characteristic. Nothing infers higher ratings from names,
 muscular demand, or a coverage quota. The normalized-LF catalog hash requires
 deliberate reassessment after catalog changes. Fitness ratings do not alter
@@ -257,7 +260,7 @@ node tools/generate-reaction-drill-media.mjs --check
 node --test web/tests/fitness-ceiling-scores.test.js web/tests/reaction-drills.test.js
 ```
 
-Generation and `--check` reject any coverage deficit. `--report-only` can write
+Generation, `--check` and the production web build reject any coverage deficit. `--report-only` can write
 an honest failing sourcing report, but cannot be combined with `--check`.
 Validation also rejects absent/duplicate IDs, missing dimensions or conditions,
 empty/null/zero ratings, missing training verdicts, invalid/unsorted/repeated levels, unsupported reaction tasks, power/speed claims

@@ -33,7 +33,7 @@ public sealed class FitnessDifficultyTests
             var ratings = entry.GetProperty("exercises").EnumerateArray().ToDictionary(
                 row => row.GetProperty("id").GetInt32(), row => row.GetProperty("levels")
                     .Deserialize<int[][]>()!);
-            ratings[999] = FitnessProfilePolicy.Dimensions.Select(_ => new[] { 5 }).ToArray();
+            ratings[999] = FitnessProfilePolicy.Dimensions.Select(_ => new[] { 3 }).ToArray();
             // Web's serialized enum spellings map to the same native outcomes.
             var state = JsonSerializer.Deserialize<WorkoutState>(entry.GetProperty("state").GetRawText()
                 .Replace("\"easy\"", "\"TooEasy\"").Replace("\"hard\"", "\"TooHard\""), Options)!;
@@ -114,9 +114,9 @@ public sealed class FitnessDifficultyTests
     [Fact]
     public void LevelLabelsRetainNoncontiguousGaps()
     {
-        Assert.Equal("1, 3–5", FitnessProfilePolicy.FormatLevels([1, 3, 4, 5]));
+        Assert.Equal("1, 3", FitnessProfilePolicy.FormatLevels([1, 3]));
         Assert.Equal("2–3", FitnessProfilePolicy.FormatLevels([2, 3]));
-        Assert.Equal("5", FitnessProfilePolicy.FormatLevels([5]));
+        Assert.Equal("3", FitnessProfilePolicy.FormatLevels([3]));
     }
 
     [Fact]
@@ -126,8 +126,8 @@ public sealed class FitnessDifficultyTests
             AppContext.BaseDirectory, "Assets", "exercises.json")), Options)!;
         using var source = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Assets", "fitness_ratings.json"));
         var ratings = FitnessProfilePolicy.Load(source);
-        Exercise exercise = catalog.First(e => ratings[e.Id].SelectMany(set => set).DefaultIfEmpty(0).Max() == 4 &&
-            ratings[e.Id].Any(set => set is [4]));
+        Exercise exercise = catalog.First(e => ratings[e.Id].SelectMany(set => set).DefaultIfEmpty(0).Max() == 3 &&
+            ratings[e.Id].Any(set => set is [3]));
         var first = new WorkoutState { LastKeptExerciseIds = [exercise.Id] };
         var second = new WorkoutState { LastKeptExerciseIds = [exercise.Id], WorkoutHistory =
             [new() { SessionId = 1, Status = WorkoutSessionStatus.Interrupted, Decisions =

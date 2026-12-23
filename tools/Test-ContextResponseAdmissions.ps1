@@ -71,7 +71,7 @@ foreach ($case in $cases.families) {
     $levels = $ratings.ratings[[string]$id]
     $mask = $ratings.trainingCharacteristics[[string]$id]
     for ($axis = 0; $axis -lt 10; $axis++) {
-        $expectedLevels = if ($axis -eq 6) { '2' } elseif ($axis -eq 8) { '1,3,4,5' } else { '1' }
+        $expectedLevels = if ($axis -eq 6) { '2' } elseif ($axis -eq 8) { '1,2,3' } else { '1' }
         if (($levels[$axis] -join ',') -cne $expectedLevels) { throw "Changed conservative rating for $id, axis $axis." }
     }
     if (($mask -join ',') -cne 'False,False,True,False,False,False,True,False,True,False') {

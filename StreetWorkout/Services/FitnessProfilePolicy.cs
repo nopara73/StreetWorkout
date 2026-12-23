@@ -43,9 +43,9 @@ public sealed class FitnessRatingCatalog : System.Collections.ObjectModel.ReadOn
 /// <summary>Equal-weight challenge estimates from each movement's latest difficulty response.</summary>
 public static class FitnessProfilePolicy
 {
-    public const int EvidenceVersion = 4;
-    public const int MaximumLevel = 5;
-    public const int WebBoundaryLevel = 4;
+    // Old completion snapshots use a different scale, even when their values are <= 3.
+    public const int EvidenceVersion = 5;
+    public const int MaximumLevel = 3;
 
     // Legacy tier displays may round. Selection uses the complete best-fit set.
     public static int RoundLevel(double level) => !double.IsFinite(level) || level <= 0
@@ -59,7 +59,6 @@ public static class FitnessProfilePolicy
             (Math.Abs(mean - shown) > 1e-9 ? "…" : "");
     }
 
-    // Reserve the full expert extent; the drawn web stops one level inside it.
     public static double ChartRadiusFraction(double level) => level / MaximumLevel;
 
     public static readonly string[] Dimensions =
@@ -78,7 +77,7 @@ public static class FitnessProfilePolicy
     {
         using JsonDocument document = JsonDocument.Parse(source);
         JsonElement root = document.RootElement;
-        if (root.GetProperty("schemaVersion").GetInt32() != 2 ||
+        if (root.GetProperty("schemaVersion").GetInt32() != 3 ||
             !root.GetProperty("dimensions").EnumerateArray()
                 .Select(value => value.GetString()).SequenceEqual(Dimensions))
             throw new InvalidDataException("Invalid fitness rating schema.");
@@ -92,10 +91,10 @@ public static class FitnessProfilePolicy
                 .Select(ReadLevelSet).ToArray();
             if (!int.TryParse(property.Name, out int id) || id <= 0 ||
                 levels.Length != Dimensions.Length || levels.Any(set =>
-                    set.Length == 0 || set.Any(value => value is < 1 or > 5) ||
+                    set.Length == 0 || set.Any(value => value is < 1 or > MaximumLevel) ||
                     !set.SequenceEqual(set.Distinct().Order())) ||
                 !claimsByExercise.TryGetProperty(property.Name, out JsonElement claimValues))
-                throw new InvalidDataException("Every exercise requires ten nonempty fitness ratings from 1 through 5 and reviewed training claims.");
+                throw new InvalidDataException("Every exercise requires ten nonempty fitness ratings from 1 through 3 and reviewed training claims.");
             JsonElement[] claimElements = claimValues.EnumerateArray().ToArray();
             if (claimElements.Length != Dimensions.Length || claimElements.Any(value =>
                     value.ValueKind is not (JsonValueKind.True or JsonValueKind.False)))
@@ -123,7 +122,7 @@ public static class FitnessProfilePolicy
                 !ratings.TryGetValue(id, out int[][]? baseLevels) ||
                 !trainingCharacteristics.TryGetValue(id, out bool[]? baseClaims) ||
                 baseClaims[reactionIndex] || levels.Length == 0 ||
-                levels.Any(level => level is < 3 or > 5) ||
+                levels.Any(level => level is < 2 or > MaximumLevel) ||
                 !levels.SequenceEqual(levels.Distinct().Order()))
                 throw new InvalidDataException("A continuous reaction claim needs reviewed choice levels on an existing movement.");
             int[][] augmentedLevels = [.. baseLevels];
@@ -141,7 +140,7 @@ public static class FitnessProfilePolicy
         {
             if (!selectionRatings.TryGetValue(id, out var levels)) continue;
             legacyRatings[id] = [.. levels];
-            legacyRatings[id][reactionIndex] = [1, 3, 4, 5];
+            legacyRatings[id][reactionIndex] = [1, 2, 3];
             legacyClaims[id] = [.. selectionClaims[id]];
             legacyClaims[id][reactionIndex] = true;
         }
@@ -153,10 +152,10 @@ public static class FitnessProfilePolicy
     private static int[] ReadLevelSet(JsonElement value)
     {
         if (value.ValueKind != JsonValueKind.Array)
-            throw new InvalidDataException("An exercise rating must be a nonempty level set from 1 through 5.");
+            throw new InvalidDataException("An exercise rating must be a nonempty level set from 1 through 3.");
         return value.EnumerateArray().Select(level =>
             level.ValueKind == JsonValueKind.Number && level.TryGetInt32(out int number)
-                ? number : throw new InvalidDataException("Exercise rating levels must be integers from 1 through 5.")).ToArray();
+                ? number : throw new InvalidDataException("Exercise rating levels must be integers from 1 through 3.")).ToArray();
     }
 
     public static bool HasTrainingClaim(IReadOnlyDictionary<int, int[][]> ratings, int exerciseId, int dimension) =>
@@ -239,7 +238,7 @@ public static class FitnessProfilePolicy
     private static FitnessProfileAxis Fit(List<FitnessEvidence> evidence)
     {
         if (evidence.Count == 0) return new(0, [], []);
-        // Keep the five discrete selection levels stable. The chart separately
+        // Keep the discrete selection levels stable. The chart separately
         // fits between them so a small amount of new feedback remains visible.
         int[] penalties = Enumerable.Range(1, MaximumLevel).Select(candidate => evidence.Sum(entry =>
             entry.SupportedLevels.Min(level => (candidate - level) * (candidate - level)))).ToArray();

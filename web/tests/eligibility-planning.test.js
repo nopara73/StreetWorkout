@@ -14,20 +14,11 @@ const evidence = decisions => ({ ...createDefaultState(), workoutHistory: [{ ses
   endedAtUnixMilliseconds: now() - 172799999, workoutMinutes: 3, startedBeforeLogging: true,
   blocks: [], decisions }] });
 
-function levelFiveEvidence() {
-  const decisions = [], used = new Set();
-  for (let axis = 0; axis < 10; axis++) {
-    const seed = catalog.find(exercise => !used.has(getSessionMovementId(exercise)) &&
-      ratings.trainingCharacteristics.get(exercise.id)[axis] &&
-      (ratings.get(exercise.id)[axis].at(-1) === 4 ||
-        JSON.stringify(ratings.get(exercise.id)[axis]) === "[5]"));
-    assert.ok(seed, `real catalog evidence for axis ${axis}`);
-    used.add(getSessionMovementId(seed));
-    decisions.push({ rootExerciseId: seed.id,
-      outcome: ratings.get(seed.id)[axis].at(-1) === 4 ? "easy" : "tick", decidedAtUnixMilliseconds: axis + 1 });
-  }
-  const state = evidence(decisions);
-  assert.deepEqual(fitnessZones(inspectFitnessProfile(catalog, state, ratings)), FITNESS_DIMENSIONS.map(() => [5]));
+function highestLevelEvidence() {
+  const state = evidence(fixture.highestLevelEasyIds.map((rootExerciseId, index) => ({
+    rootExerciseId, outcome: "easy", decidedAtUnixMilliseconds: index + 1,
+  })));
+  assert.deepEqual(fitnessZones(inspectFitnessProfile(catalog, state, ratings)), FITNESS_DIMENSIONS.map(() => [3]));
   return state;
 }
 
@@ -59,12 +50,12 @@ for (const entry of fixture.partialFeedback) {
   });
 }
 
-for (const entry of fixture.emptyKnownProfiles) {
-  test(`empty assessed slots resolve and reopen unchanged: ${entry.minutes}/${entry.modifiers}`, () => {
-    const session = new WorkoutSession(catalog, levelFiveEvidence(), () => 0.42, now, ratings);
+for (const entry of fixture.highestLevelProfiles) {
+  test(`top-level choices use the expected resolution and reopen unchanged: ${entry.minutes}/${entry.modifiers}`, () => {
+    const session = new WorkoutSession(catalog, highestLevelEvidence(), () => 0.42, now, ratings);
     session.startWorkout(entry.minutes, entry.modifiers);
     assertComplete(session, entry.minutes);
-    assert.ok(session.state.activeDurationSelectionGroupIds);
+    assert.equal(Boolean(session.state.activeDurationSelectionGroupIds), entry.regrouped);
     session.pauseMovement(session.getNextGroup(), 27000, true);
     const saved = structuredClone(session.state);
     const restored = new WorkoutSession(catalog, structuredClone(saved), () => 0.19, now, ratings);
@@ -77,7 +68,7 @@ for (const entry of fixture.emptyKnownProfiles) {
 }
 
 test("saved Keeps and paused atomic work survive coverage resolution and explicit edits", () => {
-  const probe = new WorkoutSession(catalog, levelFiveEvidence(), () => 0.42, now, ratings);
+  const probe = new WorkoutSession(catalog, highestLevelEvidence(), () => 0.42, now, ratings);
   probe.startWorkout(15, 0);
   const byId = new Map(catalog.map(exercise => [exercise.id, exercise]));
   const declined = new Set(probe.state.workoutHistory.flatMap(session => session.decisions)
@@ -88,7 +79,7 @@ test("saved Keeps and paused atomic work survive coverage resolution and explici
       probe.isWorkoutSelectionCandidate(root, group, 0, getResolution(15).groups)));
   assert.ok(kept);
   const originalSlot = getResolution(15).groups.find(group => probe.isWorkoutSelectionCandidate(kept, group, 0, getResolution(15).groups));
-  const state = levelFiveEvidence();
+  const state = highestLevelEvidence();
   state.keptExerciseRootIdsBySelectionGroupId[originalSlot.id] = [kept.id];
   const session = new WorkoutSession(catalog, state, () => 0.43, now, ratings);
   session.startWorkout(15, 0);

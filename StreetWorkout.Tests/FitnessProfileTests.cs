@@ -7,7 +7,7 @@ namespace StreetWorkout.Tests;
 public sealed class FitnessProfileTests
 {
     [Fact]
-    public void RawProfileFractionsRemainPreciseAndExpertLevelExtendsBeyondTheWeb()
+    public void RawProfileFractionsRemainPreciseInsideThreeRings()
     {
         using JsonDocument fixture = JsonDocument.Parse(File.ReadAllText(
             Path.Combine(AppContext.BaseDirectory, "Assets", "fitness-profile-cases.json")));
@@ -15,11 +15,10 @@ public sealed class FitnessProfileTests
         foreach (JsonElement entry in fixture.RootElement.GetProperty("meanLabels").EnumerateArray())
             Assert.Equal(entry.GetProperty("label").GetString(), FitnessProfilePolicy.FormatMean(entry.GetProperty("mean").GetDouble()));
         Assert.Equal(FitnessProfilePolicy.MaximumLevel, scale.GetProperty("maximumLevel").GetInt32());
-        Assert.Equal(FitnessProfilePolicy.WebBoundaryLevel, scale.GetProperty("webBoundaryLevel").GetInt32());
         foreach (JsonElement entry in scale.GetProperty("cases").EnumerateArray())
             Assert.Equal(entry.GetProperty("radiusFraction").GetDouble(),
                 FitnessProfilePolicy.ChartRadiusFraction(entry.GetProperty("level").GetDouble()), 12);
-        Assert.True(FitnessProfilePolicy.ChartRadiusFraction(5) > FitnessProfilePolicy.ChartRadiusFraction(4));
+        Assert.Equal(1d, FitnessProfilePolicy.ChartRadiusFraction(3));
     }
 
     private static readonly JsonSerializerOptions Options = new()
@@ -56,7 +55,7 @@ public sealed class FitnessProfileTests
                 .Select(value => value.GetDouble()).ToArray();
             double[] actual = FitnessProfilePolicy.CalculateFavourites(exercises, state, ratings);
             Assert.True(expected.SequenceEqual(actual), entry.GetProperty("name").GetString());
-            ratings[999] = FitnessProfilePolicy.Dimensions.Select(_ => new[] { 5 }).ToArray(); // Retired catalog ID.
+            ratings[999] = FitnessProfilePolicy.Dimensions.Select(_ => new[] { 3 }).ToArray(); // Retired catalog ID.
             FavouriteFitnessProfileAxis[] profile = FitnessProfilePolicy.InspectFavourites(exercises, state, ratings);
             Assert.Equal(expected, profile.Select(axis => axis.Mean));
             for (int dimension = 0; dimension < profile.Length; dimension++)

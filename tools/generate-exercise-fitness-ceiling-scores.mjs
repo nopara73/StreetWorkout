@@ -4,8 +4,8 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { resolveReactionDrills } from '../web/reaction-drills.js';
-import { getWorkoutCatalog, STANDALONE_EXERCISE_ADMISSION_REVISION } from '../web/workout.js';
-import { calculateFavouriteFitnessProfile, parseFitnessRatings } from '../web/fitness-profile.js';
+import { getSequenceMembers, getWorkoutCatalog, STANDALONE_EXERCISE_ADMISSION_REVISION } from '../web/workout.js';
+import { calculateFavouriteFitnessProfile, parseFitnessRatings, FITNESS_LEVELS, FITNESS_MAXIMUM_LEVEL, FITNESS_RATING_SCHEMA } from '../web/fitness-profile.js';
 
 export const dimensions = Object.freeze([
   'cardiorespiratoryEndurance', 'muscularStrength', 'muscularEndurance',
@@ -15,11 +15,10 @@ export const dimensions = Object.freeze([
 export const coveragePolicy = Object.freeze(JSON.parse(fs.readFileSync(
   new URL('./ExerciseFitnessCeilingCoveragePolicy.json', import.meta.url), 'utf8',
 )));
-if (coveragePolicy.schemaVersion !== 2 || coveragePolicy.matching !== 'explicit-trained-levels' ||
+if (coveragePolicy.schemaVersion !== 3 || coveragePolicy.matching !== 'explicit-trained-levels' ||
     coveragePolicy.identity !== 'sessionMovementId' ||
-    !Number.isInteger(coveragePolicy.minimumDistinctSessionMovements) ||
-    coveragePolicy.minimumDistinctSessionMovements < 1 ||
-    JSON.stringify(coveragePolicy.levels) !== '[1,2,3,4,5]') {
+    coveragePolicy.minimumDistinctSessionMovements !== 7 ||
+    JSON.stringify(coveragePolicy.levels) !== JSON.stringify(FITNESS_LEVELS)) {
   throw new Error('Invalid fitness-ceiling coverage policy.');
 }
 
@@ -36,11 +35,11 @@ export function buildAudit(catalog, assessment, { catalogRevision, catalogSha256
   if (!Array.isArray(catalog) || catalog.length === 0) {
     throw new Error('Exercise catalog is empty or invalid.');
   }
-  if (assessment.scoringVersion !== 5 || assessment.representation !== 'complete-level-sets' ||
-      assessment.levelScale?.minimum !== 1 || assessment.levelScale?.maximum !== 5 || assessment.status !== 'provisional' ||
+  if (assessment.scoringVersion !== 6 || assessment.representation !== 'complete-level-sets' ||
+      assessment.levelScale?.minimum !== 1 || assessment.levelScale?.maximum !== FITNESS_MAXIMUM_LEVEL || assessment.status !== 'provisional' ||
       assessment.blockSeconds !== 45 ||
       JSON.stringify(assessment.dimensions) !== JSON.stringify(dimensions)) {
-    throw new Error('Invalid version-5, complete-level-set, provisional, 45-second assessment schema.');
+    throw new Error('Invalid version-6, complete-level-set, provisional, 45-second assessment schema.');
   }
   if (assessment.catalogRevision !== catalogRevision ||
       assessment.catalogSha256 !== catalogSha256) {
@@ -72,8 +71,8 @@ export function buildAudit(catalog, assessment, { catalogRevision, catalogSha256
     for (const dimension of dimensions) {
       const levels = profile.levels[dimension];
       if (!Array.isArray(levels) || levels.length === 0 || levels.some((level, index) =>
-        !Number.isInteger(level) || level < 1 || level > 5 || (index > 0 && level <= levels[index - 1]))) {
-        throw new Error(`Invalid ${dimension} levels in ${profileName}; expected a nonempty set of distinct ascending integers from 1 to 5.`);
+        !FITNESS_LEVELS.includes(level) || (index > 0 && level <= levels[index - 1]))) {
+        throw new Error(`Invalid ${dimension} levels in ${profileName}; expected a nonempty set of distinct ascending integers from 1 to 3.`);
       }
     }
     for (const dimension of dimensions) {
@@ -90,7 +89,7 @@ export function buildAudit(catalog, assessment, { catalogRevision, catalogSha256
       }
       const protocol = reactionProtocols.get(id)?.protocol;
       const reactionSupport = protocol
-        ? ({ Initiation: [1], StopOnly: [2], TwoChoice: [1,3], FourChoice: [1,3,4], ContextChoice: [1,3,4,5], DirectionalContext: [1,3,4,5], TargetChoice: [1,3,4,5] })[protocol]
+        ? ({ Initiation: [1], StopOnly: [2], TwoChoice: [1,2], FourChoice: [1,2,3], ContextChoice: [1,2,3], DirectionalContext: [1,2,3], TargetChoice: [1,2,3] })[protocol]
         : exercise.reactionCueLevel > 0 ? [1,2] : [];
       if (profile.trainingCharacteristics.reactionTime &&
           (!reactionSupport || profile.levels.reactionTime.some(level => !reactionSupport.includes(level)) ||
@@ -129,7 +128,7 @@ export function buildAudit(catalog, assessment, { catalogRevision, catalogSha256
     if (!Array.isArray(review.exerciseIds) || review.exerciseIds.length === 0 ||
         new Set(review.exerciseIds).size !== review.exerciseIds.length ||
         !Array.isArray(review.levels) || review.levels.length === 0 ||
-        review.levels.some((level, i) => ![3, 4, 5].includes(level) || (i > 0 && level <= review.levels[i - 1])) ||
+        review.levels.some((level, i) => ![2, 3].includes(level) || (i > 0 && level <= review.levels[i - 1])) ||
         typeof review.basis !== 'string' || review.basis.trim().length < 30 ||
         typeof review.trainingConditions !== 'string' || review.trainingConditions.trim().length < 30) {
       throw new Error('Continuous reaction training requires reviewed choice levels and exercise IDs.');
@@ -142,12 +141,18 @@ export function buildAudit(catalog, assessment, { catalogRevision, catalogSha256
       continuousReactionLevels[id] = review.levels;
     }
   }
-  const selectableIds = new Set(getWorkoutCatalog(catalog, catalogRevision).map(exercise => exercise.id));
-  const selectableRows = rows.filter(row => selectableIds.has(row.id)).map(row =>
-    continuousReactionLevels[row.id] ? {
-      ...row, reactionTime: continuousReactionLevels[row.id],
-      trainingCharacteristics: { ...row.trainingCharacteristics, reactionTime: true },
-    } : row);
+  // Only a complete sequence can be selected. A member with no blocks of
+  // its own cannot supply a separate choice, even if it has a different ID.
+  const selectable = new Map(getWorkoutCatalog(catalog, catalogRevision).map(exercise => [exercise.id, exercise]));
+  const sequences = rows.flatMap(root => {
+    const members = getSequenceMembers(selectable.get(root.id), selectable);
+    return members.length ? [{ root, members: members.map(member => assigned.get(member.id)) }] : [];
+  });
+  function trains(row, dimension, level) {
+    if (dimension === 'reactionTime' && continuousReactionLevels[row.id])
+      return continuousReactionLevels[row.id].includes(level);
+    return row.trainingCharacteristics[dimension] && row[dimension].includes(level);
+  }
   // Training-set coverage and usable heart-derived evidence are different.
   // Use the product calculation so this diagnostic cannot silently count ranges.
   const ratings = parseFitnessRatings(JSON.parse(renderRuntimeRatings(rows)));
@@ -165,8 +170,9 @@ export function buildAudit(catalog, assessment, { catalogRevision, catalogSha256
     ])),
   };
   const coverage = Object.fromEntries(dimensions.map(dimension => [dimension,
-    Object.fromEntries([1, 2, 3, 4, 5].map(level => {
-      const matching = selectableRows.filter(row => row.trainingCharacteristics[dimension] && row[dimension].includes(level));
+    Object.fromEntries(coveragePolicy.levels.map(level => {
+      const matching = sequences.filter(({ members }) => members.every(row => trains(row, dimension, level)))
+        .map(({ root }) => root);
       const sessionMovementIds = [...new Set(matching.map(row => row.sessionMovementId))]
         .sort((a, b) => a - b);
       return [level, {
@@ -210,7 +216,7 @@ export function buildAudit(catalog, assessment, { catalogRevision, catalogSha256
 
 export function renderRuntimeRatings(rows, continuousReactionLevels = {}) {
   return JSON.stringify({
-    schemaVersion: 2, dimensions,
+    schemaVersion: FITNESS_RATING_SCHEMA, dimensions,
     ratings: Object.fromEntries(rows.map(row => [row.id, dimensions.map(key => row[key])])),
     trainingCharacteristics: Object.fromEntries(rows.map(row =>
       [row.id, dimensions.map(key => row.trainingCharacteristics[key])])),
@@ -242,38 +248,44 @@ export function renderCoverageReport(summary) {
     flexibility: 'Flexibility', agility: 'Agility', balance: 'Balance',
     coordination: 'Coordination', power: 'Power', reactionTime: 'Reaction time', speed: 'Speed',
   };
-  const missing = summary.deficits.reduce((total, cell) => total + cell.missing, 0);
+  const tableHeader = [
+    `| Characteristic | ${coveragePolicy.levels.map(level => 'Level ' + level).join(' | ')} |`,
+    `| --- | ${coveragePolicy.levels.map(() => '---:').join(' | ')} |`,
+  ];
+  const total = dimensions.length * coveragePolicy.levels.length;
+  const minimum = coveragePolicy.minimumDistinctSessionMovements;
+  const smallest = Math.min(...dimensions.flatMap(key =>
+    coveragePolicy.levels.map(level => summary.coverage[key][level].count)));
   return [
-    '# Fitness training-level catalog coverage', '',
-    `Catalog revision ${summary.catalogRevision}; ${summary.exerciseCount} assessed exercise records.`, '',
-    `Required: **at least ${coveragePolicy.minimumDistinctSessionMovements} distinct approved session movements that can train each characteristic-level combination**.`,
-    'An exercise can support multiple explicitly assessed levels. A maximum alone does not imply lower-level coverage. Sides, directions, sets, aliases and renamed duplicates do not multiply a movement.', '',
-    `Gate: **${summary.deficits.length ? 'FAIL' : 'PASS'}**. ${summary.deficits.length} of 50 cells are below the minimum; ${missing} characteristic-level placements are missing. A movement may train more than one characteristic.`, '',
-    '| Characteristic | 1 | 2 | 3 | 4 | 5 |',
-    '| --- | ---: | ---: | ---: | ---: | ---: |',
+    '# Exercise coverage by ability and level', '',
+    summary.deficits.length
+      ? `**FAIL** — ${summary.deficits.length} of ${total} combinations fall below the minimum of ${minimum} distinct movements.`
+      : `**PASS** — All ${total} combinations meet the minimum of ${minimum} distinct movements. The smallest group has ${smallest}.`, '',
+    `Catalog revision ${summary.catalogRevision} contains ${summary.exerciseCount} assessed exercise records. Only complete, selectable sequences count. Each member must train the listed ability at that level. Sides, directions, sets and aliases count once per movement in each cell.`, '',
+    ...tableHeader,
     ...dimensions.map(key => `| ${labels[key]} | ${coveragePolicy.levels.map(level => {
       const count = summary.coverage[key][level].count;
       return count < coveragePolicy.minimumDistinctSessionMovements ? `**${count}**` : count;
     }).join(' | ')} |`), '',
-    '## Missing combinations', '',
     ...(summary.deficits.length ? [
+      '## Missing combinations', '',
       '| Characteristic | Level | Current | Required | Missing |',
       '| --- | ---: | ---: | ---: | ---: |',
       ...summary.deficits.map(cell => `| ${labels[cell.characteristic]} | ${cell.level} | ${cell.count} | ${cell.required} | ${cell.missing} |`),
-    ] : ['Every combination meets the minimum.']), '',
-    'Every exercise has ten explicit nonempty ratings from 1 to 5. Level 1 is the minimum assessed demand. Reviewed training-characteristic flags govern training claims and coverage; minimum ratings do not create training claims or fitness eligibility exemptions.', '',
-    'Ratings are provisional NM training-level judgments for repeated 45-second blocks. Each supported level needs a meaningful training case using the actual movement and its documented adjustments. The coverage requirement supplies no evidence for a rating and never authorizes score inflation or unreviewed admissions.', '',
-    '## Spiderweb contributors (diagnostic)', '',
-    `${summary.profileContributorCoverage.recordsWithoutContribution} records have no precise strongest contribution. The following counts use the catalog's precise strongest ratings before feedback adjustment and deduplicate movement identities. Training ranges above remain useful for exercise selection but do not count here.`, '',
-    '| Characteristic | 1 | 2 | 3 | 4 | 5 |',
-    '| --- | ---: | ---: | ---: | ---: | ---: |',
+      '',
+    ] : []),
+    'Every exercise has a rating from 1 to 3 for each ability. Only reviewed training claims count toward coverage. A minimum rating alone cannot establish a training claim.', '',
+    'The ratings are provisional estimates for repeated 45-second blocks. Each level needs a meaningful training case based on the actual movement and its documented adjustments.', '',
+    '## Historical favourites model (diagnostic)', '',
+    `${summary.profileContributorCoverage.recordsWithoutContribution} records have no precise strongest contribution. These counts show only single-level strongest ratings in the historical favourites model. The current chart uses difficulty feedback and accepts ranges.`, '',
+    ...tableHeader,
     ...dimensions.map(key => `| ${labels[key]} | ${coveragePolicy.levels.map(level => summary.profileContributorCoverage.coverage[key][level].count).join(' | ')} |`), '',
-    'These are diagnostics, not additional admission quotas. An empty cell must not be filled by narrowing an honest range or inventing precision.', '',
-    'Generated by `tools/generate-exercise-fitness-ceiling-scores.mjs`. Use `--report-only` while sourcing; it does not pass the catalog gate.', '',
+    'This historical comparison has no minimum. Keep each movement’s full supported range even if a cell here is empty.', '',
+    'Generated by `tools/generate-exercise-fitness-ceiling-scores.mjs`. Use `--report-only` to inspect gaps during sourcing. Run `--check` to verify coverage.', '',
   ].join('\n');
 }
 
-function main() {
+export function generateFitnessScores(args = process.argv.slice(2)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const options = new Map([
     ['--catalog', path.join(root, 'StreetWorkout/Assets/exercises.json')],
@@ -285,14 +297,14 @@ function main() {
   ]);
   let check = false;
   let reportOnly = false;
-  for (let index = 2; index < process.argv.length; index++) {
-    const option = process.argv[index];
+  for (let index = 0; index < args.length; index++) {
+    const option = args[index];
     if (option === '--check') { check = true; continue; }
     if (option === '--report-only') { reportOnly = true; continue; }
-    if (!options.has(option) || !process.argv[index + 1] || process.argv[index + 1].startsWith('--')) {
+    if (!options.has(option) || !args[index + 1] || args[index + 1].startsWith('--')) {
       throw new Error(`Unknown option or missing value: ${option}`);
     }
-    options.set(option, path.resolve(process.argv[++index]));
+    options.set(option, path.resolve(args[++index]));
   }
   if (check && reportOnly) throw new Error('--check cannot bypass the catalog gate with --report-only.');
   const catalogSource = fs.readFileSync(options.get('--catalog'), 'utf8').replaceAll('\r\n', '\n');
@@ -330,4 +342,4 @@ function main() {
   process.stdout.write(`${check ? 'Verified' : 'Wrote'} ${audit.rows.length} explicit provisional exercise assessments for revision ${revision[1]}.\n`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) generateFitnessScores();

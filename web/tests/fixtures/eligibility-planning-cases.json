@@ -54,18 +54,38 @@
       "modifiers": 17
     }
   ],
-  "emptyKnownProfiles": [
+  "highestLevelEasyIds": [
+    424,
+    115,
+    19,
+    163,
+    432,
+    21,
+    58,
+    427,
+    1756,
+    180
+  ],
+  "highestLevelProfiles": [
     {
       "minutes": 15,
-      "modifiers": 0
+      "modifiers": 0,
+      "regrouped": true
     },
     {
       "minutes": 15,
-      "modifiers": 4096
+      "modifiers": 4096,
+      "regrouped": true
     },
     {
       "minutes": 7,
-      "modifiers": 1
+      "modifiers": 17,
+      "regrouped": true
+    },
+    {
+      "minutes": 7,
+      "modifiers": 1,
+      "regrouped": false
     }
   ]
 }

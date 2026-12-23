@@ -17,7 +17,8 @@ function Assert-PreciseAdmissionFitnessRatings {
         # Historical trainedLevels records describe training claims. Their empty
         # claims now require an explicit minimum rating of [1] and false flags;
         # neither the source nor the runtime rating may be empty or defaulted.
-        [object[]]$expectedLevels = if ($trained) { $trainedLevels } else { @(1) }
+        # The signed-off admission uses the original five-point scale.
+        [object[]]$expectedLevels = if ($trained) { @(0, 1, 2, 2, 3, 3)[$trainedLevels[0]] } else { @(1) }
         if ($Profile.trainingCharacteristics[$dimension] -isnot [bool] -or
             $Profile.trainingCharacteristics[$dimension] -cne $trained -or
             $Ratings.trainingCharacteristics[[string]$Id][$axis] -isnot [bool] -or

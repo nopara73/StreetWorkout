@@ -2,31 +2,34 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { WorkoutSession, createDefaultState, SUPPORTED_MINUTES, SHORT_WORKOUT_COVERAGE_MAXIMUM_MINUTES,
   WORKOUT_MODIFIERS, WORKOUT_MODIFIER_VALIDATION_PROFILES, getSessionMovementId,
-  CURRENT_CATALOG_REVISION } from "../workout.js";
-import { FITNESS_DIMENSIONS, hasFitnessTrainingClaim, isFitnessSequenceEligible, parseFitnessRatings } from "../fitness-profile.js";
+  fitnessRatingsForSelection, CURRENT_CATALOG_REVISION } from "../workout.js";
+import { FITNESS_LEVELS, FITNESS_DIMENSIONS, hasFitnessTrainingClaim, isFitnessSequenceEligible, parseFitnessRatings } from "../fitness-profile.js";
 
 const root = new URL("../../", import.meta.url);
 const source = await readFile(new URL("StreetWorkout/Assets/exercises.json", root), "utf8");
 const catalog = JSON.parse(source);
 const ratingsSource = await readFile(new URL("StreetWorkout/Assets/fitness_ratings.json", root), "utf8");
 const ratings = parseFitnessRatings(JSON.parse(ratingsSource));
+const selectionRatings = fitnessRatingsForSelection(ratings, CURRENT_CATALOG_REVISION);
+const { minimumDistinctSessionMovements } = JSON.parse(await readFile(
+  new URL("tools/ExerciseFitnessCeilingCoveragePolicy.json", root), "utf8"));
 const session = new WorkoutSession(catalog, createDefaultState(), () => 0.42, () => 1, ratings);
 session.state.activeWorkoutMinutes = 3;
 session.state.activeCatalogRevision = CURRENT_CATALOG_REVISION;
 session.updateSequenceCatalog(3);
 const roots = [...session.sequenceExercisesByRootId].map(([id, members]) => ({
-  exercise: session.exercisesById.get(id), members: members.map(member => ratings.get(member.id)),
+  exercise: session.exercisesById.get(id), members: members.map(member => selectionRatings.get(member.id)),
   training: members.map(member => FITNESS_DIMENSIONS.map((_, dimension) =>
-    hasFitnessTrainingClaim(ratings, member.id, dimension))),
+    hasFitnessTrainingClaim(selectionRatings, member.id, dimension))),
 }));
 const levelCells = FITNESS_DIMENSIONS.flatMap((characteristic, dimension) =>
-  [1, 2, 3, 4, 5].map(level => {
+  FITNESS_LEVELS.map(level => {
     const zones = FITNESS_DIMENSIONS.map((_, index) => index === dimension ? [level] : []);
     const movementIds = [...new Set(roots.filter(row => row.training.every(claims => claims[dimension]) &&
       isFitnessSequenceEligible(row.members, zones, row.training))
       .map(row => getSessionMovementId(row.exercise)))].sort((a, b) => a - b);
     return { characteristic, level, distinctMovements: movementIds.length,
-      missingToFive: Math.max(0, 5 - movementIds.length), movementIds };
+      missing: Math.max(0, minimumDistinctSessionMovements - movementIds.length), movementIds };
   }));
 
 // Count actual complete, duration-fitting placement options after the same
@@ -51,7 +54,7 @@ for (const minutes of SUPPORTED_MINUTES.filter(value => value <= SHORT_WORKOUT_C
         .map(option => ({ ...row, slots: option.map(group => group.id) }));
     });
     for (const [dimension, characteristic] of FITNESS_DIMENSIONS.entries()) {
-      for (const level of [1, 2, 3, 4, 5]) {
+      for (const level of FITNESS_LEVELS) {
         const zones = FITNESS_DIMENSIONS.map((_, index) => index === dimension ? [level] : []);
         const matching = eligiblePlacements.filter(row => isFitnessSequenceEligible(row.members, zones, row.training));
         const slots = groups.map(group => ({ groupId: group.id, name: group.displayName,
@@ -63,7 +66,7 @@ for (const minutes of SUPPORTED_MINUTES.filter(value => value <= SHORT_WORKOUT_C
           missingSlots: slots.filter(slot => slot.distinctMovements < 5) });
       }
     }
-    for (const level of [1, 2, 3, 4, 5]) {
+    for (const level of FITNESS_LEVELS) {
       const zones = FITNESS_DIMENSIONS.map(() => [level]);
       const matching = eligiblePlacements.filter(row => isFitnessSequenceEligible(row.members, zones, row.training));
       const slots = groups.map(group => {
@@ -109,14 +112,15 @@ for (const [index, profile] of checks.entries()) {
     }
 }
 const report = {
-  schemaVersion: 3, selectionRule: "assessed-overlap-or-unassessed-training",
+  schemaVersion: 4, selectionRule: "assessed-overlap-or-unassessed-training",
   catalogRevision: CURRENT_CATALOG_REVISION, catalogRecords: catalog.length,
   catalogSha256: createHash("sha256").update(source.replaceAll("\r\n", "\n")).digest("hex"),
   ratingsSha256: createHash("sha256").update(ratingsSource.replaceAll("\r\n", "\n")).digest("hex"),
   policy: "Known trained axes require an overlap. Work whose genuine training axes are all unassessed may be explored; an unknown axis never bypasses an assessed mismatch. Minimum-only work matches every known zone. Every atomic member qualifies; SessionMovementId deduplicated. Global cells count genuine training claims.",
   scope: "Representative singleton profiles, not every mixed user zone. Slot counts are raw candidate inventories, with each whole sequence fitting within the total duration; they do not prove simultaneous feasibility or account for broader resolutions. --verify-lineups runs full preparation on every uniform profile, including raw empty slots. --verify-partial-lineups runs every single-known-axis profile. --shard index/count partitions full preparations only. Actual preparation includes complete-coverage repartitioning before failure.",
   summary: {
-    levelCellsBelowFive: levelCells.filter(row => row.missingToFive > 0).length,
+    minimumDistinctSessionMovements,
+    levelCellsBelowMinimum: levelCells.filter(row => row.missing > 0).length,
     levelCellsEmpty: levelCells.filter(row => row.distinctMovements === 0).length,
     physicalProfiles: profiles.length, workoutProfilesChecked: availability.length,
     workoutProfilesWithEmptySlots: availability.filter(row => row.emptySlots > 0).length,
@@ -126,13 +130,13 @@ const report = {
     partialLineupFailures: completeLineups.filter(row => row.characteristic && !row.success).length,
     singleAxisProfilesChecked: singleAxisAvailability.length,
     bySingleKnownCharacteristic: FITNESS_DIMENSIONS.map(characteristic => ({ characteristic,
-      levels: [1,2,3,4,5].map(level => ({ level,
+      levels: FITNESS_LEVELS.map(level => ({ level,
         profiles: singleAxisAvailability.filter(row => row.characteristic === characteristic && row.level === level).length,
         withEmptySlots: singleAxisAvailability.filter(row => row.characteristic === characteristic && row.level === level && row.emptySlots > 0).length,
         belowFiveChoices: singleAxisAvailability.filter(row => row.characteristic === characteristic && row.level === level && row.belowFiveSlots > 0).length,
       })),
     })),
-    byUniformLevel: [1,2,3,4,5].map(level => ({ level,
+    byUniformLevel: FITNESS_LEVELS.map(level => ({ level,
       profiles: availability.filter(row => row.uniformLevel === level).length,
       withEmptySlots: availability.filter(row => row.uniformLevel === level && row.emptySlots > 0).length,
       belowFiveChoices: availability.filter(row => row.uniformLevel === level && row.belowFiveSlots > 0).length,

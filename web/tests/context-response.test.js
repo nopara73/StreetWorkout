@@ -14,7 +14,7 @@ const frozen=read('../../docs/catalog-audit/reaction-protocols-through106.json')
 const cases=read('./fixtures/context-response-cases.json');
 const plans=resolveReactionDrills(document,catalog);
 
-test('context admissions preserve all prior ratings, claims and complete reaction definitions',()=>{
+test('context admissions match the three-level ratings, claims and frozen reaction definitions',()=>{
   const rows=[...ratings].filter(([id])=>id<1741).sort(([a],[b])=>a-b)
     .map(([id,levels])=>[id,levels,ratings.trainingCharacteristics.get(id)]);
   assert.equal(rows.length,cases.previousRecordCount);
@@ -38,14 +38,15 @@ for(const entry of cases.families) test(`context family ${entry.family} uses exa
     const bytes=readFileSync(new URL('../../StreetWorkout/Assets/'+source.video,import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),action.sourceVideoSha256);
   }
-  assert.deepEqual(ratings.get(entry.id)[8],[1,3,4,5]);
+  assert.deepEqual(ratings.get(entry.id)[8],[1,2,3]);
 });
 
 const olderProfiles=read('../../docs/catalog-audit/context-response-coverage-2026-10-31.json')
   .remainingProfiles;
 const profiles=[
   ...cases.closedProfiles.map(profile=>({...profile,durations:cases.durations})),
-  ...olderProfiles,
+  // The archived report's levels 4 and 5 both map to the top band.
+  ...olderProfiles.map(profile => ({ ...profile, level: 3 })),
 ];
 for(const profile of profiles) test(`fully assessed level ${profile.level} has five complete choices under ${profile.modifiers}`,()=>{
   for(const minutes of profile.durations){

@@ -3696,8 +3696,12 @@ public sealed partial class ExerciseSessionService
         state.ActiveDirectionPartnerExerciseIds ??= [];
         state.ActiveFullSideRoundIds ??= [];
         state.PendingScoreUpdates ??= [];
-        state.ActiveFitnessProfileBaseline = CompletionProfilePolicy.CopySnapshot(state.ActiveFitnessProfileBaseline);
-        state.CompletionFitnessProfileSnapshot = CompletionProfilePolicy.CopySnapshot(state.CompletionFitnessProfileSnapshot);
+        if (state.FitnessProfileEvidenceVersion is < 0 or > FitnessProfilePolicy.EvidenceVersion)
+            state.FitnessProfileEvidenceVersion = 0;
+        state.ActiveFitnessProfileBaseline = CompletionProfilePolicy.CopySnapshot(
+            state.ActiveFitnessProfileBaseline, state.FitnessProfileEvidenceVersion);
+        state.CompletionFitnessProfileSnapshot = CompletionProfilePolicy.CopySnapshot(
+            state.CompletionFitnessProfileSnapshot, state.FitnessProfileEvidenceVersion);
         state.LegacySelectedExerciseNames ??= [];
         state.LegacyOutcomes ??= [];
     }

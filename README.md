@@ -153,12 +153,13 @@ scoring. Intermediate block rests do not score or offer the heart.
 difficulty evidence. “Too hard” updates difficulty evidence without a downvote.
 Both difficulty responses remove the movement family's saved Keeps.
 
-The spiderweb retains fractional difficulty estimates, so feedback can move an
-axis before it crosses a whole level. Existing saved responses are recalculated
-without changing the discrete training zones used to select exercises.
+The [fitness profile](docs/FITNESS_PROFILE.md) shows ten abilities on three
+rings. The chart keeps fractional estimates, so each new response can move an
+axis. The planner uses the whole levels that best fit the feedback. Saved
+responses are evaluated on the current scale when the profile is read.
 
-The fitness-zone filter remains strict for every complete atomic sequence.
-Every exercise must have ten explicit nonempty level sets from 1 through 5.
+Each exercise has ten explicit nonempty level sets from 1 through 3.
+Every member of a complete sequence must meet the fitness-zone rules.
 Reviewed training-characteristic flags keep an inactive minimum-1 demand rating
 from qualifying a hard movement through an unrelated low user characteristic.
 Work with no claimed fitness-training characteristic must match every known zone;
@@ -840,6 +841,11 @@ preferences.
 
 ### Complete fitness ratings
 
-Every catalog exercise has ten explicit nonempty level sets, containing only levels 1–5. Level 1 is the minimum assessed demand, including characteristics that impose minimal demand. Empty sets, missing axes, zero and implicit defaults are rejected by catalog generation and both runtime loaders.
+Each of the ten abilities has three training levels. The previous level 1
+stays at 1, levels 2 and 3 become 2, and levels 4 and 5 become 3. Each
+[ability and level](docs/catalog-audit/acsm-fitness-ceiling-gaps.md) must have
+at least seven distinct selectable movements across the catalog. Only complete
+sequences with a reviewed training claim at that level on every member count.
+Android, web and catalog generation reject missing, empty or out-of-range ratings.
 
-The reviewed training-characteristic flags separately record the actual training claims. They govern fitness evidence and characteristic-level coverage, so a minimum speed rating on a static hold does not count as speed training. They do not exempt an exercise from the fitness-selection rules. Android and web share schema version 2, including the background web planner; saved workout history, scores and selections retain their existing identities.
+The reviewed training-characteristic flags separately record the actual training claims. They govern fitness evidence and characteristic-level coverage, so a minimum speed rating on a static hold does not count as speed training. They do not exempt an exercise from the fitness-selection rules. Android, web and the background web planner use ratings schema 3. Saved workout history, scores and selections keep their identities.

@@ -2,7 +2,7 @@
   "catalogRevision": 107,
   "previousRevision": 106,
   "previousRecordCount": 930,
-  "previousRatingsAndClaimsSha256": "67600a327d968d3dad8aa4145864a11310fe30c1754f5deff6a575f70f61b789",
+  "previousRatingsAndClaimsSha256": "d620f4b7a2572a82ffa50f88536956ed242140588aecc6c40bd73c0cf80eb2b5",
   "durations": [
     3,
     5,
@@ -12,39 +12,39 @@
   ],
   "closedProfiles": [
     {
-      "level": 5,
+      "level": 3,
       "modifiers": 16
     },
     {
-      "level": 5,
+      "level": 3,
       "modifiers": 18
     },
     {
-      "level": 5,
+      "level": 3,
       "modifiers": 20
     },
     {
-      "level": 5,
+      "level": 3,
       "modifiers": 28
     },
     {
-      "level": 5,
+      "level": 3,
       "modifiers": 144
     },
     {
-      "level": 5,
+      "level": 3,
       "modifiers": 514
     },
     {
-      "level": 5,
+      "level": 3,
       "modifiers": 1040
     },
     {
-      "level": 5,
+      "level": 3,
       "modifiers": 3088
     },
     {
-      "level": 5,
+      "level": 3,
       "modifiers": 4112
     }
   ],

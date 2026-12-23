@@ -1,3 +1,4 @@
+import { generateFitnessScores } from "../../tools/generate-exercise-fitness-ceiling-scores.mjs";
 import { mapConcurrent } from "../../tools/map-concurrent.mjs";
 import { checkFixedPositionReviews } from "../../tools/check-exercise-position-reviews.mjs";
 import { checkDurationPolicy } from "./workout-duration-policy.mjs";
@@ -42,6 +43,7 @@ if (!outputRoot.startsWith(`${webRoot}${path.sep}`)) {
   throw new Error("Refusing to build outside the web project.");
 }
 
+generateFitnessScores(["--check"]);
 await checkDurationPolicy();
 await checkFixedPositionReviews();
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { getWorkoutCatalog, isCompatibleWithWorkoutModifiers, WORKOUT_MODIFIERS, WorkoutSession, createDefaultState } from "../workout.js";
-import { FITNESS_DIMENSIONS, FITNESS_MAXIMUM_LEVEL, FITNESS_WEB_BOUNDARY_LEVEL,
+import { FITNESS_DIMENSIONS, FITNESS_MAXIMUM_LEVEL, FITNESS_LEVELS,
   isFitnessEligible, calculateFavouriteFitnessProfile, inspectFavouriteFitnessProfile, parseFitnessRatings, fitnessProfileRadiusFraction, roundFitnessLevel, formatFitnessMean } from "../fitness-profile.js";
 
 const read = file => readFileSync(new URL(file, import.meta.url), "utf8");
@@ -48,12 +48,12 @@ test("reviewed catalog admissions contribute precise tiers and preserve the olde
   assert.equal(catalog.find(e => e.id === 1621).sessionMovementId, 266);
   assert.equal(catalog.find(e => e.id === 1701).sequenceBlocks.length, 2);
 });
-test("raw profile fractions remain precise and expert level extends beyond the web", () => {
+test("raw profile fractions remain precise and level three sits on the outer ring", () => {
   assert.equal(FITNESS_MAXIMUM_LEVEL, fixture.chartScale.maximumLevel);
-  assert.equal(FITNESS_WEB_BOUNDARY_LEVEL, fixture.chartScale.webBoundaryLevel);
+  assert.deepEqual(FITNESS_LEVELS, [1, 2, 3]);
   for (const entry of fixture.chartScale.cases)
     assert.ok(Math.abs(fitnessProfileRadiusFraction(entry.level) - entry.radiusFraction) < 1e-12);
-  assert.ok(fitnessProfileRadiusFraction(5) > fitnessProfileRadiusFraction(4));
+  assert.equal(fitnessProfileRadiusFraction(3), 1);
 });
 
 test("display and matching share half-up rounding while raw profiles remain fractional", () => {
@@ -75,10 +75,10 @@ test("native and web use the app palette and fixed-size labels for the larger sp
     assert.ok(color && css.includes("--" + token + ": " + color));
     assert.ok(native.includes("Resource.Color." + resource));
   }
-  assert.match(native, /level <= FitnessProfilePolicy\.WebBoundaryLevel/);
+  assert.match(native, /level <= FitnessProfilePolicy\.MaximumLevel/);
   assert.match(native, /ComplexUnitType.Sp, 12f/);
   assert.match(css, /\.fitness-profile \{[^}]*font-size: 0\.75rem/);
-  assert.match(web, /level <= FITNESS_WEB_BOUNDARY_LEVEL/);
+  assert.match(web, /level <= FITNESS_MAXIMUM_LEVEL/);
   assert.match(css, /\.fitness-area \{ fill: var\(--graphite\)/);
   assert.match(css, /\.fitness-shape \{[^}]*stroke: var\(--chartreuse\)/);
   assert.match(css, /\.fitness-point \{ fill: var\(--chartreuse\)/);
@@ -87,14 +87,14 @@ test("native and web use the app palette and fixed-size labels for the larger sp
 for (const entry of fixture.cases) {
   test("fitness profile: " + entry.name, () => {
     // Preserve the historical sparse fixture expectations through the complete rating format.
-    const source = { schemaVersion: 2, dimensions: fixture.dimensions,
+    const source = { schemaVersion: 3, dimensions: fixture.dimensions,
       ratings: Object.fromEntries(entry.exercises.map(row => [row.id, row.levels.map(set => set.length ? set : [1])])),
       trainingCharacteristics: Object.fromEntries(entry.exercises.map(row => [row.id, row.levels.map(set => set.length > 0)])) };
     const before = JSON.stringify(entry);
     assert.deepEqual(calculateFavouriteFitnessProfile(entry.exercises, entry.state, parseFitnessRatings(source)), entry.expected);
     const exercises = entry.exercises.map(e => ({...e, name: "movement " + e.id}));
     const ratings = parseFitnessRatings(source);
-    ratings.set(999, FITNESS_DIMENSIONS.map(() => [5])); // Retired: rating exists, current catalog does not.
+    ratings.set(999, FITNESS_DIMENSIONS.map(() => [3])); // Retired: rating exists, current catalog does not.
     const profile = inspectFavouriteFitnessProfile(exercises, entry.state, ratings);
     assert.deepEqual(profile.map(axis => axis.mean), entry.expected);
     profile.forEach((axis, dimension) => {
@@ -115,10 +115,10 @@ test("canonical runtime fitness ratings cover every Android catalog identity", (
   assert.deepEqual(FITNESS_DIMENSIONS, fixture.dimensions);
 });
 test("invalid fitness rating sets are rejected", () => {
-  for (const set of [[], [0], [6], [2,1], [1,1], [1.5]]) {
+  for (const set of [[], [0], [4], [5], [6], [2,1], [1,1], [1.5]]) {
     const levels = FITNESS_DIMENSIONS.map(() => [1]);
     levels[0] = set;
-    assert.throws(() => parseFitnessRatings({schemaVersion:2, dimensions:FITNESS_DIMENSIONS, ratings: {1:levels},
+    assert.throws(() => parseFitnessRatings({schemaVersion:3, dimensions:FITNESS_DIMENSIONS, ratings: {1:levels},
       trainingCharacteristics:{1:FITNESS_DIMENSIONS.map(() => true)}}));
   }
 });
