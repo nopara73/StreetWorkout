@@ -4,6 +4,7 @@
     # shared space without asking the user to perform, mime, vocalize, or make
     # a conspicuous therapeutic gesture.
     Compatible = @(
+        1759, 1760, 1764, 1766, 1771, 1772, 1773,
         1758,
         1752, 1753, 1754, 1755, 1756, 1757,
         1741, 1742, 1743, 1744,
@@ -89,6 +90,7 @@
     IncompatibleByReason = @{
         # Visually conspicuous turning jumps, claps and coordinated hybrids.
         ConspicuousConditioningOrHandChoreography = @(
+            1761, 1762, 1763, 1767, 1768, 1769, 1770,
         1717,
         1706, 1707, 1708, 1709, 1710, 1711, 1712, 1713, 1714, 1715, 1716,
         1705,
@@ -136,6 +138,7 @@
         )
 
         ConspicuousCombatOrFightChoreography = @(
+            1765,
         1635,
         1632, 1633, 1634,
             92, 93, 178, 181, 182, 183, 220, 231, 258, 276, 283, 285, 286, 291,

@@ -16,6 +16,32 @@ public sealed class CatalogPositionTests
         Path.Combine(AppContext.BaseDirectory, "Assets", "exercises.json")), Options)!;
 
     [Fact]
+    public void MovementPracticeAdmissionsLeaveUnfinishedWorkoutsOnTheirOriginalCatalog()
+    {
+        Exercise[] catalog = Catalog();
+        int[] added = Enumerable.Range(1759, 15).ToArray();
+        int[] IdsFor(int revision) => WorkoutCatalogPolicy.ForWorkout(catalog, revision)
+            .Where(e => added.Contains(e.Id)).Select(e => e.Id).Order().ToArray();
+
+        Assert.Empty(IdsFor(113));
+        Assert.Equal(added, IdsFor(114));
+        Assert.Equal(added, IdsFor(0));
+
+        const WorkoutModifiers defaults = ExerciseSessionService.DefaultWorkoutModifiers;
+        Exercise walking = catalog.Single(e => e.Id == 1771);
+        Assert.True(WorkoutModifierPolicy.IsCompatible(catalog.Single(e => e.Id == 1773), defaults));
+        Assert.False(WorkoutModifierPolicy.IsCompatible(walking, defaults));
+        Assert.True(WorkoutModifierPolicy.IsCompatible(walking, defaults | WorkoutModifiers.RoomLocomotion));
+
+        foreach (int id in new[] { 1765, 1772, 1773 })
+        {
+            Exercise holdOrSweep = catalog.Single(e => e.Id == id);
+            Assert.Equal(new[] { false, true }, holdOrSweep.SequenceBlocks.Select(b => b.MirrorMedia));
+            Assert.Equal(2, WorkoutSequencePolicy.GetBlockCount(holdOrSweep, 3));
+        }
+    }
+
+    [Fact]
     public void EveryReviewedFixedPositionSurvivesItsWholeOwningSequence()
     {
         Exercise[] catalog = Catalog();

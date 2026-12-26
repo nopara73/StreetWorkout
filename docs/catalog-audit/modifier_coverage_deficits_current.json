@@ -1,7 +1,7 @@
 {
-  "catalogRevision": 113,
-  "catalogRecordCount": 948,
-  "catalogSha256": "255946795bf313740215ed4504e58b9471450349ec97e25de2be81d535c5b380",
+  "catalogRevision": 114,
+  "catalogRecordCount": 963,
+  "catalogSha256": "46f399bd8faec222ee729f536c1c2ab7783cd405f3992bd72fe6e0ba0df07e6e",
   "policy": {
     "anatomicalGroupMinimum": 10,
     "treatment": "Availability, complete atomic lineups and modifier materiality must have zero deficits outside the exact owner-accepted exceptions. Affected coverage slots are omitted and the selected workout duration is preserved. Repeated complete movements are allowed. Distinct-lineup and demand-category arrays are diagnostics, not release gates.",
@@ -92,7 +92,7 @@
       "minutes": 3,
       "groupId": "r3.head-neck-upper-limbs",
       "groupName": "Head, neck and upper limbs",
-      "matchingExerciseCount": 350,
+      "matchingExerciseCount": 354,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -444,14 +444,18 @@
         1723,
         1730,
         1731,
-        1732
+        1732,
+        1760,
+        1767,
+        1768,
+        1770
       ]
     },
     {
       "minutes": 3,
       "groupId": "r3.torso-pelvic-complex",
       "groupName": "Torso and pelvic complex",
-      "matchingExerciseCount": 280,
+      "matchingExerciseCount": 285,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         20,
@@ -733,14 +737,19 @@
         1729,
         1752,
         1756,
-        1757
+        1757,
+        1759,
+        1761,
+        1763,
+        1770,
+        1772
       ]
     },
     {
       "minutes": 3,
       "groupId": "r3.lower-limbs",
       "groupName": "Lower limbs",
-      "matchingExerciseCount": 464,
+      "matchingExerciseCount": 470,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         15,
@@ -1206,7 +1215,13 @@
         1754,
         1755,
         1757,
-        1758
+        1758,
+        1762,
+        1764,
+        1765,
+        1766,
+        1771,
+        1772
       ]
     },
     {
@@ -1307,7 +1322,7 @@
       "minutes": 5,
       "groupId": "r5.upper-limbs",
       "groupName": "Upper limbs",
-      "matchingExerciseCount": 314,
+      "matchingExerciseCount": 318,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -1623,7 +1638,11 @@
         1723,
         1730,
         1731,
-        1732
+        1732,
+        1760,
+        1767,
+        1768,
+        1770
       ]
     },
     {
@@ -1757,7 +1776,7 @@
       "minutes": 5,
       "groupId": "r5.torso",
       "groupName": "Torso",
-      "matchingExerciseCount": 285,
+      "matchingExerciseCount": 290,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         20,
@@ -2044,14 +2063,19 @@
         1729,
         1752,
         1756,
-        1757
+        1757,
+        1759,
+        1761,
+        1763,
+        1770,
+        1772
       ]
     },
     {
       "minutes": 5,
       "groupId": "r5.hips-thighs",
       "groupName": "Hips and thighs",
-      "matchingExerciseCount": 432,
+      "matchingExerciseCount": 438,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         15,
@@ -2485,14 +2509,20 @@
         1754,
         1755,
         1757,
-        1758
+        1758,
+        1762,
+        1764,
+        1765,
+        1766,
+        1771,
+        1772
       ]
     },
     {
       "minutes": 7,
       "groupId": "r7.posterior-thigh-knee-flexors",
       "groupName": "Posterior thigh and knee flexors",
-      "matchingExerciseCount": 76,
+      "matchingExerciseCount": 80,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         15,
@@ -2570,14 +2600,18 @@
         1524,
         1709,
         1729,
-        1757
+        1757,
+        1762,
+        1764,
+        1771,
+        1772
       ]
     },
     {
       "minutes": 7,
       "groupId": "r7.gluteals-deep-hip",
       "groupName": "Gluteals and deep hip stabilizers",
-      "matchingExerciseCount": 261,
+      "matchingExerciseCount": 263,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         20,
@@ -2840,14 +2874,16 @@
         1708,
         1754,
         1755,
-        1758
+        1758,
+        1765,
+        1771
       ]
     },
     {
       "minutes": 7,
       "groupId": "r7.hip-flexors-adductors",
       "groupName": "Hip flexors and adductors",
-      "matchingExerciseCount": 204,
+      "matchingExerciseCount": 205,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -3053,7 +3089,8 @@
         1728,
         1733,
         1753,
-        1758
+        1758,
+        1766
       ]
     },
     {
@@ -3187,7 +3224,7 @@
       "minutes": 7,
       "groupId": "r7.head-neck-upper-limbs",
       "groupName": "Head, neck and upper limbs",
-      "matchingExerciseCount": 363,
+      "matchingExerciseCount": 367,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -3552,14 +3589,18 @@
         1723,
         1730,
         1731,
-        1732
+        1732,
+        1760,
+        1767,
+        1768,
+        1770
       ]
     },
     {
       "minutes": 7,
       "groupId": "r7.knee-extensors",
       "groupName": "Knee extensors",
-      "matchingExerciseCount": 167,
+      "matchingExerciseCount": 168,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         37,
@@ -3728,14 +3769,15 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765
       ]
     },
     {
       "minutes": 7,
       "groupId": "r7.torso",
       "groupName": "Torso",
-      "matchingExerciseCount": 285,
+      "matchingExerciseCount": 290,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         20,
@@ -4022,7 +4064,12 @@
         1729,
         1752,
         1756,
-        1757
+        1757,
+        1759,
+        1761,
+        1763,
+        1770,
+        1772
       ]
     },
     {
@@ -4089,7 +4136,7 @@
       "minutes": 10,
       "groupId": "r10.upper-limbs",
       "groupName": "Upper limbs",
-      "matchingExerciseCount": 314,
+      "matchingExerciseCount": 318,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -4405,7 +4452,11 @@
         1723,
         1730,
         1731,
-        1732
+        1732,
+        1760,
+        1767,
+        1768,
+        1770
       ]
     },
     {
@@ -4533,7 +4584,7 @@
       "minutes": 10,
       "groupId": "r10.head-neck-scapular-chest-breathing",
       "groupName": "Head, neck, scapular girdle, chest and breathing",
-      "matchingExerciseCount": 179,
+      "matchingExerciseCount": 180,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         47,
@@ -4714,14 +4765,15 @@
         1716,
         1718,
         1724,
-        1725
+        1725,
+        1770
       ]
     },
     {
       "minutes": 10,
       "groupId": "r10.lateral-knee-extensors",
       "groupName": "Lateral knee extensors",
-      "matchingExerciseCount": 164,
+      "matchingExerciseCount": 165,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         37,
@@ -4887,14 +4939,15 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765
       ]
     },
     {
       "minutes": 10,
       "groupId": "r10.back-abdominal-pelvic-floor",
       "groupName": "Back, abdominal wall and pelvic floor",
-      "matchingExerciseCount": 194,
+      "matchingExerciseCount": 199,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         20,
@@ -5090,14 +5143,19 @@
         1729,
         1752,
         1756,
-        1757
+        1757,
+        1759,
+        1761,
+        1763,
+        1770,
+        1772
       ]
     },
     {
       "minutes": 10,
       "groupId": "r10.gluteals-deep-hip",
       "groupName": "Gluteals and deep hip stabilizers",
-      "matchingExerciseCount": 261,
+      "matchingExerciseCount": 263,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         20,
@@ -5360,14 +5418,16 @@
         1708,
         1754,
         1755,
-        1758
+        1758,
+        1765,
+        1771
       ]
     },
     {
       "minutes": 10,
       "groupId": "r10.hip-flexors-adductors",
       "groupName": "Hip flexors and adductors",
-      "matchingExerciseCount": 204,
+      "matchingExerciseCount": 205,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -5573,14 +5633,15 @@
         1728,
         1733,
         1753,
-        1758
+        1758,
+        1766
       ]
     },
     {
       "minutes": 10,
       "groupId": "r10.posterior-thigh-knee-flexors",
       "groupName": "Posterior thigh and knee flexors",
-      "matchingExerciseCount": 76,
+      "matchingExerciseCount": 80,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         15,
@@ -5658,14 +5719,18 @@
         1524,
         1709,
         1729,
-        1757
+        1757,
+        1762,
+        1764,
+        1771,
+        1772
       ]
     },
     {
       "minutes": 10,
       "groupId": "r10.medial-deep-knee-extensors",
       "groupName": "Medial and deep knee extensors",
-      "matchingExerciseCount": 167,
+      "matchingExerciseCount": 168,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         37,
@@ -5834,7 +5899,8 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765
       ]
     },
     {
@@ -5963,7 +6029,7 @@
       "minutes": 15,
       "groupId": "r15.hip-flexors",
       "groupName": "Hip flexors",
-      "matchingExerciseCount": 141,
+      "matchingExerciseCount": 142,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -6106,14 +6172,15 @@
         1713,
         1714,
         1717,
-        1753
+        1753,
+        1766
       ]
     },
     {
       "minutes": 15,
       "groupId": "r15.shoulder",
       "groupName": "Shoulder",
-      "matchingExerciseCount": 240,
+      "matchingExerciseCount": 242,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -6355,14 +6422,16 @@
         1714,
         1717,
         1718,
-        1719
+        1719,
+        1767,
+        1768
       ]
     },
     {
       "minutes": 15,
       "groupId": "r15.abdominal-pelvic-floor",
       "groupName": "Abdominal wall and pelvic floor",
-      "matchingExerciseCount": 145,
+      "matchingExerciseCount": 149,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         59,
@@ -6509,14 +6578,18 @@
         1728,
         1729,
         1752,
-        1756
+        1756,
+        1759,
+        1761,
+        1763,
+        1770
       ]
     },
     {
       "minutes": 15,
       "groupId": "r15.arm-forearm-hand",
       "groupName": "Arm, forearm and hand",
-      "matchingExerciseCount": 128,
+      "matchingExerciseCount": 132,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         204,
@@ -6646,7 +6719,11 @@
         1723,
         1730,
         1731,
-        1732
+        1732,
+        1760,
+        1767,
+        1768,
+        1770
       ]
     },
     {
@@ -6747,7 +6824,7 @@
       "minutes": 15,
       "groupId": "r15.scapular-chest-breathing",
       "groupName": "Scapular girdle, chest and breathing",
-      "matchingExerciseCount": 130,
+      "matchingExerciseCount": 131,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         203,
@@ -6879,14 +6956,15 @@
         1716,
         1718,
         1724,
-        1725
+        1725,
+        1770
       ]
     },
     {
       "minutes": 15,
       "groupId": "r15.back-spinal-stabilization",
       "groupName": "Back and spinal stabilization",
-      "matchingExerciseCount": 66,
+      "matchingExerciseCount": 67,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         20,
@@ -6954,7 +7032,8 @@
         1244,
         1280,
         1438,
-        1757
+        1757,
+        1772
       ]
     },
     {
@@ -7082,7 +7161,7 @@
       "minutes": 15,
       "groupId": "r15.gluteal-extensors",
       "groupName": "Gluteal extensors",
-      "matchingExerciseCount": 206,
+      "matchingExerciseCount": 208,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         20,
@@ -7290,14 +7369,16 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765,
+        1771
       ]
     },
     {
       "minutes": 15,
       "groupId": "r15.lateral-knee-extensors",
       "groupName": "Lateral knee extensors",
-      "matchingExerciseCount": 164,
+      "matchingExerciseCount": 165,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         37,
@@ -7463,14 +7544,15 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765
       ]
     },
     {
       "minutes": 15,
       "groupId": "r15.hip-adductors",
       "groupName": "Hip adductors",
-      "matchingExerciseCount": 77,
+      "matchingExerciseCount": 78,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         93,
@@ -7549,14 +7631,15 @@
         1727,
         1728,
         1733,
-        1758
+        1758,
+        1766
       ]
     },
     {
       "minutes": 15,
       "groupId": "r15.posterior-thigh-knee-flexors",
       "groupName": "Posterior thigh and knee flexors",
-      "matchingExerciseCount": 76,
+      "matchingExerciseCount": 80,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         15,
@@ -7634,14 +7717,18 @@
         1524,
         1709,
         1729,
-        1757
+        1757,
+        1762,
+        1764,
+        1771,
+        1772
       ]
     },
     {
       "minutes": 15,
       "groupId": "r15.medial-deep-knee-extensors",
       "groupName": "Medial and deep knee extensors",
-      "matchingExerciseCount": 167,
+      "matchingExerciseCount": 168,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         37,
@@ -7810,7 +7897,8 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765
       ]
     },
     {
@@ -7954,7 +8042,7 @@
       "minutes": 20,
       "groupId": "r20.shoulder-abduction-rotation",
       "groupName": "Shoulder abduction and rotation",
-      "matchingExerciseCount": 222,
+      "matchingExerciseCount": 224,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -8178,7 +8266,9 @@
         1714,
         1717,
         1718,
-        1719
+        1719,
+        1767,
+        1768
       ]
     },
     {
@@ -8245,7 +8335,7 @@
       "minutes": 20,
       "groupId": "r20.hip-flexors",
       "groupName": "Hip flexors",
-      "matchingExerciseCount": 141,
+      "matchingExerciseCount": 142,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -8388,14 +8478,15 @@
         1713,
         1714,
         1717,
-        1753
+        1753,
+        1766
       ]
     },
     {
       "minutes": 20,
       "groupId": "r20.upper-arm",
       "groupName": "Upper arm",
-      "matchingExerciseCount": 102,
+      "matchingExerciseCount": 106,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         204,
@@ -8499,7 +8590,11 @@
         1712,
         1715,
         1716,
-        1719
+        1719,
+        1760,
+        1767,
+        1768,
+        1770
       ]
     },
     {
@@ -8600,7 +8695,7 @@
       "minutes": 20,
       "groupId": "r20.abdominal-pelvic-floor",
       "groupName": "Abdominal wall and pelvic floor",
-      "matchingExerciseCount": 145,
+      "matchingExerciseCount": 149,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         59,
@@ -8747,7 +8842,11 @@
         1728,
         1729,
         1752,
-        1756
+        1756,
+        1759,
+        1761,
+        1763,
+        1770
       ]
     },
     {
@@ -8786,7 +8885,7 @@
       "minutes": 20,
       "groupId": "r20.chest-breathing",
       "groupName": "Chest and breathing",
-      "matchingExerciseCount": 99,
+      "matchingExerciseCount": 100,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         203,
@@ -8887,7 +8986,8 @@
         1715,
         1716,
         1724,
-        1725
+        1725,
+        1770
       ]
     },
     {
@@ -9052,7 +9152,7 @@
       "minutes": 20,
       "groupId": "r20.back-spinal-stabilization",
       "groupName": "Back and spinal stabilization",
-      "matchingExerciseCount": 66,
+      "matchingExerciseCount": 67,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         20,
@@ -9120,7 +9220,8 @@
         1244,
         1280,
         1438,
-        1757
+        1757,
+        1772
       ]
     },
     {
@@ -9221,7 +9322,7 @@
       "minutes": 20,
       "groupId": "r20.gluteal-extensors",
       "groupName": "Gluteal extensors",
-      "matchingExerciseCount": 206,
+      "matchingExerciseCount": 208,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         20,
@@ -9429,14 +9530,16 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765,
+        1771
       ]
     },
     {
       "minutes": 20,
       "groupId": "r20.lateral-knee-extensors",
       "groupName": "Lateral knee extensors",
-      "matchingExerciseCount": 164,
+      "matchingExerciseCount": 165,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         37,
@@ -9602,14 +9705,15 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765
       ]
     },
     {
       "minutes": 20,
       "groupId": "r20.major-hip-adductors",
       "groupName": "Major hip adductors",
-      "matchingExerciseCount": 77,
+      "matchingExerciseCount": 78,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         93,
@@ -9688,14 +9792,15 @@
         1727,
         1728,
         1733,
-        1758
+        1758,
+        1766
       ]
     },
     {
       "minutes": 20,
       "groupId": "r20.posterior-thigh-knee-flexors",
       "groupName": "Posterior thigh and knee flexors",
-      "matchingExerciseCount": 76,
+      "matchingExerciseCount": 80,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         15,
@@ -9773,14 +9878,18 @@
         1524,
         1709,
         1729,
-        1757
+        1757,
+        1762,
+        1764,
+        1771,
+        1772
       ]
     },
     {
       "minutes": 20,
       "groupId": "r20.medial-deep-knee-extensors",
       "groupName": "Medial and deep knee extensors",
-      "matchingExerciseCount": 167,
+      "matchingExerciseCount": 168,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         37,
@@ -9949,7 +10058,8 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765
       ]
     },
     {
@@ -10298,7 +10408,7 @@
       "minutes": 30,
       "groupId": "r30.deep-intersegmental-back",
       "groupName": "Deep and intersegmental back",
-      "matchingExerciseCount": 28,
+      "matchingExerciseCount": 29,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         227,
@@ -10328,7 +10438,8 @@
         1240,
         1244,
         1280,
-        1438
+        1438,
+        1772
       ]
     },
     {
@@ -10363,7 +10474,7 @@
       "minutes": 30,
       "groupId": "r30.shoulder-abductors",
       "groupName": "Shoulder abductors",
-      "matchingExerciseCount": 214,
+      "matchingExerciseCount": 216,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -10579,7 +10690,9 @@
         1714,
         1717,
         1718,
-        1719
+        1719,
+        1767,
+        1768
       ]
     },
     {
@@ -10688,7 +10801,7 @@
       "minutes": 30,
       "groupId": "r30.hip-flexors",
       "groupName": "Hip flexors",
-      "matchingExerciseCount": 141,
+      "matchingExerciseCount": 142,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         31,
@@ -10831,14 +10944,15 @@
         1713,
         1714,
         1717,
-        1753
+        1753,
+        1766
       ]
     },
     {
       "minutes": 30,
       "groupId": "r30.elbow-extensors",
       "groupName": "Elbow extensors",
-      "matchingExerciseCount": 91,
+      "matchingExerciseCount": 95,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         204,
@@ -10931,14 +11045,18 @@
         1712,
         1715,
         1716,
-        1719
+        1719,
+        1760,
+        1767,
+        1768,
+        1770
       ]
     },
     {
       "minutes": 30,
       "groupId": "r30.chest",
       "groupName": "Chest",
-      "matchingExerciseCount": 86,
+      "matchingExerciseCount": 87,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         203,
@@ -11026,7 +11144,8 @@
         1701,
         1712,
         1715,
-        1716
+        1716,
+        1770
       ]
     },
     {
@@ -11101,7 +11220,7 @@
       "minutes": 30,
       "groupId": "r30.abdominal-wall",
       "groupName": "Abdominal wall",
-      "matchingExerciseCount": 133,
+      "matchingExerciseCount": 137,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         59,
@@ -11236,7 +11355,11 @@
         1713,
         1714,
         1752,
-        1756
+        1756,
+        1759,
+        1761,
+        1763,
+        1770
       ]
     },
     {
@@ -11584,7 +11707,7 @@
       "minutes": 30,
       "groupId": "r30.gluteal-extensors",
       "groupName": "Gluteal extensors",
-      "matchingExerciseCount": 206,
+      "matchingExerciseCount": 208,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         20,
@@ -11792,14 +11915,16 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765,
+        1771
       ]
     },
     {
       "minutes": 30,
       "groupId": "r30.lateral-knee-extensors",
       "groupName": "Lateral knee extensors",
-      "matchingExerciseCount": 164,
+      "matchingExerciseCount": 165,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         37,
@@ -11965,14 +12090,15 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765
       ]
     },
     {
       "minutes": 30,
       "groupId": "r30.major-hip-adductors",
       "groupName": "Major hip adductors",
-      "matchingExerciseCount": 77,
+      "matchingExerciseCount": 78,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         93,
@@ -12051,14 +12177,15 @@
         1727,
         1728,
         1733,
-        1758
+        1758,
+        1766
       ]
     },
     {
       "minutes": 30,
       "groupId": "r30.posterior-thigh-knee-flexors",
       "groupName": "Posterior thigh and knee flexors",
-      "matchingExerciseCount": 76,
+      "matchingExerciseCount": 80,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         15,
@@ -12136,14 +12263,18 @@
         1524,
         1709,
         1729,
-        1757
+        1757,
+        1762,
+        1764,
+        1771,
+        1772
       ]
     },
     {
       "minutes": 30,
       "groupId": "r30.medial-deep-knee-extensors",
       "groupName": "Medial and deep knee extensors",
-      "matchingExerciseCount": 167,
+      "matchingExerciseCount": 168,
       "requiredExerciseCount": 10,
       "sessionMovementIds": [
         37,
@@ -12312,7 +12443,8 @@
         1535,
         1708,
         1755,
-        1758
+        1758,
+        1765
       ]
     }
   ],

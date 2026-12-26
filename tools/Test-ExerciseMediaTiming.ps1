@@ -77,6 +77,18 @@ try {
         Write-Output "Timing case $id passed: GIF $gifSeconds s, MP4 $mp4Seconds s."
     }
 
+    # The midpoint of a four-frame, 20 fps hold keeps two input frames and
+    # displays the target for seven more frames, even on a very short clip.
+    $holdGif = Join-Path $testRoot 'hold.gif'
+    $holdVideo = Join-Path $testRoot 'hold.mp4'
+    & magick -size 80x60 -delay 5 xc:red xc:green xc:blue xc:yellow -loop 0 $holdGif
+    if ($LASTEXITCODE -ne 0) { throw 'Could not create hold timing-test input.' }
+    New-ExerciseMp4 -GifPath $holdGif -VideoPath $holdVideo -HoldFramePercent 50
+    $frames = & ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 $holdVideo
+    if ($LASTEXITCODE -ne 0 -or $frames -ne '9') {
+        throw "Expected nine frames including the final hold padding, found $frames."
+    }
+
     & magick -size 80x60 '(' -delay 6 xc:red ')' `
         '(' -delay 13 xc:green ')' '(' -delay 25 xc:blue ')' `
         -loop 0 $animatedSourcePath

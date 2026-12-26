@@ -34,7 +34,8 @@ public static class CatalogMigrationRules
     // Revision 111 replaces mixed reaction menus for new workouts.
     // Revision 112 replaces arrow-cue variants with reviewed standalone exercises.
     // Revision 113 gives each working leg its own block in squats and sweeps.
-    public const int CurrentCatalogRevision = 113;
+    // Revision 114 adds Animal Flow, gymnastics and Movement Culture exercises.
+    public const int CurrentCatalogRevision = 114;
     private const int HardFloorSlipperinessCatalogRevision = 53;
     private const int ReusedShyAuditCatalogRevision = 70;
     private const int LastCumulativeWorkoutStateRevision = 3;

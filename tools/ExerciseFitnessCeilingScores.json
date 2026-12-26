@@ -1,10 +1,10 @@
 {
   "scoringVersion": 6,
   "status": "provisional",
-  "assessedOn": "2026-12-23",
+  "assessedOn": "2026-12-26",
   "blockSeconds": 45,
-  "catalogRevision": 113,
-  "catalogSha256": "255946795bf313740215ed4504e58b9471450349ec97e25de2be81d535c5b380",
+  "catalogRevision": 114,
+  "catalogSha256": "46f399bd8faec222ee729f536c1c2ab7783cd405f3992bd72fe6e0ba0df07e6e",
   "dimensions": [
     "cardiorespiratoryEndurance",
     "muscularStrength",
@@ -1253,7 +1253,8 @@
         393,
         529,
         537,
-        1022
+        1022,
+        1771
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
@@ -5855,7 +5856,9 @@
         1137,
         1153,
         1167,
-        1251
+        1251,
+        1759,
+        1760
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
@@ -7085,7 +7088,9 @@
         1267,
         1431,
         1432,
-        1433
+        1433,
+        1761,
+        1763
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
@@ -7137,7 +7142,8 @@
       "basis": "The low traveling support keeps the limbs and trunk under substantial load while coordinating advancing contacts.",
       "exerciseIds": [
         1268,
-        1269
+        1269,
+        1770
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
@@ -12366,6 +12372,470 @@
         "coordination": false,
         "power": false,
         "reactionTime": true,
+        "speed": false
+      }
+    },
+    "HighBearWalk": {
+      "basis": "Alternating hand and foot placements move the whole body while the high hips and long legs load the hamstrings through each stride.",
+      "trainingConditions": "Keep the hips high. Take controlled opposite-hand and foot steps in a clear lane, resetting at the end of the lane.",
+      "exerciseIds": [
+        1762
+      ],
+      "levels": {
+        "cardiorespiratoryEndurance": [
+          2
+        ],
+        "muscularStrength": [
+          1
+        ],
+        "muscularEndurance": [
+          2
+        ],
+        "flexibility": [
+          2
+        ],
+        "agility": [
+          1
+        ],
+        "balance": [
+          1
+        ],
+        "coordination": [
+          2
+        ],
+        "power": [
+          1
+        ],
+        "reactionTime": [
+          1
+        ],
+        "speed": [
+          1
+        ]
+      },
+      "trainingCharacteristics": {
+        "cardiorespiratoryEndurance": true,
+        "muscularStrength": true,
+        "muscularEndurance": true,
+        "flexibility": true,
+        "agility": false,
+        "balance": false,
+        "coordination": true,
+        "power": false,
+        "reactionTime": false,
+        "speed": false
+      }
+    },
+    "DeepSquattoPike": {
+      "basis": "Maintaining hand contact while lifting the hips out of a deep squat takes the hamstrings through a large active range.",
+      "trainingConditions": "Keep hands between the feet, lift the hips toward the pike and return to the squat. Use a comfortable range and avoid bouncing.",
+      "exerciseIds": [
+        1764
+      ],
+      "levels": {
+        "cardiorespiratoryEndurance": [
+          1
+        ],
+        "muscularStrength": [
+          1
+        ],
+        "muscularEndurance": [
+          1
+        ],
+        "flexibility": [
+          2
+        ],
+        "agility": [
+          1
+        ],
+        "balance": [
+          1
+        ],
+        "coordination": [
+          1
+        ],
+        "power": [
+          1
+        ],
+        "reactionTime": [
+          1
+        ],
+        "speed": [
+          1
+        ]
+      },
+      "trainingCharacteristics": {
+        "cardiorespiratoryEndurance": false,
+        "muscularStrength": false,
+        "muscularEndurance": false,
+        "flexibility": true,
+        "agility": false,
+        "balance": false,
+        "coordination": false,
+        "power": false,
+        "reactionTime": false,
+        "speed": false
+      }
+    },
+    "CapoeiraNegativaInvertidaHold": {
+      "basis": "The low capoeira guard places substantial load on a deeply flexed support leg. One palm and the other heel help control the sideways lean.",
+      "trainingConditions": "Use the planted palm, bent support leg and extended heel shown in the hold. Take short controlled attempts on each side with resets as needed.",
+      "exerciseIds": [
+        1765
+      ],
+      "levels": {
+        "cardiorespiratoryEndurance": [
+          1
+        ],
+        "muscularStrength": [
+          2
+        ],
+        "muscularEndurance": [
+          2
+        ],
+        "flexibility": [
+          2
+        ],
+        "agility": [
+          1
+        ],
+        "balance": [
+          2
+        ],
+        "coordination": [
+          1
+        ],
+        "power": [
+          1
+        ],
+        "reactionTime": [
+          1
+        ],
+        "speed": [
+          1
+        ]
+      },
+      "trainingCharacteristics": {
+        "cardiorespiratoryEndurance": false,
+        "muscularStrength": true,
+        "muscularEndurance": true,
+        "flexibility": true,
+        "agility": false,
+        "balance": true,
+        "coordination": false,
+        "power": false,
+        "reactionTime": false,
+        "speed": false
+      }
+    },
+    "WalkingLungeswithElbowtoInstep": {
+      "basis": "Long steps and a low reach inside each foot open the trailing hip and front inner thigh while the lead leg brings the body back to standing.",
+      "trainingConditions": "Alternate the stepping leg, brace with the opposite palm, lower the elbow inside the front foot and stand before the next step.",
+      "exerciseIds": [
+        1766
+      ],
+      "levels": {
+        "cardiorespiratoryEndurance": [
+          1
+        ],
+        "muscularStrength": [
+          1
+        ],
+        "muscularEndurance": [
+          1
+        ],
+        "flexibility": [
+          2
+        ],
+        "agility": [
+          1
+        ],
+        "balance": [
+          1
+        ],
+        "coordination": [
+          2
+        ],
+        "power": [
+          1
+        ],
+        "reactionTime": [
+          1
+        ],
+        "speed": [
+          1
+        ]
+      },
+      "trainingCharacteristics": {
+        "cardiorespiratoryEndurance": false,
+        "muscularStrength": true,
+        "muscularEndurance": true,
+        "flexibility": true,
+        "agility": false,
+        "balance": false,
+        "coordination": true,
+        "power": false,
+        "reactionTime": false,
+        "speed": false
+      }
+    },
+    "DonkeyKickHops": {
+      "basis": "Both feet spring clear as the hands take the full load. The short two-foot takeoff, inverted weight transfer and return require repeated impulse and control.",
+      "trainingConditions": "With hands fixed, spring from both feet and tuck both heels. Land on both feet in the same spot. Reset before height or arm support deteriorates.",
+      "exerciseIds": [
+        1767
+      ],
+      "levels": {
+        "cardiorespiratoryEndurance": [
+          2
+        ],
+        "muscularStrength": [
+          2
+        ],
+        "muscularEndurance": [
+          2
+        ],
+        "flexibility": [
+          1
+        ],
+        "agility": [
+          1
+        ],
+        "balance": [
+          2
+        ],
+        "coordination": [
+          2
+        ],
+        "power": [
+          2
+        ],
+        "reactionTime": [
+          1
+        ],
+        "speed": [
+          1
+        ]
+      },
+      "trainingCharacteristics": {
+        "cardiorespiratoryEndurance": true,
+        "muscularStrength": true,
+        "muscularEndurance": true,
+        "flexibility": false,
+        "agility": false,
+        "balance": true,
+        "coordination": true,
+        "power": true,
+        "reactionTime": false,
+        "speed": false
+      }
+    },
+    "FreestandingHandstandHold": {
+      "basis": "The freestanding two-hand inversion loads the shoulders and straight elbows. Balancing the legs together over the hands requires precise pressure adjustments.",
+      "trainingConditions": "Use brief unsupported balances with both legs together. Start only with a reliable entry and exit. Come down and reset before losing control.",
+      "exerciseIds": [
+        1768
+      ],
+      "levels": {
+        "cardiorespiratoryEndurance": [
+          1
+        ],
+        "muscularStrength": [
+          2
+        ],
+        "muscularEndurance": [
+          2,
+          3
+        ],
+        "flexibility": [
+          1
+        ],
+        "agility": [
+          1
+        ],
+        "balance": [
+          3
+        ],
+        "coordination": [
+          2
+        ],
+        "power": [
+          1
+        ],
+        "reactionTime": [
+          1
+        ],
+        "speed": [
+          1
+        ]
+      },
+      "trainingCharacteristics": {
+        "cardiorespiratoryEndurance": false,
+        "muscularStrength": true,
+        "muscularEndurance": true,
+        "flexibility": false,
+        "agility": false,
+        "balance": true,
+        "coordination": true,
+        "power": false,
+        "reactionTime": false,
+        "speed": false
+      }
+    },
+    "StraddleHandstandHold": {
+      "basis": "The two straight arms support the inverted body. Holding a wide straddle requires additional hip range and independent leg placement while balancing.",
+      "trainingConditions": "Use a clear space and a practiced entry and exit. Balance on both hands with legs spread evenly. Reset between short controlled holds.",
+      "exerciseIds": [
+        1769
+      ],
+      "levels": {
+        "cardiorespiratoryEndurance": [
+          1
+        ],
+        "muscularStrength": [
+          2
+        ],
+        "muscularEndurance": [
+          2,
+          3
+        ],
+        "flexibility": [
+          2
+        ],
+        "agility": [
+          1
+        ],
+        "balance": [
+          3
+        ],
+        "coordination": [
+          2
+        ],
+        "power": [
+          1
+        ],
+        "reactionTime": [
+          1
+        ],
+        "speed": [
+          1
+        ]
+      },
+      "trainingCharacteristics": {
+        "cardiorespiratoryEndurance": false,
+        "muscularStrength": true,
+        "muscularEndurance": true,
+        "flexibility": true,
+        "agility": false,
+        "balance": true,
+        "coordination": true,
+        "power": false,
+        "reactionTime": false,
+        "speed": false
+      }
+    },
+    "SupineStraightLegCrossovers": {
+      "basis": "Raising one straight leg and crossing it toward the opposite hand combines posterior thigh range with controlled rotation against grounded shoulders.",
+      "trainingConditions": "Keep the opposite leg down. Sweep the working leg toward the far hand and return through vertical without forcing the reach. Repeat on the other side in its own block.",
+      "exerciseIds": [
+        1772
+      ],
+      "levels": {
+        "cardiorespiratoryEndurance": [
+          1
+        ],
+        "muscularStrength": [
+          1
+        ],
+        "muscularEndurance": [
+          1
+        ],
+        "flexibility": [
+          2
+        ],
+        "agility": [
+          1
+        ],
+        "balance": [
+          1
+        ],
+        "coordination": [
+          1
+        ],
+        "power": [
+          1
+        ],
+        "reactionTime": [
+          1
+        ],
+        "speed": [
+          1
+        ]
+      },
+      "trainingCharacteristics": {
+        "cardiorespiratoryEndurance": false,
+        "muscularStrength": false,
+        "muscularEndurance": false,
+        "flexibility": true,
+        "agility": false,
+        "balance": false,
+        "coordination": true,
+        "power": false,
+        "reactionTime": false,
+        "speed": false
+      }
+    },
+    "BackScaleHold": {
+      "basis": "Balancing over one planted foot while holding a long hip hinge loads the standing hamstrings and hip extensors. The unsupported position challenges static balance.",
+      "trainingConditions": "Keep the hips square. Reach the free leg back and spread the arms. Hold the line only while stable, reset as needed and switch feet for the second block.",
+      "exerciseIds": [
+        1773
+      ],
+      "levels": {
+        "cardiorespiratoryEndurance": [
+          1
+        ],
+        "muscularStrength": [
+          1,
+          2
+        ],
+        "muscularEndurance": [
+          1,
+          2
+        ],
+        "flexibility": [
+          2
+        ],
+        "agility": [
+          1
+        ],
+        "balance": [
+          2,
+          3
+        ],
+        "coordination": [
+          1
+        ],
+        "power": [
+          1
+        ],
+        "reactionTime": [
+          1
+        ],
+        "speed": [
+          1
+        ]
+      },
+      "trainingCharacteristics": {
+        "cardiorespiratoryEndurance": false,
+        "muscularStrength": true,
+        "muscularEndurance": true,
+        "flexibility": true,
+        "agility": false,
+        "balance": true,
+        "coordination": false,
+        "power": false,
+        "reactionTime": false,
         "speed": false
       }
     }

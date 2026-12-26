@@ -609,4 +609,19 @@
     1756 = @{ Name = 'Standing Trunk Circles'; Region = 'CORE'; Practice = 'Reaction training'; MotionProfile = 'StandingTrunkCircles' }
     1757 = @{ Name = 'Standing Trunk Bends'; Region = 'BACK'; Practice = 'Reaction training'; MotionProfile = 'StandingTrunkBends' }
     1758 = @{ Name = 'Lateral Squat Wave'; Region = 'LEGS'; Practice = 'Reaction training'; MotionProfile = 'LateralSquatWave' }
+    1759 = @{ Name = 'Static Beast Hold'; Region = 'CORE'; Practice = 'Animal Flow'; MotionProfile = 'StaticBeastHold' }
+    1760 = @{ Name = 'Static Crab Hold'; Region = 'ARMS'; Practice = 'Animal Flow'; MotionProfile = 'StaticCrabHold' }
+    1761 = @{ Name = 'Beast Crawl in a Square'; Region = 'CORE'; Practice = 'Animal Flow'; MotionProfile = 'BeastCrawlinaSquare' }
+    1762 = @{ Name = 'High Bear Walk'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'HighBearWalk' }
+    1763 = @{ Name = 'Circle Crawl'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'CircleCrawl' }
+    1764 = @{ Name = 'Deep Squat to Pike'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'DeepSquattoPike' }
+    1765 = @{ Name = 'Capoeira Negativa Invertida Hold'; Region = 'LEGS'; Practice = 'Capoeira'; MotionProfile = 'CapoeiraNegativaInvertidaHold' }
+    1766 = @{ Name = 'Walking Lunges with Elbow to Instep'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'WalkingLungeswithElbowtoInstep' }
+    1767 = @{ Name = 'Donkey Kick Hops'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'DonkeyKickHops' }
+    1768 = @{ Name = 'Freestanding Handstand Hold'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'FreestandingHandstandHold' }
+    1769 = @{ Name = 'Straddle Handstand Hold'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'StraddleHandstandHold' }
+    1770 = @{ Name = 'Lizard Walk Push-Ups'; Region = 'CHEST'; Practice = 'Movement Culture'; MotionProfile = 'LizardWalkPushUps' }
+    1771 = @{ Name = 'Walking Back Scales'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'WalkingBackScales' }
+    1772 = @{ Name = 'Supine Straight-Leg Crossovers'; Region = 'BACK'; Practice = 'Movement Culture'; MotionProfile = 'SupineStraightLegCrossovers' }
+    1773 = @{ Name = 'Back Scale Hold'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'BackScaleHold' }
 }

@@ -47,6 +47,8 @@
     # These records were reviewed and deliberately remain complete one-member
     # scheduling units. Sequence roots and hidden members must not appear here.
     StandaloneIds = @(
+        1759, 1760, 1761, 1762, 1763, 1764, 1765, 1766,
+        1767, 1768, 1769, 1770, 1771, 1772, 1773,
         1758,
         1752, 1753, 1754, 1755, 1756, 1757,
         1741, 1742, 1743, 1744,

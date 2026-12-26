@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedOn": "2026-10-31",
+  "reviewedOn": "2026-12-26",
   "scope": "Whole pose: hands, arm crossing, feet, support and lead; all base/hold/direction clips and all reaction responses.",
   "exercises": [
     {
@@ -7764,6 +7764,134 @@
       "reason": "The complete stance-to-stance repetition travels one step to the side. Both foot placements and the full weight shift are visible.",
       "media": {
         "exercise_videos/exercise_1758.mp4": "5d1155ae505cd57d26a18e9d392ef5c167cd4d788cf14e4481ebb83bbcdaa291"
+      }
+    },
+    {
+      "id": 1759,
+      "coverage": "Symmetric",
+      "reason": "Both knees hover under the hips with the toes tucked, palms under the shoulders and neither limb leading.",
+      "media": {
+        "exercise_videos/exercise_1759.mp4": "033b8e478ccea57788b99efda195467fd11af551a80f955dca8961688171a24c",
+        "exercise_hold_frames/exercise_1759.png": "cc8681642284d7a332a35045768cc3116c4d7f28a5079673ae200fd8e9790b57"
+      }
+    },
+    {
+      "id": 1760,
+      "coverage": "Symmetric",
+      "reason": "Both arms support the low hip hover behind the body. Both feet stay flat and the hands stay separate.",
+      "media": {
+        "exercise_videos/exercise_1760.mp4": "e967a5cf4d95e1de62b451e352d22dc560221eab3eca9b7722eb4f36781cbe6f",
+        "exercise_hold_frames/exercise_1760.png": "e3b73a51573bb4ed7dffdda97b581e6a432deed77fffc29ce5881a11661c1623"
+      }
+    },
+    {
+      "id": 1761,
+      "coverage": "WholeLoop",
+      "reason": "Both diagonal pairs take turns throughout the four sides of the square. The mirrored lap changes direction without reversing the steps.",
+      "media": {
+        "exercise_videos/exercise_1761.mp4": "94b2e12d817fb5775b9ef9f8b287a6ca50eed5f0d7777de5e10c84a668e271f0",
+        "exercise_direction_videos/exercise_1761.mp4": "adc75048d9890187dafad802315de59031628c7559e7ac3cdcb1c07f982db719"
+      }
+    },
+    {
+      "id": 1762,
+      "coverage": "WholeLoop",
+      "reason": "The high hips and long legs are maintained across successive opposite-hand and foot steps on both sides.",
+      "media": {
+        "exercise_videos/exercise_1762.mp4": "7475c844de4870a17c1b70df782bf30a44515b674921c5bd39802416f7f65bdb"
+      }
+    },
+    {
+      "id": 1763,
+      "coverage": "WholeLoop",
+      "reason": "Both hands and both feet step around the same center. The first and second laps show opposite turns with no fixed pivot limb.",
+      "media": {
+        "exercise_videos/exercise_1763.mp4": "29ef69783b7386b757ba27e328a8412fa1e3e8f99983ae3aaf365c33008f7176",
+        "exercise_direction_videos/exercise_1763.mp4": "0bae82c3fc7037713614d476506adaadaff9a464df12484afb657f1ec99ae83e"
+      }
+    },
+    {
+      "id": 1764,
+      "coverage": "Symmetric",
+      "reason": "Both palms stay between the feet as the knees straighten and bend together back to the low squat.",
+      "media": {
+        "exercise_videos/exercise_1764.mp4": "90a0f02553fb2a8d3ae99b769b981851d8e2a2a1c1b174cfd6094f6d3c6b3e1a"
+      }
+    },
+    {
+      "id": 1765,
+      "coverage": "OppositeBlocks",
+      "reason": "The guard fixes a supporting hand, a folded leg and the other heel. The mirrored hold reverses the entire stance in the next block.",
+      "media": {
+        "exercise_videos/exercise_1765.mp4": "81d5aaf24b64c2c9e3ddc322eb971429feb791cb68eb8b4b085abea782e6e447",
+        "exercise_hold_frames/exercise_1765.png": "100315e66a1c08d7e7250e744910bd3964881e28b4839ff30c79df7b162b5b81"
+      }
+    },
+    {
+      "id": 1766,
+      "coverage": "WholeLoop",
+      "reason": "The lead leg, reaching elbow and supporting hand all swap on the second lunge. Both steps end upright.",
+      "media": {
+        "exercise_videos/exercise_1766.mp4": "72a8c0170e08e618a8074f5fe805e3709fbad007997a1de37076677f9c59ede1"
+      }
+    },
+    {
+      "id": 1767,
+      "coverage": "Symmetric",
+      "reason": "Both palms stay planted as both feet spring off the ground, tuck and return together on each hop.",
+      "media": {
+        "exercise_videos/exercise_1767.mp4": "db74be0cf20b71fbea5cd049a53789cef976867fcd47d5c6cd232549d44363ad"
+      }
+    },
+    {
+      "id": 1768,
+      "coverage": "Symmetric",
+      "reason": "Both hands take the inverted load with straight arms and legs together. The frame excludes the one-sided kick-up and exit.",
+      "media": {
+        "exercise_videos/exercise_1768.mp4": "2730d811ef1ff303903c37ec8f2ca95978174e431d3ce80d7cb614718c085f4d",
+        "exercise_hold_frames/exercise_1768.png": "d90104dd0d570255b09c40131ecf6cf7947c82cdb7fd19241be98c7ae6439afd"
+      }
+    },
+    {
+      "id": 1769,
+      "coverage": "Symmetric",
+      "reason": "Both hands stay down and both legs open to opposite sides for the straddle. No step or turn is included.",
+      "media": {
+        "exercise_videos/exercise_1769.mp4": "2b67128ae534a0aef59d8aa520a13a3aec8745eeb939231a7b6ec1cd4302c482",
+        "exercise_hold_frames/exercise_1769.png": "ccd6c502df68f90b64755203d6b27cc522a4a5f8ee3aceaf8d044c177287d3f1"
+      }
+    },
+    {
+      "id": 1770,
+      "coverage": "WholeLoop",
+      "reason": "The leading arm and opposite bent leg switch on the second traveling push-up. Neither side stays forward.",
+      "media": {
+        "exercise_videos/exercise_1770.mp4": "a8621cf25f34b7453feaa798ff3ca454b2e9507b6175565ea70a6e2ad97a5cbf"
+      }
+    },
+    {
+      "id": 1771,
+      "coverage": "WholeLoop",
+      "reason": "Each leg supports one complete hinge and recovery with both arms spread. The stepping leg changes on the second scale.",
+      "media": {
+        "exercise_videos/exercise_1771.mp4": "f574f5ee9d177e6a31163b7fd20251b187909e4fd8a64b1adb8329df0f36ecc1"
+      }
+    },
+    {
+      "id": 1772,
+      "coverage": "OppositeBlocks",
+      "reason": "The foot on screen right rises and crosses the body while the other leg stays grounded. The mirrored block switches the working leg and reach.",
+      "media": {
+        "exercise_videos/exercise_1772.mp4": "b8cac5e6bed9056d012c3e002abe24e39381e7c9831d6d8d225270aa146e3df8"
+      }
+    },
+    {
+      "id": 1773,
+      "coverage": "OppositeBlocks",
+      "reason": "Both arms spread and the trunk hinges over one supporting foot. The second block mirrors the entire balance to switch the supporting and raised legs.",
+      "media": {
+        "exercise_videos/exercise_1773.mp4": "5e566f8120c67e0b8b91e1b140352b8386585fa7f3b2e0db9cd3f8fb6a421f70",
+        "exercise_hold_frames/exercise_1773.png": "0ece47aceed6f1148a018e5c2a09073869a82846931ef579098e24552421aa1c"
       }
     }
   ],

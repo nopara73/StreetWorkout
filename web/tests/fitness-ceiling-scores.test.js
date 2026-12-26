@@ -111,11 +111,11 @@ test('new IDs and changed catalog snapshots require deliberate reassessment', ()
 test('profile contributor diagnostics distinguish precise evidence from trainable ranges', () => {
   const { profileContributorCoverage: diagnostic } = audit().summary;
   const coverage = diagnostic.coverage;
-  assert.deepEqual(coverage.muscularStrength[2].exerciseIds.filter(id => id >= 1700), [1702,1703,1709,1710,1752,1753,1755]);
+  assert.deepEqual(coverage.muscularStrength[2].exerciseIds.filter(id => id >= 1700), [1702,1703,1709,1710,1752,1753,1755,1765,1767,1770]);
   assert.deepEqual(coverage.muscularStrength[3].exerciseIds, [1506,1540,1701,1704,1705,1712,1717,1718,1719]);
-  assert.deepEqual(coverage.balance[2].exerciseIds.filter(id => id >= 1700), [1702,1703,1706,1709,1710,1755]);
-  assert.deepEqual(coverage.balance[3].exerciseIds, [1506,1507,1508,1509,1540,1705,1711,1712,1714,1717]);
-  assert.deepEqual(coverage.coordination[2].exerciseIds.filter(id => id >= 1700), [1702,1703,1706,1709,1710,1730,1731,1732]);
+  assert.deepEqual(coverage.balance[2].exerciseIds.filter(id => id >= 1700), [1702,1703,1706,1709,1710,1755,1765,1767]);
+  assert.deepEqual(coverage.balance[3].exerciseIds, [1506,1507,1508,1509,1540,1705,1711,1712,1714,1717,1768,1769]);
+  assert.deepEqual(coverage.coordination[2].exerciseIds.filter(id => id >= 1700), [1702,1703,1706,1709,1710,1730,1731,1732,1761,1762,1763,1766,1767,1770]);
   assert.deepEqual(coverage.coordination[3].exerciseIds, [1506,1531,1532,1533,1534,1535,1705,1707,1708,1712,1714,1715,1717]);
   assert.deepEqual(coverage.flexibility[3].exerciseIds, [1713,1714]);
   assert.deepEqual(coverage.power[3].exerciseIds, [458,471,1715,1716]);

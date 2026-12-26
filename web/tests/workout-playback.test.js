@@ -4,10 +4,36 @@ import test from "node:test";
 import vm from "node:vm";
 
 const source = await readFile(new URL("../app.js", import.meta.url), "utf8");
-function invoke(name, context) {
-  const fn = source.match(new RegExp("function " + name + "\\([^\\n]*\\) \\{[\\s\\S]*?\\n\\}"))[0];
-  vm.runInNewContext(fn + "\n" + name + "()", context);
+function invoke(name, context, ...dependencies) {
+  const functions = [name, ...dependencies].map(fn =>
+    source.match(new RegExp("function " + fn + "\\([^)]*\\) \\{[\\s\\S]*?\\n\\}"))[0]);
+  vm.runInNewContext(functions.join("\n") + "\n" + name + "()", context);
 }
+
+test("buffering never rewinds a directional demonstration or resets its restored rest frame", () => {
+  for (const restActive of [false, true]) {
+    const video = { duration: 12.7, currentTime: 0, load() {} };
+    const context = {
+      restActive, session: { state: { pendingRestMediaPositionMilliseconds: 6100 } },
+      currentExercise: { id: 1761 }, currentGroup: { sequenceMediaSegment: "SecondDirection" },
+      mediaGeneration: 0, reactionDrillView: null, getActiveReactionPlan: () => null,
+      elements: {
+        video, startMovement: {}, mediaError: {}, mediaScrim: { classList: { remove() {} } },
+        holdFrame: { removeAttribute() {} },
+      },
+      clearMediaRecoveryTimer() {}, setPlaybackControlsEnabled() {}, resetVideoElement() {},
+      setMediaMirrored() {}, handleVideoEnded() {}, markMediaReady() {},
+      assetUrl: path => path, getExerciseVideoPath: () => "exercise_direction_videos/exercise_1761.mp4",
+    };
+    invoke("loadExerciseMedia", context, "prepareSequenceMediaSegment");
+    video.onloadedmetadata();
+    assert.equal(video.currentTime, restActive ? 6.1 : 0);
+    video.oncanplay();
+    video.currentTime = 8.2;
+    video.oncanplay();
+    assert.equal(video.currentTime, 8.2);
+  }
+});
 
 function movement() {
   const calls = [];

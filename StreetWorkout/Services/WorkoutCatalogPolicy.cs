@@ -6,6 +6,9 @@ public static class WorkoutCatalogPolicy
 {
     public const int DirectionalReactionRevision = 111;
     public const int StandaloneExerciseAdmissionRevision = 112;
+    public const int MovementPracticeRevision = 114;
+    public static IReadOnlySet<int> MovementPracticeExerciseIds { get; } =
+        Enumerable.Range(1759, 15).ToHashSet();
     // Only workouts started on revision 112 use random left/right responses
     // for these movements. The IDs and their feedback survive the correction.
     public static IReadOnlySet<int> Revision112LegTargetIds { get; } = new HashSet<int> { 1754, 1755 };
@@ -101,6 +104,8 @@ public static class WorkoutCatalogPolicy
             _ => ArchivedReactionExerciseIds,
         };
         catalog = catalog.Where(exercise => !excludedResponseIds.Contains(exercise.Id)).ToArray();
+        if (activeCatalogRevision is > 0 and < MovementPracticeRevision)
+            catalog = catalog.Where(exercise => !MovementPracticeExerciseIds.Contains(exercise.Id)).ToArray();
         if (activeCatalogRevision is > 0 and < StandaloneExerciseAdmissionRevision)
             catalog = catalog.Where(exercise => !Revision112ExerciseIds.Contains(exercise.Id)).ToArray();
         if (activeCatalogRevision is > 0 and < 107)

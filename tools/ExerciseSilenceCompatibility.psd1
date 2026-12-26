@@ -1,6 +1,8 @@
 @{
     # Natural execution can stay quiet. This is independent of muted media audio.
     Silent = @(
+        1759, 1760, 1761, 1762, 1763, 1764, 1765, 1766,
+        1768, 1769, 1770, 1771, 1772, 1773,
         1758,
         1752, 1753, 1754, 1755, 1756, 1757,
         1741, 1742, 1743, 1744,
@@ -97,6 +99,7 @@
 
     # Natural execution predictably creates impact, clapping, stomping, or vocal sound.
     NonSilent = @(
+        1767,
         1706, 1707, 1708, 1715, 1716,
         1531, 1532, 1533, 1534, 1535,
         1433, 1434, 1435, 1436,

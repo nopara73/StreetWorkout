@@ -7,6 +7,7 @@
     # Incompatible
     # exercises remain available when the user selects a stable soft surface.
     Compatible = @(
+        1759, 1760, 1762, 1764, 1771, 1773,
         1758,
         1753, 1755, 1756, 1757,
         1741, 1742, 1743, 1744,
@@ -94,6 +95,7 @@
             134, 175, 218, 563, 564, 567, 568, 574, 911, 913
         )
         RepeatedJumpingOrLanding = @(
+            1767,
             1266,
         1715, 1716,
             1433, 1434,
@@ -121,6 +123,7 @@
             478, 538, 572, 576, 733, 748, 816, 973, 986
         )
         TractionLoadedWideOrSplitStance = @(
+            1766,
             1407,
         1026,
         1020,
@@ -140,6 +143,7 @@
 
     # Floor admissions, 15 October 2026.
         ForbiddenFloorContacts = @(
+            1772,
             1752, 1754,
         1726, 1728, 1729,
         1718,
@@ -155,6 +159,7 @@
             1438
         )
         ConcentratedHandLoading = @(
+            1768, 1769,
         1719,
         1717,
         1709, 1714,
@@ -163,6 +168,7 @@
             1254, 1256, 1260
         )
         TractionDependentFloorLoading = @(
+            1761, 1763, 1765, 1770,
         1645,
         1701,
         1516, 1534, 1642, 1643, 1644,

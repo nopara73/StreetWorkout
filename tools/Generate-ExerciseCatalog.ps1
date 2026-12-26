@@ -3162,11 +3162,13 @@ function New-ExerciseMp4 {
             [Math]::Floor(($frameCount - 1) * ($HoldFramePercent / 100.0)))
         $filters.Add("trim=end_frame=$($targetFrame + 1)")
         $filters.Add('setpts=PTS-STARTPTS')
-        # A short cloned tail makes the reviewed target pose the unambiguous last frame.
-        $filters.Add('tpad=stop_mode=clone:stop_duration=0.35')
     }
 
     $filters.Add('fps=20')
+    if ($HoldFramePercent -gt 0) {
+        # Resampling after tpad can discard the final pose's seven extra frames.
+        $filters.Add('tpad=stop_mode=clone:stop_duration=0.35')
+    }
     $filters.Add('scale=256:256:force_original_aspect_ratio=decrease:flags=lanczos')
     $filters.Add('pad=256:256:(ow-iw)/2:(oh-ih)/2:color=0xF7FAFC')
     $filters.Add('format=yuv420p')

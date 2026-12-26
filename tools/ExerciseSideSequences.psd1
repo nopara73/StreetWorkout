@@ -364,4 +364,7 @@
     # Each loop keeps the same working leg throughout.
     1754 = 'ScreenRightThenLeft'
     1755 = 'ScreenLeftThenRight'
+    1765 = 'ShownHandAndFootPositionThenOpposite'
+    1772 = 'ScreenRightThenLeft'
+    1773 = 'ShownFootPositionThenOpposite'
 }

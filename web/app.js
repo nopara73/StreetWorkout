@@ -1699,11 +1699,9 @@ function loadExerciseMedia(
   elements.video.hidden = false;
   elements.video.preload = "auto";
   elements.video.loop = true;
+  // Seek once on load. A later canplay can be a recovery mid-lap.
   elements.video.onloadedmetadata = () => prepareSequenceMediaSegment();
-  elements.video.oncanplay = () => {
-    prepareSequenceMediaSegment();
-    markMediaReady(generation, false);
-  };
+  elements.video.oncanplay = () => markMediaReady(generation, false);
   elements.video.onplaying = () => markMediaReady(generation, true);
   elements.video.onwaiting = () => handleVideoWaiting(generation);
   elements.video.onstalled = () => {

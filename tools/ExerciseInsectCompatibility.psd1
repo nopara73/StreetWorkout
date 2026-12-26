@@ -4,6 +4,7 @@
     # sufficient by itself; assess the complete action, pace and range.
     # The two lists must partition the retained catalog.
     Compatible = @(
+        1761, 1762, 1763, 1767, 1770,
         1719,
         1706, 1707, 1708, 1712, 1715, 1716,
         1701,
@@ -54,6 +55,8 @@
         1002, 1008, 1009, 1011
     )
     Incompatible = @(
+        1759, 1760, 1764, 1765, 1766, 1768, 1769, 1771,
+        1772, 1773,
         1758,
         1752, 1753, 1754, 1755, 1756, 1757,
         1741, 1742, 1743, 1744,

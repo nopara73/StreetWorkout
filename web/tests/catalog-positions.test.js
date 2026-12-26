@@ -5,10 +5,34 @@ import test from "node:test";
 import { beforeSurfaceReview } from "./catalog-review-history.js";
 import { checkFixedPositionReviews, findPositionCoverageDeficiencies } from "../../tools/check-exercise-position-reviews.mjs";
 import { frozenWorkoutProtocols } from "../workout-protocol-history.js";
-import { WorkoutSession, createDefaultState, WORKOUT_MODIFIERS as M, getWorkoutCatalog, getSequenceBlockCount, getWorkoutBlockAccent, canUseSingleDirection } from "../workout.js";
+import {
+  DEFAULT_WORKOUT_MODIFIERS, WORKOUT_MODIFIERS as M, WorkoutSession, canUseSingleDirection,
+  createDefaultState, getSequenceBlockCount, getWorkoutBlockAccent, getWorkoutCatalog,
+  isCompatibleWithWorkoutModifiers,
+} from "../workout.js";
 
 const catalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 const cases = JSON.parse(readFileSync(new URL("./fixtures/catalog-position-cases.json", import.meta.url), "utf8"));
+
+test("movement practice additions preserve older workouts and keep both sides together", () => {
+  const added = Array.from({ length: 15 }, (_, index) => 1759 + index);
+  const idsFor = revision => getWorkoutCatalog(catalog, revision).map(e => e.id).filter(id => added.includes(id));
+  assert.deepEqual(idsFor(113), []);
+  assert.deepEqual(idsFor(114), added);
+  assert.deepEqual(idsFor(0), added);
+
+  const walking = catalog.find(e => e.id === 1771);
+  const hold = catalog.find(e => e.id === 1773);
+  assert.ok(isCompatibleWithWorkoutModifiers(hold, DEFAULT_WORKOUT_MODIFIERS));
+  assert.ok(!isCompatibleWithWorkoutModifiers(walking, DEFAULT_WORKOUT_MODIFIERS));
+  assert.ok(isCompatibleWithWorkoutModifiers(walking, DEFAULT_WORKOUT_MODIFIERS | M.RoomLocomotion));
+
+  for (const id of [1765, 1772, 1773]) {
+    const exercise = catalog.find(e => e.id === id);
+    assert.deepEqual(exercise.sequenceBlocks.map(block => block.mirrorMedia), [false, true]);
+    assert.equal(getSequenceBlockCount(exercise, 3), 2);
+  }
+});
 
 test("seated double-leg circles keep both filmed directions in short workouts", () => {
   const circles = getWorkoutCatalog(catalog, 112).find(row => row.id === 1753);
@@ -39,7 +63,7 @@ test("the pose review changes only execution geometry and retains the historical
 });
 
 test("all catalog poses and runtime media have current independent reviews", async () => {
-  assert.deepEqual(await checkFixedPositionReviews(), { exercises: 948, oppositeBlocks: 410, reactionClips: 50 });
+  assert.deepEqual(await checkFixedPositionReviews(), { exercises: 963, oppositeBlocks: 413, reactionClips: 50 });
 });
 
 test("the pose gate rejects alternating motion with a missing opposite linked/direction position", () => {

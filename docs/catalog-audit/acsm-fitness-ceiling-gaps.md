@@ -2,18 +2,18 @@
 
 **PASS** — All 30 combinations meet the minimum of 7 distinct movements. The smallest group has 10.
 
-Catalog revision 113 contains 948 assessed exercise records. Only complete, selectable sequences count. Each member must train the listed ability at that level. Sides, directions, sets and aliases count once per movement in each cell.
+Catalog revision 114 contains 963 assessed exercise records. Only complete, selectable sequences count. Each member must train the listed ability at that level. Sides, directions, sets and aliases count once per movement in each cell.
 
 | Characteristic | Level 1 | Level 2 | Level 3 |
 | --- | ---: | ---: | ---: |
-| Cardiorespiratory endurance | 128 | 90 | 31 |
-| Muscular strength | 326 | 229 | 26 |
-| Muscular endurance | 296 | 515 | 24 |
-| Flexibility | 116 | 159 | 11 |
+| Cardiorespiratory endurance | 128 | 95 | 31 |
+| Muscular strength | 333 | 236 | 26 |
+| Muscular endurance | 300 | 525 | 25 |
+| Flexibility | 116 | 166 | 11 |
 | Agility | 13 | 18 | 13 |
-| Balance | 93 | 80 | 23 |
-| Coordination | 233 | 233 | 45 |
-| Power | 50 | 55 | 13 |
+| Balance | 93 | 83 | 25 |
+| Coordination | 234 | 241 | 45 |
+| Power | 50 | 56 | 13 |
 | Reaction time | 30 | 41 | 10 |
 | Speed | 33 | 77 | 38 |
 
@@ -23,18 +23,18 @@ The ratings are provisional estimates for repeated 45-second blocks. Each level 
 
 ## Historical favourites model (diagnostic)
 
-444 records have no precise strongest contribution. These counts show only single-level strongest ratings in the historical favourites model. The current chart uses difficulty feedback and accepts ranges.
+448 records have no precise strongest contribution. These counts show only single-level strongest ratings in the historical favourites model. The current chart uses difficulty feedback and accepts ranges.
 
 | Characteristic | Level 1 | Level 2 | Level 3 |
 | --- | ---: | ---: | ---: |
-| Cardiorespiratory endurance | 0 | 31 | 0 |
-| Muscular strength | 1 | 53 | 9 |
-| Muscular endurance | 6 | 154 | 5 |
-| Flexibility | 73 | 110 | 2 |
+| Cardiorespiratory endurance | 0 | 36 | 0 |
+| Muscular strength | 1 | 56 | 9 |
+| Muscular endurance | 6 | 160 | 5 |
+| Flexibility | 73 | 115 | 2 |
 | Agility | 0 | 5 | 0 |
-| Balance | 3 | 37 | 10 |
-| Coordination | 35 | 137 | 13 |
-| Power | 0 | 21 | 4 |
+| Balance | 3 | 39 | 11 |
+| Coordination | 35 | 143 | 13 |
+| Power | 0 | 22 | 4 |
 | Reaction time | 1 | 5 | 0 |
 | Speed | 0 | 9 | 0 |
 
