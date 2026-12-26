@@ -85,12 +85,20 @@ public sealed class FitnessSelectionTests
         Assert.Equal(new Dictionary<int,int> { [3] = -1 }, state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup]);
     }
 
-    [Fact]
-    public void ShufflePrefersLegacyLowScoresOverPhaseDownvotedAliases()
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]
+    public void ShuffleSumsPhaseVotesAcrossAliasesBeforeLegacyScoreAndRecency(int recentVotes)
     {
         var (exercises, ratings, state) = DiscoveryFixture();
         exercises.Single(e => e.Id == 7).Score = -10;
-        state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup] = new() { [3] = -1, [6] = -1 };
+        var votes = new Dictionary<int, int> { [3] = -1, [6] = -2 };
+        if (recentVotes > 0)
+        {
+            votes[7] = -recentVotes;
+            state.WorkoutHistory[0].SelectionChanges.Add(new() { RejectedRootExerciseId = 7, ExercisePhase = WorkoutExercisePhase.Warmup });
+        }
+        state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup] = votes;
         var service = new ExerciseSessionService(exercises, new ZeroRandom(), () => Now, fitnessRatings: ratings);
         service.StartWorkout(state, 3, WorkoutModifiers.None);
         foreach (int kept in new[] { 1, 2 })
@@ -101,7 +109,7 @@ public sealed class FitnessSelectionTests
         }
         Assert.Equal(7, service.GetSelectedExercise(state, service.GetNextGroup(state)!).Id);
         Assert.Equal(-1, state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup][3]);
-        Assert.Equal(-1, state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup][6]);
+        Assert.Equal(-2, state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup][6]);
     }
 
     [Fact]

@@ -103,30 +103,25 @@ time but do not pretend to fill another muscle slot. The strict reviewed identit
 live in `tools/ExerciseSessionMovements.psd1`, and generation plus deployment
 audits reject missing, overlapping, or anatomically inconsistent mappings.
 
-The optimizer applies these priorities lexicographically:
+The optimizer considers these priorities in order.
 
-1. preserve a valid in-progress lineup while restoring an active workout;
-2. whenever Light mode is active, maximize complete demand-`0` sequences first;
-   saved scores and Keeps then arbitrate among the available demand-`0` choices,
-   while harder work fills only slots that demand-`0` work cannot cover;
-3. honor temporary family exclusions made by shuffling this workout;
-4. prefer families whose latest difficulty response is neither too easy nor too hard;
-5. avoid movements downvoted at least twice in the scheduled phase, then
-   retain contextual Keeps unless the primary muscle of a demand-`1`
-   or demand-`2` Keep is still inside the applicable recovery window.
-6. when the fitness zone restricts the pool, prefer a smaller refusal depth across
-   the movement family's aliases;
-7. when the fitness zone restricts the pool, prefer work outside recovery;
-8. give a fresh hard keep, or a suitable highest-score fresh hard exercise, a
-   hard-work opportunity;
-9. prefer exercises with better saved keep/discard scores;
-10. otherwise use family refusal depth to break score ties; apply the remaining
-    recovery and fresh-hard rotation preferences, then
-    prefer the longest-rested primary muscle;
-11. preserve a valid existing selection when the higher priorities tie;
-12. apply the soft available-equipment preference for Wall and Mirror;
-13. prefer primary ownership and then wider coverage of the target group;
-14. randomize only otherwise equivalent choices.
+1. Preserve a valid in-progress lineup when restoring a workout.
+2. In Light mode, maximize complete demand-`0` sequences.
+3. Honor temporary family exclusions made by shuffling this workout.
+4. Prefer families whose latest difficulty response is neither too easy nor too hard.
+5. Minimize the sum of **phase downvotes × scheduled blocks** across movements.
+6. Retain contextual Keeps unless their primary muscle is still recovering.
+7. When the fitness zone restricts the pool, prefer work outside recovery.
+8. Give a fresh hard Keep or suitable highest-scoring fresh hard exercise a
+   hard-work opportunity.
+9. Prefer better saved scores.
+10. Apply the remaining recovery and fresh-hard rotation preferences, then
+    prefer the longest-rested primary muscle.
+11. Preserve a valid existing selection when the higher priorities tie.
+12. Apply the soft available-equipment preference for Wall and Mirror.
+13. Prefer primary ownership and then wider coverage of the target group.
+14. Break ties in favor of movements rejected longer ago in this phase.
+15. Randomize otherwise equivalent choices.
 
 The priority weights are constructed so that all lower priorities combined
 cannot outweigh a higher one. Global assignment also prevents an early greedy
@@ -142,12 +137,12 @@ sequence root only in the phase where the rejection occurs: blocks 1–15
 are **warmup**, blocks 16–45 are **peak performance**, and blocks 46 onward are
 **fatigued**. It does not alter the sequence members' catalog scores or penalize
 the movement in either of the other two phases.
-Two or more downvotes in the same phase give the movement lower priority
-than alternatives even when a Keep in a different slot competes for time.
-The count includes votes on its aliases. If every feasible choice has repeated
-downvotes, the planner prefers the movement rejected least recently in that
-phase. Both Shuffle and Next count. A single downvote still uses ordinary
-scoring. Intermediate block rests do not score or offer the heart.
+Every downvote counts equally from the first one. Votes on aliases of a
+movement count together in the same phase. A two-block exercise with one
+downvote has the same cost as a one-block exercise with two downvotes.
+Extra sets count for the time they take. Covering several anatomical slots
+with the same blocks does not multiply their cost. Shuffle and Next both
+count. Intermediate block rests do not score or offer the heart.
 
 “Too easy” also applies that phase-local `-1` downvote while retaining its
 difficulty evidence. “Too hard” updates difficulty evidence without a downvote.
@@ -202,7 +197,7 @@ for both knee extensions. The calf exercise stays in the user's Keeps.
 If the best schedule still includes a phase downvote or a difficulty mismatch,
 the planner can merge complete sibling slots into an existing parent target.
 The new plan must reduce difficulty-mismatched blocks or, at equal difficulty,
-reduce phase-rejected blocks. Light coverage cannot decrease. Completed and
+reduce the total downvote cost. Light coverage cannot decrease. Completed and
 current selections stay fixed. Reopening never triggers this regrouping.
 
 Modifier profiles share a logical slot, so a Keep made with Insect off remains
@@ -224,8 +219,8 @@ unrelated anatomical bucket order is never used as the final phase. A fresh hard
 keep, or a fresh suitable hard exercise already in the highest available score
 bucket for that phase, gets an opportunity ahead of a non-hard keep. During
 recovery, an affected demand-`1` or demand-`2` keep loses only its current lineup
-preference and remains saved; ordinary score ordering continues to prevent a
-lower-scored exercise from returning in that phase. Historical global scores
+preference and remains saved. The planner can still use a
+downvoted exercise when needed. Historical global scores
 remain a read-only migration baseline because older releases did not record
 truthful phase provenance. Version-22 slot-scoped downvotes are migrated from
 their workout logs when possible and otherwise projected into the phase where

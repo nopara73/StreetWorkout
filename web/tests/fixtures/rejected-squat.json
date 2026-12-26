@@ -3,10 +3,17 @@
   "modifiers": 13374,
   "exerciseIds": [15, 31, 101, 145, 165, 167, 168, 569, 1251, 1402, 1419, 1734, 1755],
   "keptCalfRaise": 569,
+  "comparisons": [
+    { "older": 10, "recent": 2, "expected": 130 },
+    { "older": 3, "recent": 2, "expected": 130 },
+    { "older": 2, "recent": 1, "expected": 130 },
+    { "older": 2, "recent": 2, "expected": 101 },
+    { "older": 1, "recent": 1, "expected": 101 }
+  ],
   "cases": [
     {
       "name": "a different calf exercise leaves room for both knee extensions",
-      "warmup": { "101": -2, "1755": -2 },
+      "warmup": { "101": -1, "1755": -1 },
       "expectedPair": 145,
       "expectedTarget": "r7.knee-extensors"
     },
@@ -21,7 +28,7 @@
       "modifiers": 5168,
       "exerciseIds": [15, 31, 101, 138, 145, 197, 241, 494, 1251, 1734],
       "keptCalfRaise": 197,
-      "warmup": { "101": -3, "138": -3, "197": -2 },
+      "warmup": { "101": -3, "138": -3, "197": -1 },
       "expectedPair": 145,
       "expectedTarget": "r3.lower-limbs"
     }

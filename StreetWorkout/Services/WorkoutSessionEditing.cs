@@ -20,7 +20,7 @@ public sealed partial class ExerciseSessionService
         {
             _planningCancellationToken.ThrowIfCancellationRequested();
             var before = GetPreparedWorkoutFeedbackCost(state, declinedMovements);
-            if (before.DeclinedBlocks == 0 && before.RefusedBlocks == 0) return;
+            if (before.DeclinedBlocks == 0 && before.DownvoteCost == 0) return;
             WorkoutGroup[] groups = GetSelectionGroups(state).ToArray();
             HashSet<string> protectedGroups = GetSelectedSequencePlacements(state)
                 .Where(p => lockedSelectionGroupIds?.Contains(p.Anchor.Id) == true)
@@ -32,13 +32,13 @@ public sealed partial class ExerciseSessionService
             {
                 if (protectedGroups.Contains(trapped.Id)) continue;
                 WorkoutExercisePhase phase = phases[trapped.Id];
-                bool Accepted(Exercise root) =>
-                    !declinedMovements.Contains(WorkoutModifierPolicy.GetSessionMovementId(root)) &&
-                    GetPhaseRefusalDepth(state, root, phase) == 0;
-                // Inspect the solved lineup. A candidate that qualifies in isolation
-                // may not fit alongside the other sequences under the sided limit.
-                int selected = state.SelectedExerciseIds[GetSelectionStorageKey(trapped.Id, state.ActiveWorkoutModifiers)];
-                if (Accepted(_exercisesById[selected])) continue;
+                // A candidate that qualifies alone may not fit alongside other
+                // sequences. Compare complete schedules before accepting a merge.
+                Exercise selected = _exercisesById[state.SelectedExerciseIds[
+                    GetSelectionStorageKey(trapped.Id, state.ActiveWorkoutModifiers)]];
+                bool declined = declinedMovements.Contains(WorkoutModifierPolicy.GetSessionMovementId(selected));
+                long cost = GetDownvoteCost(state, selected, phase);
+                if (!declined && cost == 0) continue;
                 foreach (WorkoutGroup broader in KnownWorkoutGroups.Values
                     .Where(g => g.CanonicalGroups.IsProperSupersetOf(trapped.CanonicalGroups) &&
                         WorkoutModifierPolicy.IsSelectionGroupAvailable(g, state.ActiveWorkoutModifiers,
@@ -56,8 +56,9 @@ public sealed partial class ExerciseSessionService
                     HashSet<string> replaced = siblings.Select(g => g.Id).ToHashSet(StringComparer.Ordinal);
                     WorkoutGroup[] proposed = groups.SelectMany(g => g.Id == siblings[0].Id
                         ? new[] { broader } : replaced.Contains(g.Id) ? [] : new[] { g }).ToArray();
-                    if (!roots.Any(root => Accepted(root) && IsWorkoutSelectionCandidate(state, root, broader,
-                            state.ActiveWorkoutModifiers, proposed))) continue;
+                    if (!roots.Any(root => !declinedMovements.Contains(WorkoutModifierPolicy.GetSessionMovementId(root)) &&
+                            (declined || GetDownvoteCost(state, root, phase) < cost) &&
+                            IsWorkoutSelectionCandidate(state, root, broader, state.ActiveWorkoutModifiers, proposed))) continue;
                     proposals.Add((broader, siblings[0].Id, replaced));
                     proposedParents.Add(broader.Id);
                 }
@@ -100,26 +101,44 @@ public sealed partial class ExerciseSessionService
         GetMovementRoots(root).Sum(variant => Math.Max(0L,
             -(long)GetPhaseScoreAdjustment(state, variant, phase)));
 
-    private (int DeclinedBlocks, int RefusedBlocks, int LightBlocks) GetPreparedWorkoutFeedbackCost(
-        WorkoutState state, IReadOnlySet<int> declinedMovements)
+    private long GetDownvoteCost(WorkoutState state, Exercise root, WorkoutExercisePhase phase, int sets = 1) =>
+        GetPhaseRefusalDepth(state, root, phase) * root.SequenceBlocks.Length * sets;
+
+    private readonly record struct FeedbackCost(int DeclinedBlocks, long DownvoteCost, int LightBlocks)
     {
-        var phases = GetScheduledPhaseByGroupId(state, state.ActiveSetCountsBySelectionGroupId);
-        int declined = 0, refused = 0, light = 0;
-        foreach (SelectedSequencePlacement placement in GetSelectedSequencePlacements(state))
+        public int CompareTo(FeedbackCost other) =>
+            (DeclinedBlocks, DownvoteCost).CompareTo((other.DeclinedBlocks, other.DownvoteCost));
+    }
+
+    private FeedbackCost GetPreparedWorkoutFeedbackCost(WorkoutState state, IReadOnlySet<int> declinedMovements) =>
+        GetWorkoutFeedbackCost(state, GetSelectedSequencePlacements(state),
+            state.ActiveSetCountsBySelectionGroupId, declinedMovements);
+
+    // Count each placement once, including its repeats. The final scheduled
+    // block determines the feedback phase even when sets span circuits.
+    private FeedbackCost GetWorkoutFeedbackCost(WorkoutState state, SelectedSequencePlacement[] placements,
+        IReadOnlyDictionary<string, int> counts, IReadOnlySet<int> declinedMovements,
+        IReadOnlyDictionary<string, WorkoutExercisePhase>? phases = null)
+    {
+        if (phases is null && state.ActiveWorkoutMinutes > WorkoutExercisePhasePolicy.WarmupFinalBlock)
+            phases = GetScheduledPhaseByGroupId(state, counts, GetScheduleOrderedPlacements(state, placements));
+        int declined = 0, light = 0;
+        long downvoteCost = 0;
+        foreach (var placement in placements)
         {
-            int blocks = placement.Root.SequenceBlocks.Length *
-                state.ActiveSetCountsBySelectionGroupId.GetValueOrDefault(placement.Anchor.Id, 1);
+            int sets = counts.GetValueOrDefault(placement.Anchor.Id, 1);
+            int blocks = placement.Root.SequenceBlocks.Length * sets;
             if (declinedMovements.Contains(WorkoutModifierPolicy.GetSessionMovementId(placement.Root)))
                 declined += blocks;
-            if (GetPhaseRefusalDepth(state, placement.Root, phases[placement.Anchor.Id]) > 0)
-                refused += blocks;
+            downvoteCost += GetDownvoteCost(state, placement.Root,
+                phases?[placement.Anchor.Id] ?? WorkoutExercisePhase.Warmup, sets);
             if (IsDemandZeroSequence(placement.Root)) light += blocks;
         }
-        return (declined, refused, light);
+        return new(declined, downvoteCost, light);
     }
 
     private bool TryBroaderPreparedWorkout(WorkoutState state, WorkoutGroup[] groups,
-        (int DeclinedBlocks, int RefusedBlocks, int LightBlocks) before,
+        FeedbackCost before,
         IReadOnlySet<int> declinedMovements, IReadOnlySet<string>? lockedSelectionGroupIds)
     {
         var previousGroups = state.ActiveDurationSelectionGroupIds;
@@ -159,8 +178,7 @@ public sealed partial class ExerciseSessionService
             ApplyLongWorkoutAllocation(state, ChooseLongWorkoutAllocation(state, lockedSelectionGroupIds));
             ReconcileLineupWithScheduledPhases(state, lockedSelectionGroupIds);
             var after = GetPreparedWorkoutFeedbackCost(state, declinedMovements);
-            accepted = (after.DeclinedBlocks < before.DeclinedBlocks ||
-                after.DeclinedBlocks == before.DeclinedBlocks && after.RefusedBlocks < before.RefusedBlocks) &&
+            accepted = after.CompareTo(before) < 0 &&
                 (!state.ActiveWorkoutModifiers.HasFlag(WorkoutModifiers.Light) ||
                     after.LightBlocks >= before.LightBlocks);
             return accepted;

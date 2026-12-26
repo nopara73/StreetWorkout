@@ -87,7 +87,8 @@ public sealed class WorkoutPlanningRestorationTests
     }
 
     private sealed record SquatFixture(int Minutes, WorkoutModifiers Modifiers, int[] ExerciseIds,
-        int KeptCalfRaise, SquatCase[] Cases);
+        int KeptCalfRaise, SquatCase[] Cases, VoteComparison[] Comparisons);
+    private sealed record VoteComparison(int Older, int Recent, int Expected);
     private sealed record SquatCase(Dictionary<int, int> Warmup, int ExpectedPair, string ExpectedTarget,
         int[]? ExerciseIds = null, WorkoutModifiers? Modifiers = null, int? KeptCalfRaise = null);
     private static SquatFixture Squats() => JsonSerializer.Deserialize<SquatFixture>(File.ReadAllText(Path.Combine(
@@ -157,21 +158,25 @@ public sealed class WorkoutPlanningRestorationTests
         Assert.Equal(rounds, service.GetActiveGroups(saved));
     }
 
+    public static IEnumerable<object[]> FeedbackCases() =>
+        from item in Squats().Comparisons
+        from shuffle in new[] { false, true }
+        select new object[] { item.Older, item.Recent, item.Expected, shuffle };
+
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void ExhaustedChoicesRotateByLastDownvoteInThisPhase(bool shuffle)
+    [MemberData(nameof(FeedbackCases))]
+    public void VoteCountPrecedesRecencyInTheScheduledPhase(int older, int recent, int expected, bool shuffle)
     {
         var catalog = Catalog().Where(e => e.Id is 101 or 130 or 1130 or 1402).ToArray();
         var service = new ExerciseSessionService(catalog, new Random(12), () => Now);
         var state = new WorkoutState();
         service.Initialize(state);
-        state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup] = new() { [101] = -3, [130] = -2 };
+        state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup] = new() { [101] = -older, [130] = -recent };
         state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.PeakPerformance] = new() { [101] = -1 };
-        foreach (int id in new[] { 101, 101, 101, 130, 130, 101 })
+        foreach (int id in Enumerable.Repeat(101, older).Concat(Enumerable.Repeat(130, recent)).Append(101))
         {
             var log = new WorkoutSessionLog { SessionId = state.NextWorkoutSessionId++, Status = WorkoutSessionStatus.Interrupted };
-            var phase = state.WorkoutHistory.Count == 5 ? WorkoutExercisePhase.PeakPerformance : WorkoutExercisePhase.Warmup;
+            var phase = state.WorkoutHistory.Count == older + recent ? WorkoutExercisePhase.PeakPerformance : WorkoutExercisePhase.Warmup;
             if (shuffle && id == 130)
                 log.SelectionChanges.Add(new() { RejectedRootExerciseId = id, ExercisePhase = phase });
             else
@@ -180,11 +185,10 @@ public sealed class WorkoutPlanningRestorationTests
         }
         service.StartWorkout(state, 3, WorkoutModifiers.Floor | WorkoutModifiers.Elevation);
         var selections = state.ActiveWorkoutSession!.InitialSelections;
-        Assert.Contains(selections, s => s.RootExerciseId == 101);
-        Assert.DoesNotContain(selections, s => s.RootExerciseId == 130);
+        Assert.Equal(expected, Assert.Single(selections, s => s.RootExerciseId is 101 or 130).RootExerciseId);
         Assert.Equal(3, service.GetActiveGroups(state).Count);
-        Assert.Equal(6, state.WorkoutHistory.Count);
-        Assert.Equal(-2, state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup][130]);
+        Assert.Equal(older + recent + 1, state.WorkoutHistory.Count);
+        Assert.Equal(-recent, state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup][130]);
     }
 
     public static IEnumerable<object[]> RejectedSlotCases() =>

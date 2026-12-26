@@ -3783,8 +3783,35 @@ public sealed class ExerciseSessionServiceTests
             state.SelectedExerciseIds[lower.Id]);
     }
 
+    [Theory]
+    [InlineData(1, 1, 90)]
+    [InlineData(3, 2, 90)]
+    [InlineData(5, 2, 91)]
+    public void CompareCompleteSequencesByDownvotesTimesBlocks(int singleVotes, int pairVotes, int expected)
+    {
+        var groups = MassGroupingTaxonomy.GetResolution(7).Groups.ToArray();
+        var torso = groups.Single(g => g.Id == "r7.torso");
+        // Sharing two targets frees one block for a pair or an extra set.
+        var shared = ExerciseWithCoverage(1, groups[0].CanonicalGroups.First(), 7, 1,
+            additionalSecondaries: groups[1].CanonicalGroups.ToArray());
+        var others = groups.Skip(2).Where(g => g != torso).Select((g, i) => QualifiedForGroup(i + 3, g));
+        Exercise[] exercises = [shared, .. others, QualifiedForGroup(90, torso),
+            QualifiedForGroup(91, torso, 1000, ExerciseSideSequence.ScreenLeftThenRight)];
+        var service = new ExerciseSessionService(exercises, new AlwaysZeroRandom());
+        var state = new WorkoutState();
+        service.Initialize(state);
+        state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup] = new() { [90] = -singleVotes, [91] = -pairVotes };
+        service.StartWorkout(state, 7, WorkoutModifiers.None);
+        var log = state.ActiveWorkoutSession!;
+        var selected = Assert.Single(log.InitialSelections, s => s.RootExerciseId is 90 or 91);
+        Assert.Equal(expected, selected.RootExerciseId);
+        Assert.Equal(expected == 91 ? 2 : 1, selected.SequenceBlockCount);
+        Assert.Equal(1, selected.SetCount);
+        Assert.Equal(7, service.GetActiveGroups(state).Count);
+    }
+
     [Fact]
-    public void RejectionDoesNotForceALowerScoreAndKeptSlotsRemainStable()
+    public void FirstDownvoteOutweighsLegacyScoreAndKeptSlotsRemainStable()
     {
         Exercise[] exercises = ThreeGroupCatalog();
         var service = new ExerciseSessionService(exercises, new Random(1));
@@ -3818,9 +3845,10 @@ public sealed class ExerciseSessionServiceTests
         Assert.Equal(0, state.ActiveWorkoutMinutes);
         Assert.Empty(state.Outcomes);
         service.PrepareWorkout(state, 3, WorkoutModifiers.None);
-        // One downvote changes 10 to 9 in this phase; it must not force the
-        // lower-score 7 or 5 alternatives merely because the workout ended.
-        Assert.Equal(rejected.Id, state.SelectedExerciseIds[lower.Id]);
+        // The higher legacy score wins among the two unvoted alternatives.
+        Assert.Equal(7, state.SelectedExerciseIds[lower.Id]);
+        Assert.All(groups.Where(group => group.Id != lower.Id),
+            group => Assert.Equal(initial[group.Id], state.SelectedExerciseIds[group.Id]));
         Assert.Contains(
             exercises.Single(exercise => exercise.Id == state.SelectedExerciseIds[lower.Id])
                 .PrimaryCanonicalGroup,

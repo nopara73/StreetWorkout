@@ -156,10 +156,15 @@ test("phase refusals apply to aliases before a fitness profile exists", () => {
   assert.deepEqual(session.state.exerciseScoreAdjustmentsByPhase.Warmup,{3:-1});
 });
 
-test("shuffle prefers legacy low scores over phase-downvoted aliases", () => {
+for (const recent of [0, 2]) test(`shuffle sums votes across aliases before score and recency, recent votes ${recent}`, () => {
   const {session} = discoveryFixture();
   session.state.scores[7] = -10;
-  session.state.exerciseScoreAdjustmentsByPhase.Warmup = {3: -1, 6: -1};
+  const votes = {3: -1, 6: -2};
+  if (recent) {
+    votes[7] = -recent;
+    session.state.workoutHistory[0].selectionChanges = [{rejectedRootExerciseId: 7, exercisePhase: "Warmup"}];
+  }
+  session.state.exerciseScoreAdjustmentsByPhase.Warmup = votes;
   session.startWorkout(3, 0);
   for (const kept of [1, 2]) {
     const current = session.getNextGroup();
@@ -168,7 +173,7 @@ test("shuffle prefers legacy low scores over phase-downvoted aliases", () => {
   }
   assert.equal(session.getSelectedExercise(session.getNextGroup()).id, 7);
   assert.equal(session.state.exerciseScoreAdjustmentsByPhase.Warmup[3], -1);
-  assert.equal(session.state.exerciseScoreAdjustmentsByPhase.Warmup[6], -1);
+  assert.equal(session.state.exerciseScoreAdjustmentsByPhase.Warmup[6], -2);
 });
 
 test("Light still dominates difficulty preference", () => {

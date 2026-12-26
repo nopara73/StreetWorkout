@@ -9806,7 +9806,30 @@ test("leaving rest with no replacement settles once without choosing a future li
   assert.equal(session.state.activeWorkoutMinutes, 0);
 });
 
-test("a downvote cannot force a lower-score alternative just because a workout ended", () => {
+for (const [singleVotes, pairVotes, expected] of [[1, 1, 90], [3, 2, 90], [5, 2, 91]]) {
+  test(`complete sequences cost votes times blocks, single ${singleVotes} vs pair ${pairVotes}`, () => {
+    const groups = RESOLUTIONS.get(7).groups;
+    const torso = groups.find(g => g.id === "r7.torso");
+    const single = (id, g, score = 0) => exercise(id, g.canonicalGroups[0],
+      g.canonicalGroups.slice(1, Math.ceil(g.canonicalGroups.length / 2)), score);
+    const shared = single(1, groups[0]);
+    shared.secondaryCanonicalGroups.push(...groups[1].canonicalGroups);
+    const others = groups.slice(2).filter(g => g !== torso).map((g, i) => single(i + 3, g));
+    const pair = single(91, torso, 1000);
+    pair.sideSequence = "ScreenLeftThenRight";
+    pair.sequenceBlocks = ["ScreenLeft", "ScreenRight"].map(sideCue => ({...pair.sequenceBlocks[0], sideCue}));
+    const session = new WorkoutSession([shared, ...others, single(90, torso), pair], createDefaultState(), () => 0);
+    session.initialize();
+    session.state.exerciseScoreAdjustmentsByPhase.Warmup = {90: -singleVotes, 91: -pairVotes};
+    session.startWorkout(7, WORKOUT_MODIFIERS.None);
+    const selected = session.state.activeWorkoutSession.initialSelections.filter(s => [90, 91].includes(s.rootExerciseId));
+    assert.deepEqual(selected.map(s => [s.rootExerciseId, s.sequenceBlockCount, s.setCount]),
+      [[expected, expected === 91 ? 2 : 1, 1]]);
+    assert.equal(session.getActiveGroups().length, 7);
+  });
+}
+
+test("one phase downvote outweighs a higher legacy score in the next workout", () => {
   const groups = RESOLUTIONS.get(30).groups;
   const exercises = groups.map((group, index) =>
     exercise(index + 1, group.canonicalGroups[0], [], 10));
@@ -9820,7 +9843,8 @@ test("a downvote cannot force a lower-score alternative just because a workout e
   session.acknowledgeCompletion();
   assert.equal(session.state.selectedExerciseIds[groups[0].id], undefined);
   session.prepareWorkout(30, WORKOUT_MODIFIERS.None);
-  assert.equal(session.state.selectedExerciseIds[groups[0].id], rejectedId);
+  assert.equal(rejectedId, 1);
+  assert.equal(session.state.selectedExerciseIds[groups[0].id], 1001);
   assert.equal(session.state.exerciseScoreAdjustmentsByPhase.Warmup[rejectedId], -1);
   assert.equal(exercises[0].score, 10);
 });

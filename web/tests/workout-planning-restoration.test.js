@@ -101,27 +101,26 @@ for (const overrides of squat.cases) {
   });
 }
 
-for (const shuffle of [false, true]) {
-  test("exhausted choices rotate by last downvote in this phase, shuffle " + shuffle, () => {
+for (const {older, recent, expected} of squat.comparisons) for (const shuffle of [false, true]) {
+  test(`phase votes precede recency, ${older} older vs ${recent} recent, shuffle ${shuffle}`, () => {
     const exercises = catalog.filter(e => [101, 130, 1130, 1402].includes(e.id));
     const session = new WorkoutSession(exercises, createDefaultState(), () => 0.42, () => now);
     session.initialize();
     const state = session.state;
-    state.exerciseScoreAdjustmentsByPhase = {Warmup: {101: -3, 130: -2}, PeakPerformance: {101: -1}};
-    for (const id of [101, 101, 101, 130, 130, 101]) {
+    state.exerciseScoreAdjustmentsByPhase = {Warmup: {101: -older, 130: -recent}, PeakPerformance: {101: -1}};
+    for (const id of [...Array(older).fill(101), ...Array(recent).fill(130), 101]) {
       const log = {sessionId: state.nextWorkoutSessionId++, status: "Interrupted", blocks: [], decisions: [], selectionChanges: []};
-      const exercisePhase = state.workoutHistory.length === 5 ? "PeakPerformance" : "Warmup";
+      const exercisePhase = state.workoutHistory.length === older + recent ? "PeakPerformance" : "Warmup";
       if (shuffle && id === 130) log.selectionChanges.push({rejectedRootExerciseId: id, exercisePhase});
       else log.decisions.push({rootExerciseId: id, exercisePhase, outcome: "x"});
       state.workoutHistory.push(log);
     }
     session.startWorkout(3, M.Floor | M.Elevation);
     const selected = state.activeWorkoutSession.initialSelections.map(s => s.rootExerciseId);
-    assert.ok(selected.includes(101));
-    assert.ok(!selected.includes(130));
+    assert.deepEqual(selected.filter(id => id === 101 || id === 130), [expected]);
     assert.equal(session.getActiveGroups().length, 3);
-    assert.equal(state.workoutHistory.length, 6);
-    assert.equal(state.exerciseScoreAdjustmentsByPhase.Warmup[130], -2);
+    assert.equal(state.workoutHistory.length, older + recent + 1);
+    assert.equal(state.exerciseScoreAdjustmentsByPhase.Warmup[130], -recent);
   });
 }
 

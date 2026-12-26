@@ -11,7 +11,6 @@ import "./workout-duration.js";
 
 const CIRCUIT_ORDER_VERSION = 2;
 const SIDED_BUDGET_PLANNING_VERSION = 3;
-const REPEATED_DOWNVOTE_THRESHOLD = 2;
 const SOFT_SURFACE_STATION = 32;
 
 export const SUPPORTED_MINUTES = globalThis.streetWorkoutDuration.minutes;
@@ -5366,7 +5365,7 @@ export class WorkoutSession {
       this.getSequenceRoot(e).id === e.id && fitness.get(e.id));
     while (true) {
       const before = this.getPreparedWorkoutFeedbackCost(declinedMovements);
-      if (before.declinedBlocks === 0 && before.refusedBlocks === 0) return;
+      if (before.declinedBlocks === 0 && before.downvoteCost === 0) return;
       const groups = this.getSelectionGroups();
       const protectedGroups = new Set(this.getSelectedSequencePlacements()
         .filter(p => lockedSelectionGroupIds?.has(p.anchor.id)).flatMap(p => p.coveredGroups.map(g => g.id)));
@@ -5375,12 +5374,13 @@ export class WorkoutSession {
       for (const trapped of groups) {
         if (protectedGroups.has(trapped.id)) continue;
         const phase = phases.get(trapped.id);
-        const accepted = root => !declinedMovements.has(getSessionMovementId(root)) &&
-          this.getPhaseRefusalDepth(root, phase) === 0;
-        // A candidate eligible in isolation can still exceed the sided limit
-        // alongside the other sequences. Inspect the solved lineup instead.
-        const selected = this.state.selectedExerciseIds[this.getSelectionStorageKey(trapped.id, this.state.activeWorkoutModifiers)];
-        if (accepted(this.exercisesById.get(selected))) continue;
+        // A candidate that qualifies alone may not fit alongside other
+        // sequences. Compare complete schedules before accepting a merge.
+        const selected = this.exercisesById.get(this.state.selectedExerciseIds[
+          this.getSelectionStorageKey(trapped.id, this.state.activeWorkoutModifiers)]);
+        const declined = declinedMovements.has(getSessionMovementId(selected));
+        const cost = this.getDownvoteCost(selected, phase);
+        if (!declined && cost === 0) continue;
         const broaderGroups = [...ALL_GROUPS.values()].filter(g =>
           g.canonicalGroups.length > trapped.canonicalGroups.length &&
           trapped.canonicalGroups.every(muscle => g.canonicalGroups.includes(muscle)) &&
@@ -5396,7 +5396,8 @@ export class WorkoutSession {
               new Set(siblings.flatMap(g => g.canonicalGroups)).size !== broader.canonicalGroups.length) continue;
           const replaced = new Set(siblings.map(g => g.id));
           const proposed = groups.flatMap(g => g.id === siblings[0].id ? [broader] : replaced.has(g.id) ? [] : [g]);
-          if (!roots.some(root => accepted(root) &&
+          if (!roots.some(root => !declinedMovements.has(getSessionMovementId(root)) &&
+              (declined || this.getDownvoteCost(root, phase) < cost) &&
               this.isWorkoutSelectionCandidate(root, broader, this.state.activeWorkoutModifiers, proposed))) continue;
           proposals.push({broader, anchor:siblings[0].id, replaced});
           proposedParents.add(broader.id);
@@ -5432,17 +5433,32 @@ export class WorkoutSession {
       sum + Math.max(0, -this.getPhaseScoreAdjustment(variant, phase)), 0);
   }
 
+  getDownvoteCost(root, phase, sets = 1) {
+    return this.getPhaseRefusalDepth(root, phase) * root.sequenceBlocks.length * sets;
+  }
+
+  compareFeedbackCost(left, right) {
+    return left.declinedBlocks - right.declinedBlocks || left.downvoteCost - right.downvoteCost;
+  }
+
   getPreparedWorkoutFeedbackCost(declinedMovements) {
-    const phases = this.getScheduledPhaseByGroupId();
-    let declinedBlocks = 0, refusedBlocks = 0, lightBlocks = 0;
-    for (const placement of this.getSelectedSequencePlacements()) {
-      const blocks = placement.root.sequenceBlocks.length *
-        (this.state.activeSetCountsBySelectionGroupId[placement.anchor.id] ?? 1);
+    return this.getWorkoutFeedbackCost(this.getSelectedSequencePlacements(),
+      new Map(Object.entries(this.state.activeSetCountsBySelectionGroupId)), declinedMovements);
+  }
+
+  // Count each placement and its repeats in the phase of its final block.
+  getWorkoutFeedbackCost(placements, counts, declinedMovements, phases = null) {
+    if (!phases && this.state.activeWorkoutMinutes > WARMUP_FINAL_BLOCK)
+      phases = this.getScheduledPhaseByGroupId({setCountsBySelectionGroupId: counts}, this.getScheduleOrderedPlacements(placements));
+    let declinedBlocks = 0, downvoteCost = 0, lightBlocks = 0;
+    for (const placement of placements) {
+      const sets = counts.get(placement.anchor.id) ?? 1;
+      const blocks = placement.root.sequenceBlocks.length * sets;
       if (declinedMovements.has(getSessionMovementId(placement.root))) declinedBlocks += blocks;
-      if (this.getPhaseRefusalDepth(placement.root, phases.get(placement.anchor.id)) > 0) refusedBlocks += blocks;
+      downvoteCost += this.getDownvoteCost(placement.root, phases?.get(placement.anchor.id) ?? WORKOUT_EXERCISE_PHASE.Warmup, sets);
       if (this.isDemandZeroSequence(placement.root)) lightBlocks += blocks;
     }
-    return {declinedBlocks, refusedBlocks, lightBlocks};
+    return {declinedBlocks, downvoteCost, lightBlocks};
   }
 
   tryBroaderPreparedWorkout(groups, before, declinedMovements, lockedSelectionGroupIds) {
@@ -5480,8 +5496,7 @@ export class WorkoutSession {
       this.applyLongWorkoutAllocation(this.chooseLongWorkoutAllocation(lockedSelectionGroupIds ?? new Set()));
       this.reconcileLineupWithScheduledPhases(lockedSelectionGroupIds);
       const after = this.getPreparedWorkoutFeedbackCost(declinedMovements);
-      accepted = (after.declinedBlocks < before.declinedBlocks ||
-        after.declinedBlocks === before.declinedBlocks && after.refusedBlocks < before.refusedBlocks) &&
+      accepted = this.compareFeedbackCost(after, before) < 0 &&
         ((this.state.activeWorkoutModifiers & WORKOUT_MODIFIERS.Light) === 0 || after.lightBlocks >= before.lightBlocks);
       return accepted;
     } catch (error) {
@@ -5527,7 +5542,11 @@ export class WorkoutSession {
     const eligibility = this.getFitnessEligibility();
     const excluded = this.getExcludedMovementIds();
     const declined = this.getDifficultyDeclinedMovementIds();
-    // Avoid solving for refused additions in phases this workout never reaches.
+    const allocation = hardFloorLocks === null ? this.chooseLongWorkoutAllocation(new Set(), placements) : {
+      setCountsBySelectionGroupId: counts, unfilledBlocks: this.state.activeUnfilledHardFloorBlocks,
+    };
+    const before = this.getWorkoutFeedbackCost(placements, allocation.setCountsBySelectionGroupId, declined);
+    // An addition can replace more heavily downvoted repeats.
     const phases = [...new Set(Array.from({length: this.state.activeWorkoutMinutes},
       (_, index) => getWorkoutExercisePhase(index + 1)))];
     const available = this.exercises.filter(root => root.sequenceBlocks.length > 0 &&
@@ -5536,19 +5555,13 @@ export class WorkoutSession {
       eligibility.get(root.id) && !usedMovements.has(getSessionMovementId(root)) &&
       !excluded.has(getSessionMovementId(root)) &&
       !declined.has(getSessionMovementId(root)) &&
-      phases.some(phase => this.getPhaseRefusalDepth(root, phase) === 0) &&
+      phases.some(phase => this.getDownvoteCost(root, phase) <= before.downvoteCost) &&
       this.getSequenceExercises(root).every(member => isCompatibleWithWorkoutModifiers(member, this.state.activeWorkoutModifiers)));
     if (!available.length) return false;
     const occupiedGroupIds = new Set(groups.map(g => g.id));
-    const allocation = hardFloorLocks === null ? this.chooseLongWorkoutAllocation(new Set(), placements) : {
-      setCountsBySelectionGroupId: counts, unfilledBlocks: this.state.activeUnfilledHardFloorBlocks,
-    };
     const load = this.calculateScheduledCanonicalLoadEighthUnits(placements, allocation);
     const isLight = (this.state.activeWorkoutModifiers & WORKOUT_MODIFIERS.Light) !== 0;
-    const lightBlocks = (selections, sets) => selections.filter(p => this.isDemandZeroSequence(p.root))
-      .reduce((n, p) => n + p.root.sequenceBlocks.length * sets.setCountsBySelectionGroupId.get(p.anchor.id), 0);
-    const priorLightBlocks = isLight ? lightBlocks(placements, allocation) : 0;
-    if (priorLightBlocks === this.state.activeWorkoutMinutes && !available.some(root => this.isDemandZeroSequence(root))) return false;
+    if (isLight && before.lightBlocks === this.state.activeWorkoutMinutes && !available.some(root => this.isDemandZeroSequence(root))) return false;
     const groupLoad = g => g.canonicalGroups.reduce((n, m) => n + (load.get(m) ?? 0), 0) / g.canonicalGroups.length;
     const candidates = [...ALL_GROUPS.values()].filter(g => !occupiedGroupIds.has(g.id) &&
       isSelectionGroupAvailable(g, this.state.activeWorkoutModifiers)).sort((a, b) =>
@@ -5579,10 +5592,11 @@ export class WorkoutSession {
             this.orderEditedPlacements(next, this.state.activeSelectionGroupOrder.filter(id => hardFloorLocks.has(id)));
           const nextAllocation = this.chooseLongWorkoutAllocation(hardFloorLocks ?? new Set(), next, null,
             { allowUnfilled: allocation.unfilledBlocks > 0, orderedPlacements: ordered });
+          const after = this.getWorkoutFeedbackCost(next, nextAllocation.setCountsBySelectionGroupId,
+            declined, this.getScheduledPhaseByGroupId(nextAllocation, ordered));
           if (nextAllocation.unfilledBlocks > allocation.unfilledBlocks ||
-              isLight && lightBlocks(next, nextAllocation) < priorLightBlocks ||
-              hardFloorLocks !== null && this.findHardFloorConflict(nextAllocation.setCountsBySelectionGroupId, hardFloorLocks, ordered) ||
-              this.getPhaseRefusalDepth(extraRoot, this.getAddedSelectionPhase(ordered, nextAllocation, extraGroup.id)) > 0) {
+              isLight && after.lightBlocks < before.lightBlocks || this.compareFeedbackCost(after, before) > 0 ||
+              hardFloorLocks !== null && this.findHardFloorConflict(nextAllocation.setCountsBySelectionGroupId, hardFloorLocks, ordered)) {
             allowedRoots.delete(extraRoot.id); continue;
           }
           if (hardFloorLocks !== null) {
@@ -6471,7 +6485,7 @@ export class WorkoutSession {
       this.getExercisePhase(group),
     );
 
-    this.orderFreshCandidates(group, candidates, candidate => candidate.exercise);
+    this.orderShuffleCandidates(group, candidates);
     const selected = candidates[0];
     const circuitPrefix = this.state.activeSetupOrderVersion === CIRCUIT_ORDER_VERSION
       ? getSetOrderThroughRound(this.getActiveGroups(), group) : null;
@@ -6614,6 +6628,7 @@ export class WorkoutSession {
     const coverageOwners = this.state.activeCoverageAccountingVersion > 0
       ? this.getRemainingCoverageOwners(currentPlacement, placements, startedSelectionGroupIds) : new Map();
     const candidates = [];
+    const declined = this.getDifficultyDeclinedMovementIds();
     const circuitPrefix = this.state.activeSetupOrderVersion === CIRCUIT_ORDER_VERSION
       ? getSetOrderThroughRound(activeRounds, currentRound) : null;
     for (const exercise of this.exercises) {
@@ -6638,7 +6653,7 @@ export class WorkoutSession {
       const assignments = new Map(currentPlacement.coveredGroups.map(group => [group.id,
         isSequenceSelectable(this.getSequenceRoot(exercise), this.exercisesById, group) ? exercise.id : coverageOwners.get(group.id),
       ]));
-      const allocation = this.tryGetCompatibleShuffleAllocation(
+      const replacement = this.tryGetShuffleCandidate(
         currentPlacement.coveredGroups,
         exercise,
         startedSelectionGroupIds,
@@ -6646,19 +6661,14 @@ export class WorkoutSession {
         assignments,
         circuitPrefix,
         selectionGroupId,
+        declined,
       );
-      if (allocation) {
-        candidates.push({
-          exercise,
-          assignments,
-          allocation,
-        });
-      }
+      if (replacement) candidates.push(replacement);
     }
     return candidates;
   }
 
-  tryGetCompatibleShuffleAllocation(
+  tryGetShuffleCandidate(
     coveredGroups,
     candidate,
     startedSelectionGroupIds,
@@ -6666,6 +6676,7 @@ export class WorkoutSession {
     replacementAssignments,
     circuitPrefix,
     currentSelectionKey,
+    declined,
   ) {
     const previousOrder = this.state.activeSelectionGroupOrder;
     const previousSetOrderPrefix = this.state.activeSetOrderPrefix;
@@ -6688,10 +6699,14 @@ export class WorkoutSession {
     );
     try {
       if (circuitPrefix) this.setCircuitEditOrder(circuitPrefix, currentSelectionKey);
-      const allocation = this.chooseLongWorkoutAllocation(startedSelectionGroupIds, null, null,
+      const allocation = this.chooseLongWorkoutAllocation(startedSelectionGroupIds, null, declined,
         { allowUnfilled: this.state.activeUnfilledHardFloorBlocks > 0 });
-      return this.findHardFloorConflict(allocation.setCountsBySelectionGroupId, startedSelectionGroupIds)
-        ? null : allocation;
+      if (this.findHardFloorConflict(allocation.setCountsBySelectionGroupId, startedSelectionGroupIds)) return null;
+      // Compare the entire allocation before restoring the old circuit order.
+      const phases = this.getScheduledPhaseByGroupId(allocation);
+      const feedback = this.getWorkoutFeedbackCost(this.getSelectedSequencePlacements(),
+        allocation.setCountsBySelectionGroupId, declined, phases);
+      return { exercise: candidate, assignments: replacementAssignments, allocation, phase: phases.get(selectionGroupId), feedback };
     } catch {
       return null;
     } finally {
@@ -7604,17 +7619,18 @@ export class WorkoutSession {
     const hasDifficultyPreference = candidates.some(exercise => fitness.declinedMovements.has(getSessionMovementId(exercise))) &&
       candidates.some(exercise => !fitness.declinedMovements.has(getSessionMovementId(exercise)));
     const excludedMovements = this.getExcludedMovementIds();
-    const refusalDepths = new Map(candidates.flatMap(exercise => groups
+    // Compare actual votes times blocks. Ranking the counts would lose the
+    // difference between one expensive sequence and two cheaper ones.
+    const downvoteCosts = new Map(candidates.flatMap(exercise => groups
       .filter(group => isAllowed(exercise, group)).map(group => {
         const phase = getSelectionPhase(group);
-        return [`${exercise.id}:${phase}`, this.getMovementRefusalDepth(exercise, phase)];
+        return [`${exercise.id}:${phase}`, this.getDownvoteCost(exercise, phase)];
       })));
-    const refusalRanks = new Map([...new Set([0, ...refusalDepths.values()])].sort((a, b) => b - a)
-      .map((depth, rank) => [depth, rank]));
+    const maximumDownvoteCost = Math.max(0, ...downvoteCosts.values());
     const lastDownvotes = this.getLastDownvoteOrders();
     const orderedScores = [...new Set(candidates.flatMap((exercise) => groups
       .filter((group) => isAllowed(exercise, group))
-      .map((group) => this.getSelectionScore(
+      .map((group) => this.getPreferenceScore(
         exercise,
         getSelectionPhase(group),
       ))))]
@@ -7623,7 +7639,7 @@ export class WorkoutSession {
     const highestScoreByGroup = new Map(groups.map((group) => {
       const allowedScores = candidates
         .filter((exercise) => isAllowed(exercise, group))
-        .map((exercise) => this.getSelectionScore(
+        .map((exercise) => this.getPreferenceScore(
           exercise,
           getSelectionPhase(group),
         ));
@@ -7660,13 +7676,16 @@ export class WorkoutSession {
     // These are exact lexicographic assignment dimensions, not hardness
     // points. BigInt keeps arbitrary saved-score histories lossless without
     // persisting any derived value.
-    let totalLowerPriorityRange = BigInt(groups.length * maximumCoverage);
+    let totalLowerPriorityRange = 0n;
     const addPriorityDimension = (maximumValue) => {
       const weight = totalLowerPriorityRange + 1n;
       totalLowerPriorityRange +=
         BigInt(groups.length) * BigInt(maximumValue) * weight;
       return weight;
     };
+    const historyLength = this.state.workoutHistory.length + 1;
+    const downvoteAgeWeight = lastDownvotes.size === 0 ? 0n : addPriorityDimension(historyLength);
+    const coverageWeight = addPriorityDimension(maximumCoverage);
     const primaryWeight = addPriorityDimension(1);
     const equipmentPreferenceWeight = addPriorityDimension(2);
     const currentSelectionWeight = addPriorityDimension(1);
@@ -7676,21 +7695,14 @@ export class WorkoutSession {
     let moderateRecoveryAvoidanceWeight = hasFitnessEvidence ? 0n : addPriorityDimension(1);
     let hardRecoveryAvoidanceWeight = hasFitnessEvidence ? 0n : addPriorityDimension(1);
     const freshHardWeight = addPriorityDimension(1);
-    let refusalWeight = hasFitnessEvidence ? 0n : addPriorityDimension(Math.max(0, refusalRanks.size - 1));
     const scoreWeight = addPriorityDimension(Math.max(0, orderedScores.length - 1));
     const hardOpportunityWeight = addPriorityDimension(1);
-    // Within the eligible pool, preserve recovery and refusal priorities.
     if (hasFitnessEvidence) {
       moderateRecoveryAvoidanceWeight = addPriorityDimension(1);
       hardRecoveryAvoidanceWeight = addPriorityDimension(1);
     }
-    if (hasFitnessEvidence) refusalWeight = addPriorityDimension(Math.max(0, refusalRanks.size - 1));
     const keptExerciseWeight = addPriorityDimension(1);
-    const historyLength = this.state.workoutHistory.length + 1;
-    const downvoteAgeWeight = lastDownvotes.size === 0 ? 0n : addPriorityDimension(historyLength);
-    // Another Keep can use the only time available for an alternative pair.
-    // A single vote still uses ordinary scoring.
-    const avoidRepeatedDownvotesWeight = addPriorityDimension(1);
+    const downvoteCostWeight = addPriorityDimension(maximumDownvoteCost);
     const acceptedDifficultyWeight = hasDifficultyPreference ? addPriorityDimension(1) : 0n;
     const unexcludedWeight = addPriorityDimension(1);
     const lightDayOpportunityWeight = addPriorityDimension(1);
@@ -7703,7 +7715,9 @@ export class WorkoutSession {
         this.isDemandZeroSequence(exercise);
     };
 
-    const calculateUtility = (exercise, evaluationGroup, includeSlotPreference) => {
+    const calculateUtility = (exercise, evaluationGroup, isAnchor, checkCoveredSlot = false) => {
+      const includeSlotPreference = checkCoveredSlot || isAnchor || this.state.activeCoverageAccountingVersion > 0 &&
+        allowSavedSelectionException && currentExerciseIds.get(evaluationGroup.id) === exercise.id;
       const selectionExercise = this.getSequenceSelectionExerciseForGroup(
         exercise,
         evaluationGroup,
@@ -7732,13 +7746,12 @@ export class WorkoutSession {
       const phase = getSelectionPhase(evaluationGroup);
       const difficultyDeclined = fitness.declinedMovements.has(getSessionMovementId(exercise));
       const selectionScore = includeSlotPreference
-        ? this.getSelectionScore(exercise, phase)
+        ? this.getPreferenceScore(exercise, phase)
         : 0;
-      const refusalDepth = refusalDepths.get(`${exercise.id}:${phase}`);
-      const phaseDownvotes = refusalDepth > 0 ? this.getPhaseRefusalDepth(exercise, phase) : 0;
-      const isDownvotedInPhase = phaseDownvotes > 0;
-      const repeatedDownvotes = phaseDownvotes >= REPEATED_DOWNVOTE_THRESHOLD;
-      const lastDownvote = repeatedDownvotes ? lastDownvotes.get(`${getSessionMovementId(exercise)}:${phase}`) ?? 0 : 0;
+      // Shared anatomical coverage does not add any time to a sequence.
+      const downvoteCost = isAnchor ? downvoteCosts.get(`${exercise.id}:${phase}`) : 0;
+      const isDownvotedInPhase = downvoteCosts.get(`${exercise.id}:${phase}`) > 0;
+      const lastDownvote = isAnchor && isDownvotedInPhase ? lastDownvotes.get(`${getSessionMovementId(exercise)}:${phase}`) ?? 0 : 0;
       const hasHardOpportunity = includeSlotPreference &&
         hardRotationStatus === HARD_ROTATION_STATUS.FreshHard &&
         !difficultyDeclined && !isDownvotedInPhase &&
@@ -7758,11 +7771,10 @@ export class WorkoutSession {
           : 0n) +
         (!excludedMovements.has(getSessionMovementId(exercise)) ? unexcludedWeight : 0n) +
         (!difficultyDeclined ? acceptedDifficultyWeight : 0n) +
-        (!repeatedDownvotes ? avoidRepeatedDownvotesWeight : 0n) +
+        BigInt(maximumDownvoteCost - downvoteCost) * downvoteCostWeight +
         BigInt(historyLength - lastDownvote) * downvoteAgeWeight +
         (hasHardOpportunity ? hardOpportunityWeight : 0n) +
         (hasContextualKeepPreference ? keptExerciseWeight : 0n) +
-        BigInt(refusalRanks.get(hasContextualKeepPreference ? 0 : refusalDepth)) * refusalWeight +
         (includeSlotPreference
           ? BigInt(scoreRanks.get(selectionScore)) * scoreWeight
           : 0n) +
@@ -7782,7 +7794,7 @@ export class WorkoutSession {
           exercise,
           this.exercisesById,
           evaluationGroup,
-        ));
+        )) * coverageWeight;
     };
 
     const allowed = groups.map(() => candidates.map(() => false));
@@ -7814,7 +7826,6 @@ export class WorkoutSession {
     const atomicCandidates = [];
     const addedPlacements = new Set();
     const budget = this.state.activeWorkoutMinutes - reservedRepeatMinutes;
-    const shareCoverage = this.state.activeCoverageAccountingVersion > 0;
     for (let candidateIndex = 0;
       candidateIndex < candidates.length;
       candidateIndex += 1) {
@@ -7859,9 +7870,7 @@ export class WorkoutSession {
       const utilitiesByGroup = Array(groups.length).fill(0n);
       for (const index of indexes) {
         const isAnchor = groups[index].id === anchor.id;
-        const includeSlotPreference = isAnchor || shareCoverage && allowSavedSelectionException &&
-          currentExerciseIds.get(groups[index].id) === candidate.id;
-        utilitiesByGroup[index] = includeSlotPreference ? anchorUtilities[index][candidateIndex] : baseUtilities[index][candidateIndex];
+        utilitiesByGroup[index] = isAnchor ? anchorUtilities[index][candidateIndex] : baseUtilities[index][candidateIndex];
         if (!isAnchor && hasLightDayOpportunity(candidate, anchor)) utilitiesByGroup[index] += lightDayOpportunityWeight;
       }
       atomicCandidates.push({ exerciseId: candidate.id, movementId: getSessionMovementId(candidate),
@@ -7932,15 +7941,22 @@ export class WorkoutSession {
           this.state.lastMeaningfulWorkUnixMillisecondsByPrimaryMuscle, selectionTimeUnixMilliseconds));
       if (kept) protectedKeepRoots.add(id);
     }
-    const minimumCoverageUtility = groups.reduce((sum, group) =>
-      sum + calculateUtility(this.exercisesById.get(lineup.get(group.id)), group, true), 0n);
+    const coverageUtility = assignments => {
+      const seen = new Set();
+      return [...groups].sort((a, b) => a.order - b.order).reduce((sum, group) => {
+        const root = this.exercisesById.get(assignments.get(group.id));
+        const isAnchor = !seen.has(root.id);
+        seen.add(root.id);
+        return sum + calculateUtility(root, group, isAnchor, true);
+      }, 0n);
+    };
+    const minimumCoverageUtility = coverageUtility(lineup);
     const coverageBalanceCache = new Map();
     return consolidateWorkoutCoverage(lineup, groups, this.exercisesById, priorities,
       this.state.activeWorkoutMinutes - reservedRepeatMinutes, candidate => {
         // Recheck eligibility and utility in each target slot's own context.
         if (groups.some(group => !isAllowed(this.exercisesById.get(candidate.get(group.id)), group)) ||
-            groups.reduce((sum, group) => sum + calculateUtility(
-              this.exercisesById.get(candidate.get(group.id)), group, true), 0n) < minimumCoverageUtility) return null;
+            coverageUtility(candidate) < minimumCoverageUtility) return null;
         const placements = [...new Set(candidate.values())].map(id => {
           const coveredGroups = groups.filter(g => candidate.get(g.id) === id).sort((a, b) => a.order - b.order);
           return { root: this.exercisesById.get(id), anchor: coveredGroups[0], coveredGroups };
@@ -8208,8 +8224,7 @@ export class WorkoutSession {
     return this.movementRootsById.get(getSessionMovementId(this.getSequenceRoot(exercise)));
   }
 
-  // When every choice was repeatedly downvoted, prefer the least recently
-  // rejected family. Scores alone cannot tell us which one was last.
+  // Only recorded decisions and shuffles establish recency for otherwise equal choices.
   getLastDownvoteOrders() {
     const orders = new Map();
     if (!Object.values(this.state.exerciseScoreAdjustmentsByPhase).some(scores =>
@@ -8229,38 +8244,31 @@ export class WorkoutSession {
     return orders;
   }
 
-  getMovementRefusalDepth(exercise, phase) {
-    return Math.max(0, ...this.getMovementRoots(exercise).map(root =>
-      Math.max(-this.getPhaseScoreAdjustment(root, phase), -this.getSelectionScore(root, phase))));
-  }
-
   getExcludedMovementIds() {
     return new Set(this.state.nextWorkoutExcludedExerciseIds.map(id => this.exercisesById.get(id))
       .filter(Boolean).map(exercise => getSessionMovementId(this.getSequenceRoot(exercise))));
   }
 
-  orderFreshCandidates(group, candidates, exercise = item => item) {
-    this.orderMovementFamilies(candidates, exercise);
-    const difficultyDeclined = this.getDifficultyDeclinedMovementIds();
-    const phase = this.getExercisePhase(group);
+  orderShuffleCandidates(group, candidates) {
+    this.orderMovementFamilies(candidates, candidate => candidate.exercise);
     const lastDownvotes = this.getLastDownvoteOrders();
     const now = this.getCurrentUnixTimeMilliseconds();
     const ordered = candidates.map(item => {
-      const root = exercise(item), member = this.getSequenceSelectionExerciseForGroup(root, group);
+      const {exercise: root, phase, feedback} = item;
+      const member = this.getSequenceSelectionExerciseForGroup(root, group);
       const hardRecovery = getHardRotationStatus(member, group,
         this.state.lastHardWorkUnixMillisecondsByPrimaryMuscle, now) === HARD_ROTATION_STATUS.RecoveringHard;
       const moderateRecovery = isModerateExerciseRecovering(member,
         this.state.lastMeaningfulWorkUnixMillisecondsByPrimaryMuscle, now);
       const phaseDownvotes = this.getPhaseRefusalDepth(root, phase);
-      const repeated = phaseDownvotes >= REPEATED_DOWNVOTE_THRESHOLD;
       const kept = this.isSequenceKept(getSelectionKey(group), root) && !hardRecovery && !moderateRecovery && phaseDownvotes === 0;
       return { item, priority: [
-        Number((this.state.activeWorkoutModifiers & WORKOUT_MODIFIERS.Light) !== 0 && !this.isDemandZeroSequence(root)),
-        Number(difficultyDeclined.has(getSessionMovementId(root))),
-        Number(repeated),
-        repeated ? lastDownvotes.get(`${getSessionMovementId(root)}:${phase}`) ?? 0 : 0,
-        kept ? 0 : 1, kept ? 0 : this.getMovementRefusalDepth(root, phase), Number(hardRecovery), Number(moderateRecovery),
-        -this.getSelectionScore(root, phase),
+        (this.state.activeWorkoutModifiers & WORKOUT_MODIFIERS.Light) !== 0 ? -feedback.lightBlocks : 0,
+        feedback.declinedBlocks,
+        feedback.downvoteCost,
+        kept ? 0 : 1, Number(hardRecovery), Number(moderateRecovery),
+        -this.getPreferenceScore(root, phase),
+        phaseDownvotes > 0 ? lastDownvotes.get(`${getSessionMovementId(root)}:${phase}`) ?? 0 : 0,
       ] };
     }).sort((a, b) => {
       for (let i = 0; i < a.priority.length; i++)
@@ -8426,6 +8434,12 @@ export class WorkoutSession {
         delete this.state.scores[exerciseId];
       }
     }
+  }
+
+  // Downvotes already contribute to the whole plan's cost.
+  getPreferenceScore(exercise, phase) {
+    const legacyScore = Math.min(...this.getSequenceExercises(this.getSequenceRoot(exercise)).map(member => this.getScore(member)));
+    return legacyScore + Math.max(0, this.getPhaseScoreAdjustment(exercise, phase));
   }
 
   getSelectionScore(exercise, phase) {
@@ -9116,11 +9130,38 @@ export class WorkoutSession {
     return this.sequenceMuscleLoadCache.get(root.id);
   }
 
+  // Minimize feedback across the entire remaining budget, subject to the
+  // same sided and Light constraints as the exact-length fill table.
+  getRepeatFeedbackCosts(minutes, sided, repeatable, declined, fillable) {
+    if (this.state.activeWorkoutMinutes > WARMUP_FINAL_BLOCK) return null;
+    const options = repeatable.map(({placement, cost, sidedCost, lightCost}) => ({
+      cost, sidedCost, lightCost,
+      mismatch: declined.has(getSessionMovementId(placement.root)),
+      votes: this.getDownvoteCost(placement.root, WORKOUT_EXERCISE_PHASE.Warmup),
+    }));
+    if (options.every(option => !option.mismatch && option.votes === 0)) return null;
+    const best = Array.from({length: minutes + 1}, () => Array(sided + 1).fill(null));
+    best[0].fill({declinedBlocks: 0, downvoteCost: 0});
+    for (let length = 1; length <= minutes; length++) {
+      for (let budget = 0; budget <= sided; budget++) {
+        for (const {cost, sidedCost, lightCost, mismatch, votes} of options) {
+          const left = length - cost, sides = budget - sidedCost;
+          if (left < 0 || sides < 0 || fillable &&
+              (fillable[left][sides] < 0 || fillable[left][sides] + lightCost !== fillable[length][budget])) continue;
+          const prior = best[left][sides];
+          const total = {declinedBlocks: prior.declinedBlocks + (mismatch ? cost : 0), downvoteCost: prior.downvoteCost + votes};
+          if (!best[length][budget] || this.compareFeedbackCost(total, best[length][budget]) < 0) best[length][budget] = total;
+        }
+      }
+    }
+    return best;
+  }
+
   chooseLongWorkoutAllocation(
     lockedSelectionGroupIds = new Set(),
     selectedPlacements = null,
     difficultyDeclinedMovements = null,
-    { singleSetSelectionIds = null, allowUnfilled = false, orderedPlacements = null } = {},
+    { singleSetSelectionIds = null, allowUnfilled = false, orderedPlacements = null, projectSetPhases = false } = {},
   ) {
     const rankedPlacements = [...(selectedPlacements ??
       this.getSelectedSequencePlacements())]
@@ -9228,6 +9269,9 @@ export class WorkoutSession {
     const scheduledRegionalLoad = createRegionalMuscleLoad(scheduledLoad);
     const addedRegionalLoadByRoot = new Map(rankedPlacements.map(p => [p.root.id, this.getSequenceMuscleLoad(p.root).regional]));
     const difficultyDeclined = difficultyDeclinedMovements ?? this.getDifficultyDeclinedMovementIds();
+    const repeatCosts = this.getRepeatFeedbackCosts(remainingMinutes, remainingSidedBlocks,
+      repeatableMetadata, difficultyDeclined, fillable);
+    let lastDownvotes;
     while (remainingMinutes > 0) {
       const phaseAfterAddingSetByGroupId = hasPhaseScoreAdjustments
         ? getPhasesAfterAddingSet(setCircuits, setCountsBySelectionGroupId, blockCostByGroup, pinnedSets)
@@ -9236,6 +9280,7 @@ export class WorkoutSession {
       let selectedMetadata = null;
       let selectedScore = Number.MIN_SAFE_INTEGER;
       let selectedAcceptedDifficulty = false;
+      let selectedVotes = 0, selectedLastDownvote = 0;
       let selectedLoad = null;
       let selectedRegionalLoad = null;
       for (const metadata of repeatableMetadata) {
@@ -9245,13 +9290,19 @@ export class WorkoutSession {
           const lightAfterSet = fillable[remainingMinutes - cost][remainingSidedBlocks - sidedCost];
           if (lightAfterSet < 0 || lightAfterSet + lightCost !== fillable[remainingMinutes][remainingSidedBlocks]) continue;
         }
-        const acceptedDifficulty = !difficultyDeclined.has(getSessionMovementId(placement.root));
-        const score = hasPhaseScoreAdjustments
-          ? this.getPhaseScoreAdjustment(
-              placement.root,
-              phaseAfterAddingSetByGroupId.get(groupId),
-            )
-          : 0;
+        const movement = getSessionMovementId(placement.root);
+        const acceptedDifficulty = !difficultyDeclined.has(movement);
+        const phase = phaseAfterAddingSetByGroupId?.get(groupId) ?? WORKOUT_EXERCISE_PHASE.Warmup;
+        const votes = hasPhaseScoreAdjustments && !projectSetPhases ? this.getPhaseRefusalDepth(placement.root, phase) : 0;
+        if (repeatCosts) {
+          const rest = repeatCosts[remainingMinutes - cost][remainingSidedBlocks - sidedCost];
+          const target = repeatCosts[remainingMinutes][remainingSidedBlocks];
+          if (rest.declinedBlocks + (acceptedDifficulty ? 0 : cost) !== target.declinedBlocks ||
+              rest.downvoteCost + votes * cost !== target.downvoteCost) continue;
+        }
+        const score = hasPhaseScoreAdjustments ? Math.max(0, this.getPhaseScoreAdjustment(placement.root, phase)) : 0;
+        const lastDownvote = votes === 0 ? 0 :
+          (lastDownvotes ??= this.getLastDownvoteOrders()).get(`${movement}:${phase}`) ?? 0;
         const load = getAdditionalSetLoad(scheduledLoad, addedLoadByRoot.get(placement.root.id));
         const regionalLoad = addedRegionalLoadByRoot.get(placement.root.id);
         let loadComparison = !accountForSharedLoad || !selectedRegionalLoad ? 0 :
@@ -9262,21 +9313,17 @@ export class WorkoutSession {
           (cost === 1) !== (selectedMetadata.cost === 1)
             ? Number(cost === 1) - Number(selectedMetadata.cost === 1)
             : selectedMetadata.setCount - setCount;
-        const preferenceComparison = varietyComparison ||
-          Number(acceptedDifficulty) - Number(selectedAcceptedDifficulty);
-        if (!selectedMetadata || preferenceComparison > 0 || preferenceComparison === 0 && (
-            score > selectedScore ||
-            (score === selectedScore &&
-              (loadComparison < 0 || loadComparison === 0 &&
-              (setCount < selectedMetadata.setCount ||
-                (setCount === selectedMetadata.setCount &&
-                  (Number(kept) > Number(selectedMetadata.kept) ||
-                    (kept === selectedMetadata.kept &&
-                      Number(cost === 1) >
-                        Number(selectedMetadata.cost === 1))))))))) {
+        const preferenceComparison = Number(acceptedDifficulty) - Number(selectedAcceptedDifficulty) ||
+          selectedVotes - votes || varietyComparison;
+        const tieBreak = !selectedMetadata ? 0 : selectedMetadata.setCount - setCount ||
+          Number(kept) - Number(selectedMetadata.kept) ||
+          Number(cost === 1) - Number(selectedMetadata.cost === 1) || selectedLastDownvote - lastDownvote;
+        if (!selectedMetadata || (preferenceComparison || score - selectedScore || -loadComparison || tieBreak) > 0) {
           selectedMetadata = metadata;
           selectedScore = score;
           selectedAcceptedDifficulty = acceptedDifficulty;
+          selectedVotes = votes;
+          selectedLastDownvote = lastDownvote;
           selectedLoad = load;
           selectedRegionalLoad = regionalLoad;
         }
@@ -9357,7 +9404,7 @@ export class WorkoutSession {
       if (!selectionScoreByRootAndGroup.has(key)) {
         selectionScoreByRootAndGroup.set(
           key,
-          this.getSelectionScore(
+          this.getPreferenceScore(
             root,
             this.getProjectedSelectionPhase(
               ALL_GROUPS.get(groupId),
@@ -9427,6 +9474,10 @@ export class WorkoutSession {
         break;
       }
 
+      const checkFeedback = fitness.declinedMovements.size > 0 || Object.values(this.state.exerciseScoreAdjustmentsByPhase)
+        .some(entries => Object.values(entries).some(value => value < 0));
+      let bestFeedback = checkFeedback ? this.getWorkoutFeedbackCost(currentPlacements,
+        currentAllocation.setCountsBySelectionGroupId, fitness.declinedMovements) : null;
       const currentRootIds = new Set(currentPlacements.map(({ root }) => root.id));
       const currentMovementIds = new Set(currentPlacements.map(({ root }) =>
         getSessionMovementId(root)));
@@ -9498,15 +9549,7 @@ export class WorkoutSession {
           if (!preservesScores) {
             continue;
           }
-          if (removedPlacements.some(placement => {
-            const phase = this.getProjectedSelectionPhase(placement.anchor, groups.length);
-            return (this.getPhaseRefusalDepth(candidate, phase) >= REPEATED_DOWNVOTE_THRESHOLD &&
-              this.getPhaseRefusalDepth(placement.root, phase) < REPEATED_DOWNVOTE_THRESHOLD) ||
-              this.getMovementRefusalDepth(candidate, phase) > this.getMovementRefusalDepth(placement.root, phase);
-          })) {
-            // A legacy score must not let balancing undo a phase downvote.
-            continue;
-          }
+          let candidateAllocation = currentAllocation;
           if (removedPlacements.some(placement =>
             fitness.declinedMovements.has(candidateMovementId) &&
               !fitness.declinedMovements.has(getSessionMovementId(placement.root)))) {
@@ -9567,7 +9610,6 @@ export class WorkoutSession {
             );
           } else {
             const removedPlacementSet = new Set(removedPlacements);
-            let candidateAllocation;
             const replacementAllocationKey = `${removedPlacements
               .map((placement) => placement.anchor.id)
               .sort()
@@ -9641,6 +9683,18 @@ export class WorkoutSession {
             continue;
           }
 
+          // Compare the whole schedule, including any redistributed sets.
+          let feedback = bestFeedback;
+          if (checkFeedback) {
+            const proposed = [...currentPlacements.filter(p => !removedPlacements.includes(p)),
+              {root: candidate, anchor, coveredGroups: option}];
+            feedback = this.getWorkoutFeedbackCost(proposed, candidateAllocation.setCountsBySelectionGroupId,
+              fitness.declinedMovements);
+            if (this.compareFeedbackCost(feedback, bestFeedback) > 0 ||
+                (this.state.activeWorkoutModifiers & WORKOUT_MODIFIERS.Light) !== 0 &&
+                feedback.lightBlocks < bestFeedback.lightBlocks) continue;
+          }
+
           const alternative = this.createMuscleBalanceCandidate(
             candidate,
             anchor,
@@ -9648,13 +9702,14 @@ export class WorkoutSession {
             candidateBalance,
             selectionTimeUnixMilliseconds,
           );
-          if (!bestAlternative ||
+          if (!bestAlternative || checkFeedback && this.compareFeedbackCost(feedback, bestFeedback) < 0 ||
               this.state.activeCoverageAccountingVersion > 0 && compareWorkoutLoad(candidateBalance, bestAlternative.balance) > 0 ||
               (this.state.activeCoverageAccountingVersion === 0 || compareWorkoutLoad(candidateBalance, bestAlternative.balance) === 0) && this.isPreferredMuscleBalanceCandidate(
             alternative,
             bestAlternative,
           )) {
             bestAlternative = alternative;
+            bestFeedback = feedback;
           }
         }
       }
@@ -9697,7 +9752,7 @@ export class WorkoutSession {
       exerciseId: candidate.id,
       coveredGroups,
       balance,
-      realScore: this.getSelectionScore(
+      realScore: this.getPreferenceScore(
         candidate,
         this.getProjectedSelectionPhase(
           anchor,
@@ -9821,10 +9876,11 @@ export class WorkoutSession {
         getMuscularDemandSchedulePriority(
           getSequenceMuscularDemand(root, this.exercisesById),
         ),
-        this.getPhaseScoreAdjustment(root, WORKOUT_EXERCISE_PHASE.Warmup),
-        this.getPhaseScoreAdjustment(root, WORKOUT_EXERCISE_PHASE.PeakPerformance),
-        this.getPhaseScoreAdjustment(root, WORKOUT_EXERCISE_PHASE.Fatigued),
       );
+      for (const phase of [WORKOUT_EXERCISE_PHASE.Warmup, WORKOUT_EXERCISE_PHASE.PeakPerformance, WORKOUT_EXERCISE_PHASE.Fatigued]) {
+        keyParts.push(Math.max(0, this.getPhaseScoreAdjustment(root, phase)),
+          this.getPhaseRefusalDepth(root, phase) > 0 ? getSessionMovementId(root) : 0);
+      }
     }
     return keyParts.join(":");
   }
@@ -9864,6 +9920,7 @@ export class WorkoutSession {
     // sequence actually ends. Iterate to a stable lineup so a phase-local
     // downvote is never evaluated from the unrelated anatomical bucket order.
     const seenLineups = new Set();
+    const declined = this.getDifficultyDeclinedMovementIds();
     const prefixOrder = this.state.activeSelectionGroupOrder.filter(id => lockedSelectionGroupIds?.has(id));
     const protectedGroups = new Set(this.getSelectedSequencePlacements()
       .filter(p => lockedSelectionGroupIds?.has(p.anchor.id)).flatMap(p => p.coveredGroups.map(g => g.id)));
@@ -9885,7 +9942,12 @@ export class WorkoutSession {
 
       const allocation = this.chooseLongWorkoutAllocation(lockedSelectionGroupIds ?? undefined);
       this.applyLongWorkoutAllocation(allocation);
-      const scheduledPhaseByGroupId = this.getScheduledPhaseByGroupId(allocation);
+      // A downvote can divert a repeat and hide the very phase that needs
+      // a replacement. Try a fresh movement before redistributing that set.
+      const projected = this.state.activeWorkoutMinutes > WARMUP_FINAL_BLOCK && allocation.extraSetSelectionGroupIds.length
+        ? this.chooseLongWorkoutAllocation(lockedSelectionGroupIds ?? undefined, null, declined, {projectSetPhases: true})
+        : allocation;
+      const scheduledPhaseByGroupId = this.getScheduledPhaseByGroupId(projected);
       const locked = this.getSelectedSequencePlacements().filter(p => lockedSelectionGroupIds?.has(p.anchor.id));
       const nextLineup = this.chooseBestDistinctLineup(
         selectionGroups,
@@ -9907,30 +9969,35 @@ export class WorkoutSession {
         nextLineup.get(group.id) === currentLineup.get(group.id))) {
         return;
       }
+      const before = this.getPreparedWorkoutFeedbackCost(declined);
       this.applyDistinctLineup(selectionGroups, nextLineup, false);
       if (lockedSelectionGroupIds !== null) this.setEditedSelectionOrder(prefixOrder);
+      const next = this.chooseLongWorkoutAllocation(lockedSelectionGroupIds ?? undefined);
+      const after = this.getWorkoutFeedbackCost(this.getSelectedSequencePlacements(), next.setCountsBySelectionGroupId, declined);
+      const light = (this.state.activeWorkoutModifiers & WORKOUT_MODIFIERS.Light) !== 0;
+      if (light && after.lightBlocks < before.lightBlocks ||
+          (!light || after.lightBlocks === before.lightBlocks) && this.compareFeedbackCost(after, before) > 0) {
+        this.applyDistinctLineup(selectionGroups, currentLineup, false);
+        if (lockedSelectionGroupIds !== null) this.setEditedSelectionOrder(prefixOrder);
+        return;
+      }
     }
 
     this.applyLongWorkoutAllocation(this.chooseLongWorkoutAllocation(lockedSelectionGroupIds ?? undefined));
   }
 
-  getScheduledPhaseByGroupId(allocation = null) {
-    const phaseBySelectionGroupId = new Map();
-    for (const group of this.createActiveWorkoutSchedule(
-      allocation?.setCountsBySelectionGroupId ?? new Map(Object.entries(this.state.activeSetCountsBySelectionGroupId)),
-    )) {
-      phaseBySelectionGroupId.set(
-        getSelectionKey(group),
-        getWorkoutExercisePhase(group.order),
-      );
-    }
-
+  getScheduledPhaseByGroupId(allocation = null, orderedPlacements = null) {
     const result = new Map();
-    for (const placement of this.getSelectedSequencePlacements()) {
-      const phase = phaseBySelectionGroupId.get(placement.anchor.id);
-      for (const coveredGroup of placement.coveredGroups) {
-        result.set(coveredGroup.id, phase);
-      }
+    let blockOrder = 0;
+    for (const { placement, setNumber, setCount } of getScheduledSets(
+      orderedPlacements ?? this.getScheduleOrderedPlacements(this.getSelectedSequencePlacements()),
+      allocation?.setCountsBySelectionGroupId ?? new Map(Object.entries(this.state.activeSetCountsBySelectionGroupId)),
+      this.exercisesById, this.state.activeWorkoutModifiers, this.state.activeSetupOrderVersion, this.state.activeSetOrderPrefix,
+    )) {
+      blockOrder += placement.root.sequenceBlocks.length;
+      if (setNumber !== setCount) continue;
+      const phase = getWorkoutExercisePhase(blockOrder);
+      for (const group of placement.coveredGroups) result.set(group.id, phase);
     }
     return result;
   }

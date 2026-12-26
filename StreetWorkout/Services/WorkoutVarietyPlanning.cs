@@ -50,8 +50,11 @@ public sealed partial class ExerciseSessionService
         Dictionary<int, bool> eligibility = GetFitnessEligibility(state);
         HashSet<int> excluded = GetExcludedMovementIds(state);
         HashSet<int> declined = GetDifficultyDeclinedMovementIds(state);
-        // Avoid solving for refused additions just because they would be
-        // acceptable in a phase this workout never reaches.
+        LongWorkoutAllocation allocation = hardFloorLocks is null
+            ? ChooseLongWorkoutAllocation(state, selectedPlacements: placements)
+            : new(state.ActiveExtraSetSelectionGroupIds, state.ActiveSetCountsBySelectionGroupId, state.ActiveUnfilledHardFloorBlocks);
+        var before = GetWorkoutFeedbackCost(state, placements, allocation.SetCountsBySelectionGroupId, declined);
+        // A downvoted addition can still replace more heavily downvoted repeats.
         var phases = Enumerable.Range(1, state.ActiveWorkoutMinutes)
             .Select(WorkoutExercisePhasePolicy.FromOneBasedBlockOrder).Distinct().ToArray();
         Exercise[] available = _exercises.Where(root =>
@@ -61,22 +64,15 @@ public sealed partial class ExerciseSessionService
             !usedMovements.Contains(WorkoutModifierPolicy.GetSessionMovementId(root)) &&
             !excluded.Contains(WorkoutModifierPolicy.GetSessionMovementId(root)) &&
             !declined.Contains(WorkoutModifierPolicy.GetSessionMovementId(root)) &&
-            phases.Any(phase => GetPhaseRefusalDepth(state, root, phase) == 0) &&
+            phases.Any(phase => GetDownvoteCost(state, root, phase) <= before.DownvoteCost) &&
             GetSequenceExercises(root).All(member => IsCompatibleWithModifiers(member, state.ActiveWorkoutModifiers)))
             .ToArray();
         if (available.Length == 0) return false;
 
         var occupiedGroupIds = groups.Select(g => g.Id).ToHashSet(StringComparer.Ordinal);
-        LongWorkoutAllocation allocation = hardFloorLocks is null
-            ? ChooseLongWorkoutAllocation(state, selectedPlacements: placements)
-            : new(state.ActiveExtraSetSelectionGroupIds, state.ActiveSetCountsBySelectionGroupId, state.ActiveUnfilledHardFloorBlocks);
         var load = CalculateScheduledCanonicalLoadEighthUnits(placements, allocation);
         bool isLight = state.ActiveWorkoutModifiers.HasFlag(WorkoutModifiers.Light);
-        int LightBlocks(IEnumerable<SelectedSequencePlacement> selections, LongWorkoutAllocation sets) =>
-            selections.Where(p => IsDemandZeroSequence(p.Root)).Sum(p =>
-                p.Root.SequenceBlocks.Length * sets.SetCountsBySelectionGroupId[p.Anchor.Id]);
-        int priorLightBlocks = isLight ? LightBlocks(placements, allocation) : 0;
-        if (priorLightBlocks == state.ActiveWorkoutMinutes && !available.Any(IsDemandZeroSequence))
+        if (isLight && before.LightBlocks == state.ActiveWorkoutMinutes && !available.Any(IsDemandZeroSequence))
             return false;
 
         WorkoutGroup[] candidates = KnownWorkoutGroups.Values.Where(g =>
@@ -115,11 +111,12 @@ public sealed partial class ExerciseSessionService
                         OrderEditedPlacements(state, next, state.ActiveSelectionGroupOrder.Where(hardFloorLocks.Contains).ToArray());
                     LongWorkoutAllocation nextAllocation = ChooseLongWorkoutAllocation(state, hardFloorLocks, next,
                         allowUnfilled: allocation.UnfilledBlocks > 0, orderedPlacements: ordered);
+                    var phasesAfter = GetScheduledPhaseByGroupId(state, nextAllocation.SetCountsBySelectionGroupId, ordered);
+                    var after = GetWorkoutFeedbackCost(state, next, nextAllocation.SetCountsBySelectionGroupId, declined, phasesAfter);
                     if (nextAllocation.UnfilledBlocks > allocation.UnfilledBlocks ||
-                        isLight && LightBlocks(next, nextAllocation) < priorLightBlocks ||
+                        isLight && after.LightBlocks < before.LightBlocks || after.CompareTo(before) > 0 ||
                         hardFloorLocks is not null && FindHardFloorConflict(state, nextAllocation.SetCountsBySelectionGroupId,
-                            hardFloorLocks, ordered) is not null ||
-                        GetPhaseRefusalDepth(state, extraRoot, GetAddedSelectionPhase(state, ordered, nextAllocation, extraGroup.Id)) > 0)
+                            hardFloorLocks, ordered) is not null)
                     { allowedRoots.Remove(extraRoot.Id); continue; }
                     if (hardFloorLocks is not null)
                     {

@@ -15,7 +15,6 @@ public sealed partial class ExerciseSessionService
         WorkoutModifiers.Silence;
 
     private const int CurrentStateVersion = 30;
-    private const int RepeatedDownvoteThreshold = 2;
     private const int DominantLightModeStateVersion = 29;
     private const int ExplicitLightModeStateVersion = 28;
     private const int ImplicitUpperBodyClothingStateVersion = 27;
@@ -1064,7 +1063,7 @@ public sealed partial class ExerciseSessionService
             rejectedRoot,
             GetExercisePhase(group));
 
-        OrderFreshCandidates(state, group, candidates, candidate => candidate.Exercise);
+        OrderShuffleCandidates(state, group, candidates);
         ShuffleCandidate selected = candidates[0];
         List<string>? circuitPrefix = UsesCircuits(state) ? GetSetOrderThroughRound(GetActiveGroups(state), group) : null;
 
@@ -1803,6 +1802,7 @@ public sealed partial class ExerciseSessionService
         var coverageOwners = state.ActiveCoverageAccountingVersion > 0
             ? GetRemainingCoverageOwners(currentPlacement, placements, startedSelectionGroupIds) : [];
         var candidates = new List<ShuffleCandidate>();
+        var declined = GetDifficultyDeclinedMovementIds(state);
         List<string>? circuitPrefix = UsesCircuits(state) ? GetSetOrderThroughRound(activeRounds, currentRound) : null;
         foreach (Exercise exercise in _exercises.Where(exercise =>
                      fitnessEligibility.GetValueOrDefault(exercise.Id) &&
@@ -1826,31 +1826,32 @@ public sealed partial class ExerciseSessionService
             var assignments = currentPlacement.CoveredGroups.ToDictionary(g => g.Id, g =>
                 WorkoutSequencePolicy.IsSelectable(GetSequenceRoot(exercise), _exercisesById, g)
                     ? exercise.Id : coverageOwners[g.Id]);
-            if (TryGetCompatibleShuffleAllocation(
+            if (TryGetShuffleCandidate(
                     state,
                     currentPlacement.CoveredGroups,
                     exercise,
                     startedSelectionGroupIds,
                     rejectedExerciseIds,
-                    out LongWorkoutAllocation? allocation, assignments, circuitPrefix, currentRound.SelectionKey))
+                    out ShuffleCandidate? replacement, assignments, circuitPrefix, currentRound.SelectionKey, declined))
             {
-                candidates.Add(new ShuffleCandidate(exercise, assignments, allocation));
+                candidates.Add(replacement);
             }
         }
 
         return candidates;
     }
 
-    private bool TryGetCompatibleShuffleAllocation(
+    private bool TryGetShuffleCandidate(
         WorkoutState state,
         IReadOnlyList<WorkoutGroup> coveredGroups,
         Exercise candidate,
         IReadOnlySet<string> startedSelectionGroupIds,
         IReadOnlySet<int> rejectedExerciseIds,
-        [NotNullWhen(true)] out LongWorkoutAllocation? allocation,
+        [NotNullWhen(true)] out ShuffleCandidate? replacement,
         IReadOnlyDictionary<string, int> replacementAssignments,
         IReadOnlyList<string>? circuitPrefix,
-        string currentSelectionKey)
+        string currentSelectionKey,
+        IReadOnlySet<int> declined)
     {
         var previousOrder = state.ActiveSelectionGroupOrder;
         var previousSetOrderPrefix = state.ActiveSetOrderPrefix;
@@ -1878,15 +1879,23 @@ public sealed partial class ExerciseSessionService
         try
         {
             if (circuitPrefix is not null) SetCircuitEditOrder(state, circuitPrefix, currentSelectionKey);
-            allocation = ChooseLongWorkoutAllocation(
-                state,
-                startedSelectionGroupIds, allowUnfilled: state.ActiveUnfilledHardFloorBlocks > 0);
-            return FindHardFloorConflict(state, allocation.SetCountsBySelectionGroupId,
-                startedSelectionGroupIds) is null;
+            var allocation = ChooseLongWorkoutAllocation(state, startedSelectionGroupIds,
+                difficultyDeclinedMovements: declined, allowUnfilled: state.ActiveUnfilledHardFloorBlocks > 0);
+            replacement = null;
+            if (FindHardFloorConflict(state, allocation.SetCountsBySelectionGroupId, startedSelectionGroupIds) is not null)
+                return false;
+
+            // A replacement can move sets onto other exercises. Score it while
+            // its proposed assignments and circuit order are still installed.
+            var placements = GetSelectedSequencePlacements(state);
+            var phases = GetScheduledPhaseByGroupId(state, allocation);
+            var feedback = GetWorkoutFeedbackCost(state, placements, allocation.SetCountsBySelectionGroupId, declined, phases);
+            replacement = new(candidate, replacementAssignments, allocation, phases[selectionGroupId], feedback);
+            return true;
         }
         catch (InvalidOperationException)
         {
-            allocation = null;
+            replacement = null;
             return false;
         }
         finally
@@ -2022,19 +2031,20 @@ public sealed partial class ExerciseSessionService
         bool hasDifficultyPreference = candidates.Any(e => fitness.DeclinedMovements.Contains(WorkoutModifierPolicy.GetSessionMovementId(e))) &&
             candidates.Any(e => !fitness.DeclinedMovements.Contains(WorkoutModifierPolicy.GetSessionMovementId(e)));
         HashSet<int> excludedMovements = GetExcludedMovementIds(state);
-        var refusalDepths = candidates.SelectMany(exercise => groups
+        // Use the actual cost, not its rank. One vote on a two-block
+        // sequence costs as much as two votes on a single block.
+        var downvoteCosts = candidates.SelectMany(exercise => groups
             .Where(group => IsAllowed(exercise, group))
             .Select(group => (exercise.Id, Phase: GetSelectionPhase(group))))
             .Distinct().ToDictionary(key => key,
-                key => GetMovementRefusalDepth(state, _exercisesById[key.Id], key.Phase));
-        var refusalRanks = refusalDepths.Values.Append(0L).Distinct().OrderDescending()
-            .Select((depth, rank) => (depth, rank)).ToDictionary(entry => entry.depth, entry => entry.rank);
+                key => GetDownvoteCost(state, _exercisesById[key.Id], key.Phase));
+        long maximumDownvoteCost = downvoteCosts.Values.DefaultIfEmpty().Max();
         var lastDownvotes = GetLastDownvoteOrders(state);
 
         int[] orderedScores = candidates
             .SelectMany(exercise => groups
                 .Where(group => IsAllowed(exercise, group))
-                .Select(group => GetSelectionScore(
+                .Select(group => GetPreferenceScore(
                     state,
                     exercise,
                     GetSelectionPhase(group))))
@@ -2048,7 +2058,7 @@ public sealed partial class ExerciseSessionService
             group => group.Id,
             group => candidates
                 .Where(exercise => IsAllowed(exercise, group))
-                .Select(exercise => GetSelectionScore(
+                .Select(exercise => GetPreferenceScore(
                     state,
                     exercise,
                     GetSelectionPhase(group)))
@@ -2080,8 +2090,7 @@ public sealed partial class ExerciseSessionService
         // These are exact lexicographic assignment dimensions, not hardness
         // points. BigInteger keeps the ordering lossless for arbitrary saved
         // score histories without writing any derived value back to the user.
-        BigInteger totalLowerPriorityRange =
-            (BigInteger)groups.Count * maximumCoverage;
+        BigInteger totalLowerPriorityRange = BigInteger.Zero;
         BigInteger AddPriorityDimension(long maximumValue)
         {
             BigInteger weight = totalLowerPriorityRange + BigInteger.One;
@@ -2090,6 +2099,9 @@ public sealed partial class ExerciseSessionService
             return weight;
         }
 
+        int historyLength = state.WorkoutHistory.Count + 1;
+        BigInteger downvoteAgeWeight = lastDownvotes.Count == 0 ? BigInteger.Zero : AddPriorityDimension(historyLength);
+        BigInteger coverageWeight = AddPriorityDimension(maximumCoverage);
         BigInteger primaryWeight = AddPriorityDimension(1L);
         BigInteger equipmentPreferenceWeight = AddPriorityDimension(2L);
         BigInteger currentSelectionWeight = AddPriorityDimension(1L);
@@ -2098,8 +2110,6 @@ public sealed partial class ExerciseSessionService
         BigInteger moderateRecoveryAvoidanceWeight = hasFitnessEvidence ? BigInteger.Zero : AddPriorityDimension(1L);
         BigInteger hardRecoveryAvoidanceWeight = hasFitnessEvidence ? BigInteger.Zero : AddPriorityDimension(1L);
         BigInteger freshHardWeight = AddPriorityDimension(1L);
-        BigInteger refusalWeight = hasFitnessEvidence ? BigInteger.Zero :
-            AddPriorityDimension(Math.Max(0, refusalRanks.Count - 1));
         BigInteger scoreWeight = AddPriorityDimension(
             Math.Max(0, orderedScores.Length - 1));
         BigInteger hardOpportunityWeight = AddPriorityDimension(1L);
@@ -2108,13 +2118,8 @@ public sealed partial class ExerciseSessionService
             moderateRecoveryAvoidanceWeight = AddPriorityDimension(1L);
             hardRecoveryAvoidanceWeight = AddPriorityDimension(1L);
         }
-        if (hasFitnessEvidence) refusalWeight = AddPriorityDimension(Math.Max(0, refusalRanks.Count - 1));
         BigInteger keptExerciseWeight = AddPriorityDimension(1L);
-        int historyLength = state.WorkoutHistory.Count + 1;
-        BigInteger downvoteAgeWeight = lastDownvotes.Count == 0 ? BigInteger.Zero : AddPriorityDimension(historyLength);
-        // A Keep elsewhere can use the only time available for an alternative
-        // pair. A single vote still uses ordinary scoring.
-        BigInteger avoidRepeatedDownvotesWeight = AddPriorityDimension(1L);
+        BigInteger downvoteCostWeight = AddPriorityDimension(maximumDownvoteCost);
         BigInteger acceptedDifficultyWeight = hasDifficultyPreference ? AddPriorityDimension(1L) : BigInteger.Zero;
         BigInteger unexcludedWeight = AddPriorityDimension(1L);
         BigInteger lightDayOpportunityWeight = AddPriorityDimension(1L);
@@ -2133,8 +2138,11 @@ public sealed partial class ExerciseSessionService
         BigInteger CalculateUtility(
             Exercise exercise,
             WorkoutGroup evaluationGroup,
-            bool includeSlotPreference)
+            bool isAnchor,
+            bool checkCoveredSlot = false)
         {
+            bool includeSlotPreference = checkCoveredSlot || isAnchor || state.ActiveCoverageAccountingVersion > 0 &&
+                allowSavedSelectionException && currentExerciseIds.GetValueOrDefault(evaluationGroup.Id) == exercise.Id;
             Exercise selectionExercise =
                 GetSequenceSelectionExerciseForGroup(exercise, evaluationGroup);
             HardExerciseRotationStatus hardRotationStatus =
@@ -2167,13 +2175,12 @@ public sealed partial class ExerciseSessionService
             bool difficultyDeclined = fitness.DeclinedMovements.Contains(
                 WorkoutModifierPolicy.GetSessionMovementId(exercise));
             int selectionScore = includeSlotPreference
-                ? GetSelectionScore(state, exercise, phase)
+                ? GetPreferenceScore(state, exercise, phase)
                 : 0;
-            long refusalDepth = refusalDepths[(exercise.Id, phase)];
-            long phaseDownvotes = refusalDepth > 0 ? GetPhaseRefusalDepth(state, exercise, phase) : 0;
-            bool isDownvotedInPhase = phaseDownvotes > 0;
-            bool repeatedDownvotes = phaseDownvotes >= RepeatedDownvoteThreshold;
-            int lastDownvote = repeatedDownvotes
+            // Shared anatomical coverage does not add any time to a sequence.
+            long downvoteCost = isAnchor ? downvoteCosts[(exercise.Id, phase)] : 0;
+            bool isDownvotedInPhase = downvoteCosts[(exercise.Id, phase)] > 0;
+            int lastDownvote = isAnchor && isDownvotedInPhase
                 ? lastDownvotes.GetValueOrDefault((WorkoutModifierPolicy.GetSessionMovementId(exercise), phase)) : 0;
             bool hasHardOpportunity = includeSlotPreference &&
                 hardRotationStatus == HardExerciseRotationStatus.FreshHard &&
@@ -2201,7 +2208,7 @@ public sealed partial class ExerciseSessionService
                 (!excludedMovements.Contains(WorkoutModifierPolicy.GetSessionMovementId(exercise))
                     ? unexcludedWeight : BigInteger.Zero) +
                 (!difficultyDeclined ? acceptedDifficultyWeight : BigInteger.Zero) +
-                (!repeatedDownvotes ? avoidRepeatedDownvotesWeight : BigInteger.Zero) +
+                (maximumDownvoteCost - downvoteCost) * downvoteCostWeight +
                 (historyLength - lastDownvote) * downvoteAgeWeight +
                 (hasHardOpportunity
                     ? hardOpportunityWeight
@@ -2209,7 +2216,6 @@ public sealed partial class ExerciseSessionService
                 (hasContextualKeepPreference
                     ? keptExerciseWeight
                     : BigInteger.Zero) +
-                refusalRanks[hasContextualKeepPreference ? 0L : refusalDepth] * refusalWeight +
                 (includeSlotPreference
                     ? scoreRanks[selectionScore] * scoreWeight
                     : BigInteger.Zero) +
@@ -2237,7 +2243,7 @@ public sealed partial class ExerciseSessionService
                 WorkoutSequencePolicy.GetCanonicalCoverage(
                     exercise,
                     _exercisesById,
-                    evaluationGroup);
+                    evaluationGroup) * coverageWeight;
         }
 
         var allowed = new bool[groups.Count, candidates.Count];
@@ -2260,11 +2266,11 @@ public sealed partial class ExerciseSessionService
                 baseUtilities[groupIndex, exerciseIndex] = CalculateUtility(
                     exercise,
                     group,
-                    includeSlotPreference: false);
+                    isAnchor: false);
                 anchorUtilities[groupIndex, exerciseIndex] = CalculateUtility(
                     exercise,
                     group,
-                    includeSlotPreference: true);
+                    isAnchor: true);
             }
         }
 
@@ -2327,9 +2333,7 @@ public sealed partial class ExerciseSessionService
             foreach (int index in indexes)
             {
                 bool isAnchor = groups[index].Id == anchor.Id;
-                bool includeSlotPreference = isAnchor || state.ActiveCoverageAccountingVersion > 0 &&
-                    allowSavedSelectionException && currentExerciseIds.GetValueOrDefault(groups[index].Id) == candidate.Id;
-                utilities[index] = includeSlotPreference ? anchorUtilities[index, candidateIndex] : baseUtilities[index, candidateIndex];
+                utilities[index] = isAnchor ? anchorUtilities[index, candidateIndex] : baseUtilities[index, candidateIndex];
                 if (!isAnchor && HasLightDayOpportunity(candidate, anchor)) utilities[index] += lightDayOpportunityWeight;
             }
             atomicCandidates.Add(new(candidate.Id, WorkoutModifierPolicy.GetSessionMovementId(candidate), coverageMask,
@@ -2415,8 +2419,16 @@ public sealed partial class ExerciseSessionService
                 protectedKeepRoots.Add(id);
             }
         }
-        BigInteger minimumCoverageUtility = groups.Aggregate(BigInteger.Zero, (sum, group) =>
-            sum + CalculateUtility(_exercisesById[lineup[group.Id]], group, includeSlotPreference: true));
+        BigInteger CoverageUtility(IReadOnlyDictionary<string, int> assignments)
+        {
+            var seen = new HashSet<int>();
+            return groups.OrderBy(g => g.Order).Aggregate(BigInteger.Zero, (sum, group) =>
+            {
+                Exercise root = _exercisesById[assignments[group.Id]];
+                return sum + CalculateUtility(root, group, isAnchor: seen.Add(root.Id), checkCoveredSlot: true);
+            });
+        }
+        BigInteger minimumCoverageUtility = CoverageUtility(lineup);
         var coverageBalanceCache = new Dictionary<string, MuscleBalanceEvaluation?>(StringComparer.Ordinal);
         return WorkoutSequencePolicy.ConsolidateCoverage(
             lineup, groups, _exercisesById, priorities,
@@ -2426,8 +2438,7 @@ public sealed partial class ExerciseSessionService
                 // A preference earned in one slot cannot be borrowed in another.
                 // Recheck the same eligibility and each slot's own utility.
                 if (groups.Any(group => !IsAllowed(_exercisesById[candidate[group.Id]], group)) ||
-                    groups.Aggregate(BigInteger.Zero, (sum, group) => sum + CalculateUtility(
-                        _exercisesById[candidate[group.Id]], group, includeSlotPreference: true)) < minimumCoverageUtility)
+                    CoverageUtility(candidate) < minimumCoverageUtility)
                     return null;
                 var placements = candidate.GroupBy(e => e.Value).Select(entries =>
                 {
@@ -2814,8 +2825,7 @@ public sealed partial class ExerciseSessionService
     private Exercise[] GetMovementRoots(Exercise exercise) =>
         _movementRootsById[WorkoutModifierPolicy.GetSessionMovementId(GetSequenceRoot(exercise))];
 
-    // When every feasible choice was repeatedly downvoted, rotate away from
-    // recent refusals. Only recorded decisions and shuffles establish recency.
+    // Only recorded decisions and shuffles establish recency for otherwise equal choices.
     private Dictionary<(int Movement, WorkoutExercisePhase Phase), int> GetLastDownvoteOrders(WorkoutState state)
     {
         var orders = new Dictionary<(int, WorkoutExercisePhase), int>();
@@ -2841,47 +2851,37 @@ public sealed partial class ExerciseSessionService
         }
     }
 
-    // Read existing feedback without rewriting historical scores or creating
-    // fake votes for aliases. Refusal follows the physical movement in its phase.
-    private long GetMovementRefusalDepth(WorkoutState state, Exercise exercise, WorkoutExercisePhase phase) =>
-        GetMovementRoots(exercise).Max(root => Math.Max(0L,
-            Math.Max(-(long)GetPhaseScoreAdjustment(state, root, phase),
-                -(long)GetSelectionScore(state, root, phase))));
-
     private HashSet<int> GetExcludedMovementIds(WorkoutState state) =>
         state.NextWorkoutExcludedExerciseIds.Where(_exercisesById.ContainsKey)
             .Select(id => WorkoutModifierPolicy.GetSessionMovementId(GetSequenceRoot(_exercisesById[id])))
             .ToHashSet();
 
-    private void OrderFreshCandidates<T>(WorkoutState state, WorkoutGroup group,
-        List<T> candidates, Func<T, Exercise> exercise)
+    private void OrderShuffleCandidates(WorkoutState state, WorkoutGroup group, List<ShuffleCandidate> candidates)
     {
-        OrderMovementFamilies(candidates, exercise);
-        HashSet<int> difficultyDeclined = GetDifficultyDeclinedMovementIds(state);
-        WorkoutExercisePhase phase = GetExercisePhase(group);
+        OrderMovementFamilies(candidates, candidate => candidate.Exercise);
         var lastDownvotes = GetLastDownvoteOrders(state);
         long now = GetCurrentUnixTimeMilliseconds();
         var ordered = candidates.Select(item =>
         {
-            Exercise root = exercise(item);
+            Exercise root = item.Exercise;
+            WorkoutExercisePhase phase = item.Phase;
             Exercise member = GetSequenceSelectionExerciseForGroup(root, group);
             bool hardRecovery = WorkoutRecoveryPolicy.GetRotationStatus(member, group,
                 state.LastHardWorkUnixMillisecondsByPrimaryMuscle, now) == HardExerciseRotationStatus.RecoveringHard;
             bool moderateRecovery = WorkoutRecoveryPolicy.IsModerateExerciseRecovering(member,
                 state.LastMeaningfulWorkUnixMillisecondsByPrimaryMuscle, now);
             long phaseDownvotes = GetPhaseRefusalDepth(state, root, phase);
-            bool repeated = phaseDownvotes >= RepeatedDownvoteThreshold;
             bool kept = IsSequenceKept(state, group.SelectionKey, root) && !hardRecovery && !moderateRecovery && phaseDownvotes == 0;
             return (Item: item, Priority: (
-                Light: state.ActiveWorkoutModifiers.HasFlag(WorkoutModifiers.Light) && !IsDemandZeroSequence(root) ? 1 : 0,
-                Difficulty: difficultyDeclined.Contains(WorkoutModifierPolicy.GetSessionMovementId(root)) ? 1 : 0,
-                RepeatedDownvotes: repeated ? 1 : 0,
-                LastDownvote: repeated ? lastDownvotes.GetValueOrDefault((WorkoutModifierPolicy.GetSessionMovementId(root), phase)) : 0,
+                Light: state.ActiveWorkoutModifiers.HasFlag(WorkoutModifiers.Light) ? -item.Feedback.LightBlocks : 0,
+                item.Feedback.DeclinedBlocks,
+                item.Feedback.DownvoteCost,
                 Kept: kept ? 0 : 1,
-                Refusals: kept ? 0 : GetMovementRefusalDepth(state, root, phase),
                 HardRecovery: hardRecovery ? 1 : 0,
                 ModerateRecovery: moderateRecovery ? 1 : 0,
-                Score: -(long)GetSelectionScore(state, root, phase)));
+                Score: -(long)GetPreferenceScore(state, root, phase),
+                LastDownvote: phaseDownvotes > 0
+                    ? lastDownvotes.GetValueOrDefault((WorkoutModifierPolicy.GetSessionMovementId(root), phase)) : 0));
         }).OrderBy(entry => entry.Priority).Select(entry => entry.Item).ToArray();
         candidates.Clear();
         candidates.AddRange(ordered);
@@ -3145,6 +3145,12 @@ public sealed partial class ExerciseSessionService
         _sequencePlacementOptionsCache[cacheKey] = options;
         return options;
     }
+
+    // Phase downvotes already contribute to the whole plan's cost. Keep
+    // historical scores and positive adjustments as independent preferences.
+    private int GetPreferenceScore(WorkoutState state, Exercise exercise, WorkoutExercisePhase phase) =>
+        GetSequenceExercises(GetSequenceRoot(exercise)).Min(member => member.Score) +
+        Math.Max(0, GetPhaseScoreAdjustment(state, exercise, phase));
 
     private int GetSelectionScore(
         WorkoutState state,
@@ -5729,6 +5735,36 @@ public sealed partial class ExerciseSessionService
         SetEditedSelectionOrder(state, prefix);
     }
 
+    // For a single-phase workout, minimize the cost of filling the entire
+    // remaining budget. Picking the cheapest next set can force an expensive
+    // last block, or take the only available space for a pair.
+    private (int Declined, long Votes)[,]? GetRepeatFeedbackCosts(WorkoutState state, int minutes, int sided,
+        SelectedSequencePlacement[] repeatable, IReadOnlySet<int> declined, int[,]? fillable,
+        Dictionary<string, (int Blocks, int SidedBlocks, int LightBlocks)> costs)
+    {
+        if (state.ActiveWorkoutMinutes > WorkoutExercisePhasePolicy.WarmupFinalBlock) return null;
+        var options = repeatable.Select(p => (Cost: costs[p.Anchor.Id],
+            Declined: declined.Contains(WorkoutModifierPolicy.GetSessionMovementId(p.Root)),
+            Votes: GetDownvoteCost(state, p.Root, WorkoutExercisePhase.Warmup))).Distinct().ToArray();
+        if (options.All(option => !option.Declined && option.Votes == 0)) return null;
+        var best = new (int Declined, long Votes)[minutes + 1, sided + 1];
+        for (int length = 1; length <= minutes; length++)
+        for (int budget = 0; budget <= sided; budget++)
+        {
+            best[length, budget] = (int.MaxValue, long.MaxValue);
+            foreach (var (cost, mismatch, votes) in options)
+            {
+                int left = length - cost.Blocks, sides = budget - cost.SidedBlocks;
+                if (left < 0 || sides < 0 || fillable is not null &&
+                    (fillable[left, sides] < 0 || fillable[left, sides] + cost.LightBlocks != fillable[length, budget])) continue;
+                var prior = best[left, sides];
+                var total = (prior.Declined + (mismatch ? cost.Blocks : 0), prior.Votes + votes);
+                if (total.CompareTo(best[length, budget]) < 0) best[length, budget] = total;
+            }
+        }
+        return best;
+    }
+
     private LongWorkoutAllocation ChooseLongWorkoutAllocation(
         WorkoutState state,
         IReadOnlySet<string>? lockedSelectionGroupIds = null,
@@ -5736,7 +5772,8 @@ public sealed partial class ExerciseSessionService
         IReadOnlySet<int>? difficultyDeclinedMovements = null,
         IReadOnlySet<string>? singleSetSelectionIds = null,
         bool allowUnfilled = false,
-        SelectedSequencePlacement[]? orderedPlacements = null)
+        SelectedSequencePlacement[]? orderedPlacements = null,
+        bool projectSetPhases = false)
     {
         _planningCancellationToken.ThrowIfCancellationRequested();
         lockedSelectionGroupIds ??= new HashSet<string>(StringComparer.Ordinal);
@@ -5844,6 +5881,9 @@ public sealed partial class ExerciseSessionService
         var keptByGroup = repeatablePlacements.ToDictionary(p => p.Anchor.Id,
             p => IsSequenceKept(state, p.Anchor.Id, p.Root));
         IReadOnlySet<int> difficultyDeclined = difficultyDeclinedMovements ?? GetDifficultyDeclinedMovementIds(state);
+        var repeatCosts = GetRepeatFeedbackCosts(state, remainingMinutes, remainingSidedBlocks,
+            repeatablePlacements, difficultyDeclined, fillable, costs);
+        Dictionary<(int, WorkoutExercisePhase), int>? lastDownvotes = null;
         while (remainingMinutes > 0)
         {
             _planningCancellationToken.ThrowIfCancellationRequested();
@@ -5852,8 +5892,7 @@ public sealed partial class ExerciseSessionService
                 : null;
 
             SelectedSequencePlacement? selectedPlacement = null;
-            (bool AcceptedDifficulty, int Score, int SetCount, bool Kept, bool OneBlock)? selectedRank =
-                null;
+            (bool AcceptedDifficulty, long Votes, int Score, int SetCount, bool Kept, bool OneBlock, int LastDownvote)? selectedRank = null;
             (long Numerator, long Denominator) selectedLoad = default;
             int[][]? selectedRegionalLoad = null;
             foreach (SelectedSequencePlacement placement in repeatablePlacements)
@@ -5867,18 +5906,25 @@ public sealed partial class ExerciseSessionService
                     if (lightAfterSet < 0 || lightAfterSet + lightCost != fillable[remainingMinutes, remainingSidedBlocks])
                         continue;
                 }
+                int movement = WorkoutModifierPolicy.GetSessionMovementId(placement.Root);
+                bool declined = difficultyDeclined.Contains(movement);
+                var phase = phaseAfterAddingSetByGroupId?[groupId] ?? WorkoutExercisePhase.Warmup;
+                long votes = hasPhaseScoreAdjustments && !projectSetPhases ? GetPhaseRefusalDepth(state, placement.Root, phase) : 0;
+                if (repeatCosts is not null)
+                {
+                    var rest = repeatCosts[remainingMinutes - cost, remainingSidedBlocks - sidedCost];
+                    if ((rest.Declined + (declined ? cost : 0), rest.Votes + votes * cost) !=
+                        repeatCosts[remainingMinutes, remainingSidedBlocks]) continue;
+                }
                 var rank = (
-                    AcceptedDifficulty: !difficultyDeclined.Contains(
-                        WorkoutModifierPolicy.GetSessionMovementId(placement.Root)),
-                    Score: hasPhaseScoreAdjustments
-                        ? GetPhaseScoreAdjustment(
-                            state,
-                            placement.Root,
-                            phaseAfterAddingSetByGroupId![groupId])
-                        : 0,
+                    AcceptedDifficulty: !declined,
+                    Votes: votes,
+                    Score: hasPhaseScoreAdjustments ? Math.Max(0, GetPhaseScoreAdjustment(state, placement.Root, phase)) : 0,
                     SetCount: setCounts[groupId],
                     Kept: keptByGroup[groupId],
-                    OneBlock: cost == 1);
+                    OneBlock: cost == 1,
+                    LastDownvote: votes == 0 ? 0 :
+                        (lastDownvotes ??= GetLastDownvoteOrders(state)).GetValueOrDefault((movement, phase)));
                 var load = WorkoutMuscleBalancePolicy.GetAdditionalSetLoad(
                     scheduledLoad, addedLoadByRoot[placement.Root.Id]);
                 int[][] regionalLoad = addedRegionalLoadByRoot[placement.Root.Id];
@@ -5892,17 +5938,18 @@ public sealed partial class ExerciseSessionService
                     rank.OneBlock != selectedRank.Value.OneBlock
                         ? rank.OneBlock.CompareTo(selectedRank.Value.OneBlock)
                         : selectedRank.Value.SetCount.CompareTo(rank.SetCount);
-                int preferenceComparison = selectedRank is null ? 0 : varietyComparison != 0
-                    ? varietyComparison : rank.AcceptedDifficulty.CompareTo(selectedRank.Value.AcceptedDifficulty);
+                int preferenceComparison = selectedRank is null ? 0 :
+                    rank.AcceptedDifficulty.CompareTo(selectedRank.Value.AcceptedDifficulty);
+                if (selectedRank is not null && preferenceComparison == 0)
+                    preferenceComparison = selectedRank.Value.Votes.CompareTo(rank.Votes);
+                if (preferenceComparison == 0) preferenceComparison = varietyComparison;
                 if (selectedRank is null || preferenceComparison > 0 || preferenceComparison == 0 && (
                     rank.Score > selectedRank.Value.Score ||
                     rank.Score == selectedRank.Value.Score &&
                     (loadComparison < 0 || loadComparison == 0 &&
-                    (rank.SetCount < selectedRank.Value.SetCount ||
-                     rank.SetCount == selectedRank.Value.SetCount &&
-                     (rank.Kept && !selectedRank.Value.Kept ||
-                      rank.Kept == selectedRank.Value.Kept &&
-                      rank.OneBlock && !selectedRank.Value.OneBlock)))))
+                    (rank.SetCount, !rank.Kept, !rank.OneBlock, rank.LastDownvote).CompareTo(
+                        (selectedRank.Value.SetCount, !selectedRank.Value.Kept, !selectedRank.Value.OneBlock,
+                            selectedRank.Value.LastDownvote)) < 0)))
                 {
                     selectedPlacement = placement;
                     selectedRank = rank;
@@ -6014,7 +6061,7 @@ public sealed partial class ExerciseSessionService
             if (!selectionScoreByRootAndGroup.TryGetValue(key, out int score))
             {
                 WorkoutGroup scoreGroup = KnownWorkoutGroups[groupId];
-                score = GetSelectionScore(
+                score = GetPreferenceScore(
                     state,
                     root,
                     GetProjectedSelectionPhase(state, scoreGroup, groups.Length));
@@ -6102,6 +6149,10 @@ public sealed partial class ExerciseSessionService
                 break;
             }
 
+            bool checkFeedback = fitness.DeclinedMovements.Count > 0 ||
+                state.ExerciseScoreAdjustmentsByPhase.Values.Any(entries => entries.Values.Any(value => value < 0));
+            var bestFeedback = checkFeedback ? GetWorkoutFeedbackCost(state, currentPlacements,
+                currentAllocation.SetCountsBySelectionGroupId, fitness.DeclinedMovements) : default;
             HashSet<int> currentRootIds = currentPlacements
                 .Select(placement => placement.Root.Id)
                 .ToHashSet();
@@ -6210,18 +6261,7 @@ public sealed partial class ExerciseSessionService
                     {
                         continue;
                     }
-                    if (removedPlacements.Any(placement =>
-                    {
-                        WorkoutExercisePhase phase = GetProjectedSelectionPhase(state, placement.Anchor, groups.Length);
-                        return (GetPhaseRefusalDepth(state, candidate, phase) >= RepeatedDownvoteThreshold &&
-                            GetPhaseRefusalDepth(state, placement.Root, phase) < RepeatedDownvoteThreshold) ||
-                            GetMovementRefusalDepth(state, candidate, phase) >
-                            GetMovementRefusalDepth(state, placement.Root, phase);
-                    }))
-                    {
-                        // A legacy score must not let balancing undo a phase downvote.
-                        continue;
-                    }
+                    LongWorkoutAllocation? candidateAllocation = currentAllocation;
 
                     MuscleBalanceEvaluation candidateBalance;
                     int removedBlockCount = removedPlacements.Sum(placement =>
@@ -6290,7 +6330,7 @@ public sealed partial class ExerciseSessionService
                             ">" + optionMetadata.AllocationBehaviorKey;
                         if (!replacementAllocationByKey.TryGetValue(
                                 replacementAllocationKey,
-                                out LongWorkoutAllocation? candidateAllocation))
+                                out candidateAllocation))
                         {
                             SelectedSequencePlacement[] candidatePlacements =
                                 currentPlacements
@@ -6373,6 +6413,20 @@ public sealed partial class ExerciseSessionService
                         continue;
                     }
 
+                    // Replacing one movement can change the repeat counts and
+                    // feedback phases of others. Check the whole new schedule.
+                    var feedback = bestFeedback;
+                    if (checkFeedback)
+                    {
+                        var proposed = currentPlacements.Where(p => !removedPlacements.Contains(p))
+                            .Append(new SelectedSequencePlacement(candidate, anchor, option)).ToArray();
+                        feedback = GetWorkoutFeedbackCost(state, proposed,
+                            candidateAllocation.SetCountsBySelectionGroupId, fitness.DeclinedMovements);
+                        if (feedback.CompareTo(bestFeedback) > 0 ||
+                            state.ActiveWorkoutModifiers.HasFlag(WorkoutModifiers.Light) &&
+                            feedback.LightBlocks < bestFeedback.LightBlocks) continue;
+                    }
+
                     MuscleBalanceCandidate alternative =
                         CreateMuscleBalanceCandidate(
                             state,
@@ -6381,7 +6435,7 @@ public sealed partial class ExerciseSessionService
                             option,
                             candidateBalance,
                             selectionTimeUnixMilliseconds);
-                    if (bestAlternative is null ||
+                    if (bestAlternative is null || feedback.CompareTo(bestFeedback) < 0 ||
                         state.ActiveCoverageAccountingVersion > 0 && WorkoutMuscleBalancePolicy.CompareWorkoutLoad(candidateBalance, bestAlternative.Balance) > 0 ||
                         (state.ActiveCoverageAccountingVersion == 0 || WorkoutMuscleBalancePolicy.CompareWorkoutLoad(candidateBalance, bestAlternative.Balance) == 0) &&
                         IsPreferredMuscleBalanceCandidate(
@@ -6389,6 +6443,7 @@ public sealed partial class ExerciseSessionService
                             bestAlternative))
                     {
                         bestAlternative = alternative;
+                        bestFeedback = feedback;
                     }
                 }
             }
@@ -6467,7 +6522,7 @@ public sealed partial class ExerciseSessionService
             candidate.Id,
             coveredGroups,
             balance,
-            GetSelectionScore(
+            GetPreferenceScore(
                 state,
                 candidate,
                 GetProjectedSelectionPhase(
@@ -6617,18 +6672,12 @@ public sealed partial class ExerciseSessionService
                 WorkoutSchedulePolicy.GetSequenceMuscularDemand(
                     root,
                     _exercisesById)));
-            keyParts.Add(GetPhaseScoreAdjustment(
-                state,
-                root,
-                WorkoutExercisePhase.Warmup));
-            keyParts.Add(GetPhaseScoreAdjustment(
-                state,
-                root,
-                WorkoutExercisePhase.PeakPerformance));
-            keyParts.Add(GetPhaseScoreAdjustment(
-                state,
-                root,
-                WorkoutExercisePhase.Fatigued));
+            foreach (var phase in new[] { WorkoutExercisePhase.Warmup, WorkoutExercisePhase.PeakPerformance, WorkoutExercisePhase.Fatigued })
+            {
+                // Recency and votes belong to the family, positive scores to the root.
+                keyParts.Add(Math.Max(0, GetPhaseScoreAdjustment(state, root, phase)));
+                keyParts.Add(GetPhaseRefusalDepth(state, root, phase) > 0 ? WorkoutModifierPolicy.GetSessionMovementId(root) : 0);
+            }
         }
 
         return string.Join(':', keyParts);
@@ -6680,6 +6729,7 @@ public sealed partial class ExerciseSessionService
         var seenLineups = new HashSet<string>(StringComparer.Ordinal);
         string[] prefixOrder = state.ActiveSelectionGroupOrder
             .Where(id => lockedSelectionGroupIds?.Contains(id) == true).ToArray();
+        var declined = GetDifficultyDeclinedMovementIds(state);
         HashSet<string> protectedGroups = GetSelectedSequencePlacements(state)
             .Where(p => lockedSelectionGroupIds?.Contains(p.Anchor.Id) == true)
             .SelectMany(p => p.CoveredGroups).Select(g => g.Id).ToHashSet(StringComparer.Ordinal);
@@ -6701,10 +6751,14 @@ public sealed partial class ExerciseSessionService
 
             LongWorkoutAllocation allocation = ChooseLongWorkoutAllocation(state, lockedSelectionGroupIds);
             ApplyLongWorkoutAllocation(state, allocation);
-            IReadOnlyDictionary<string, WorkoutExercisePhase>
-                scheduledPhaseByGroupId = GetScheduledPhaseByGroupId(
-                    state,
-                    allocation);
+            // In a multi-phase circuit a downvote can divert the final set
+            // and hide the very phase that needs a replacement. Give a fresh
+            // movement a chance to take that set before redistributing it.
+            var projected = state.ActiveWorkoutMinutes > WorkoutExercisePhasePolicy.WarmupFinalBlock &&
+                allocation.ExtraSetSelectionGroupIds.Count > 0
+                ? ChooseLongWorkoutAllocation(state, lockedSelectionGroupIds, projectSetPhases: true)
+                : allocation;
+            var scheduledPhaseByGroupId = GetScheduledPhaseByGroupId(state, projected);
             var locked = GetSelectedSequencePlacements(state)
                 .Where(p => lockedSelectionGroupIds?.Contains(p.Anchor.Id) == true).ToArray();
             IReadOnlyDictionary<string, int> nextLineup =
@@ -6729,12 +6783,25 @@ public sealed partial class ExerciseSessionService
                 return;
             }
 
+            var before = GetPreparedWorkoutFeedbackCost(state, declined);
             ApplyDistinctLineup(
                 state,
                 selectionGroups,
                 nextLineup,
                 clearChangedProgress: false);
             if (lockedSelectionGroupIds is not null) SetEditedSelectionOrder(state, prefixOrder);
+            // Reallocation can move a different exercise into a rejected phase.
+            var next = ChooseLongWorkoutAllocation(state, lockedSelectionGroupIds);
+            var after = GetWorkoutFeedbackCost(state, GetSelectedSequencePlacements(state),
+                next.SetCountsBySelectionGroupId, declined);
+            bool light = state.ActiveWorkoutModifiers.HasFlag(WorkoutModifiers.Light);
+            if (light && after.LightBlocks < before.LightBlocks ||
+                (!light || after.LightBlocks == before.LightBlocks) && after.CompareTo(before) > 0)
+            {
+                ApplyDistinctLineup(state, selectionGroups, currentLineup, clearChangedProgress: false);
+                if (lockedSelectionGroupIds is not null) SetEditedSelectionOrder(state, prefixOrder);
+                return;
+            }
         }
 
         ApplyLongWorkoutAllocation(state, ChooseLongWorkoutAllocation(state, lockedSelectionGroupIds));
@@ -6749,31 +6816,19 @@ public sealed partial class ExerciseSessionService
     private IReadOnlyDictionary<string, WorkoutExercisePhase>
         GetScheduledPhaseByGroupId(
             WorkoutState state,
-            IReadOnlyDictionary<string, int> setCountsBySelectionGroupId)
+            IReadOnlyDictionary<string, int> setCountsBySelectionGroupId,
+            SelectedSequencePlacement[]? orderedPlacements = null)
     {
-        Dictionary<string, WorkoutExercisePhase> phaseBySelectionGroupId =
-            CreateWorkoutSchedule(
-                    state,
-                    setCountsBySelectionGroupId)
-                .GroupBy(group => group.SelectionKey, StringComparer.Ordinal)
-                .ToDictionary(
-                    groups => groups.Key,
-                    groups => WorkoutExercisePhasePolicy.FromOneBasedBlockOrder(
-                        groups.Max(group => group.Order)),
-                    StringComparer.Ordinal);
-        var result = new Dictionary<string, WorkoutExercisePhase>(
-            StringComparer.Ordinal);
-        foreach (SelectedSequencePlacement placement in
-                 GetSelectedSequencePlacements(state))
+        orderedPlacements ??= GetScheduleOrderedPlacements(state, GetSelectedSequencePlacements(state));
+        var result = new Dictionary<string, WorkoutExercisePhase>(StringComparer.Ordinal);
+        int blockOrder = 0;
+        foreach (var (placement, setNumber, setCount) in GetScheduledSets(state, orderedPlacements, setCountsBySelectionGroupId))
         {
-            WorkoutExercisePhase phase = phaseBySelectionGroupId[
-                placement.Anchor.Id];
-            foreach (WorkoutGroup coveredGroup in placement.CoveredGroups)
-            {
-                result[coveredGroup.Id] = phase;
-            }
+            blockOrder += placement.Root.SequenceBlocks.Length;
+            if (setNumber != setCount) continue;
+            var phase = WorkoutExercisePhasePolicy.FromOneBasedBlockOrder(blockOrder);
+            foreach (var group in placement.CoveredGroups) result[group.Id] = phase;
         }
-
         return result;
     }
 
@@ -6957,7 +7012,9 @@ public sealed partial class ExerciseSessionService
     private sealed record ShuffleCandidate(
         Exercise Exercise,
         IReadOnlyDictionary<string, int> Assignments,
-        LongWorkoutAllocation Allocation);
+        LongWorkoutAllocation Allocation,
+        WorkoutExercisePhase Phase,
+        FeedbackCost Feedback);
 
     private sealed record LegacyPhaseDownvoteEvent(
         long SessionId,

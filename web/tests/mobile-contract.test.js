@@ -484,8 +484,10 @@ test("web and mobile scope rejection feedback to the same workout phases", () =>
   );
   assert.match(workoutModule, /exerciseScoreAdjustmentsByPhase/);
   for (const planner of [sessionService, workoutModule]) {
-    assert.match(planner, /keptExerciseWeight[\s\S]*avoidRepeatedDownvotesWeight[\s\S]*acceptedDifficultyWeight/);
-    assert.match(planner, /!repeatedDownvotes \? avoidRepeatedDownvotesWeight/);
+    assert.match(planner, /downvoteAgeWeight[\s\S]*coverageWeight[\s\S]*keptExerciseWeight[\s\S]*downvoteCostWeight[\s\S]*acceptedDifficultyWeight/);
+    assert.match(planner, /downvoteCost = isAnchor \? downvoteCosts[\s\S]*maximumDownvoteCost - downvoteCost/);
+    assert.match(planner, /[gG]etWorkoutFeedbackCost[\s\S]*[oO]rderShuffleCandidates[\s\S]*[fF]eedback\.[dD]ownvoteCost/);
+    assert.match(planner, /[gG]etRepeatFeedbackCosts[\s\S]*votes \* cost/);
   }
   assert.match(
     sessionService,
@@ -1441,11 +1443,11 @@ test("web and mobile apply rolling muscular recovery by primary muscle", () => {
   assert.match(mainActivity, /_sessionService\.BeginRest\(/);
   assert.match(
     sessionService,
-    /equipmentPreferenceWeight[\s\S]*moderateRecoveryAvoidanceWeight[\s\S]*hardRecoveryAvoidanceWeight[\s\S]*freshHardWeight[\s\S]*scoreWeight[\s\S]*refusalWeight[\s\S]*keptExerciseWeight/,
+    /equipmentPreferenceWeight[\s\S]*moderateRecoveryAvoidanceWeight[\s\S]*hardRecoveryAvoidanceWeight[\s\S]*freshHardWeight[\s\S]*scoreWeight[\s\S]*keptExerciseWeight/,
   );
   assert.match(
     workoutModule,
-    /equipmentPreferenceWeight[\s\S]*moderateRecoveryAvoidanceWeight[\s\S]*hardRecoveryAvoidanceWeight[\s\S]*freshHardWeight[\s\S]*scoreWeight[\s\S]*refusalWeight[\s\S]*keptExerciseWeight/,
+    /equipmentPreferenceWeight[\s\S]*moderateRecoveryAvoidanceWeight[\s\S]*hardRecoveryAvoidanceWeight[\s\S]*freshHardWeight[\s\S]*scoreWeight[\s\S]*keptExerciseWeight/,
   );
   assert.doesNotMatch(sessionService, /fitnessWeights|GetFitnessTiers/);
   assert.doesNotMatch(workoutModule, /fitnessWeights|getFitnessTiers/);
@@ -1455,7 +1457,7 @@ test("web and mobile apply rolling muscular recovery by primary muscle", () => {
   assert.match(workoutModule, /acceptedDifficultyWeight/);
   assert.match(
     sessionService,
-    /var baseUtilities = new BigInteger\[groups\.Count, candidates\.Count\][\s\S]*var anchorUtilities = new BigInteger\[groups\.Count, candidates\.Count\][\s\S]*utilities\[index\] = includeSlotPreference \? anchorUtilities\[index, candidateIndex\] : baseUtilities\[index, candidateIndex\]/,
+    /var baseUtilities = new BigInteger\[groups\.Count, candidates\.Count\][\s\S]*var anchorUtilities = new BigInteger\[groups\.Count, candidates\.Count\][\s\S]*utilities\[index\] = isAnchor \? anchorUtilities\[index, candidateIndex\] : baseUtilities\[index, candidateIndex\]/,
   );
   assert.match(
     workoutModule,
@@ -1990,11 +1992,11 @@ test("workout transport controls are functional and muscle labels stay hidden", 
   );
   assert.match(
     sessionService,
-    /OrderFreshCandidates\(state, group, candidates, candidate => candidate\.Exercise\);[\s\S]*ShuffleCandidate selected = candidates\[0\]/,
+    /OrderShuffleCandidates\(state, group, candidates\);[\s\S]*ShuffleCandidate selected = candidates\[0\]/,
   );
   assert.match(
     workoutModule,
-    /this\.orderFreshCandidates\(group, candidates, candidate => candidate\.exercise\);[\s\S]*const selected = candidates\[0\]/,
+    /this\.orderShuffleCandidates\(group, candidates\);[\s\S]*const selected = candidates\[0\]/,
   );
   assert.match(
     sessionService,
@@ -2558,11 +2560,11 @@ test("atomic sequences are adjacent units that may satisfy multiple primary slot
   );
   assert.match(
     sessionService,
-    /keptByGroup = repeatablePlacements[\s\S]*IsSequenceKept\(state, p\.Anchor\.Id, p\.Root\)[\s\S]*phaseAfterAddingSetByGroupId[\s\S]*Score: hasPhaseScoreAdjustments[\s\S]*GetPhaseScoreAdjustment\([\s\S]*SetCount: setCounts\[groupId\][\s\S]*Kept: keptByGroup\[groupId\][\s\S]*OneBlock: cost == 1[\s\S]*rank\.Score > selectedRank\.Value\.Score/,
+    /keptByGroup = repeatablePlacements[\s\S]*IsSequenceKept\(state, p\.Anchor\.Id, p\.Root\)[\s\S]*phaseAfterAddingSetByGroupId[\s\S]*GetPhaseRefusalDepth\([\s\S]*SetCount: setCounts\[groupId\][\s\S]*Kept: keptByGroup\[groupId\][\s\S]*OneBlock: cost == 1[\s\S]*selectedRank\.Value\.Votes\.CompareTo\(rank\.Votes\)[\s\S]*rank\.Score > selectedRank\.Value\.Score/,
   );
   assert.match(
     workoutModule,
-    /phaseAfterAddingSetByGroupId[\s\S]*score = hasPhaseScoreAdjustments[\s\S]*getPhaseScoreAdjustment\([\s\S]*setCount < selectedMetadata\.setCount[\s\S]*Number\(kept\)[\s\S]*cost === 1/,
+    /phaseAfterAddingSetByGroupId[\s\S]*getPhaseRefusalDepth\([\s\S]*selectedVotes - votes \|\| varietyComparison[\s\S]*selectedMetadata\.setCount - setCount[\s\S]*Number\(kept\)[\s\S]*cost === 1/,
   );
   assert.match(
     sessionService,
