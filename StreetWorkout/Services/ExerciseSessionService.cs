@@ -1943,7 +1943,7 @@ public sealed partial class ExerciseSessionService
         SelectedSequencePlacement[]? selectionGeometry = selectionGeometryOverride ??
             (preserveSelectionGeometry ? GetSelectedSequencePlacements(state) : null);
         HashSet<string>? requiredGroupIds = selectionGeometry is null ? null :
-            GetSelectionGroups(state.ActiveWorkoutMinutes, modifiers).Select(g => g.Id).ToHashSet(StringComparer.Ordinal);
+            GetRequiredSelectionGroupIds(state, modifiers);
 
         FitnessSelectionContext fitness = GetFitnessSelectionContext(state);
         bool hasFrozenSavedLineup = allowSavedSelectionException &&
@@ -5539,6 +5539,22 @@ public sealed partial class ExerciseSessionService
             : [];
     }
 
+    // The resolved partition comes first, then extra slots are appended. A
+    // broader replacement can own required coverage from another resolution.
+    private static HashSet<string> GetRequiredSelectionGroupIds(WorkoutState state, WorkoutModifiers modifiers)
+    {
+        var remaining = GetSelectionGroups(state.ActiveWorkoutMinutes, modifiers, catalogRevision: state.ActiveCatalogRevision)
+            .SelectMany(group => group.CanonicalGroups).ToHashSet();
+        var required = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var group in GetSelectionGroups(state, modifiers, state.ActiveModifierRetainedSelectionGroupIds))
+        {
+            if (!remaining.Overlaps(group.CanonicalGroups)) continue;
+            required.Add(group.Id);
+            remaining.ExceptWith(group.CanonicalGroups);
+        }
+        return required;
+    }
+
     private static WorkoutResolution GetBaseResolution(int workoutMinutes)
     {
         int resolutionMinutes = workoutMinutes > 30 ? 30 : workoutMinutes;
@@ -5940,9 +5956,7 @@ public sealed partial class ExerciseSessionService
         lockedSelectionGroupIds ??=
             new HashSet<string>(StringComparer.Ordinal);
         WorkoutGroup[] groups = GetSelectionGroups(state).ToArray();
-        HashSet<string> requiredGroups = GetSelectionGroups(
-            state.ActiveWorkoutMinutes, state.ActiveWorkoutModifiers)
-            .Select(group => group.Id).ToHashSet(StringComparer.Ordinal);
+        HashSet<string> requiredGroups = GetRequiredSelectionGroupIds(state, state.ActiveWorkoutModifiers);
         if (groups.Length == 0)
         {
             return;

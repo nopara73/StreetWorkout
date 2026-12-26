@@ -24,7 +24,9 @@ Modifier edits first reselect compatible movements within the existing distinct 
 
 Additional selections inherit earned Keeps through the same anatomical cross-resolution mapping as base selections. The Keep belongs to the actual selected slot, including supplemental slots from another duration resolution.
 
-Rejected-slot broadening runs before distinct additions. Additions skip movements explicitly refused in their proposed scheduled phase, trying other unused candidates; they cannot restore an exhausted fine slot simply to avoid a repeat. Global legacy scores continue to rank eligible choices without becoming phase refusals.
+Rejected-slot broadening runs before distinct additions. The planner reads the saved slot order to identify the required anatomical coverage. A merged slot that supplies missing coverage is still required, even if it comes from a different duration. A later slot whose muscles are already covered is an addition, even if its ID belongs to the original duration. Phase reconciliation and muscle balancing apply the half-slot rule only to additions.
+
+Additions skip movements explicitly refused in their proposed scheduled phase, trying other unused candidates. A short workout can skip candidates refused throughout warmup without checking later phases it cannot reach. Global legacy scores continue to rank eligible choices without becoming phase refusals.
 
 The persisted ActiveCoverageAccountingVersion marker is set to 2 for new plans. Version 1 retains the original shared-coverage/load-first allocation; missing or zero markers retain the pre-shared-coverage behavior. Reopening never upgrades an unfinished plan. Current/completed selections, their sets, round IDs, history, score and Keep records survive restoration and explicit duration changes.
 

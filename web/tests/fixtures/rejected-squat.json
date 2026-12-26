@@ -15,6 +15,15 @@
       "warmup": { "101": -2, "1755": -2, "165": -3 },
       "expectedPair": 569,
       "expectedTarget": "r5.hips-thighs"
+    },
+    {
+      "name": "a required lower-limb replacement trains less than half the merged slot",
+      "modifiers": 5168,
+      "exerciseIds": [15, 31, 101, 138, 145, 197, 241, 494, 1251, 1734],
+      "keptCalfRaise": 197,
+      "warmup": { "101": -3, "138": -3, "197": -2 },
+      "expectedPair": 145,
+      "expectedTarget": "r3.lower-limbs"
     }
   ]
 }

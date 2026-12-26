@@ -50,6 +50,10 @@ public sealed partial class ExerciseSessionService
         Dictionary<int, bool> eligibility = GetFitnessEligibility(state);
         HashSet<int> excluded = GetExcludedMovementIds(state);
         HashSet<int> declined = GetDifficultyDeclinedMovementIds(state);
+        // Avoid solving for refused additions just because they would be
+        // acceptable in a phase this workout never reaches.
+        var phases = Enumerable.Range(1, state.ActiveWorkoutMinutes)
+            .Select(WorkoutExercisePhasePolicy.FromOneBasedBlockOrder).Distinct().ToArray();
         Exercise[] available = _exercises.Where(root =>
             root.SequenceBlocks.Length > 0 && root.SequenceBlocks.Length <= remaining &&
             WorkoutSequencePolicy.GetSidedBlockCount(root) <= sidedBudget &&
@@ -57,8 +61,7 @@ public sealed partial class ExerciseSessionService
             !usedMovements.Contains(WorkoutModifierPolicy.GetSessionMovementId(root)) &&
             !excluded.Contains(WorkoutModifierPolicy.GetSessionMovementId(root)) &&
             !declined.Contains(WorkoutModifierPolicy.GetSessionMovementId(root)) &&
-            Enum.GetValues<WorkoutExercisePhase>().Any(phase => phase != WorkoutExercisePhase.Unknown &&
-                GetPhaseRefusalDepth(state, root, phase) == 0) &&
+            phases.Any(phase => GetPhaseRefusalDepth(state, root, phase) == 0) &&
             GetSequenceExercises(root).All(member => IsCompatibleWithModifiers(member, state.ActiveWorkoutModifiers)))
             .ToArray();
         if (available.Length == 0) return false;

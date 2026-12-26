@@ -77,23 +77,24 @@ for (const minutes of [3, 5, 7]) {
   });
 }
 
-for (const item of squat.cases) {
+for (const overrides of squat.cases) {
+  const item = {...squat, ...overrides};
   test("downvoted squats stay out when " + item.name, () => {
-    const exercises = catalog.filter(e => squat.exerciseIds.includes(e.id));
+    const exercises = catalog.filter(e => item.exerciseIds.includes(e.id));
     const session = new WorkoutSession(exercises, createDefaultState(), () => 0.42, () => now);
     session.initialize();
     session.state.exerciseScoreAdjustmentsByPhase.Warmup = {...item.warmup};
-    session.state.keptExerciseRootIdsBySelectionGroupId["r7.lower-legs-feet"] = [squat.keptCalfRaise];
-    session.startWorkout(squat.minutes, squat.modifiers);
+    session.state.keptExerciseRootIdsBySelectionGroupId["r7.lower-legs-feet"] = [item.keptCalfRaise];
+    session.startWorkout(item.minutes, item.modifiers);
 
     const rounds = session.getActiveGroups();
-    assert.equal(rounds.length, squat.minutes);
+    assert.equal(rounds.length, item.minutes);
     assert.equal(rounds.filter(g => session.getSelectedExercise(g).id === item.expectedPair).length, 2);
     const selections = session.state.activeWorkoutSession.initialSelections;
     assert.ok(selections.some(s => s.coveredWorkoutGroupIds.includes(item.expectedTarget)));
     assert.ok(selections.every(s => !Object.hasOwn(item.warmup, s.rootExerciseId) && s.setCount === 1));
     assert.deepEqual(session.state.exerciseScoreAdjustmentsByPhase.Warmup, item.warmup);
-    assert.ok(session.state.keptExerciseRootIdsBySelectionGroupId["r7.lower-legs-feet"].includes(squat.keptCalfRaise));
+    assert.ok(session.state.keptExerciseRootIdsBySelectionGroupId["r7.lower-legs-feet"].includes(item.keptCalfRaise));
     const saved = new WorkoutSession(exercises, structuredClone(session.state), () => 0.9, () => now);
     saved.restoreAfterReopen();
     assert.deepEqual(saved.getActiveGroups(), rounds);

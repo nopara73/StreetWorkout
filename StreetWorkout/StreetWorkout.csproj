@@ -8,8 +8,8 @@
     <!-- Installed identity. Keep this and both activity names stable across upgrades. -->
     <ApplicationId>com.local.nomadicmethod</ApplicationId>
     <ApplicationTitle>Street Workout</ApplicationTitle>
-    <ApplicationVersion>221</ApplicationVersion>
-    <ApplicationDisplayVersion>3.97</ApplicationDisplayVersion>
+    <ApplicationVersion>222</ApplicationVersion>
+    <ApplicationDisplayVersion>3.98</ApplicationDisplayVersion>
     <StreetWorkoutDebuggable>false</StreetWorkoutDebuggable>
     <!-- Device deployments must remain launchable without transient fast-deploy files. -->
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>

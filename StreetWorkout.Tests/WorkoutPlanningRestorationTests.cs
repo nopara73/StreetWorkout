@@ -88,7 +88,8 @@ public sealed class WorkoutPlanningRestorationTests
 
     private sealed record SquatFixture(int Minutes, WorkoutModifiers Modifiers, int[] ExerciseIds,
         int KeptCalfRaise, SquatCase[] Cases);
-    private sealed record SquatCase(Dictionary<int, int> Warmup, int ExpectedPair, string ExpectedTarget);
+    private sealed record SquatCase(Dictionary<int, int> Warmup, int ExpectedPair, string ExpectedTarget,
+        int[]? ExerciseIds = null, WorkoutModifiers? Modifiers = null, int? KeptCalfRaise = null);
     private static SquatFixture Squats() => JsonSerializer.Deserialize<SquatFixture>(File.ReadAllText(Path.Combine(
         AppContext.BaseDirectory, "Assets", "rejected-squat.json")), JsonOptions)!;
 
@@ -125,17 +126,19 @@ public sealed class WorkoutPlanningRestorationTests
     [Theory]
     [InlineData(0)]
     [InlineData(1)]
+    [InlineData(2)]
     public void DownvotedSquatsDoNotReturnWhenPairsCompeteForTime(int caseIndex)
     {
         var fixture = Squats();
         var item = fixture.Cases[caseIndex];
-        var catalog = Catalog().Where(e => fixture.ExerciseIds.Contains(e.Id)).ToArray();
+        var catalog = Catalog().Where(e => (item.ExerciseIds ?? fixture.ExerciseIds).Contains(e.Id)).ToArray();
+        int kept = item.KeptCalfRaise ?? fixture.KeptCalfRaise;
         var service = new ExerciseSessionService(catalog, new Random(12), () => Now);
         var state = new WorkoutState();
         service.Initialize(state);
         state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup] = new(item.Warmup);
-        state.KeptExerciseRootIdsBySelectionGroupId["r7.lower-legs-feet"] = [fixture.KeptCalfRaise];
-        service.StartWorkout(state, fixture.Minutes, fixture.Modifiers);
+        state.KeptExerciseRootIdsBySelectionGroupId["r7.lower-legs-feet"] = [kept];
+        service.StartWorkout(state, fixture.Minutes, item.Modifiers ?? fixture.Modifiers);
 
         var rounds = service.GetActiveGroups(state).ToArray();
         Assert.Equal(fixture.Minutes, rounds.Length);
@@ -148,7 +151,7 @@ public sealed class WorkoutPlanningRestorationTests
             Assert.Equal(1, s.SetCount);
         });
         Assert.Equal(item.Warmup, state.ExerciseScoreAdjustmentsByPhase[WorkoutExercisePhase.Warmup]);
-        Assert.Contains(fixture.KeptCalfRaise, state.KeptExerciseRootIdsBySelectionGroupId["r7.lower-legs-feet"]);
+        Assert.Contains(kept, state.KeptExerciseRootIdsBySelectionGroupId["r7.lower-legs-feet"]);
         var saved = Reload(state);
         service.RestoreAfterReopen(saved);
         Assert.Equal(rounds, service.GetActiveGroups(saved));

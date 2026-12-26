@@ -5527,13 +5527,16 @@ export class WorkoutSession {
     const eligibility = this.getFitnessEligibility();
     const excluded = this.getExcludedMovementIds();
     const declined = this.getDifficultyDeclinedMovementIds();
+    // Avoid solving for refused additions in phases this workout never reaches.
+    const phases = [...new Set(Array.from({length: this.state.activeWorkoutMinutes},
+      (_, index) => getWorkoutExercisePhase(index + 1)))];
     const available = this.exercises.filter(root => root.sequenceBlocks.length > 0 &&
       root.sequenceBlocks.length <= remaining && getSidedBlockCount(root) <= sidedBudget &&
       this.getSequenceRoot(root).id === root.id &&
       eligibility.get(root.id) && !usedMovements.has(getSessionMovementId(root)) &&
       !excluded.has(getSessionMovementId(root)) &&
       !declined.has(getSessionMovementId(root)) &&
-      ["Warmup", "PeakPerformance", "Fatigued"].some(phase => this.getPhaseRefusalDepth(root, phase) === 0) &&
+      phases.some(phase => this.getPhaseRefusalDepth(root, phase) === 0) &&
       this.getSequenceExercises(root).every(member => isCompatibleWithWorkoutModifiers(member, this.state.activeWorkoutModifiers)));
     if (!available.length) return false;
     const occupiedGroupIds = new Set(groups.map(g => g.id));
@@ -6380,6 +6383,21 @@ export class WorkoutSession {
           this.state.activeCatalogRevision,
         ) || retained.has(group.id))
       : [];
+  }
+
+  // The resolved partition comes first, then extra slots are appended. A
+  // broader replacement can own required coverage from another resolution.
+  getRequiredSelectionGroupIds(modifiers) {
+    const remaining = new Set(getResolution(Math.min(this.state.activeWorkoutMinutes, 30)).groups
+      .filter(group => isSelectionGroupAvailable(group, modifiers, this.state.activeCatalogRevision))
+      .flatMap(group => group.canonicalGroups));
+    const required = new Set();
+    for (const group of this.getSelectionGroups(modifiers)) {
+      if (!group.canonicalGroups.some(muscle => remaining.has(muscle))) continue;
+      required.add(group.id);
+      for (const muscle of group.canonicalGroups) remaining.delete(muscle);
+    }
+    return required;
   }
 
   getRecoveryLightStatus(modifiers = this.state.activeWorkoutModifiers) {
@@ -7531,8 +7549,7 @@ export class WorkoutSession {
     }
     const selectionGeometry = selectionGeometryOverride ??
       (preserveSelectionGeometry ? this.getSelectedSequencePlacements() : null);
-    const requiredGroupIds = selectionGeometry === null ? null : new Set(getResolution(
-      this.state.activeWorkoutMinutes > 30 ? 30 : this.state.activeWorkoutMinutes).groups.map(g => g.id));
+    const requiredGroupIds = selectionGeometry === null ? null : this.getRequiredSelectionGroupIds(modifiers);
 
     const fitness = this.getFitnessSelectionContext();
     const hasFrozenSavedLineup = allowSavedSelectionException && (this.state.activeWorkoutSession !== null ||
@@ -9296,9 +9313,7 @@ export class WorkoutSession {
     lockedSelectionGroupIds = new Set(),
   ) {
     const groups = this.getSelectionGroups();
-    const requiredGroups = new Set(getResolution(
-      Math.min(this.state.activeWorkoutMinutes, 30),
-    ).groups.map(group => group.id));
+    const requiredGroups = this.getRequiredSelectionGroupIds(this.state.activeWorkoutModifiers);
     const keptExerciseIds = new Set(Object.values(
       this.state.keptExerciseRootIdsBySelectionGroupId,
     ).flat());
