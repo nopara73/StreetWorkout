@@ -885,13 +885,13 @@ test("web and mobile persist one combined duration and modifier selection contex
     typeof exercise.soleWallContactRequired === "boolean"));
   assert.ok(catalog.every((exercise) =>
     !exercise.soleWallContactRequired || exercise.wallRequired));
-  assert.equal(catalog.filter((exercise) => exercise.wallRequired).length, 58);
+  assert.equal(catalog.filter((exercise) => exercise.wallRequired).length, 62);
   assert.equal(catalog.filter((exercise) =>
-    exercise.wallRequired && !exercise.soleWallContactRequired).length, 38);
+    exercise.wallRequired && !exercise.soleWallContactRequired).length, 40);
   assert.deepEqual(
     new Set(catalog.filter((exercise) => exercise.soleWallContactRequired)
       .map((exercise) => exercise.id)),
-    new Set([563, 564, 567, 568, 574, 633, 1272, 1276, 1278, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1290, 1291, 1293, 1728]),
+    new Set([563, 564, 567, 568, 574, 633, 1272, 1276, 1278, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1290, 1291, 1293, 1728, 1806, 1822]),
   );
   assert.ok(catalog.every((exercise) =>
     exercise.insectCompatibility === EXERCISE_INSECT_COMPATIBILITY.Compatible ||
@@ -921,14 +921,14 @@ test("web and mobile persist one combined duration and modifier selection contex
     exercise.shyCompatibility === EXERCISE_SHY_COMPATIBILITY.Compatible ||
     exercise.shyCompatibility === EXERCISE_SHY_COMPATIBILITY.Incompatible));
   assert.equal(catalog.filter((exercise) =>
-    exercise.shyCompatibility === EXERCISE_SHY_COMPATIBILITY.Compatible).length, 738);
+    exercise.shyCompatibility === EXERCISE_SHY_COMPATIBILITY.Compatible).length, 823);
   assert.equal(catalog.filter((exercise) =>
-    exercise.shyCompatibility === EXERCISE_SHY_COMPATIBILITY.Incompatible).length, 225);
+    exercise.shyCompatibility === EXERCISE_SHY_COMPATIBILITY.Incompatible).length, 309);
   assert.deepEqual(
     new Set(catalog.filter((exercise) =>
       exercise.upperBodyClothingRequirement === "ClothingRequired")
       .map((exercise) => exercise.id)),
-    new Set([134, 137, 175, 579, 580, 801, 913, 1057, 1058, 1060, 1062, 1064, 1067, 1068, 1072, 1075, 1078, 1079, 1083, 1084, 1088, 1090, 1093, 1097, 1098, 1099, 1101, 1104, 1105, 1106, 1110, 1112, 1115, 1117, 1118, 1122, 1123, 1138, 1139, 1140, 1141, 1148, 1149, 1150, 1155, 1156, 1157, 1158, 1160, 1168, 1169, 1170, 1171, 1172, 1173, 1176, 1177, 1178, 1179, 1180, 1181, 1182, 1183, 1184, 1185, 1187, 1191, 1193, 1194, 1201, 1202, 1204, 1205, 1208, 1209, 1214, 1216, 1217, 1218, 1221, 1222, 1224, 1225, 1226, 1227, 1230, 1231, 1233, 1238, 1240, 1246, 1248, 1249, 1252, 1253, 1262, 1272, 1274, 1276, 1281, 1283, 1284, 1285, 1286, 1287, 1288, 1291, 1292, 1293, 1427, 1428, 1436, 1437, 1522, 1523, 1726, 1728, 1729, 1752, 1772]),
+    new Set([134, 137, 175, 579, 580, 801, 913, 1057, 1058, 1060, 1062, 1064, 1067, 1068, 1072, 1075, 1078, 1079, 1083, 1084, 1088, 1090, 1093, 1097, 1098, 1099, 1101, 1104, 1105, 1106, 1110, 1112, 1115, 1117, 1118, 1122, 1123, 1138, 1139, 1140, 1141, 1148, 1149, 1150, 1155, 1156, 1157, 1158, 1160, 1168, 1169, 1170, 1171, 1172, 1173, 1176, 1177, 1178, 1179, 1180, 1181, 1182, 1183, 1184, 1185, 1187, 1191, 1193, 1194, 1201, 1202, 1204, 1205, 1208, 1209, 1214, 1216, 1217, 1218, 1221, 1222, 1224, 1225, 1226, 1227, 1230, 1231, 1233, 1238, 1240, 1246, 1248, 1249, 1252, 1253, 1262, 1272, 1274, 1276, 1281, 1283, 1284, 1285, 1286, 1287, 1288, 1291, 1292, 1293, 1427, 1428, 1436, 1437, 1522, 1523, 1726, 1728, 1729, 1752, 1772, 1789, 1801, 1802, 1809, 1814, 1826, 1827, 1836, 1838, 1858, 1865, 1885, 1886, 1887, 1896, 1918, 1919, 1920, 1933]),
   );
   assert.deepEqual(
     new Set(catalog.filter((exercise) =>
@@ -1648,6 +1648,16 @@ test("static exercises use the same user-facing mode label on both platforms", (
     webApp,
     /exercise\.mode === "Hold" \? "Static" : "Repetition"/,
   );
+});
+
+test("the static label stays with workout progress, outside the demonstration", () => {
+  const androidHeader = workoutLayout.slice(
+    workoutLayout.indexOf("@+id/workout_header"),
+    workoutLayout.indexOf("@+id/exercise_media_area"),
+  );
+  const webHeader = webIndex.match(/<header id="workout-header"[^>]*>([\s\S]*?)<\/header>/)?.[1];
+  assert.match(androidHeader, /@\+id\/workout_progress_text[\s\S]*@\+id\/exercise_mode_badge/);
+  assert.match(webHeader, /id="workout-progress-text"[\s\S]*id="hold-badge"/);
 });
 
 test("literal work-block timelines and logical exercise progress match", () => {
@@ -2507,7 +2517,7 @@ test("all bilateral, directional, linked, and repeated work uses one sequence mo
     catalog
       .filter((exercise) => exercise.directionSequence !== "None")
       .map((exercise) => exercise.id),
-    [236, 275, 406, 409, 516, 561, 588, 608, 611, 743, 1018, 1109, 1180, 1225, 1230, 1299, 1303, 1508, 1533, 1535, 1753, 1761, 1763],
+    [236, 275, 406, 409, 516, 561, 588, 608, 611, 743, 1018, 1109, 1180, 1225, 1230, 1299, 1303, 1508, 1533, 1535, 1753, 1761, 1763, 1824, 1907],
   );
   assert.ok(catalog.every((exercise) =>
     !Object.hasOwn(exercise, "directionPartnerExerciseId")));

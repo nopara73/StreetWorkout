@@ -101,6 +101,7 @@
         'Boxing cardio conditioning' = @('boxing', 'fitness_endurance')
         'Boxing conditioning' = @('boxing')
         'Brain-calibration training' = @('neuromotor_rehabilitation')
+        'Breaking' = @('breaking')
         'Breathing exercise' = @('breathwork_mobility_flows')
         'Breath-led conditioning' = @('breathwork_mobility_flows')
         'Breath-led mobility' = @('breathwork_mobility_flows')

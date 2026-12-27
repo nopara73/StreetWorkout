@@ -4,7 +4,10 @@
     # rule never manufactures another physical identity. A workout may select
     # at most one member of a family as a base muscle-group slot.
     Families = @{
-        '1768' = @(1768, 1769) # Feet together and straddled are two shapes of the same two-hand balance.
+        '1524' = @(1524, 1936)
+        '1805' = @(1805, 1922)
+        '1251' = @(1251, 1803)
+        '1768' = @(1768, 1769, 1913) # Straight, straddle and tuck shapes share the same two-hand balance.
         '196' = @(196, 1751) # Directional cue uses the existing movement.
         '21' = @(21, 1750, 1773) # Planted single-leg hinge, including the cued repetition and stationary back scale.
         '612' = @(612, 1749) # The cue changes only the side of the existing movement.

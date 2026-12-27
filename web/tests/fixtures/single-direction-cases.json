@@ -1,7 +1,7 @@
 {
   "shortMinutes": [3, 5, 7, 10, 15, 20],
   "completeMinutes": [30, 45, 60, 90],
-  "directionalRoots": [409, 561, 608, 611, 1018, 1761, 1763],
+  "directionalRoots": [409, 561, 608, 611, 1018, 1761, 1763, 1824, 1907],
   "preferredRoot": 608,
   "directionCue": "Counterclockwise",
   "mediaSegment": "FirstDirection"

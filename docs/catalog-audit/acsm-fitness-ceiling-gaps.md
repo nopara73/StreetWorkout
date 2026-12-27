@@ -2,20 +2,20 @@
 
 **PASS** — All 30 combinations meet the minimum of 7 distinct movements. The smallest group has 10.
 
-Catalog revision 114 contains 963 assessed exercise records. Only complete, selectable sequences count. Each member must train the listed ability at that level. Sides, directions, sets and aliases count once per movement in each cell.
+Catalog revision 115 contains 1132 assessed exercise records. Only complete, selectable sequences count. Each member must train the listed ability at that level. Sides, directions, sets and aliases count once per movement in each cell.
 
 | Characteristic | Level 1 | Level 2 | Level 3 |
 | --- | ---: | ---: | ---: |
-| Cardiorespiratory endurance | 128 | 95 | 31 |
-| Muscular strength | 333 | 236 | 26 |
-| Muscular endurance | 300 | 525 | 25 |
-| Flexibility | 116 | 166 | 11 |
-| Agility | 13 | 18 | 13 |
-| Balance | 93 | 83 | 25 |
-| Coordination | 234 | 241 | 45 |
-| Power | 50 | 56 | 13 |
+| Cardiorespiratory endurance | 128 | 109 | 34 |
+| Muscular strength | 343 | 310 | 60 |
+| Muscular endurance | 305 | 656 | 27 |
+| Flexibility | 116 | 245 | 69 |
+| Agility | 13 | 34 | 13 |
+| Balance | 93 | 145 | 57 |
+| Coordination | 234 | 345 | 69 |
+| Power | 50 | 70 | 23 |
 | Reaction time | 30 | 41 | 10 |
-| Speed | 33 | 77 | 38 |
+| Speed | 33 | 79 | 40 |
 
 Every exercise has a rating from 1 to 3 for each ability. Only reviewed training claims count toward coverage. A minimum rating alone cannot establish a training claim.
 
@@ -27,16 +27,16 @@ The ratings are provisional estimates for repeated 45-second blocks. Each level 
 
 | Characteristic | Level 1 | Level 2 | Level 3 |
 | --- | ---: | ---: | ---: |
-| Cardiorespiratory endurance | 0 | 36 | 0 |
-| Muscular strength | 1 | 56 | 9 |
-| Muscular endurance | 6 | 160 | 5 |
-| Flexibility | 73 | 115 | 2 |
-| Agility | 0 | 5 | 0 |
-| Balance | 3 | 39 | 11 |
-| Coordination | 35 | 143 | 13 |
-| Power | 0 | 22 | 4 |
+| Cardiorespiratory endurance | 0 | 42 | 3 |
+| Muscular strength | 1 | 97 | 43 |
+| Muscular endurance | 6 | 214 | 7 |
+| Flexibility | 73 | 180 | 61 |
+| Agility | 0 | 8 | 0 |
+| Balance | 3 | 66 | 43 |
+| Coordination | 35 | 193 | 37 |
+| Power | 0 | 27 | 14 |
 | Reaction time | 1 | 5 | 0 |
-| Speed | 0 | 9 | 0 |
+| Speed | 0 | 9 | 2 |
 
 This historical comparison has no minimum. Keep each movement’s full supported range even if a cell here is empty.
 

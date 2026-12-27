@@ -18,4 +18,6 @@
     1753 = 'CounterclockwiseThenClockwise'
     1761 = 'ClockwiseThenCounterclockwise'
     1763 = 'ClockwiseThenCounterclockwise'
+    1824 = 'ClockwiseThenCounterclockwise'
+    1907 = 'CounterclockwiseThenClockwise'
 }

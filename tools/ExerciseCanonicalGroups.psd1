@@ -994,4 +994,173 @@
     1771 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @('GlutealExtensors') }
     1772 = @{ Primary = 'DeepAndIntersegmentalBack'; Secondary = @('PosteriorThighAndKneeFlexors') }
     1773 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @('GlutealExtensors') }
+    1774 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'CalfDeepPosteriorLegAndPlantarFoot', 'Soleus') }
+    1775 = @{ Primary = 'GlutealExtensors'; Secondary = @('MedialAndDeepKneeExtensors', 'LateralKneeExtensors', 'CalfDeepPosteriorLegAndPlantarFoot', 'Soleus') }
+    1776 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'CalfDeepPosteriorLegAndPlantarFoot', 'Soleus') }
+    1777 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @() }
+    1778 = @{ Primary = 'AbdominalWall'; Secondary = @('HipAbductors') }
+    1779 = @{ Primary = 'AbdominalWall'; Secondary = @('HipFlexors') }
+    1780 = @{ Primary = 'HipFlexors'; Secondary = @('AbdominalWall') }
+    1781 = @{ Primary = 'Chest'; Secondary = @('ElbowExtensors') }
+    1782 = @{ Primary = 'HipAbductors'; Secondary = @('GlutealExtensors') }
+    1783 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'HipFlexors', 'CalfDeepPosteriorLegAndPlantarFoot', 'Soleus') }
+    1784 = @{ Primary = 'Chest'; Secondary = @('ElbowExtensors') }
+    1785 = @{ Primary = 'ForearmFlexorsAndPronators'; Secondary = @() }
+    1786 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ElbowExtensors') }
+    1787 = @{ Primary = 'AbdominalWall'; Secondary = @('SpinalExtensors') }
+    1788 = @{ Primary = 'ShoulderAdductorsAndExtensors'; Secondary = @('AbdominalWall', 'HipFlexors') }
+    1789 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ElbowExtensors', 'GlutealExtensors') }
+    1790 = @{ Primary = 'HipFlexors'; Secondary = @('PosteriorThighAndKneeFlexors') }
+    1791 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ElbowExtensors', 'ShoulderAdductorsAndExtensors') }
+    1792 = @{ Primary = 'MajorHipAdductors'; Secondary = @('DeepAndIntersegmentalBack') }
+    1793 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'MajorHipAdductors', 'PosteriorThighAndKneeFlexors') }
+    1794 = @{ Primary = 'ElbowExtensors'; Secondary = @('ShoulderAbductors', 'Chest') }
+    1795 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @() }
+    1796 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ForearmFlexorsAndPronators', 'SpinalExtensors') }
+    1797 = @{ Primary = 'GlutealExtensors'; Secondary = @('ShoulderAbductors', 'ElbowExtensors', 'HipFlexors') }
+    1798 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'HipFlexors', 'AbdominalWall') }
+    1799 = @{ Primary = 'GlutealExtensors'; Secondary = @('PosteriorThighAndKneeFlexors') }
+    1800 = @{ Primary = 'ElbowExtensors'; Secondary = @('ShoulderAbductors', 'DeepHipRotators') }
+    1801 = @{ Primary = 'SpinalExtensors'; Secondary = @('GlutealExtensors', 'ElbowExtensors') }
+    1802 = @{ Primary = 'AbdominalWall'; Secondary = @('SpinalExtensors') }
+    1803 = @{ Primary = 'GlutealExtensors'; Secondary = @('ElbowExtensors') }
+    1804 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'AbdominalWall', 'HipFlexors', 'ShoulderAdductorsAndExtensors') }
+    1805 = @{ Primary = 'AbdominalWall'; Secondary = @('ShoulderAbductors', 'PosteriorThighAndKneeFlexors') }
+    1806 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @('HipFlexors') }
+    1807 = @{ Primary = 'HipFlexors'; Secondary = @('AbdominalWall', 'PosteriorThighAndKneeFlexors') }
+    1808 = @{ Primary = 'ElbowExtensors'; Secondary = @('ShoulderAbductors', 'MajorHipAdductors') }
+    1809 = @{ Primary = 'SpinalExtensors'; Secondary = @('MedialAndDeepKneeExtensors', 'HipFlexors') }
+    1810 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @() }
+    1811 = @{ Primary = 'SpinalExtensors'; Secondary = @('MedialAndDeepKneeExtensors', 'HipFlexors') }
+    1812 = @{ Primary = 'HipFlexors'; Secondary = @('PosteriorThighAndKneeFlexors', 'GlutealExtensors') }
+    1813 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @('MajorHipAdductors') }
+    1814 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @('SpinalExtensors') }
+    1815 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @() }
+    1816 = @{ Primary = 'ScapularGirdle'; Secondary = @('ShoulderAbductors') }
+    1817 = @{ Primary = 'HipAbductors'; Secondary = @('GlutealExtensors') }
+    1818 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'ShoulderAdductorsAndExtensors') }
+    1819 = @{ Primary = 'GlutealExtensors'; Secondary = @('ShoulderAbductors', 'DeepAndIntersegmentalBack') }
+    1820 = @{ Primary = 'HipFlexors'; Secondary = @('AbdominalWall', 'PosteriorThighAndKneeFlexors') }
+    1821 = @{ Primary = 'HipFlexors'; Secondary = @('MajorHipAdductors', 'ShoulderAdductorsAndExtensors') }
+    1822 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ElbowExtensors', 'ScapularGirdle') }
+    1823 = @{ Primary = 'HipFlexors'; Secondary = @('AbdominalWall', 'MedialAndDeepKneeExtensors') }
+    1824 = @{ Primary = 'ShoulderAbductors'; Secondary = @('HipFlexors', 'AbdominalWall', 'ElbowExtensors') }
+    1825 = @{ Primary = 'GlutealExtensors'; Secondary = @('MedialAndDeepKneeExtensors', 'LateralKneeExtensors', 'ElbowExtensors') }
+    1826 = @{ Primary = 'AbdominalWall'; Secondary = @('MedialAndDeepKneeExtensors', 'GlutealExtensors') }
+    1827 = @{ Primary = 'AbdominalWall'; Secondary = @('HipFlexors') }
+    1828 = @{ Primary = 'GlutealExtensors'; Secondary = @('ShoulderAbductors', 'ElbowExtensors') }
+    1829 = @{ Primary = 'MajorHipAdductors'; Secondary = @('PosteriorThighAndKneeFlexors') }
+    1830 = @{ Primary = 'ElbowExtensors'; Secondary = @('ShoulderAbductors', 'GlutealExtensors') }
+    1831 = @{ Primary = 'MajorHipAdductors'; Secondary = @('PosteriorThighAndKneeFlexors', 'MedialAndDeepKneeExtensors') }
+    1832 = @{ Primary = 'AbdominalWall'; Secondary = @('HipAbductors', 'ShoulderAbductors') }
+    1833 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('GlutealExtensors') }
+    1834 = @{ Primary = 'DeepHipRotators'; Secondary = @('ShoulderAdductorsAndExtensors') }
+    1835 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'HipFlexors') }
+    1836 = @{ Primary = 'ShoulderAdductorsAndExtensors'; Secondary = @('Chest') }
+    1837 = @{ Primary = 'AbdominalWall'; Secondary = @('GlutealExtensors', 'SpinalExtensors') }
+    1838 = @{ Primary = 'ElbowExtensors'; Secondary = @('Chest', 'SpinalExtensors') }
+    1839 = @{ Primary = 'HipFlexors'; Secondary = @('HipAbductors', 'PosteriorThighAndKneeFlexors', 'GlutealExtensors') }
+    1840 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('HipFlexors') }
+    1841 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @('HipFlexors') }
+    1842 = @{ Primary = 'DeepHipRotators'; Secondary = @('MedialAndDeepKneeExtensors', 'GlutealExtensors') }
+    1843 = @{ Primary = 'AbdominalWall'; Secondary = @('HipFlexors', 'HipAbductors', 'ShoulderAbductors') }
+    1844 = @{ Primary = 'AbdominalWall'; Secondary = @('SpinalExtensors', 'ShoulderAbductors') }
+    1845 = @{ Primary = 'SpinalExtensors'; Secondary = @('PosteriorThighAndKneeFlexors', 'HipFlexors', 'MedialAndDeepKneeExtensors') }
+    1846 = @{ Primary = 'ShoulderAbductors'; Secondary = @('AbdominalWall') }
+    1847 = @{ Primary = 'HipAbductors'; Secondary = @('MajorHipAdductors', 'PosteriorThighAndKneeFlexors') }
+    1848 = @{ Primary = 'HipAbductors'; Secondary = @('PosteriorThighAndKneeFlexors') }
+    1849 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'HipFlexors') }
+    1850 = @{ Primary = 'AbdominalWall'; Secondary = @('SpinalExtensors') }
+    1851 = @{ Primary = 'CalfDeepPosteriorLegAndPlantarFoot'; Secondary = @('MedialAndDeepKneeExtensors', 'LateralKneeExtensors', 'GlutealExtensors', 'HipFlexors', 'PosteriorThighAndKneeFlexors') }
+    1852 = @{ Primary = 'ElbowExtensors'; Secondary = @('Chest', 'SpinalExtensors') }
+    1853 = @{ Primary = 'HipFlexors'; Secondary = @('ShoulderAdductorsAndExtensors', 'SpinalExtensors') }
+    1854 = @{ Primary = 'ShoulderAbductors'; Secondary = @('MedialAndDeepKneeExtensors', 'ElbowExtensors') }
+    1855 = @{ Primary = 'Chest'; Secondary = @('ForearmFlexorsAndPronators') }
+    1856 = @{ Primary = 'ElbowExtensors'; Secondary = @('Chest', 'MedialAndDeepKneeExtensors', 'LateralKneeExtensors', 'GlutealExtensors', 'CalfDeepPosteriorLegAndPlantarFoot') }
+    1857 = @{ Primary = 'SpinalExtensors'; Secondary = @('AbdominalWall', 'ElbowExtensors') }
+    1858 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ElbowExtensors', 'GlutealExtensors', 'MedialAndDeepKneeExtensors', 'LateralKneeExtensors') }
+    1859 = @{ Primary = 'GlutealExtensors'; Secondary = @('ShoulderAbductors', 'SpinalExtensors') }
+    1860 = @{ Primary = 'GlutealExtensors'; Secondary = @('DeepHipRotators', 'DeepAndIntersegmentalBack') }
+    1861 = @{ Primary = 'Soleus'; Secondary = @() }
+    1862 = @{ Primary = 'ScapularGirdle'; Secondary = @('Chest', 'ElbowExtensors') }
+    1863 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ScapularGirdle') }
+    1864 = @{ Primary = 'SpinalExtensors'; Secondary = @('HipFlexors', 'MedialAndDeepKneeExtensors', 'ShoulderAdductorsAndExtensors') }
+    1865 = @{ Primary = 'SpinalExtensors'; Secondary = @('GlutealExtensors', 'HipFlexors', 'MedialAndDeepKneeExtensors') }
+    1866 = @{ Primary = 'MajorHipAdductors'; Secondary = @('PosteriorThighAndKneeFlexors', 'DeepAndIntersegmentalBack') }
+    1867 = @{ Primary = 'SpinalExtensors'; Secondary = @('HipFlexors', 'PosteriorThighAndKneeFlexors', 'MedialAndDeepKneeExtensors', 'ShoulderAdductorsAndExtensors') }
+    1868 = @{ Primary = 'MajorHipAdductors'; Secondary = @('HipFlexors') }
+    1869 = @{ Primary = 'HipAbductors'; Secondary = @('PosteriorThighAndKneeFlexors') }
+    1870 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ElbowExtensors', 'GlutealExtensors', 'AbdominalWall') }
+    1871 = @{ Primary = 'GlutealExtensors'; Secondary = @('HipAbductors', 'ShoulderAdductorsAndExtensors', 'HipFlexors') }
+    1872 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @('HipFlexors', 'ShoulderAdductorsAndExtensors') }
+    1873 = @{ Primary = 'DeepAndIntersegmentalBack'; Secondary = @('MedialAndDeepKneeExtensors', 'LateralKneeExtensors', 'MajorHipAdductors') }
+    1874 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @('MajorHipAdductors', 'ShoulderAdductorsAndExtensors') }
+    1875 = @{ Primary = 'HipFlexors'; Secondary = @('ElbowExtensors', 'ScapularGirdle', 'DeepHipRotators', 'PosteriorThighAndKneeFlexors') }
+    1876 = @{ Primary = 'HipFlexors'; Secondary = @('MajorHipAdductors', 'MedialAndDeepKneeExtensors') }
+    1877 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('AbdominalWall', 'HipFlexors', 'ShoulderAdductorsAndExtensors') }
+    1878 = @{ Primary = 'HipFlexors'; Secondary = @('ElbowExtensors', 'ScapularGirdle', 'AbdominalWall', 'PosteriorThighAndKneeFlexors') }
+    1879 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors') }
+    1880 = @{ Primary = 'GlutealExtensors'; Secondary = @('HipAbductors', 'PosteriorThighAndKneeFlexors') }
+    1881 = @{ Primary = 'ShoulderAdductorsAndExtensors'; Secondary = @('PosteriorThighAndKneeFlexors', 'AbdominalWall') }
+    1882 = @{ Primary = 'DeepHipRotators'; Secondary = @('HipFlexors', 'SpinalExtensors') }
+    1883 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('HipFlexors') }
+    1884 = @{ Primary = 'SpinalExtensors'; Secondary = @('HipFlexors', 'MedialAndDeepKneeExtensors', 'DeepHipRotators', 'ShoulderAdductorsAndExtensors') }
+    1885 = @{ Primary = 'ElbowExtensors'; Secondary = @('GlutealExtensors', 'SpinalExtensors', 'ShoulderAdductorsAndExtensors', 'CalfDeepPosteriorLegAndPlantarFoot') }
+    1886 = @{ Primary = 'AbdominalWall'; Secondary = @('HipFlexors') }
+    1887 = @{ Primary = 'SpinalExtensors'; Secondary = @('GlutealExtensors', 'ScapularGirdle') }
+    1888 = @{ Primary = 'GlutealExtensors'; Secondary = @('DeepHipRotators', 'HipFlexors', 'ElbowExtensors') }
+    1889 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'MajorHipAdductors', 'AbdominalWall') }
+    1890 = @{ Primary = 'AbdominalWall'; Secondary = @('GlutealExtensors') }
+    1891 = @{ Primary = 'ElbowExtensors'; Secondary = @('ShoulderAdductorsAndExtensors', 'SpinalExtensors', 'AbdominalWall') }
+    1892 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ElbowExtensors', 'ScapularGirdle') }
+    1893 = @{ Primary = 'GlutealExtensors'; Secondary = @('PosteriorThighAndKneeFlexors') }
+    1894 = @{ Primary = 'HipAbductors'; Secondary = @('AbdominalWall', 'ShoulderAbductors') }
+    1895 = @{ Primary = 'SpinalExtensors'; Secondary = @('PosteriorThighAndKneeFlexors', 'HipFlexors') }
+    1896 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @('AbdominalWall', 'SpinalExtensors') }
+    1897 = @{ Primary = 'LateralKneeExtensors'; Secondary = @('MedialAndDeepKneeExtensors', 'GlutealExtensors', 'ShoulderAdductorsAndExtensors') }
+    1898 = @{ Primary = 'AbdominalWall'; Secondary = @('HipAbductors', 'ShoulderAdductorsAndExtensors') }
+    1899 = @{ Primary = 'AbdominalWall'; Secondary = @('ShoulderAbductors', 'PosteriorThighAndKneeFlexors') }
+    1900 = @{ Primary = 'MajorHipAdductors'; Secondary = @() }
+    1901 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ElbowExtensors', 'MajorHipAdductors') }
+    1902 = @{ Primary = 'ShoulderAdductorsAndExtensors'; Secondary = @('PosteriorThighAndKneeFlexors', 'MajorHipAdductors') }
+    1903 = @{ Primary = 'MajorHipAdductors'; Secondary = @('ShoulderAdductorsAndExtensors', 'Soleus') }
+    1904 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ElbowExtensors', 'PosteriorThighAndKneeFlexors', 'HipFlexors') }
+    1905 = @{ Primary = 'ElbowExtensors'; Secondary = @('Chest') }
+    1906 = @{ Primary = 'AbdominalWall'; Secondary = @('MedialAndDeepKneeExtensors', 'LateralKneeExtensors', 'HipFlexors') }
+    1907 = @{ Primary = 'ShoulderAbductors'; Secondary = @('MedialAndDeepKneeExtensors', 'LateralKneeExtensors', 'HipFlexors') }
+    1908 = @{ Primary = 'ShoulderAbductors'; Secondary = @('HipFlexors', 'MedialAndDeepKneeExtensors') }
+    1909 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'AbdominalWall') }
+    1910 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'CalfDeepPosteriorLegAndPlantarFoot') }
+    1911 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @('HipFlexors') }
+    1912 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'ShoulderAdductorsAndExtensors') }
+    1913 = @{ Primary = 'ShoulderAbductors'; Secondary = @('ElbowExtensors', 'ScapularGirdle') }
+    1914 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'CalfDeepPosteriorLegAndPlantarFoot') }
+    1915 = @{ Primary = 'Chest'; Secondary = @('ElbowExtensors') }
+    1916 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'AbdominalWall', 'HipFlexors', 'ShoulderAdductorsAndExtensors') }
+    1917 = @{ Primary = 'DeepHipRotators'; Secondary = @('GlutealExtensors', 'MedialAndDeepKneeExtensors') }
+    1918 = @{ Primary = 'AbdominalWall'; Secondary = @('HipFlexors') }
+    1919 = @{ Primary = 'SpinalExtensors'; Secondary = @('DeepAndIntersegmentalBack') }
+    1920 = @{ Primary = 'AbdominalWall'; Secondary = @('PosteriorThighAndKneeFlexors', 'SpinalExtensors') }
+    1921 = @{ Primary = 'GlutealExtensors'; Secondary = @('ShoulderAbductors', 'AbdominalWall', 'DeepHipRotators') }
+    1922 = @{ Primary = 'ShoulderAbductors'; Secondary = @('AbdominalWall') }
+    1923 = @{ Primary = 'HipFlexors'; Secondary = @('MedialAndDeepKneeExtensors', 'GlutealExtensors', 'DeepAndIntersegmentalBack') }
+    1924 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @() }
+    1925 = @{ Primary = 'AbdominalWall'; Secondary = @('HipFlexors', 'DeepAndIntersegmentalBack') }
+    1926 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'MajorHipAdductors') }
+    1927 = @{ Primary = 'DeepAndIntersegmentalBack'; Secondary = @('HipFlexors', 'AbdominalWall') }
+    1928 = @{ Primary = 'ShoulderAdductorsAndExtensors'; Secondary = @('PosteriorThighAndKneeFlexors', 'ScapularGirdle') }
+    1929 = @{ Primary = 'DeepHipRotators'; Secondary = @('ShoulderAdductorsAndExtensors') }
+    1930 = @{ Primary = 'DeepHipRotators'; Secondary = @('HipFlexors') }
+    1931 = @{ Primary = 'ShoulderAdductorsAndExtensors'; Secondary = @('ElbowExtensors') }
+    1932 = @{ Primary = 'Chest'; Secondary = @('ScapularGirdle') }
+    1933 = @{ Primary = 'AbdominalWall'; Secondary = @('HipFlexors') }
+    1934 = @{ Primary = 'HipFlexors'; Secondary = @('MajorHipAdductors', 'AbdominalWall', 'PosteriorThighAndKneeFlexors') }
+    1935 = @{ Primary = 'SpinalExtensors'; Secondary = @('ShoulderAdductorsAndExtensors') }
+    1936 = @{ Primary = 'PosteriorThighAndKneeFlexors'; Secondary = @('HipFlexors', 'ElbowExtensors') }
+    1937 = @{ Primary = 'GlutealExtensors'; Secondary = @('PosteriorThighAndKneeFlexors') }
+    1938 = @{ Primary = 'ShoulderAbductors'; Secondary = @('MajorHipAdductors', 'AbdominalWall') }
+    1939 = @{ Primary = 'ShoulderAbductors'; Secondary = @('GlutealExtensors', 'DeepAndIntersegmentalBack', 'AbdominalWall') }
+    1940 = @{ Primary = 'MedialAndDeepKneeExtensors'; Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'MajorHipAdductors') }
+    1941 = @{ Primary = 'AbdominalWall'; Secondary = @('HipFlexors') }
+    1942 = @{ Primary = 'HipAbductors'; Secondary = @() }
 }

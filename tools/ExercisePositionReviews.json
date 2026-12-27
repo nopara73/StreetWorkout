@@ -7893,6 +7893,1417 @@
         "exercise_videos/exercise_1773.mp4": "5e566f8120c67e0b8b91e1b140352b8386585fa7f3b2e0db9cd3f8fb6a421f70",
         "exercise_hold_frames/exercise_1773.png": "0ece47aceed6f1148a018e5c2a09073869a82846931ef579098e24552421aa1c"
       }
+    },
+    {
+      "id": 1774,
+      "coverage": "Symmetric",
+      "reason": "The two feet take off together, land in a squat to the right and return to the original squat on the next jump.",
+      "media": {
+        "exercise_videos/exercise_1774.mp4": "fec711465dde9620fbaf0992fb23517749ecf3ab913d12fefcb4b19293414f16"
+      }
+    },
+    {
+      "id": 1775,
+      "coverage": "WholeLoop",
+      "reason": "A split landing on each lead and a two-foot squat landing complete the three-jump cycle. The arms change with the lead leg.",
+      "media": {
+        "exercise_videos/exercise_1775.mp4": "ad5a93c1199c80f77a77b14c5c48fc14211ab143898af8f20818486a16ef811a"
+      }
+    },
+    {
+      "id": 1776,
+      "coverage": "Symmetric",
+      "reason": "Both feet leave the same crouch and both arms and legs spread together in flight. The feet close again for each landing.",
+      "media": {
+        "exercise_videos/exercise_1776.mp4": "9772f203d78dfedd1c8633ea52f4f7be303a4bb2d162cfd1385fc7d6a3d2f81b"
+      }
+    },
+    {
+      "id": 1777,
+      "coverage": "OppositeBlocks",
+      "reason": "The same foot stays between the hands. The rear knee touches down, lifts as the front leg straightens and returns to the floor. The second block switches the forward foot.",
+      "media": {
+        "exercise_videos/exercise_1777.mp4": "a3d3c794109490e56978defc2738df370c76024e1252420cf9d7ddab20a8c68f"
+      }
+    },
+    {
+      "id": 1778,
+      "coverage": "WholeLoop",
+      "reason": "Each straight leg sweeps out on its own side and returns to plank before the other leg moves. Both hands stay put.",
+      "media": {
+        "exercise_videos/exercise_1778.mp4": "37968f94e8a886f99fe01c5eee4264fb28a623bc26ca87bb886beba6050ed3b8"
+      }
+    },
+    {
+      "id": 1779,
+      "coverage": "Symmetric",
+      "reason": "Both feet jump outside the hands and return to plank together twice. The palms stay on the floor throughout.",
+      "media": {
+        "exercise_videos/exercise_1779.mp4": "43f1ea03c51d8180872929ed1c64b3acb69098ec01e611ef3700a88f10bcae0f"
+      }
+    },
+    {
+      "id": 1780,
+      "coverage": "WholeLoop",
+      "reason": "Each change sends one foot to the outside of its hand as the other leg extends behind. Both lead positions repeat with the hands fixed.",
+      "media": {
+        "exercise_videos/exercise_1780.mp4": "81512534822cdfc3056568f2a0a79460cbc0e85dc966e67aca664db9416b593c"
+      }
+    },
+    {
+      "id": 1781,
+      "coverage": "Symmetric",
+      "reason": "The lower camera shows both hands leaving the floor to tap the chest together and returning under the shoulders. The toes stay planted.",
+      "media": {
+        "exercise_videos/exercise_1781.mp4": "aeb03880b4f810f0dcbfd8ff458c6d91a39de776446f021773ea3d555cd5d6a7"
+      }
+    },
+    {
+      "id": 1782,
+      "coverage": "OppositeBlocks",
+      "reason": "One knee draws the circle while both palms and the other knee stay planted. The mirrored block exchanges the working hip.",
+      "media": {
+        "exercise_videos/exercise_1782.mp4": "5bb42f86e83f207007053003b78117490ed3cf5eb121df3f7394069c203713dc"
+      }
+    },
+    {
+      "id": 1783,
+      "coverage": "Symmetric",
+      "reason": "Both feet spring from the same spot. The straight legs lift together toward both reaching hands and return together for the landing.",
+      "media": {
+        "exercise_videos/exercise_1783.mp4": "15142e86b7da3a12ccc51e85b5239766e2e905cb6ad1d9b0c31706a79eff2476"
+      }
+    },
+    {
+      "id": 1784,
+      "coverage": "Symmetric",
+      "reason": "Both hands push clear and reach forward together. Both toes remain on the ground throughout the flight and catch.",
+      "media": {
+        "exercise_videos/exercise_1784.mp4": "de29e9afc14080462a3c048f1121ec246e3e2b15009ecc1f6aacecf8beafdfb4"
+      }
+    },
+    {
+      "id": 1785,
+      "coverage": "Symmetric",
+      "reason": "The athlete kneels with both palms flat and all fingers pointing back toward the knees. Both wrists share the load.",
+      "media": {
+        "exercise_videos/exercise_1785.mp4": "9d6076e6372857e4b39da2eb03d6262ea98facad8e28fa321bb2f0dd35cfdf47",
+        "exercise_hold_frames/exercise_1785.png": "57e246f0c4e532bec70ed18ac339d887fc5fe91c90252505e6b7f7f8392c48be"
+      }
+    },
+    {
+      "id": 1786,
+      "coverage": "OppositeBlocks",
+      "reason": "From standing, one leg swings up first. Both hands take the weight as the legs open and the feet step down in sequence. The second block swaps the lead leg.",
+      "media": {
+        "exercise_videos/exercise_1786.mp4": "d59e56ba0c4f22c5e9d4aa23146fa01133f326a93855228a618ff3399c98c2d4"
+      }
+    },
+    {
+      "id": 1787,
+      "coverage": "Symmetric",
+      "reason": "The palms stay forward as both hips sink toward the heels. Both knees stay down through the glide forward to the lifted chest.",
+      "media": {
+        "exercise_videos/exercise_1787.mp4": "c9760f130e664d5ab413a4b37b597f8db86e8e2005fca4550e35e36563d00e71"
+      }
+    },
+    {
+      "id": 1788,
+      "coverage": "Symmetric",
+      "reason": "Both forearms take the upper-body load. Both heels rise, the hips stay high and the head is clear of the floor in the selected balance.",
+      "media": {
+        "exercise_videos/exercise_1788.mp4": "abf77b382c0214efb15bcf4ae5d57aabf3a2841a3c23cba94c04e89ce2adaac2",
+        "exercise_hold_frames/exercise_1788.png": "836331f71aa67dd11b8ad02717d8cef6563cb3434a36368c96b44e33a973fabe"
+      }
+    },
+    {
+      "id": 1789,
+      "coverage": "Symmetric",
+      "reason": "From the back both legs lift and fold together. Both hands press beside the head, both feet land in the bridge and the athlete rises to standing.",
+      "media": {
+        "exercise_videos/exercise_1789.mp4": "9e585080454f8632637c8f3344d98208d5bb8ff546ab8b11951b19f4888d994f"
+      }
+    },
+    {
+      "id": 1790,
+      "coverage": "OppositeBlocks",
+      "reason": "Both arms reach forward clear of one straight raised leg. The other shin stays folded on the floor. Swap the lifted and folded legs for the next block.",
+      "media": {
+        "exercise_videos/exercise_1790.mp4": "14e1e35f054b66e7dba283a04a8b4c35f6615fad0c7dea550ff745ed9d29180e",
+        "exercise_hold_frames/exercise_1790.png": "f1d180461d1d1d82d70430590265fa534bd66afb3ca6dcc4d9d3b04d0aaa8090"
+      }
+    },
+    {
+      "id": 1791,
+      "coverage": "WholeLoop",
+      "reason": "From a full arch each palm steps toward the feet in turn, shortening the bridge while the feet stay planted. Both sides take the load.",
+      "media": {
+        "exercise_videos/exercise_1791.mp4": "9f1c7948e94f0af00079ff5ef612b524912d4299892701c75da3ac3bf475ce69"
+      }
+    },
+    {
+      "id": 1792,
+      "coverage": "OppositeBlocks",
+      "reason": "Both feet stay turned out and both hands brace the thighs. One shoulder turns inward and down. The mirrored block reverses the upper-body twist.",
+      "media": {
+        "exercise_videos/exercise_1792.mp4": "6d1720b48f44e3ae0b792c023819edf38f6762bf5e378b7ef0d3b8875f19b3d2",
+        "exercise_hold_frames/exercise_1792.png": "ed577633e8c95cc5929e65e75750ac8e9de3dc475c6a167048ccd3f2c8164952"
+      }
+    },
+    {
+      "id": 1793,
+      "coverage": "WholeLoop",
+      "reason": "The athlete stays low, turns the long leg toes up and uses the hand by the bent knee for support. The shift goes to the opposite side and back.",
+      "media": {
+        "exercise_videos/exercise_1793.mp4": "04fd6f57fc7a48fca9cd3003f4fdcadb4b36f5d2e3b8aba4676800b080235dcd"
+      }
+    },
+    {
+      "id": 1794,
+      "coverage": "Symmetric",
+      "reason": "Both palms support the inversion with elbows kept deeply bent. The head stays clear and the legs extend together over the hands.",
+      "media": {
+        "exercise_videos/exercise_1794.mp4": "82bb618022ad4d43e72b782b3508e8352e11ee2906374ed16ec6a8381d5dbdc7",
+        "exercise_hold_frames/exercise_1794.png": "cf3c955cfcc6f1a9fce978434862a11b0df55164c4318782f936b8bbdb7d5d99"
+      }
+    },
+    {
+      "id": 1795,
+      "coverage": "OppositeBlocks",
+      "reason": "The leg toward screen left stays long with its heel down. The other knee and shin support the hips and the arms settle either side of the leg. Reverse the stance next block.",
+      "media": {
+        "exercise_videos/exercise_1795.mp4": "95c2303ac3a11138d8b0cfda0602e28069d035026ff9fbbbbffdcf901eef05be",
+        "exercise_hold_frames/exercise_1795.png": "6dc18f3a5b61b4164ead1f5441b4cc58c65bddc0f6a9d634720aa216dd87e390"
+      }
+    },
+    {
+      "id": 1796,
+      "coverage": "OppositeBlocks",
+      "reason": "One palm is the only base. The elbow braces the trunk, both legs extend together and the free arm opens out. The mirror swaps the support arm.",
+      "media": {
+        "exercise_videos/exercise_1796.mp4": "22ff0a8f58875cae269b4757e331a0ee793500ecaeed535459be46d342344b83",
+        "exercise_hold_frames/exercise_1796.png": "439f97f4bc1ccff7fa4f719923579a881d5c0ce28bf73fc3313acb4b499f965b"
+      }
+    },
+    {
+      "id": 1797,
+      "coverage": "OppositeBlocks",
+      "reason": "In a full bridge the athlete transfers onto one forefoot, lifts the other knee, holds it bent and lowers the foot again. A second block changes the supporting foot.",
+      "media": {
+        "exercise_videos/exercise_1797.mp4": "82184b89b04c4b9fa26f38dc5108cb30664f50103a91767d64b1f293bb63ef7b"
+      }
+    },
+    {
+      "id": 1798,
+      "coverage": "OppositeBlocks",
+      "reason": "One knee lowers first from the bridge, then the other. The athlete shifts over both shins, releases the hands and comes up to kneeling. The mirror changes the leading knee.",
+      "media": {
+        "exercise_videos/exercise_1798.mp4": "dbd14d9f372a9433eff462962725bd181fb6a3745d4309ffbfc3cbae08d6bce1"
+      }
+    },
+    {
+      "id": 1799,
+      "coverage": "OppositeBlocks",
+      "reason": "One foot stays planted as the other leg swings behind toward a vertical split. One forearm lowers onto the raised support on each kick. The mirror swaps both roles.",
+      "media": {
+        "exercise_videos/exercise_1799.mp4": "8130db635be3f42d413aef9b52bd02640c0e2b3b5ba12f2d0d5a9a21e0fa449a"
+      }
+    },
+    {
+      "id": 1800,
+      "coverage": "OppositeBlocks",
+      "reason": "Both palms support the body on one flat surface. One shin lies across the upper arms, the other leg reaches back and neither foot bears weight. The mirror exchanges legs.",
+      "media": {
+        "exercise_videos/exercise_1800.mp4": "2031311bbf4eff8e2ad56128d4f40331ec31bd9f3d7e526340edefd0587f0ecd",
+        "exercise_hold_frames/exercise_1800.png": "44a432acc9d6a5ce0a12fcbfbe71c1ba7feade6a536e2cff8589958a2d3ee876"
+      }
+    },
+    {
+      "id": 1801,
+      "coverage": "Symmetric",
+      "reason": "From a lifted chest both elbows bend, the chest rolls down and both legs swing up together. The athlete rocks back to straight arms without turning.",
+      "media": {
+        "exercise_videos/exercise_1801.mp4": "2f8e07cf71d3a67bce49e5880d1a28674a1a4de32a52835f3867f478becbdeb1"
+      }
+    },
+    {
+      "id": 1802,
+      "coverage": "Symmetric",
+      "reason": "Both legs rise together over the shoulders. The hands brace the back with the upper arms and elbows grounded and the head resting still.",
+      "media": {
+        "exercise_videos/exercise_1802.mp4": "01ffefe431d93264717d34347a3a2b7f9b20ed26778caad9e9d3f10ef5e31e33",
+        "exercise_hold_frames/exercise_1802.png": "e28c7fd0c5fbd4899a0d48e1cc90a07abddbfff3b241c51440d2b30272a82042"
+      }
+    },
+    {
+      "id": 1803,
+      "coverage": "Symmetric",
+      "reason": "Both legs begin straight on the floor. The hips travel forward and up, the feet flatten and both knees bend together. Both legs straighten again to finish seated.",
+      "media": {
+        "exercise_videos/exercise_1803.mp4": "dee11f9f4511b452500452dc5834a2137307c54bf26176040bf2665f1e753542"
+      }
+    },
+    {
+      "id": 1804,
+      "coverage": "Symmetric",
+      "reason": "Both feet remain flat with knees bent and both arms reaching beyond the head. The balance stays on the feet without touching down behind.",
+      "media": {
+        "exercise_videos/exercise_1804.mp4": "7f70da758a9becd6dc2d3bd8b0b682d43d2c639c3864b0ae27eb2220447e8289",
+        "exercise_hold_frames/exercise_1804.png": "8f4842dbd407f4917ba385b64315b5218b0cc59eb9017c1c004a01d36972546e"
+      }
+    },
+    {
+      "id": 1805,
+      "coverage": "Symmetric",
+      "reason": "With both forearms and the crown set, both straight legs rise together from the pike through horizontal to vertical without a jump.",
+      "media": {
+        "exercise_videos/exercise_1805.mp4": "9e45452a26474f19b31a9a2e87b4ffc4a8b87fe06b3eee7543ed0a68f3ce7a22"
+      }
+    },
+    {
+      "id": 1806,
+      "coverage": "OppositeBlocks",
+      "reason": "Both hands and one foot stay on the floor. The top of the raised foot rests against the wall. The mirror swaps the grounded and raised legs.",
+      "media": {
+        "exercise_videos/exercise_1806.mp4": "74163d969b59624f52962c2ddcc5858c6974aa4d277af07b85ea15ab786dcad5",
+        "exercise_hold_frames/exercise_1806.png": "cfcb30bb293040a05c3258f4ad99578d8adcd446b11b019f49f743f2f1223ae5"
+      }
+    },
+    {
+      "id": 1807,
+      "coverage": "Symmetric",
+      "reason": "The athlete balances on the hips with straight legs together. Both arms reach toward the toes with no hand support.",
+      "media": {
+        "exercise_videos/exercise_1807.mp4": "70186e00a3ff88739a1433398a748cce1b01ef5e1e9d953a79b19b8131991037",
+        "exercise_hold_frames/exercise_1807.png": "7970a2676581be48f93fad6058df8425345a97abbee69770185c6d05217aaed9"
+      }
+    },
+    {
+      "id": 1808,
+      "coverage": "OppositeBlocks",
+      "reason": "One thigh rests on the bent upper arm as the same leg extends out and the other reaches behind. Both palms take the weight. The mirror switches the supported leg and arm.",
+      "media": {
+        "exercise_videos/exercise_1808.mp4": "0cdc621a67a397f1ca6173878ba787ca92aee03ea776f344464539c1df2e090b",
+        "exercise_hold_frames/exercise_1808.png": "a433af87dac47f5b57b9869fec6b2d3e452d19207b96f1c2b47c62cd9733602d"
+      }
+    },
+    {
+      "id": 1809,
+      "coverage": "Symmetric",
+      "reason": "Both hands catch the ankles behind the trunk. Both knees and the chest lift at once while the abdomen and hips stay on the mat.",
+      "media": {
+        "exercise_videos/exercise_1809.mp4": "aacecc33f8b317bbe86972db1344b37d8b4d11ea08e963affdc8f22206107fd3",
+        "exercise_hold_frames/exercise_1809.png": "5355a4eba65679b225f9238c90be80629193818e75a85989267a995374a7f857"
+      }
+    },
+    {
+      "id": 1810,
+      "coverage": "WholeLoop",
+      "reason": "Stacked hands dip toward one foot, the ground between the feet and the other foot as the athlete stays folded and works back across the stance.",
+      "media": {
+        "exercise_videos/exercise_1810.mp4": "099f4e1507ee5057563b4e14aa013459b6e28eab0b8c5e3a3810030da7808881"
+      }
+    },
+    {
+      "id": 1811,
+      "coverage": "OppositeBlocks",
+      "reason": "One knee and the opposite palm stay grounded. The free hand catches the raised foot behind the torso and the thigh lifts. Mirror both points of support next block.",
+      "media": {
+        "exercise_videos/exercise_1811.mp4": "e2fce69bc27f4459554771f444a424e078e02c80b9abecad3e089a3d5b5c9753",
+        "exercise_hold_frames/exercise_1811.png": "631a98d23ca9cd39cf5988d211e364629b5644c607d97357c6056ff507049c77"
+      }
+    },
+    {
+      "id": 1812,
+      "coverage": "OppositeBlocks",
+      "reason": "The hips begin high, one straight leg lifts above the pelvis, then the knee folds under the trunk and the foot lands between the hands. The mirrored block changes the moving leg.",
+      "media": {
+        "exercise_videos/exercise_1812.mp4": "e71a7d88acaf327691ff5aaca03677baaaaad3a7ed3ba3e6a12bcd89e3800fd7"
+      }
+    },
+    {
+      "id": 1813,
+      "coverage": "OppositeBlocks",
+      "reason": "The athlete sits with one shin folded and one hand braced. The other hand holds the foot as the long leg sweeps out and back up beside the shoulder. The second block mirrors the grip and leg.",
+      "media": {
+        "exercise_videos/exercise_1813.mp4": "b0ee8b2cb9436b54c6dc563dfda897f20287df19ece945d1f7d2419bcf1d1704"
+      }
+    },
+    {
+      "id": 1814,
+      "coverage": "Symmetric",
+      "reason": "Both straight legs fold overhead until the toes touch down. The arms lie along the floor with palms clasped and both shoulders remain down.",
+      "media": {
+        "exercise_videos/exercise_1814.mp4": "cbd85e3f30abb9a7ab527fa200699ce433a27a79f1303ee0326d1d3dadf780e3",
+        "exercise_hold_frames/exercise_1814.png": "6167db86162cde26284a4ce39a67b4ccde4c94f6d3fc0d2524dbd32a14468a73"
+      }
+    },
+    {
+      "id": 1815,
+      "coverage": "Symmetric",
+      "reason": "The athlete sits on the floor, with both heels down and both knees straight, folding over both legs with a hand at each foot.",
+      "media": {
+        "exercise_videos/exercise_1815.mp4": "716aa34253bbf56e23d2d208827a20dacba7252ee8eee01d60b4b3298ce30b14",
+        "exercise_hold_frames/exercise_1815.png": "029ebd3494f22ff9f5b354e380968e701db70d5ab1b4f49cd987d70a5ca05368"
+      }
+    },
+    {
+      "id": 1816,
+      "coverage": "OppositeBlocks",
+      "reason": "The knees stay down and the legs remain quiet. One hand lifts and reaches in line with the trunk before returning to the floor. Switch reaching arms next block.",
+      "media": {
+        "exercise_videos/exercise_1816.mp4": "fbb6a85fffe1cd29d44fa32c1b45efe9c986ee3e73752f06dacfe4dce0322d22"
+      }
+    },
+    {
+      "id": 1817,
+      "coverage": "OppositeBlocks",
+      "reason": "From both knees, one leg reaches back and up. The chest rolls open and the hand on the raised leg side reaches upward as the leg stays off the floor. The mirror changes the base knee and hand.",
+      "media": {
+        "exercise_videos/exercise_1817.mp4": "2dc72b36090c44c40fb72807690989bb90ff8f0fc7f0a3ba964c791bcb0252f3"
+      }
+    },
+    {
+      "id": 1818,
+      "coverage": "Symmetric",
+      "reason": "Both knees hover with the hips drawn back toward the heels. The legs straighten together to lift the hips into a pike, then bend to reload without the knees touching down.",
+      "media": {
+        "exercise_videos/exercise_1818.mp4": "db5718c3788819e0446aa3c0ad883bebcd03470d7c6ed0ac805b0668763607a9"
+      }
+    },
+    {
+      "id": 1819,
+      "coverage": "OppositeBlocks",
+      "reason": "From the low hand support the athlete pivots, steps one foot around and opens the hips toward the ceiling on one palm. The free arm reaches over the head. Mirror the step and supporting arm.",
+      "media": {
+        "exercise_videos/exercise_1819.mp4": "ae020de8c89bccf77a8868daae802095a2ec0cfae5a21909130a7388159f563c"
+      }
+    },
+    {
+      "id": 1820,
+      "coverage": "Symmetric",
+      "reason": "With only the seat on the floor, both knees unfold together. The hands meet the toes, pause at the top and follow the feet back to the tuck.",
+      "media": {
+        "exercise_videos/exercise_1820.mp4": "f820fee738c771dd99f37d48f23343edd206e7305cb2077b3b9dc24902efac0d"
+      }
+    },
+    {
+      "id": 1821,
+      "coverage": "OppositeBlocks",
+      "reason": "One foot stays outside both hands. The fingertips travel forward, the chest sinks beside the knee, then both forearms settle inside the foot while the back knee stays raised. The other block reverses the stance and lead arm.",
+      "media": {
+        "exercise_videos/exercise_1821.mp4": "c0247f806591c3011de7105679347efb663cc3f987752ade3ac810879b81ae82"
+      }
+    },
+    {
+      "id": 1822,
+      "coverage": "Symmetric",
+      "reason": "Both palms take the load on the floor, with straight elbows, the back facing a wall and the heels touching it together. There is no leg change in the hold.",
+      "media": {
+        "exercise_videos/exercise_1822.mp4": "009ffe8daccc1c381461fe70ca533d86f84a9fb42330013ad2576eae3493ea67",
+        "exercise_hold_frames/exercise_1822.png": "22714fdea5e6a8cc3c997408c88adb62cd88c423ff346940dffa10468876959b"
+      }
+    },
+    {
+      "id": 1823,
+      "coverage": "Symmetric",
+      "reason": "Both knees and shins stay grounded while the hips press forward and both hands rest on the feet. The trunk arches back with the chest high.",
+      "media": {
+        "exercise_videos/exercise_1823.mp4": "bea2f95375280792f4121860a1e2e0c86ef5afaa4aef5675f644689f72e86a15",
+        "exercise_hold_frames/exercise_1823.png": "5a760ad03022f6c8df0e108841e3e02ba3e43f2c8314c3814b0455f5fbee44c2"
+      }
+    },
+    {
+      "id": 1824,
+      "coverage": "WholeLoop",
+      "reason": "From two-palm support the straddled legs sweep around the front from screen right to left and circle behind. Each hand lifts in turn. The opposite direction mirrors the entire rotation.",
+      "media": {
+        "exercise_videos/exercise_1824.mp4": "1e23e705a10068c262850753dc668f5050c83f36c57443473ef40ecc7541d0ed",
+        "exercise_direction_videos/exercise_1824.mp4": "0aa960a1aab181db85cd39797e9073cc3246a8cc8affacb19d732b56df9762d5"
+      }
+    },
+    {
+      "id": 1825,
+      "coverage": "OppositeBlocks",
+      "reason": "In a seated guard the rear hand and opposite foot support the lift. The long leg threads back under the hips to finish standing. Mirror the supporting pair.",
+      "media": {
+        "exercise_videos/exercise_1825.mp4": "45e615e7a8718649f90d014143d9acaec216c8fabe7ad25499892484174b33d6"
+      }
+    },
+    {
+      "id": 1826,
+      "coverage": "OppositeBlocks",
+      "reason": "The leg sweeps across as the athlete rolls down onto that side, slaps the mat and returns to standing on the other foot and supporting hand. Mirror the fall and rise together.",
+      "media": {
+        "exercise_videos/exercise_1826.mp4": "9c94b4d5f16f562c2a776f3620e34cc3ea4143677ceba498e8db386ab8a65fb3"
+      }
+    },
+    {
+      "id": 1827,
+      "coverage": "WholeLoop",
+      "reason": "Both knees tuck toward the chest as one elbow turns toward the opposite thigh. Arms stay crossed on the chest. The second curl turns the other way and the legs extend fully after each.",
+      "media": {
+        "exercise_videos/exercise_1827.mp4": "c59f518162345704033e25e70000325877bd1c89041dda38ec79ad1f57b5dc3c"
+      }
+    },
+    {
+      "id": 1828,
+      "coverage": "OppositeBlocks",
+      "reason": "In a full bridge both hands and the ball of one foot take the weight. The other leg reaches straight up. Change the raised leg for the second hold.",
+      "media": {
+        "exercise_videos/exercise_1828.mp4": "cabdef84f9df0dabd0ab6e976b57cd60df560192ee304a42e800ca6ecbe11157",
+        "exercise_hold_frames/exercise_1828.png": "964b5310cf5fe231212ffcd7eab4ee19aee96b040e7b8d471dc5b564a8157f30"
+      }
+    },
+    {
+      "id": 1829,
+      "coverage": "OppositeBlocks",
+      "reason": "The feet stay wide while the hands walk across the floor from the ankle at screen right to the one at screen left. Mirror the destination for the next block.",
+      "media": {
+        "exercise_videos/exercise_1829.mp4": "682b92d85a8d79a0d84a679e8c317b5cc68c2943f2820f1761c24e61aca66051"
+      }
+    },
+    {
+      "id": 1830,
+      "coverage": "Symmetric",
+      "reason": "Both forearms start on the ground with the hands joined. The elbows lift together and the hands open out to finish on two palms and two feet.",
+      "media": {
+        "exercise_videos/exercise_1830.mp4": "33ad7fc8301121522619dc0457f0206e91acf96c6cb535f38bc30768990cd0bf"
+      }
+    },
+    {
+      "id": 1831,
+      "coverage": "OppositeBlocks",
+      "reason": "One leg folds deeply under the body. The other knee stays straight as the same-side hand reaches down its shin. Reverse the bent knee and reaching arm together.",
+      "media": {
+        "exercise_videos/exercise_1831.mp4": "574039c49e13b0c26e2d562e62e8fc671ee16455f2b62121671f0e136d473f97",
+        "exercise_hold_frames/exercise_1831.png": "3789ee9237d6a4a75f43c3437640c7444b7c4a80692ce7c411910c36beaeeca8"
+      }
+    },
+    {
+      "id": 1832,
+      "coverage": "OppositeBlocks",
+      "reason": "From a kneeling seat one palm takes weight beside the knee. The other leg slides out and the free arm arcs over the head. Reverse the whole support side next.",
+      "media": {
+        "exercise_videos/exercise_1832.mp4": "7af0ef0b66028aac2e2b8c35d9150f111471b602542779ad37daf9e1e360087f"
+      }
+    },
+    {
+      "id": 1833,
+      "coverage": "OppositeBlocks",
+      "reason": "One thigh crosses the supporting leg and the forearms wrap together in front of the face. Reverse both wraps in the second block.",
+      "media": {
+        "exercise_videos/exercise_1833.mp4": "c6580cecf5b4afdaef7675c3c8f69f8f8f42288f61eef622f4fab8aa9ff86dad",
+        "exercise_hold_frames/exercise_1833.png": "ee318ae644f9862573ec23b63fdb31c4fc43b52cb591144cfc0f1213ed5e999b"
+      }
+    },
+    {
+      "id": 1834,
+      "coverage": "OppositeBlocks",
+      "reason": "The shins stay folded in a 90/90 seat while the arms reach past the front knee at screen left and return upright. Mirror the folded legs and reach.",
+      "media": {
+        "exercise_videos/exercise_1834.mp4": "ffa0380b3fff2aaadbc3ca1d7786d043d605c178fec574a80062069d8c4ec538"
+      }
+    },
+    {
+      "id": 1835,
+      "coverage": "OppositeBlocks",
+      "reason": "A low lunge turns through a wide stance to a low lunge facing screen left. Both feet pivot. The mirrored block turns back the other way.",
+      "media": {
+        "exercise_videos/exercise_1835.mp4": "2423fb53906d287683774279789ff0c8a4091cf323276f103feff5e80541956d"
+      }
+    },
+    {
+      "id": 1836,
+      "coverage": "Symmetric",
+      "reason": "Both knees stay under the hips. Both arms reach ahead with elbows lifted and fingertips down as the forehead and chest lower to the mat.",
+      "media": {
+        "exercise_videos/exercise_1836.mp4": "4144690250e071a4659ea51e1d88fcb3c79bc9e3e2227f61cc44d4deb5bb42ca",
+        "exercise_hold_frames/exercise_1836.png": "f655f6b05ab6a0d60a664c28b10774e4516a51e38b623cd356a4b402cdab13f7"
+      }
+    },
+    {
+      "id": 1837,
+      "coverage": "OppositeBlocks",
+      "reason": "One elbow and the opposite knee curl together under the trunk and then reach apart again. Change both the working arm and leg for the next block.",
+      "media": {
+        "exercise_videos/exercise_1837.mp4": "dbfbd8cb5c3c853036cf62d1dfe85bb3a794d65a2edf2ded48c34b9f4c6c8cad"
+      }
+    },
+    {
+      "id": 1838,
+      "coverage": "Symmetric",
+      "reason": "Both knees start down with the hips back. Bent elbows guide the chest low between the hands before the hips slide forward and the arms press up into an arch.",
+      "media": {
+        "exercise_videos/exercise_1838.mp4": "5028cb7e4944a710ce751146e31ec1a2225521f484fc805e3c05426d4c6cca63"
+      }
+    },
+    {
+      "id": 1839,
+      "coverage": "OppositeBlocks",
+      "reason": "Standing on one foot, the gymnast lifts the other leg in front, guides it through the side into a back split and releases it to stand. Mirror the leg and hand changes.",
+      "media": {
+        "exercise_videos/exercise_1839.mp4": "3e2cfd676cfee4055d48057af01ba63530e296d87a09b19b856799c42c587688"
+      }
+    },
+    {
+      "id": 1840,
+      "coverage": "OppositeBlocks",
+      "reason": "One palm stays inside the front foot as the chest turns and the other hand holds the back foot. The back knee stays down. Swap the legs and arms together.",
+      "media": {
+        "exercise_videos/exercise_1840.mp4": "0a9b25b22f7350eb64fa98d699259250b6ca598a0fdf756d95f3f02e9cfa5933",
+        "exercise_hold_frames/exercise_1840.png": "888c5ae7130b6f2a297d532d2dfbd814ef871cd83d88103a278d2fd4b959093c"
+      }
+    },
+    {
+      "id": 1841,
+      "coverage": "OppositeBlocks",
+      "reason": "From an upright front split, both hands move to the foot at screen right as the chest folds over the straight leg and the forearms settle on the mat. Mirror the leading foot and fold direction.",
+      "media": {
+        "exercise_videos/exercise_1841.mp4": "692f31a46d55c8bde65183e486edd9b7bc144070dad0b022a6f082b5af90329e"
+      }
+    },
+    {
+      "id": 1842,
+      "coverage": "OppositeBlocks",
+      "reason": "From a deep toe squat the hands step toward screen left. The feet pivot and one shin settles beside the planted foot as the hips lower to the heel. Reverse the turn and the kneeling leg.",
+      "media": {
+        "exercise_videos/exercise_1842.mp4": "cec1193a370f009dac47a5e23f2f85c34f730a786ed773b79d1dc1bb055b81b3"
+      }
+    },
+    {
+      "id": 1843,
+      "coverage": "OppositeBlocks",
+      "reason": "The free arm rises in a side plank. The top knee draws up, then the top foot steps beside the supporting hand as the bottom foot turns onto the toes. Swap the supporting hand and foot.",
+      "media": {
+        "exercise_videos/exercise_1843.mp4": "565443ff546383f0bbd3d5d122b4a6777edbb03777782038962132dcbe5ce688"
+      }
+    },
+    {
+      "id": 1844,
+      "coverage": "Symmetric",
+      "reason": "Both hands and both feet stay down. The back rounds forward from pike, the shoulders pass the wrists and the chest opens as the hips lower. The hips lead the return to pike.",
+      "media": {
+        "exercise_videos/exercise_1844.mp4": "a1a7748c2dfb0a80b05f421cbb6428f5d9b5cb24daf62374f3fed2718f914e48"
+      }
+    },
+    {
+      "id": 1845,
+      "coverage": "OppositeBlocks",
+      "reason": "The palms support a high cobra. One shin stays down as the opposite knee bends and the foot approaches the head in the arch. Switch which knee bends.",
+      "media": {
+        "exercise_videos/exercise_1845.mp4": "2d3ae46ac7d507640e28d3bad29eca1c1586e36d549e67ad060d8d34148c92bc",
+        "exercise_hold_frames/exercise_1845.png": "bf554a21fc066a82520d016cce0f8451c541f294f1b5fa7fbb72d7bad4747cf3"
+      }
+    },
+    {
+      "id": 1846,
+      "coverage": "Symmetric",
+      "reason": "The forearms form a triangle with the hands clasped behind the head. The crown rests inside the base with both straight legs together above the hips.",
+      "media": {
+        "exercise_videos/exercise_1846.mp4": "c269e7a743942ea00a3f9c2542c1bb031cf20f11a938810ba3c2f3dfd6028dda",
+        "exercise_hold_frames/exercise_1846.png": "b418ddeb65c13d0503bdd139af7d16ee8a797b2032dae1d85c80dffcc197f54a"
+      }
+    },
+    {
+      "id": 1847,
+      "coverage": "OppositeBlocks",
+      "reason": "One leg stands straight. The same-side hand holds the free foot high out to the side while the other arm reaches straight up. Mirror both arm and leg positions.",
+      "media": {
+        "exercise_videos/exercise_1847.mp4": "616179a97fa9f444772eee75e8345c25eea0ffac37a96c9521826b8e89352477",
+        "exercise_hold_frames/exercise_1847.png": "5f1f71a9f6a4da8948c6a6f4de5cd5116f892042b53356c865d783bf21e38620"
+      }
+    },
+    {
+      "id": 1848,
+      "coverage": "OppositeBlocks",
+      "reason": "Both hands touch the floor in front of the standing foot. The opposite leg is held high and straight with the pelvis rolled open. Mirror the raised leg.",
+      "media": {
+        "exercise_videos/exercise_1848.mp4": "f6717a029048cac9ced63790fadf397d5a7a63c47ba46301d49af291c9f447c9",
+        "exercise_hold_frames/exercise_1848.png": "f2abcdda198ca7d4a714223753b735c8ce171f06b13e8ad7d4f48ab323633c21"
+      }
+    },
+    {
+      "id": 1849,
+      "coverage": "OppositeBlocks",
+      "reason": "The front foot points toward screen right. The front knee travels over the toes as the rear knee lowers to the track. Both legs straighten without a step. Mirror the lead foot.",
+      "media": {
+        "exercise_videos/exercise_1849.mp4": "6dd58bf53434919e798b2e7450946e7ceee4590de36ce3b7c510bdeff4acc745"
+      }
+    },
+    {
+      "id": 1850,
+      "coverage": "Symmetric",
+      "reason": "From all fours the spine rounds and the hips shift back far enough to lift both hands together. The palms return as the chest opens and the spine extends.",
+      "media": {
+        "exercise_videos/exercise_1850.mp4": "9a199ad99c36ccce83ffb243f06c6eb02358295da5481112c89b60770b4d1df0"
+      }
+    },
+    {
+      "id": 1851,
+      "coverage": "OppositeBlocks",
+      "reason": "A short approach toward screen right leads into a one-foot takeoff, a front split in flight and a bent-knee landing on the other foot. Reverse the lead leg and travel direction.",
+      "media": {
+        "exercise_videos/exercise_1851.mp4": "ba6bc42e275ac0071665b2698872e482027ab7b1618c95b1207fc41210af7978"
+      }
+    },
+    {
+      "id": 1852,
+      "coverage": "Symmetric",
+      "reason": "From plank both arms lower the body in one line. The feet roll over as the chest rises into a backbend. The toes tuck again and the hips travel up to pike.",
+      "media": {
+        "exercise_videos/exercise_1852.mp4": "2e1cd179bdf6451e5394702eb5628ef5020e5898f753f4e8fbb18678a7431474"
+      }
+    },
+    {
+      "id": 1853,
+      "coverage": "OppositeBlocks",
+      "reason": "The foot at screen left starts between the hands. The back knee and shin stay down as both arms sweep overhead and the chest arcs back. Switch the front foot for the second block.",
+      "media": {
+        "exercise_videos/exercise_1853.mp4": "5881d5d00f8e7ab4e0162b1fe4555b3730398d766dad227111853a65d4aa2b1d"
+      }
+    },
+    {
+      "id": 1854,
+      "coverage": "OppositeBlocks",
+      "reason": "The athlete leaves a low guard to travel toward screen left. The hands plant one after the other and the bent legs pass low to the other side before the guard returns. Mirror the whole crossing.",
+      "media": {
+        "exercise_videos/exercise_1854.mp4": "e2782d3a30e1792797e5f105f61cd0b89efd9a86af4c01bd7c08ae04c299ecb8"
+      }
+    },
+    {
+      "id": 1855,
+      "coverage": "Symmetric",
+      "reason": "Both arms reach far out to the sides with the fingertips spread wide. The chest and hips hover in one long line above the floor, supported by the fingers and feet.",
+      "media": {
+        "exercise_videos/exercise_1855.mp4": "77d3d125d6e135293f2bcfa5c90b5723fe7bd78470e0f03677557061a5538673",
+        "exercise_hold_frames/exercise_1855.png": "0c1a41e2d86d58d086f8802bf0cfe1bbc0ee021777a9be73d66b5e63f1c1adf6"
+      }
+    },
+    {
+      "id": 1856,
+      "coverage": "Symmetric",
+      "reason": "The hands meet the ground, the feet jump back together, and both elbows bend and straighten in a push-up. A two-foot hop brings the feet under the body before the jump and landing.",
+      "media": {
+        "exercise_videos/exercise_1856.mp4": "13fa07d24aedd2a0f3c68cbb3f54ee782741bd6269e3a27781b490f4bb2e0dde"
+      }
+    },
+    {
+      "id": 1857,
+      "coverage": "Symmetric",
+      "reason": "Both knees stay down. The spine rounds, the elbows bend as the chest sweeps down between the palms, then the arms press the chest forward and up. The pelvis stays off the floor.",
+      "media": {
+        "exercise_videos/exercise_1857.mp4": "6fdc1a80267aed5daf6ced26a7a762587dd45d3470d9cbd0a383053e4d89fe1b"
+      }
+    },
+    {
+      "id": 1858,
+      "coverage": "Symmetric",
+      "reason": "From the back, both arms press up into a bridge. Both knees straighten to shift the chest over the hands. The knees bend again before the shoulders and hips lower.",
+      "media": {
+        "exercise_videos/exercise_1858.mp4": "18ebef7eb73a4eb29da0e1af53bedc9f5799b901e5a88e6407feb6bb010ba76d"
+      }
+    },
+    {
+      "id": 1859,
+      "coverage": "OppositeBlocks",
+      "reason": "One straight arm and staggered feet support a high arch. The long leg rests on the outside of the foot, the other heel is up and the free arm reaches past the head. Mirror the whole stance.",
+      "media": {
+        "exercise_videos/exercise_1859.mp4": "b5db9639a3aef9cccc7458d9f7fd1f6f78e829d9b9d6da489911876b3980e33e",
+        "exercise_hold_frames/exercise_1859.png": "a106d5c969d2d4cf12a78576ae9eabbfee9a5e488a48d7bac3f47434f63e1b36"
+      }
+    },
+    {
+      "id": 1860,
+      "coverage": "OppositeBlocks",
+      "reason": "Starting in a folded seat, one hand braces behind the hip. The hips rise over the shins as the free arm sweeps up and back. The sweep reverses to sitting. Mirror the folded legs and support hand.",
+      "media": {
+        "exercise_videos/exercise_1860.mp4": "899df899e56c0a94f74324de20900f3d01d14058abe0cfe164a3119266eb3e37"
+      }
+    },
+    {
+      "id": 1861,
+      "coverage": "OppositeBlocks",
+      "reason": "Standing in a split stance facing screen right with both hands on the wall, the front knee tracks toward three nearby points. The rear knee stays straight. Mirror the stance and facing direction.",
+      "media": {
+        "exercise_videos/exercise_1861.mp4": "cc4cbd0c630025fc4c76875e402a9115b434ecb3df5ef0987f3a67de5bd5884c"
+      }
+    },
+    {
+      "id": 1862,
+      "coverage": "Symmetric",
+      "reason": "After a full push-up on toes and palms, the elbows stay straight and the shoulder blades spread for a separate final press. Both arms work together.",
+      "media": {
+        "exercise_videos/exercise_1862.mp4": "8f61959d8563b4ee4af6c42eaac4f6cd6e4adecc1735a1c2f01547496676d3e8"
+      }
+    },
+    {
+      "id": 1863,
+      "coverage": "OppositeBlocks",
+      "reason": "Both arms pass overhead together. The arm at screen left descends in front while the other goes back. The mirror exchanges the forward and backward paths.",
+      "media": {
+        "exercise_videos/exercise_1863.mp4": "255fec6b86f961e8aad43581fffa112847c46fb0415c6e52692706af77846755"
+      }
+    },
+    {
+      "id": 1864,
+      "coverage": "OppositeBlocks",
+      "reason": "On one straight leg, the athlete brings the bent rear leg up behind the head. Both hands hold the raised foot overhead. The standing and free legs swap on the mirrored hold.",
+      "media": {
+        "exercise_videos/exercise_1864.mp4": "02038ec6d800e4264fc59c8990b2ea729017831fba97ac53493d67fd1cb2aa29",
+        "exercise_hold_frames/exercise_1864.png": "661ee52aa52a1eb6fe3c1a1a5d6b1e2846e502107bde43a91ee18292f3a8f910"
+      }
+    },
+    {
+      "id": 1865,
+      "coverage": "OppositeBlocks",
+      "reason": "One hand clasps the ankle on the same side behind the back. The opposite arm reaches forward and the straight leg stays in the air. Switch the grip, reach and bent leg together.",
+      "media": {
+        "exercise_videos/exercise_1865.mp4": "22188da6e5060ec08fa8a5935870a4fe8c20914b02b3c6172ab9c92803fea737",
+        "exercise_hold_frames/exercise_1865.png": "d79d509f8de35130c1799165c07ea20d6784530878ad0910c54ba059921d6dcf"
+      }
+    },
+    {
+      "id": 1866,
+      "coverage": "OppositeBlocks",
+      "reason": "The legs stay straight and wide. One hand holds the far ankle with the other behind the head. The torso folds across the middle and twists to the left, changing hands. Mirror the direction of travel next.",
+      "media": {
+        "exercise_videos/exercise_1866.mp4": "142f0a4f5d40cf2abc5734d9fc391174574f16d3ec1c2b77a61a3f47eb39e223"
+      }
+    },
+    {
+      "id": 1867,
+      "coverage": "OppositeBlocks",
+      "reason": "The front knee stays long in a floor split. One hand supports the arch while the other reaches overhead to the bent rear leg. The mirrored block swaps legs and hands.",
+      "media": {
+        "exercise_videos/exercise_1867.mp4": "faf77d92e1b3356ab5f4da0124d9ca98e26a78a3084a804dbbc0a226986e3e83",
+        "exercise_hold_frames/exercise_1867.png": "42b44e880b526f00c23fbae51a75fe7fec4db8add9ae22aab67d90bc4f77d5e5"
+      }
+    },
+    {
+      "id": 1868,
+      "coverage": "OppositeBlocks",
+      "reason": "One knee rests wide on the ground. The opposite foot points outward with its knee bent. One palm supports the torso as the other elbow rests inside the bent knee. Exchange both arms and legs in the next block.",
+      "media": {
+        "exercise_videos/exercise_1868.mp4": "3f82ed4db74db6624dbbe918bcc522a1bd93ca707e4c4840af013746a1a02de7",
+        "exercise_hold_frames/exercise_1868.png": "6c76fd47b91830f83e9d86fd9980fef3bd6035d7827f29cf492a6dfd683de363"
+      }
+    },
+    {
+      "id": 1869,
+      "coverage": "OppositeBlocks",
+      "reason": "One straight standing leg and the fingertips on that side touch down. The other leg reaches horizontally to the side with the chest open and the top arm vertical. Reverse the supporting hand and leg.",
+      "media": {
+        "exercise_videos/exercise_1869.mp4": "2ce7baba2a29ba6a6b83beee5bb0118fbf9f8cc3ed9c23e85c99e62e3434a5b4",
+        "exercise_hold_frames/exercise_1869.png": "609e734b8e300eaa05f8ce473431824f8a3731061d120e59778451f111c77121"
+      }
+    },
+    {
+      "id": 1870,
+      "coverage": "OppositeBlocks",
+      "reason": "The athlete starts in a full bridge, sweeps one hand off the ground and threads the opposite foot underneath. The turn ends face down with knees hovering and both palms down. Mirror the supporting hand and threading leg.",
+      "media": {
+        "exercise_videos/exercise_1870.mp4": "f4766df2f7bcf9354d81dd3fdcd1d9f377c94ecd97279d5f89b52a43687c6891"
+      }
+    },
+    {
+      "id": 1871,
+      "coverage": "OppositeBlocks",
+      "reason": "Both palms stay down, the support foot rises onto the toes and the other leg bends high over the back with the hip open. Switch the supporting and reaching legs for the second hold.",
+      "media": {
+        "exercise_videos/exercise_1871.mp4": "27173c6250f6ca6cecf3cfb7e15bf5f252a03a7e4f7c63afcfac74c700f0311a",
+        "exercise_hold_frames/exercise_1871.png": "2b5879e0e7a32e48af13aed30ed4de570386df94129abd7c23cd195aa0f17918"
+      }
+    },
+    {
+      "id": 1872,
+      "coverage": "OppositeBlocks",
+      "reason": "One foot steps back from the two-foot fold. Both hands frame the front leg as the rear knee touches down. The other foot follows and both hips travel back toward the heels. Mirror the first step.",
+      "media": {
+        "exercise_videos/exercise_1872.mp4": "960b0ac48c0f1990e73eee1240be94f3e529ec155989b80d25fd5f6e42b0003a"
+      }
+    },
+    {
+      "id": 1873,
+      "coverage": "OppositeBlocks",
+      "reason": "The knee at screen left stays bent with the opposite leg extended. One hand supports a twist over the thigh. The hands trade places and the chest turns open the other way. Mirror the fixed lunge next.",
+      "media": {
+        "exercise_videos/exercise_1873.mp4": "bf4b470f009c1a34bd214e87a1b1b25c61c22a303c1319a768e741282a6c9064"
+      }
+    },
+    {
+      "id": 1874,
+      "coverage": "OppositeBlocks",
+      "reason": "One leg folds on the floor. The other leg extends beside the head, held by the opposite hand overhead. The free hand touches down beside the hip. Exchange the supporting arm and folded leg.",
+      "media": {
+        "exercise_videos/exercise_1874.mp4": "6bbbf9bd8d46623d7e95780b6018a80e64a6f717eb964bb8b0bb2af11a0c5be4",
+        "exercise_hold_frames/exercise_1874.png": "b845f24f451cabb18b9940ad6a76c0c036b2e13f58664e6dda0717b4c29ce78d"
+      }
+    },
+    {
+      "id": 1875,
+      "coverage": "OppositeBlocks",
+      "reason": "Both straight arms raise the seat clear of the surface. One leg is folded behind the shoulder with the foot behind the head. The other leg reaches forward and up. The mirrored block switches the folded leg.",
+      "media": {
+        "exercise_videos/exercise_1875.mp4": "fc0d5894d3446918ffcc6baf4c4dd6b7e2b9a37577c89e14131e7dc4fb3d456b",
+        "exercise_hold_frames/exercise_1875.png": "b610964d4df0e6c35c010a93e75ed154bd552844d42a5afe197712eb3f8bfd0d"
+      }
+    },
+    {
+      "id": 1876,
+      "coverage": "OppositeBlocks",
+      "reason": "The front foot and opposite fingertips share a low, stable bench. The rear toes stay on the floor. The arm beside the forward knee reaches straight ahead. Switch the elevated foot and supporting hand.",
+      "media": {
+        "exercise_videos/exercise_1876.mp4": "8b30aee5c585899267c35905e205418a93ea3581232d18ec8f8831c7a2e6999f",
+        "exercise_hold_frames/exercise_1876.png": "43b8632d97cf5f89e936cc14b358aa51a93571c7201b3bf4367b8b5024f6dd23"
+      }
+    },
+    {
+      "id": 1877,
+      "coverage": "Symmetric",
+      "reason": "In a kneeling arch, both hands release the heels and pass over the head together. The shins and knees remain on the floor as the arms extend behind the body.",
+      "media": {
+        "exercise_videos/exercise_1877.mp4": "d9b5baa794a7c631b494137f8a8ca9b73a119535c222cef7d741340c962d14a9"
+      }
+    },
+    {
+      "id": 1878,
+      "coverage": "OppositeBlocks",
+      "reason": "From a folded-leg seat the long leg rises in front. Both hands press down to lift the hips and the legs fold into a compact tuck between the arms. Reverse the initial folded and straight legs next.",
+      "media": {
+        "exercise_videos/exercise_1878.mp4": "e12448d43e52ef0939c385e67eca7c2ae34b16c63fd491fe5e6f8c6af967fa26"
+      }
+    },
+    {
+      "id": 1879,
+      "coverage": "OppositeBlocks",
+      "reason": "One hand braces against a vertical support. The other holds the trailing ankle as the athlete squats on the planted leg, lowering the bent back knee near the ground before standing. Both roles switch next block.",
+      "media": {
+        "exercise_videos/exercise_1879.mp4": "0a2c4a782e1a36e9469896b6080940d79d8a3337e2b3689b48b9b98938dc7419"
+      }
+    },
+    {
+      "id": 1880,
+      "coverage": "OppositeBlocks",
+      "reason": "From an overhead lunge facing screen left, the weight moves over the front foot. The trunk tips forward as the other leg sweeps up, then the lifted knee bends high over the back. Mirror the standing leg and facing.",
+      "media": {
+        "exercise_videos/exercise_1880.mp4": "7ebfa77b1463f8045c6fbdbc3339273a15c5a73920ffe28704f23871167b3856"
+      }
+    },
+    {
+      "id": 1881,
+      "coverage": "OppositeBlocks",
+      "reason": "The front foot steps back from between the palms to meet the other foot in a pike. Both legs stay long as the shoulders glide forward over the wrists into a plank. Switch the starting foot next.",
+      "media": {
+        "exercise_videos/exercise_1881.mp4": "b6b91631e91ff2a8f026c21b71cadfc93954e61c3aefa81d421c2a95603632c5"
+      }
+    },
+    {
+      "id": 1882,
+      "coverage": "OppositeBlocks",
+      "reason": "The foreground athlete keeps the leg toward screen right folded and the rear leg long. The chest lowers toward the shin, the back rounds to rise and both hands brace behind the hips for the arch. The mirrored block exchanges the legs.",
+      "media": {
+        "exercise_videos/exercise_1882.mp4": "525b1dbc59454d5cf68e65339e91af6e2c886e5441dda08f12692d3b196e945c"
+      }
+    },
+    {
+      "id": 1883,
+      "coverage": "OppositeBlocks",
+      "reason": "One knee rests on the ground. The hand on that side holds the raised back foot as the other hand rests on the forward knee. The next block reverses the leg and hand positions.",
+      "media": {
+        "exercise_videos/exercise_1883.mp4": "fe307a57edfdec0d640604202dab55d821fc73d48431827a582a24194a66b756",
+        "exercise_hold_frames/exercise_1883.png": "9a9f4a4f982c84cd8868a60f91c26d0f672e430d72c9d8eff5507bf2560b3c82"
+      }
+    },
+    {
+      "id": 1884,
+      "coverage": "OppositeBlocks",
+      "reason": "The front leg folds underneath the pelvis. The back knee stays down as the foot lifts behind the head. Both elbows rise overhead to hold the foot in the arch. Reverse the legs for the next block.",
+      "media": {
+        "exercise_videos/exercise_1884.mp4": "d9de089b330cb749508b5ddab1bbfb48208711c42872a1b067d74211b068c0c4",
+        "exercise_hold_frames/exercise_1884.png": "96e354d0d66d9713829c70e011ee53315f38d535f9bdbefaf81bc3a9fc449526"
+      }
+    },
+    {
+      "id": 1885,
+      "coverage": "WholeLoop",
+      "reason": "From the back, the palms beside the head press the shoulders up into a bent-knee bridge. Both heels rise and the feet take short steps toward the hands in turn.",
+      "media": {
+        "exercise_videos/exercise_1885.mp4": "103134cde9595dbf94baa9e3466fe565a8eb65be2b95d926f0d0a1bf386ab95a"
+      }
+    },
+    {
+      "id": 1886,
+      "coverage": "Symmetric",
+      "reason": "From a tucked seat the athlete rolls back onto the shoulders and returns to sitting. Both feet pull close together under the body and the arms reach forward to balance in a low squat.",
+      "media": {
+        "exercise_videos/exercise_1886.mp4": "21a1f77452b30d044be878e698abc24f85be4df663ce7a3720d696de4d5f0ccb"
+      }
+    },
+    {
+      "id": 1887,
+      "coverage": "OppositeBlocks",
+      "reason": "The foreground athlete supports the chest on both forearms. One leg starts raised. The other leg lifts to meet it, then the forearms leave the floor and the arms sweep out and back into a suspended arch. Swap the first raised leg in the second block.",
+      "media": {
+        "exercise_videos/exercise_1887.mp4": "3aa24872e1b371bbf7c4ecd5f3409ef10d5715c6ed03d73477ba5bdd30bee064"
+      }
+    },
+    {
+      "id": 1888,
+      "coverage": "OppositeBlocks",
+      "reason": "From a side seat with both hands behind, the hips lift as the bent knee opens. The folded leg threads back under the body. One palm stays down until the rear knee lands, then each hand rests on a thigh. Exchange the supporting arm and lead leg in the next block.",
+      "media": {
+        "exercise_videos/exercise_1888.mp4": "6a11b419b30ba8f9d70ecd83fb9c4bb0e077e222bc9451eb0abb094264a75209"
+      }
+    },
+    {
+      "id": 1889,
+      "coverage": "OppositeBlocks",
+      "reason": "The athlete sits low over the foot toward screen right. Turning toward that foot, the rear heel lifts into a runner lunge. Both palms plant and the forward foot steps back to plank. Reverse the lunge direction in the next block.",
+      "media": {
+        "exercise_videos/exercise_1889.mp4": "5f69cb430564273ae243e7771ccee4b724dd30ee031086a99a427698d1ae36e8"
+      }
+    },
+    {
+      "id": 1890,
+      "coverage": "OppositeBlocks",
+      "reason": "Both forearms and the toes of one foot stay on the mat. The other leg holds straight just above hip height while the hands meet in front. The next block swaps the raised leg and reverses the clasp.",
+      "media": {
+        "exercise_videos/exercise_1890.mp4": "9725e8669699830b2db3315077a333604985eb66ace413937330fde02ce9aeab",
+        "exercise_hold_frames/exercise_1890.png": "a0a8dc9479df06f49f4748f7fcfa1f0f5f984f26bab495ac1fba8056d39ee6e4"
+      }
+    },
+    {
+      "id": 1891,
+      "coverage": "Symmetric",
+      "reason": "Both forearms begin on the floor in a high pike. The elbows lift together to straighten the arms. The rounded back travels forward into an arch with the toes tucked, then the hips rise and both elbows return to the floor.",
+      "media": {
+        "exercise_videos/exercise_1891.mp4": "12a67750e9ad80bab701c38d59e2975e27ee6a6ab0945eb1c892bf67babf2994"
+      }
+    },
+    {
+      "id": 1892,
+      "coverage": "OppositeBlocks",
+      "reason": "One forearm lies flat with its elbow pointing out. The other palm presses down beside the head. The head touches the floor between the supports and the legs stay together overhead. Switch the forearm and palm sides next.",
+      "media": {
+        "exercise_videos/exercise_1892.mp4": "061844c286e2498b8607af9536bd30704068fb1842a278eb516a7e93b5d7d540",
+        "exercise_hold_frames/exercise_1892.png": "a8fe5a1f44d30dc07daf32b7cab0d93534e1beb9f5cf3c1c4311477f2ee21300"
+      }
+    },
+    {
+      "id": 1893,
+      "coverage": "OppositeBlocks",
+      "reason": "The trunk folds toward a single planted leg as the straight free leg reaches up behind. The palms meet in front of the chest, clear of the floor. Reverse the supporting foot for the other hold.",
+      "media": {
+        "exercise_videos/exercise_1893.mp4": "5c4638a53e542c92fa99d2055630708308414090dde0ddc9c819c6b296277509",
+        "exercise_hold_frames/exercise_1893.png": "1a9b9260d7a7b4ed61286ee50377f40e78c594b66fd5c51122d2f27425acedbc"
+      }
+    },
+    {
+      "id": 1894,
+      "coverage": "OppositeBlocks",
+      "reason": "One forearm and the outside edge of the lower foot carry the body. The other leg stays lifted and straight while the upper arm points up. Swap the entire support side on the next hold.",
+      "media": {
+        "exercise_videos/exercise_1894.mp4": "e1707a0dd439aa5a63936ff6a8ff0b743848ed1feed2ad864253a1a5379cd9e2",
+        "exercise_hold_frames/exercise_1894.png": "aa58b7a68aed4a6d901e038a166429781bba528ba2811fc2a3fc613476bedf15"
+      }
+    },
+    {
+      "id": 1895,
+      "coverage": "OppositeBlocks",
+      "reason": "The front leg points to screen right. The rear leg stays straight on the mat with the hips down. Both arms reach up and back with the chest lifted in an unsupported arch. Reverse the split next.",
+      "media": {
+        "exercise_videos/exercise_1895.mp4": "78fd11f1fc234d7535d09427409d47439381056e9caf32899eca7e04b1dcccb2",
+        "exercise_hold_frames/exercise_1895.png": "620d47f2fd51da2b150227c4d5a0996419b29c59abe8a9f7c8f2c454dbe340c6"
+      }
+    },
+    {
+      "id": 1896,
+      "coverage": "OppositeBlocks",
+      "reason": "With the upper arms and shoulders down and the hands supporting the back, one straight leg stays vertical as the other reaches the floor beyond the head. Mirror the legs for the second hold.",
+      "media": {
+        "exercise_videos/exercise_1896.mp4": "bc094bd4bcd0a4c35a76043203fc078a46d96e69a81763ad3407f0345a292dd8",
+        "exercise_hold_frames/exercise_1896.png": "fd4f2d885cea15256866ab2a5903876fa92266e8f581d15e4474110f7cb72378"
+      }
+    },
+    {
+      "id": 1897,
+      "coverage": "OppositeBlocks",
+      "reason": "With the knee on screen left bent, the front arm arcs back as the other hand slides down the rear leg. The torso returns through upright and tips forward with the other arm reaching past the ear. Mirror the stance and both arcs.",
+      "media": {
+        "exercise_videos/exercise_1897.mp4": "670f231ee19de123741832e72f93c28a29d79f65e1eed2cd49dec8fe543b0e1a"
+      }
+    },
+    {
+      "id": 1898,
+      "coverage": "OppositeBlocks",
+      "reason": "The standing foot stays flat. The other foot rests against the inner thigh. Joined hands reach toward screen left over the turned-out knee. Mirror the lifted leg and bend direction.",
+      "media": {
+        "exercise_videos/exercise_1898.mp4": "813f1ca2d067b81b386314dcd800fd6ce663fa99d3e7cc3983ccaa6e5cbc937c",
+        "exercise_hold_frames/exercise_1898.png": "702464500ff89dae8735f4bd8850bdefd731ee27e900a845d947b61ef8c7e354"
+      }
+    },
+    {
+      "id": 1899,
+      "coverage": "Symmetric",
+      "reason": "Both forearms and the crown stay down with the hips over the shoulders. The straight legs extend together parallel to the floor, creating a right angle at the hips.",
+      "media": {
+        "exercise_videos/exercise_1899.mp4": "2229f56f0f91bc5095d4a1d015db6d08286fea1d98eccb2046a465c66a80b138",
+        "exercise_hold_frames/exercise_1899.png": "f102c4c8c7d6ae80dc426c08442b48af7ee6f264cc22bd3b7b3cac6797712d9e"
+      }
+    },
+    {
+      "id": 1900,
+      "coverage": "OppositeBlocks",
+      "reason": "Both hands and one knee support the torso with the opposite leg extended directly to the side, foot on the floor. Change the kneeling leg for the next hold.",
+      "media": {
+        "exercise_videos/exercise_1900.mp4": "3afb28244a587ea1aa6cfaa7b9ddfa778d1f3da4395beb1fed746fca85c7bf76",
+        "exercise_hold_frames/exercise_1900.png": "070b63e0ed94422f36e377f97476ace5a4047499fe7309cc782793af90676758"
+      }
+    },
+    {
+      "id": 1901,
+      "coverage": "Symmetric",
+      "reason": "The crown and both palms form the base with elbows bent. The soles meet and the knees spread to either side above the hips. The shape is symmetrical.",
+      "media": {
+        "exercise_videos/exercise_1901.mp4": "4ae7a6ad26f0191186373cd1ab38b0d389e5a8f63519ce0530aeb5a5e9476ba2",
+        "exercise_hold_frames/exercise_1901.png": "f1c042af2c9be9703587cc8109c572168c1b829730092cc7a0306e080c0d3e72"
+      }
+    },
+    {
+      "id": 1902,
+      "coverage": "OppositeBlocks",
+      "reason": "One leg extends sideways as the other knee points up with its foot flat. The lower arm takes the bent ankle from inside while the upper hand reaches across to the straight foot. Mirror both grips and legs.",
+      "media": {
+        "exercise_videos/exercise_1902.mp4": "f75a9621bc59aa324a50a2b43c0c70a3fd64580be97ddf6b9e06b5d552bb90cf",
+        "exercise_hold_frames/exercise_1902.png": "9c480b742a7b5fc1a868fe03c1d16f5fef1b4d80eadfc863c1b49936d588f90a"
+      }
+    },
+    {
+      "id": 1903,
+      "coverage": "Symmetric",
+      "reason": "Both feet stay wide and flat in a deep squat. The knees spread around the torso, the upper back rounds and both hands reach well forward on the ground.",
+      "media": {
+        "exercise_videos/exercise_1903.mp4": "2039a9ea1524776dd3890c170c12a80734a92bd3dc6b6d00fe8af7ba328a85f7",
+        "exercise_hold_frames/exercise_1903.png": "b708e8240f02235399967794d920ffc718cad5bb226b80ca8fe57aa57e664fa1"
+      }
+    },
+    {
+      "id": 1904,
+      "coverage": "OppositeBlocks",
+      "reason": "In a split handstand the legs pass each other overhead. One foot threads between the hands and reaches heel first into a front split as the other leg extends behind. Mirror the leg order and hand release.",
+      "media": {
+        "exercise_videos/exercise_1904.mp4": "228c6d4588b39552d379cde3cd88de27321e554f0797f224a8eb31b13a8c4706"
+      }
+    },
+    {
+      "id": 1905,
+      "coverage": "OppositeBlocks",
+      "reason": "In a straight plank the hands overlap on the midline. Both elbows bend outward as the forearms lower to the grass, then straighten together to lift the body. Reverse the overlap next.",
+      "media": {
+        "exercise_videos/exercise_1905.mp4": "2b7ec1972da7ee3de88e0b1f629f9ab21378206761bdfa1cbd12a04c7263ab3e"
+      }
+    },
+    {
+      "id": 1906,
+      "coverage": "Symmetric",
+      "reason": "Both knees bend into a close squat with the arms reaching forward. The hips settle to the floor and the feet lift together into a bent-knee balance with the hands beside the thighs.",
+      "media": {
+        "exercise_videos/exercise_1906.mp4": "ff8dbe6b75597e1a2a5ab2392f266cb1d4d61c4a41806e0dc35db3d4aac6a4e7"
+      }
+    },
+    {
+      "id": 1907,
+      "coverage": "WholeLoop",
+      "reason": "From two palms the legs move out to screen left, sweep through a low front crouch toward screen right, and step behind to the two-palm start. The opposite block mirrors the complete circle.",
+      "media": {
+        "exercise_videos/exercise_1907.mp4": "45048aa5ddaf5cf09a8677524dbfa2e60e9f5d81e131ce8a3f5b36cc96cbf7a2",
+        "exercise_direction_videos/exercise_1907.mp4": "4559db8de1f432817432e5cc8a0bc444c6e7e6f8f5ba488cacdb43de47b8b5e4"
+      }
+    },
+    {
+      "id": 1908,
+      "coverage": "OppositeBlocks",
+      "reason": "From a compact squat the supporting hand changes. One foot extends toward screen left, sweeps across the front and passes underneath as both hands take the weight. The feet land together in a crouch. Mirror the support and sweep next.",
+      "media": {
+        "exercise_videos/exercise_1908.mp4": "224e8577eab3b38dc43d5118c3071ff85f3b082af9e5ccc81539b54925e2bc6f"
+      }
+    },
+    {
+      "id": 1909,
+      "coverage": "Symmetric",
+      "reason": "Starting upright, both hands plant beside the feet. Both feet hop back into a high plank and forward together, then the athlete stands tall with both feet grounded.",
+      "media": {
+        "exercise_videos/exercise_1909.mp4": "8f75e0baa8f5456ed8e9eb801081349e84838fc455dce2c571273fbfd0cf5cc4"
+      }
+    },
+    {
+      "id": 1910,
+      "coverage": "OppositeBlocks",
+      "reason": "With the hands joined at chest height, the athlete hops the feet apart and together repeatedly while staying low. Both legs move together. Reverse the hand overlap next.",
+      "media": {
+        "exercise_videos/exercise_1910.mp4": "5bbac5ca4d7fe2a64e27afce4df5227190104f8c2598f249f94a8576dc9b9036"
+      }
+    },
+    {
+      "id": 1911,
+      "coverage": "OppositeBlocks",
+      "reason": "One foot stays planted while the free knee lifts, the lower leg reaches forward and the foot sweeps down and back. Both elbows stay bent near the ribs. Swap the working and standing legs for the other block.",
+      "media": {
+        "exercise_videos/exercise_1911.mp4": "89517c7d3e1ba1242204892ed1ac22d65114680ab4509ae5a5d6c47776589e67"
+      }
+    },
+    {
+      "id": 1912,
+      "coverage": "Symmetric",
+      "reason": "Both heels are high, the knees hover close to the mat and the hips sit back toward the heels. Both arms reach long in front with the palms rooted.",
+      "media": {
+        "exercise_videos/exercise_1912.mp4": "ecc3ed49e4b11a0acfc572162c9fff2713ea397f8897d6d272cf3cadd74f5053",
+        "exercise_hold_frames/exercise_1912.png": "ad18e4428768dea34f5bc449b51fa3e3b5bed988d54fef70ded19b3bd8eaec01"
+      }
+    },
+    {
+      "id": 1913,
+      "coverage": "Symmetric",
+      "reason": "Both hands support the bent-leg balance. The knees fold toward the chest with the heels drawn in, elbows straight and hips above the shoulders.",
+      "media": {
+        "exercise_videos/exercise_1913.mp4": "31191d23b1ea88d4c6a005127f683d9375a4e7381eb982830ef159f85bacef87",
+        "exercise_hold_frames/exercise_1913.png": "0ab575ff9f09f8f0547356b1ac1dbe69059cb5663b0929cfa36137d774286452"
+      }
+    },
+    {
+      "id": 1914,
+      "coverage": "OppositeBlocks",
+      "reason": "One foot starts on the platform. The athlete drives the other knee and opposite arm up, jumps clear of the box, lands back on the lead foot and lowers the free foot to the floor. Mirror the lead leg and arm drive.",
+      "media": {
+        "exercise_videos/exercise_1914.mp4": "014902268cff892e2c82e2edb6b0eebdb336d9e939722e183b8d6afdbaed46f5"
+      }
+    },
+    {
+      "id": 1915,
+      "coverage": "WholeLoop",
+      "reason": "One palm starts on a low step and the other on the floor. The chest lowers twice, with an explosive hand exchange across the step after each press. Both hands take each role in the loop and the feet stay planted.",
+      "media": {
+        "exercise_videos/exercise_1915.mp4": "e12bc38eba172510e5a187987a95140fddf903661de6cabf47736915d2be62b6"
+      }
+    },
+    {
+      "id": 1916,
+      "coverage": "Symmetric",
+      "reason": "The athlete begins upright with both arms overhead, takes the hips forward and bends back under control. Both palms catch the floor behind the feet and the head stays clear in the bridge.",
+      "media": {
+        "exercise_videos/exercise_1916.mp4": "caf1f057b25b79efd1c525b23233d2eb83da2387b416af73455fa3dca19c8f18"
+      }
+    },
+    {
+      "id": 1917,
+      "coverage": "OppositeBlocks",
+      "reason": "One ankle rests across the opposite thigh. The standing knee bends under the folded trunk and both palms are flat on the same surface as the standing foot. Switch the crossed ankle in the second hold.",
+      "media": {
+        "exercise_videos/exercise_1917.mp4": "6db21e128be4ef7491c751a55036b6cc874d4b8ab4c042febdd648a6eb299e34",
+        "exercise_hold_frames/exercise_1917.png": "e689933bc8ffa8b144a9f69c3a0d3062ffc2794ccf7e4ac01acaf2e89cba8ac7"
+      }
+    },
+    {
+      "id": 1918,
+      "coverage": "OppositeBlocks",
+      "reason": "The foreground athlete starts on the back with one knee bent and the other leg extended in the air. Both hands reach past the hips as the trunk curls up to a balanced seat, then sweep overhead on the roll down. Mirror the raised leg.",
+      "media": {
+        "exercise_videos/exercise_1918.mp4": "e70812d3bb793614adb8203a9e8b5acc3fc2d1fabbcde72f3ce6fae5dad3903e"
+      }
+    },
+    {
+      "id": 1919,
+      "coverage": "OppositeBlocks",
+      "reason": "Starting with the chest arched up from the floor, the athlete lowers onto one forearm, turns across the side and settles on the back with one knee drawn up. Reverse the leading arm and leg on the mirror pass.",
+      "media": {
+        "exercise_videos/exercise_1919.mp4": "c9792bbc1e90c9cb3d89b922bb28649fa85a394a9ea5f222873e03be5c8e63ee"
+      }
+    },
+    {
+      "id": 1920,
+      "coverage": "Symmetric",
+      "reason": "From a straight shoulder stand with hands bracing the back, both knees fold toward the face. Both legs straighten overhead and the toes reach the floor before the arms extend along the mat.",
+      "media": {
+        "exercise_videos/exercise_1920.mp4": "d85babef97f5299d84bd27c07db43916039488cedef944b77e6bb93881d0ceeb"
+      }
+    },
+    {
+      "id": 1921,
+      "coverage": "OppositeBlocks",
+      "reason": "The athlete starts arched on one hand and staggered feet. The chest turns over the planted hand, the long leg turns onto its outer edge and folds in as the hip settles on the floor. Mirror the supporting hand and folding leg.",
+      "media": {
+        "exercise_videos/exercise_1921.mp4": "887d000c558c7d78cc8027fd0eccaf3f8ac370120da05c16d81b27b53308fbbf"
+      }
+    },
+    {
+      "id": 1922,
+      "coverage": "OppositeBlocks",
+      "reason": "The forearms and crown start on the mat with hips high. One knee tucks first and the other foot lifts to join it. Both knees stay folded as the thighs rise, then the legs extend to vertical. Switch which knee comes in first.",
+      "media": {
+        "exercise_videos/exercise_1922.mp4": "035f1d040732310d10fcb07e315583405db3c1445e46c599f5fc6a038bc75fab"
+      }
+    },
+    {
+      "id": 1923,
+      "coverage": "OppositeBlocks",
+      "reason": "A few short steps lead to a deep lunge. The trailing knee drops to the track and the hand opposite the lead foot touches down. The other arm reaches straight up before the athlete rises and steps through. Switch the entire stance and reach.",
+      "media": {
+        "exercise_videos/exercise_1923.mp4": "e05640bf19b4d5d9a32ee96442b2115b798d5c47f2a943daba60e64fb48ebc31"
+      }
+    },
+    {
+      "id": 1924,
+      "coverage": "OppositeBlocks",
+      "reason": "The athlete advances with short steps, puts one heel forward with the toes up and sweeps both hands past the heel. The fingers skim the track and the arms continue overhead as the next stride begins. Mirror the forward leg.",
+      "media": {
+        "exercise_videos/exercise_1924.mp4": "8d9b7e745008496ea252f1360bc8ec8262a659310d1c35c90db96a1745726757"
+      }
+    },
+    {
+      "id": 1925,
+      "coverage": "OppositeBlocks",
+      "reason": "From a wide stance the athlete arcs back toward screen left and reaches the opposite arm past the head. Weight shifts toward the other foot as the near heel lifts. The trunk unwinds to standing. Mirror the full arc.",
+      "media": {
+        "exercise_videos/exercise_1925.mp4": "2536e88e2a524c7b1f623e20ea92c9cbbd831945f91cb62743ec91a35cf06865"
+      }
+    },
+    {
+      "id": 1926,
+      "coverage": "WholeLoop",
+      "reason": "From a wide stance the athlete sinks close to one heel with the opposite leg straight. Both arms stay out in front. He pushes up through the middle, sinks to the opposite heel and stands. The loop covers both legs without hand support.",
+      "media": {
+        "exercise_videos/exercise_1926.mp4": "a053f3a011d4584a9c2f89ba469503bd6dd551ea76fa186f350deb905efa95da"
+      }
+    },
+    {
+      "id": 1927,
+      "coverage": "OppositeBlocks",
+      "reason": "The athlete opens the chest over a bent front knee with one hand down and the other reaching vertically. The high hand comes down, the front knee tucks toward the chest and that foot steps back to join the other in plank. Mirror the lead leg and arm.",
+      "media": {
+        "exercise_videos/exercise_1927.mp4": "55edccc863842b0675416c548e30efea3a4ccbfb5e5aa90b1183c1e275e4c1ae"
+      }
+    },
+    {
+      "id": 1928,
+      "coverage": "Symmetric",
+      "reason": "Both knees and shins start on the ground under the hips. The athlete braces on the toes, lifts both knees and presses the chest back as the legs straighten. Both palms stay planted through the rise.",
+      "media": {
+        "exercise_videos/exercise_1928.mp4": "9b5f0d44b72f39d7b1231b372db96ce84fc694df0ca518574ea5b981eebce1d9"
+      }
+    },
+    {
+      "id": 1929,
+      "coverage": "OppositeBlocks",
+      "reason": "Seated with crossed shins, the athlete walks both arms forward until the forearms rest on the ground. The trunk folds between the knees, the forehead lowers to the mat and the athlete comes upright again. Change the crossing of the legs for the second block.",
+      "media": {
+        "exercise_videos/exercise_1929.mp4": "f156a2aff278e11e76d7c205975e236817a19d8a9a2787e0475e75ebb36f8ab6"
+      }
+    },
+    {
+      "id": 1930,
+      "coverage": "OppositeBlocks",
+      "reason": "The athlete presses upright over the folded front leg. The rear knee bends and circles forward, then that leg straightens in front with its heel down. The other knee stays open to the side. Mirror the lead leg.",
+      "media": {
+        "exercise_videos/exercise_1930.mp4": "b45da9c320e17694e78c376a3cee602cebbe5ae0c4595ffb8e07c28932192eda"
+      }
+    },
+    {
+      "id": 1931,
+      "coverage": "Symmetric",
+      "reason": "From a seat on both heels, the athlete reaches up, bends both arms behind the head and holds the opposite elbows as the chest rises. Both shins remain planted.",
+      "media": {
+        "exercise_videos/exercise_1931.mp4": "1a2c1620ec0098ef98994ca146ac1687cd78398f50379380623a2a1c5adb5a60"
+      }
+    },
+    {
+      "id": 1932,
+      "coverage": "Symmetric",
+      "reason": "Both shins and feet rest on the ground with the seat on the heels. The hands clasp behind the hips, elbows straight, as the breastbone lifts and both shoulders draw back.",
+      "media": {
+        "exercise_videos/exercise_1932.mp4": "85d5c1a529dd8ca53e5c47e7997ada05688f8de1296bf1d891b8d45c25cf27d6",
+        "exercise_hold_frames/exercise_1932.png": "1403e3566ceeda7a5e61a087a0127b2dda2506f35e864ff3360be73a59f0383f"
+      }
+    },
+    {
+      "id": 1933,
+      "coverage": "OppositeBlocks",
+      "reason": "From lying with both feet down, the athlete curls up and reaches one hand toward the rising opposite foot. The leg straightens on the way up and bends on the way down. Both shoulders and feet settle before the next rep. Mirror the leg and reaching arm.",
+      "media": {
+        "exercise_videos/exercise_1933.mp4": "0d7f0e4dc7bf5f3c45d98de338375151075fe81763b2bb0081f2b7658c932dfa"
+      }
+    },
+    {
+      "id": 1934,
+      "coverage": "Symmetric",
+      "reason": "Balanced on the seat, the athlete holds both feet with the legs together and raised. Both straight legs open to a wide straddle and close again without touching down.",
+      "media": {
+        "exercise_videos/exercise_1934.mp4": "76945364425bcec41335bc7f54cbc7f6a864d921aebbc5b4476ed12662f267dc"
+      }
+    },
+    {
+      "id": 1935,
+      "coverage": "Symmetric",
+      "reason": "From sitting on both heels the athlete stretches clasped hands overhead, tucks the chin and curls down over the thighs. The arms fold in toward the abdomen and the head lowers to the mat. The shins stay grounded.",
+      "media": {
+        "exercise_videos/exercise_1935.mp4": "dbe5205a9be10805befe4d7516632ff12f4e0d74e7a7b0d17b366fbf7b8ed74f"
+      }
+    },
+    {
+      "id": 1936,
+      "coverage": "OppositeBlocks",
+      "reason": "From a kneeling lunge with the forward foot toward screen right, both hands brace beside the hips. The athlete lifts and extends the front leg, lowers the pelvis between the straight legs and brings the torso upright. Mirror the lead leg.",
+      "media": {
+        "exercise_videos/exercise_1936.mp4": "0b6ef09e7d3b1988e750e41fa60f3be680eeed02759584b2abd6120b032c839f"
+      }
+    },
+    {
+      "id": 1937,
+      "coverage": "OppositeBlocks",
+      "reason": "Both forearms and one knee stay on the floor. The free knee draws in beside the supporting knee. The athlete extends that leg up and back until straight, then folds it back in. Switch the working leg next block.",
+      "media": {
+        "exercise_videos/exercise_1937.mp4": "01cbd41b705472c5a2c5e0f1b828578b32fecf2378c619d70923627b0dec0e2b"
+      }
+    },
+    {
+      "id": 1938,
+      "coverage": "Symmetric",
+      "reason": "Starting inverted with straight legs spread horizontally, the athlete draws both legs up through a wide V until the feet meet over the hips. The crown and both forearms stay in contact with the mat.",
+      "media": {
+        "exercise_videos/exercise_1938.mp4": "2070c706b501447d18f623ce9c7689c6167edb59a32ab0c3571d2a9bad0d039d"
+      }
+    },
+    {
+      "id": 1939,
+      "coverage": "OppositeBlocks",
+      "reason": "The foreground athlete starts on both palms and one foot with the free knee bent high. The raised leg crosses behind, one hand sweeps overhead and the hips lift into a one-arm bridge. Mirror both the loaded palm and the stepping foot.",
+      "media": {
+        "exercise_videos/exercise_1939.mp4": "72507a842717bd6566164234ea40d0a3c1d8331e18722088a31c191ad7db7d3c"
+      }
+    },
+    {
+      "id": 1940,
+      "coverage": "OppositeBlocks",
+      "reason": "The knee toward screen left stays bent while the athlete opens from a lunge with hands together overhead into a side-facing stance with arms extended apart. The back heel stays down. Mirror the stance and opening turn.",
+      "media": {
+        "exercise_videos/exercise_1940.mp4": "064109576a3f79193fe71bba1e8d848eab18a33f20fc688e7766d4cb6f87a689"
+      }
+    },
+    {
+      "id": 1941,
+      "coverage": "WholeLoop",
+      "reason": "Leaning back on both forearms, the athlete holds the feet off the ground. One leg reaches out, folds back in and the opposite leg repeats. Both knees return above the hips in each cycle.",
+      "media": {
+        "exercise_videos/exercise_1941.mp4": "0b895a691264cbc8ecda274352890f2ca7fe9c2d595b8164164752ea5469e4dc"
+      }
+    },
+    {
+      "id": 1942,
+      "coverage": "WholeLoop",
+      "reason": "The lead foot steps out as the hands clap in front of the chest. The trailing foot taps in as the arms swing down and back. Both directions appear in the same grounded cycle.",
+      "media": {
+        "exercise_videos/exercise_1942.mp4": "ce75de1c774fd1191bde08ec6a5c827d222fde604190a7e1d867747e74865b14"
+      }
     }
   ],
   "reactionMedia": {

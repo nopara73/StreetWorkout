@@ -42,7 +42,8 @@ public sealed class AnatomicalRegionAuditTests
     [Fact]
     public void Revision96WorkoutAndFeedbackSurviveAdditiveClaims()
     {
-        JsonNode legacyJson = JsonSerializer.SerializeToNode(Catalog().Where(e => !WorkoutCatalogPolicy.AnatomicalVarietyExerciseIds.Contains(e.Id)), Options)!;
+        JsonNode legacyJson = JsonSerializer.SerializeToNode(
+            WorkoutCatalogPolicy.ForWorkout(Catalog(), 96), Options)!;
         foreach (JsonNode? exercise in legacyJson.AsArray())
         {
             int id = exercise!["Id"]!.GetValue<int>();

@@ -29,4 +29,6 @@
     1753 = @{ Mode = 'ReviewedSourceSegment'; StartSeconds = 9.533333; DurationSeconds = 1.666667; Crop = 'crop=616:368:12:98,pad=616:616:0:124:black' }
     1761 = @{ Mode = 'HorizontalMirror' }
     1763 = @{ Mode = 'ReviewedSourceSegment'; StartSeconds = 87.45; DurationSeconds = 5.45 }
+    1824 = @{ Mode = 'HorizontalMirror' }
+    1907 = @{ Mode = 'HorizontalMirror' }
 }

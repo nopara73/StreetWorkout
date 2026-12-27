@@ -910,16 +910,35 @@ button.modifier-tile:not(:disabled):active {
   align-items: center;
 }
 
-.workout-progress-text {
+.workout-position {
   flex: 0 0 auto;
+  margin-inline-end: 6px;
   min-height: 36px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.workout-progress-text {
   color: var(--secondary);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   white-space: nowrap;
+}
+
+.hold-badge {
+  margin-top: 2px;
+  padding: 2px 4px;
+  border: 1px solid var(--chartreuse);
+  border-radius: 10px;
+  color: var(--rest-text);
+  background: var(--rest-surface);
+  box-shadow: 0 2px 5px rgb(18 20 22 / 15%);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .progress-track {
@@ -964,7 +983,7 @@ button.modifier-tile:not(:disabled):active {
   height: 52px;
   margin-left: auto;
   position: relative;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   filter: drop-shadow(0 3px 4px rgb(18 20 22 / 16%));
 }
 
@@ -1115,22 +1134,6 @@ button.modifier-tile:not(:disabled):active {
   inset: 4px;
   width: calc(100% - 8px);
   height: calc(100% - 8px);
-}
-
-.hold-badge {
-  position: absolute;
-  z-index: 3;
-  top: 14px;
-  right: 14px;
-  padding: 5px 10px;
-  border: 1px solid var(--chartreuse);
-  border-radius: 10px;
-  color: var(--rest-text);
-  background: var(--rest-surface);
-  box-shadow: 0 2px 5px rgb(18 20 22 / 15%);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
 }
 
 .reaction-cue {
@@ -1456,6 +1459,7 @@ button.modifier-tile:not(:disabled):active {
 }
 
 .rest-panel {
+  container-type: inline-size;
   min-height: 148px;
   padding: 8px 12px;
   color: var(--rest-text);
@@ -1497,9 +1501,27 @@ button.modifier-tile:not(:disabled):active {
 }
 
 .rest-countdown {
-  font-size: clamp(28px, 10vw, 40px);
+  /* Reserve the playback button and fit the two-digit seconds label. */
+  font-size: min(clamp(28px, 10vw, 40px), (100cqw - 48px) / 6);
   font-weight: 600;
   line-height: 1;
+  text-align: end;
+}
+
+@container (max-width: 156px) {
+  .rest-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rest-playback-control {
+    justify-content: center;
+  }
+
+  .rest-countdown {
+    font-size: min(24px, 16cqw);
+    text-align: center;
+  }
 }
 
 .rest-track {
@@ -1835,6 +1857,7 @@ input:focus-visible {
 
   .workout-header {
     flex: 0.92 1 0;
+    min-width: 164px;
     align-self: stretch;
     display: flex;
     flex-direction: column;
@@ -2155,7 +2178,6 @@ input:focus-visible {
   }
 
   .workout-progress-text {
-    min-height: 52px;
     font-size: clamp(15px, 1vw, 18px);
   }
 
@@ -2282,7 +2304,7 @@ input:focus-visible {
   }
 
   .rest-countdown {
-    font-size: 72px;
+    font-size: min(72px, (100cqw - 48px) / 6);
   }
 
   .rest-track {

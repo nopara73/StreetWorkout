@@ -624,4 +624,173 @@
     1771 = @{ Name = 'Walking Back Scales'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'WalkingBackScales' }
     1772 = @{ Name = 'Supine Straight-Leg Crossovers'; Region = 'BACK'; Practice = 'Movement Culture'; MotionProfile = 'SupineStraightLegCrossovers' }
     1773 = @{ Name = 'Back Scale Hold'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'BackScaleHold' }
+    1774 = @{ Name = 'Lateral Squat Jumps'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'LateralSquatJumps' }
+    1775 = @{ Name = 'Split Jumps to Squat Jump'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'SplitJumpstoSquatJump' }
+    1776 = @{ Name = 'Star Jumps'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'StarJumps' }
+    1777 = @{ Name = 'Sprinter Lunge to Pike'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'SprinterLungetoPike' }
+    1778 = @{ Name = 'Plank Side Kicks'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'PlankSideKicks' }
+    1779 = @{ Name = 'Frog Thrusts'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'FrogThrusts' }
+    1780 = @{ Name = 'Jumping Groiners'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'JumpingGroiners' }
+    1781 = @{ Name = 'Chest-Tap Plyometric Push-Ups'; Region = 'CHEST'; Practice = 'Gymnastics'; MotionProfile = 'ChestTapPlyometricPushUps' }
+    1782 = @{ Name = 'Quadruped Hip Circles'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'QuadrupedHipCircles' }
+    1783 = @{ Name = 'Pike Jumps'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'PikeJumps' }
+    1784 = @{ Name = 'Forward-Reach Plyometric Push-Ups'; Region = 'CHEST'; Practice = 'Gymnastics'; MotionProfile = 'ForwardReachPlyometricPushUps' }
+    1785 = @{ Name = 'Kneeling Wrist Extension Stretch'; Region = 'ARMS'; Practice = 'Animal Flow'; MotionProfile = 'KneelingWristExtensionStretch' }
+    1786 = @{ Name = 'Straddle Handstand Kick-Ups'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'StraddleHandstandKickUps' }
+    1787 = @{ Name = 'Kneeling Rock-Back to Cobra'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'KneelingRockBacktoCobra' }
+    1788 = @{ Name = 'Forearm Bridge Hold'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'ForearmBridgeHold' }
+    1789 = @{ Name = 'Kip to Bridge and Stand'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'KiptoBridgeandStand' }
+    1790 = @{ Name = 'Seated Single-Leg Compression Hold'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'SeatedSingleLegCompressionHold' }
+    1791 = @{ Name = 'Full Bridge Hand Walk-Ins'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'FullBridgeHandWalkIns' }
+    1792 = @{ Name = 'Horse Stance Shoulder Drop'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'HorseStanceShoulderDrop' }
+    1793 = @{ Name = 'Supported Cossack Squat Shifts'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'SupportedCossackSquatShifts' }
+    1794 = @{ Name = 'Bent-Arm Handstand Hold'; Region = 'ARMS'; Practice = 'Gymnastics'; MotionProfile = 'BentArmHandstandHold' }
+    1795 = @{ Name = 'Half Split Forward Fold'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'HalfSplitForwardFold' }
+    1796 = @{ Name = 'One-Arm Elbow Lever Hold'; Region = 'SHOULDERS'; Practice = 'Breaking'; MotionProfile = 'OneArmElbowLeverHold' }
+    1797 = @{ Name = 'Full Bridge Knee Lifts'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'FullBridgeKneeLifts' }
+    1798 = @{ Name = 'Full Bridge to Kneeling'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'FullBridgetoKneeling' }
+    1799 = @{ Name = 'Supported Standing Split Kicks'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'SupportedStandingSplitKicks' }
+    1800 = @{ Name = 'Flying Pigeon Hold'; Region = 'ARMS'; Practice = 'Yoga'; MotionProfile = 'FlyingPigeonHold' }
+    1801 = @{ Name = 'Cobra Chest Rocks'; Region = 'BACK'; Practice = 'Gymnastics'; MotionProfile = 'CobraChestRocks' }
+    1802 = @{ Name = 'Supported Shoulder Stand Hold'; Region = 'CORE'; Practice = 'Gymnastics'; MotionProfile = 'SupportedShoulderStandHold' }
+    1803 = @{ Name = 'Long Sit to Reverse Tabletop'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'LongSittoReverseTabletop' }
+    1804 = @{ Name = 'Standing Backbend Hold'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'StandingBackbendHold' }
+    1805 = @{ Name = 'Pike Press to Supported Headstand'; Region = 'CORE'; Practice = 'Gymnastics'; MotionProfile = 'PikePresstoSupportedHeadstand' }
+    1806 = @{ Name = 'Wall Standing Split Hold'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'WallStandingSplitHold' }
+    1807 = @{ Name = 'V-Sit Balance Hold'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'VSitBalanceHold' }
+    1808 = @{ Name = 'Flying Splits Hold'; Region = 'ARMS'; Practice = 'Yoga'; MotionProfile = 'FlyingSplitsHold' }
+    1809 = @{ Name = 'Bow Hold'; Region = 'BACK'; Practice = 'Yoga'; MotionProfile = 'BowHold' }
+    1810 = @{ Name = 'Three-Way Pike Pulses'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'ThreeWayPikePulses' }
+    1811 = @{ Name = 'Tiger Balance Hold'; Region = 'BACK'; Practice = 'Yoga'; MotionProfile = 'TigerBalanceHold' }
+    1812 = @{ Name = 'Three-Legged Downward Dog to Runner Lunge'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'ThreeLeggedDownwardDogtoRunnerLunge' }
+    1813 = @{ Name = 'Seated Hand-to-Foot Leg Sweeps'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'SeatedHandtoFootLegSweeps' }
+    1814 = @{ Name = 'Plow Hold'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'PlowHold' }
+    1815 = @{ Name = 'Seated Pike Hold'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'SeatedPikeHold' }
+    1816 = @{ Name = 'Quadruped Arm Reaches'; Region = 'SHOULDERS'; Practice = 'Movement Culture'; MotionProfile = 'QuadrupedArmReaches' }
+    1817 = @{ Name = 'Quadruped Leg Lift to Kneeling Star'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'QuadrupedLegLifttoKneelingStar' }
+    1818 = @{ Name = 'Loaded Beast to Pike'; Region = 'LEGS'; Practice = 'Animal Flow'; MotionProfile = 'LoadedBeasttoPike' }
+    1819 = @{ Name = 'Crouch to Crab Reach'; Region = 'HIPS'; Practice = 'Animal Flow'; MotionProfile = 'CrouchtoCrabReach' }
+    1820 = @{ Name = 'Tuck to V-Sit Toe Hold'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'TucktoVSitToeHold' }
+    1821 = @{ Name = 'Lizard Lunge Reach to Forearms'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'LizardLungeReachtoForearms' }
+    1822 = @{ Name = 'Back-to-Wall Handstand Hold'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'BacktoWallHandstandHold' }
+    1823 = @{ Name = 'Kneeling Backbend Hold'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'KneelingBackbendHold' }
+    1824 = @{ Name = 'Floor Flares'; Region = 'SHOULDERS'; Practice = 'Breaking'; MotionProfile = 'FloorFlares' }
+    1825 = @{ Name = 'Technical Stand-Up'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'TechnicalStandUp' }
+    1826 = @{ Name = 'Side Breakfall and Recovery'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'SideBreakfallandRecovery' }
+    1827 = @{ Name = 'Cross-Leg Reverse Crunches'; Region = 'CORE'; Practice = 'Gymnastics'; MotionProfile = 'CrossLegReverseCrunches' }
+    1828 = @{ Name = 'Straight-Leg Single-Foot Bridge Hold'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'StraightLegSingleFootBridgeHold' }
+    1829 = @{ Name = 'Standing Straddle Hand Walk'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'StandingStraddleHandWalk' }
+    1830 = @{ Name = 'Forearm Bridge Press to Full Bridge'; Region = 'ARMS'; Practice = 'Gymnastics'; MotionProfile = 'ForearmBridgePresstoFullBridge' }
+    1831 = @{ Name = 'Deep Cossack Squat Reach Hold'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'DeepCossackSquatReachHold' }
+    1832 = @{ Name = 'Kneeling Side Bridge Reach'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'KneelingSideBridgeReach' }
+    1833 = @{ Name = 'Eagle Squat Hold'; Region = 'LEGS'; Practice = 'Yoga'; MotionProfile = 'EagleSquatHold' }
+    1834 = @{ Name = 'Seated 90/90 Diagonal Reach'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'SeatedNinetyNinetyDiagonalReach' }
+    1835 = @{ Name = 'Pivoting Lunge Switch'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'PivotingLungeSwitch' }
+    1836 = @{ Name = 'Extended Puppy Hold'; Region = 'SHOULDERS'; Practice = 'Movement Culture'; MotionProfile = 'ExtendedPuppyHold' }
+    1837 = @{ Name = 'Bird Dog Crunches'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'BirdDogCrunches' }
+    1838 = @{ Name = 'Kneeling Dive-Bomber Press'; Region = 'ARMS'; Practice = 'Movement Culture'; MotionProfile = 'KneelingDiveBomberPress' }
+    1839 = @{ Name = 'Front-to-Back Split Balance'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'FronttoBackSplitBalance' }
+    1840 = @{ Name = 'Twisted Lizard Quad Stretch'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'TwistedLizardQuadStretch' }
+    1841 = @{ Name = 'Front Split Forward Fold'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'FrontSplitForwardFold' }
+    1842 = @{ Name = 'Squat to Half-Kneeling Turn'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'SquattoHalfKneelingTurn' }
+    1843 = @{ Name = 'Side Plank to Twisting Lunge'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'SidePlanktoTwistingLunge' }
+    1844 = @{ Name = 'Pike Spinal Wave'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'PikeSpinalWave' }
+    1845 = @{ Name = 'Single-Leg King Cobra Hold'; Region = 'BACK'; Practice = 'Yoga'; MotionProfile = 'SingleLegKingCobraHold' }
+    1846 = @{ Name = 'Forearm-Supported Headstand Hold'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'ForearmSupportedHeadstandHold' }
+    1847 = @{ Name = 'Standing Y Balance Hold'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'StandingYBalanceHold' }
+    1848 = @{ Name = 'Open-Hip Balance Hold with Hands Down'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'OpenHipBalanceHoldwithHandsDown' }
+    1849 = @{ Name = 'Deep Split Squats'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'DeepSplitSquats' }
+    1850 = @{ Name = 'Rocking Cat-Cow with Hand Release'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'RockingCatCowwithHandRelease' }
+    1851 = @{ Name = 'Traveling Split Leap'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'TravelingSplitLeap' }
+    1852 = @{ Name = 'Low Push-Up to Cobra and Pike'; Region = 'ARMS'; Practice = 'Yoga'; MotionProfile = 'LowPushUptoCobraandPike' }
+    1853 = @{ Name = 'Low Lunge Backbend'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'LowLungeBackbend' }
+    1854 = @{ Name = 'Capoeira Aúzinho'; Region = 'SHOULDERS'; Practice = 'Capoeira'; MotionProfile = 'CapoeiraAuzinho' }
+    1855 = @{ Name = 'Crucifix Plank Hold'; Region = 'CHEST'; Practice = 'Gymnastics'; MotionProfile = 'CrucifixPlankHold' }
+    1856 = @{ Name = 'Push-Up Burpees'; Region = 'ARMS'; Practice = 'Gymnastics'; MotionProfile = 'PushUpBurpees' }
+    1857 = @{ Name = 'Kneeling Spinal Waves'; Region = 'BACK'; Practice = 'Movement Culture'; MotionProfile = 'KneelingSpinalWaves' }
+    1858 = @{ Name = 'Straight-Leg Bridge Press'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'StraightLegBridgePress' }
+    1859 = @{ Name = 'One-Arm Side Bridge Hold'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'OneArmSideBridgeHold' }
+    1860 = @{ Name = '90/90 Hip Lift with Overhead Sweep'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'NinetyNinetyHipLiftwithOverheadSweep' }
+    1861 = @{ Name = 'Standing Three-Way Knee-to-Wall Rocks'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'StandingThreeWayKneetoWallRocks' }
+    1862 = @{ Name = 'Push-Up Plus'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'PushUpPlus' }
+    1863 = @{ Name = 'Opposing Arm Circles'; Region = 'SHOULDERS'; Practice = 'Movement Culture'; MotionProfile = 'OpposingArmCircles' }
+    1864 = @{ Name = 'Standing Ring Balance Hold'; Region = 'BACK'; Practice = 'Gymnastics'; MotionProfile = 'StandingRingBalanceHold' }
+    1865 = @{ Name = 'One-Arm Bow Hold with Opposite Reach'; Region = 'BACK'; Practice = 'Yoga'; MotionProfile = 'OneArmBowHoldwithOppositeReach' }
+    1866 = @{ Name = 'Standing Straddle Twist with Ankle Grip'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'StandingStraddleTwistwithAnkleGrip' }
+    1867 = @{ Name = 'Ring Split Hold'; Region = 'BACK'; Practice = 'Gymnastics'; MotionProfile = 'RingSplitHold' }
+    1868 = @{ Name = 'Half-Kneeling Hip Stretch with Elbow Brace'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'HalfKneelingHipStretchwithElbowBrace' }
+    1869 = @{ Name = 'Half Moon Balance Hold'; Region = 'HIPS'; Practice = 'Yoga'; MotionProfile = 'HalfMoonBalanceHold' }
+    1870 = @{ Name = 'Bridge to Beast Underswitch'; Region = 'SHOULDERS'; Practice = 'Animal Flow'; MotionProfile = 'BridgetoBeastUnderswitch' }
+    1871 = @{ Name = 'Scorpion Reach Hold'; Region = 'HIPS'; Practice = 'Animal Flow'; MotionProfile = 'ScorpionReachHold' }
+    1872 = @{ Name = 'Forward Fold to Lunge and Rock-Back'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'ForwardFoldtoLungeandRockBack' }
+    1873 = @{ Name = 'Wide Lunge Rotation Switch'; Region = 'BACK'; Practice = 'Movement Culture'; MotionProfile = 'WideLungeRotationSwitch' }
+    1874 = @{ Name = 'Seated Compass Hold'; Region = 'LEGS'; Practice = 'Yoga'; MotionProfile = 'SeatedCompassHold' }
+    1875 = @{ Name = 'Leg-Behind-Head Arm Balance Hold'; Region = 'HIPS'; Practice = 'Yoga'; MotionProfile = 'LegBehindHeadArmBalanceHold' }
+    1876 = @{ Name = 'Elevated Lunge Reach Hold'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'ElevatedLungeReachHold' }
+    1877 = @{ Name = 'Kneeling Backbend to Overhead Reach'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'KneelingBackbendtoOverheadReach' }
+    1878 = @{ Name = 'One-Leg L-Sit to Tuck'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'OneLegLSittoTuck' }
+    1879 = @{ Name = 'Assisted Shrimp Squats'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'AssistedShrimpSquats' }
+    1880 = @{ Name = 'Lunge to Bent-Knee Standing Split'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'LungetoBentKneeStandingSplit' }
+    1881 = @{ Name = 'Runner Lunge to Pike and Plank'; Region = 'SHOULDERS'; Practice = 'Movement Culture'; MotionProfile = 'RunnerLungetoPikeandPlank' }
+    1882 = @{ Name = 'Pigeon Spinal Wave'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'PigeonSpinalWave' }
+    1883 = @{ Name = 'Half-Kneeling Quad Stretch'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'HalfKneelingQuadStretch' }
+    1884 = @{ Name = 'One-Legged King Pigeon Hold'; Region = 'BACK'; Practice = 'Yoga'; MotionProfile = 'OneLeggedKingPigeonHold' }
+    1885 = @{ Name = 'Full Bridge Press to Toe Walk-In'; Region = 'ARMS'; Practice = 'Gymnastics'; MotionProfile = 'FullBridgePresstoToeWalkIn' }
+    1886 = @{ Name = 'Rock Back to Deep Squat'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'RockBacktoDeepSquat' }
+    1887 = @{ Name = 'Sphinx to Prone Arch'; Region = 'BACK'; Practice = 'Gymnastics'; MotionProfile = 'SphinxtoProneArch' }
+    1888 = @{ Name = 'Seated Hip Lift to Low Lunge'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'SeatedHipLifttoLowLunge' }
+    1889 = @{ Name = 'Cossack Squat to Plank'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'CossackSquattoPlank' }
+    1890 = @{ Name = 'Single-Leg Forearm Plank Hold'; Region = 'CORE'; Practice = 'Gymnastics'; MotionProfile = 'SingleLegForearmPlankHold' }
+    1891 = @{ Name = 'Dolphin Press to Upward Dog'; Region = 'ARMS'; Practice = 'Movement Culture'; MotionProfile = 'DolphinPresstoUpwardDog' }
+    1892 = @{ Name = 'Mixed-Support Headstand Hold'; Region = 'SHOULDERS'; Practice = 'Breaking'; MotionProfile = 'MixedSupportHeadstandHold' }
+    1893 = @{ Name = 'Standing Split Balance Hold'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'StandingSplitBalanceHold' }
+    1894 = @{ Name = 'Forearm Star Plank Hold'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'ForearmStarPlankHold' }
+    1895 = @{ Name = 'Front Split Backbend Hold'; Region = 'BACK'; Practice = 'Gymnastics'; MotionProfile = 'FrontSplitBackbendHold' }
+    1896 = @{ Name = 'Split Shoulder Stand Hold'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'SplitShoulderStandHold' }
+    1897 = @{ Name = 'Reverse Warrior to Side Angle'; Region = 'LEGS'; Practice = 'Yoga'; MotionProfile = 'ReverseWarriortoSideAngle' }
+    1898 = @{ Name = 'Tree Pose Side Bend Hold'; Region = 'CORE'; Practice = 'Yoga'; MotionProfile = 'TreePoseSideBendHold' }
+    1899 = @{ Name = 'Pike Headstand Hold'; Region = 'CORE'; Practice = 'Gymnastics'; MotionProfile = 'PikeHeadstandHold' }
+    1900 = @{ Name = 'Kneeling Adductor Stretch'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'KneelingAdductorStretch' }
+    1901 = @{ Name = 'Tripod Headstand Butterfly Hold'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'TripodHeadstandButterflyHold' }
+    1902 = @{ Name = 'Seated Bent-Knee Side Bind Hold'; Region = 'SHOULDERS'; Practice = 'Movement Culture'; MotionProfile = 'SeatedBentKneeSideBindHold' }
+    1903 = @{ Name = 'Deep Ape Forward Reach Hold'; Region = 'HIPS'; Practice = 'Animal Flow'; MotionProfile = 'DeepApeForwardReachHold' }
+    1904 = @{ Name = 'Split Handstand to Front Split'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'SplitHandstandtoFrontSplit' }
+    1905 = @{ Name = 'Cross-Arm Triceps Extensions'; Region = 'ARMS'; Practice = 'Gymnastics'; MotionProfile = 'CrossArmTricepsExtensions' }
+    1906 = @{ Name = 'Squat to Tuck Balance'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'SquattoTuckBalance' }
+    1907 = @{ Name = 'Breaking Six-Step'; Region = 'SHOULDERS'; Practice = 'Breaking'; MotionProfile = 'BreakingSixStep' }
+    1908 = @{ Name = 'Breaking Two-Step'; Region = 'SHOULDERS'; Practice = 'Breaking'; MotionProfile = 'BreakingTwoStep' }
+    1909 = @{ Name = 'Four-Count Squat Thrusts'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'FourCountSquatThrusts' }
+    1910 = @{ Name = 'Low Squat Wideouts'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'LowSquatWideouts' }
+    1911 = @{ Name = 'Single-Leg Fast Claw'; Region = 'LEGS'; Practice = 'Running drills'; MotionProfile = 'SingleLegFastClaw' }
+    1912 = @{ Name = 'Loaded Beast Hold'; Region = 'LEGS'; Practice = 'Animal Flow'; MotionProfile = 'LoadedBeastHold' }
+    1913 = @{ Name = 'Tuck Handstand Hold'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'TuckHandstandHold' }
+    1914 = @{ Name = 'Box Step-Up Jumps'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'BoxStepUpJumps' }
+    1915 = @{ Name = 'Plyometric Push-Ups over a Low Step'; Region = 'CHEST'; Practice = 'Gymnastics'; MotionProfile = 'PlyometricPushUpsoveraLowStep' }
+    1916 = @{ Name = 'Standing Drop-Back to Bridge'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'StandingDropBacktoBridge' }
+    1917 = @{ Name = 'Supported Figure-Four Fold'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'SupportedFigureFourFold' }
+    1918 = @{ Name = 'Single-Leg Teaser'; Region = 'CORE'; Practice = 'Pilates'; MotionProfile = 'SingleLegTeaser' }
+    1919 = @{ Name = 'Cobra to Back Roll'; Region = 'BACK'; Practice = 'Movement Culture'; MotionProfile = 'CobratoBackRoll' }
+    1920 = @{ Name = 'Shoulder Stand to Plow'; Region = 'CORE'; Practice = 'Gymnastics'; MotionProfile = 'ShoulderStandtoPlow' }
+    1921 = @{ Name = 'Side Bridge to Side Sit'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'SideBridgetoSideSit' }
+    1922 = @{ Name = 'Tuck Entry to Supported Headstand'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'TuckEntrytoSupportedHeadstand' }
+    1923 = @{ Name = 'Traveling Lunge with High Reach'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'TravelingLungewithHighReach' }
+    1924 = @{ Name = 'Walking Hamstring Sweeps'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'WalkingHamstringSweeps' }
+    1925 = @{ Name = 'Wide-Stance Side Backbend'; Region = 'CORE'; Practice = 'Movement Culture'; MotionProfile = 'WideStanceSideBackbend' }
+    1926 = @{ Name = 'Alternating Cossack Squats'; Region = 'LEGS'; Practice = 'Movement Culture'; MotionProfile = 'AlternatingCossackSquats' }
+    1927 = @{ Name = 'Twisting Lunge to High Plank'; Region = 'BACK'; Practice = 'Movement Culture'; MotionProfile = 'TwistingLungetoHighPlank' }
+    1928 = @{ Name = 'Tabletop to Pike'; Region = 'SHOULDERS'; Practice = 'Movement Culture'; MotionProfile = 'TabletoptoPike' }
+    1929 = @{ Name = 'Cross-Legged Forward Fold'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'CrossLeggedForwardFold' }
+    1930 = @{ Name = 'Pigeon to Single-Leg Long Sit'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'PigeontoSingleLegLongSit' }
+    1931 = @{ Name = 'Heel-Sit Overhead Elbow Stretch'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'HeelSitOverheadElbowStretch' }
+    1932 = @{ Name = 'Heel-Sit Chest Opener Hold'; Region = 'CHEST'; Practice = 'Gymnastics'; MotionProfile = 'HeelSitChestOpenerHold' }
+    1933 = @{ Name = 'Cross-Body Leg-Raise Crunches'; Region = 'CORE'; Practice = 'Bodyweight strength'; MotionProfile = 'CrossBodyLegRaiseCrunches' }
+    1934 = @{ Name = 'V-Sit Straddle Opens'; Region = 'HIPS'; Practice = 'Gymnastics'; MotionProfile = 'VSitStraddleOpens' }
+    1935 = @{ Name = 'Kneeling Spinal Roll-Down'; Region = 'BACK'; Practice = 'Movement Culture'; MotionProfile = 'KneelingSpinalRollDown' }
+    1936 = @{ Name = 'Low Lunge to Front Split'; Region = 'LEGS'; Practice = 'Gymnastics'; MotionProfile = 'LowLungetoFrontSplit' }
+    1937 = @{ Name = 'Kneeling Forearm Kickbacks'; Region = 'HIPS'; Practice = 'Movement Culture'; MotionProfile = 'KneelingForearmKickbacks' }
+    1938 = @{ Name = 'Headstand Straddle Closures'; Region = 'SHOULDERS'; Practice = 'Gymnastics'; MotionProfile = 'HeadstandStraddleClosures' }
+    1939 = @{ Name = 'Scorpion Reach to Side Bridge'; Region = 'SHOULDERS'; Practice = 'Animal Flow'; MotionProfile = 'ScorpionReachtoSideBridge' }
+    1940 = @{ Name = 'Warrior I to Warrior II'; Region = 'LEGS'; Practice = 'Yoga'; MotionProfile = 'WarriorItoWarriorII' }
+    1941 = @{ Name = 'Forearm-Supported Alternating Leg Extensions'; Region = 'CORE'; Practice = 'Bodyweight strength'; MotionProfile = 'ForearmSupportedAlternatingLegExtensions' }
+    1942 = @{ Name = 'Step-Touch with a Front Clap'; Region = 'HIPS'; Practice = 'Low-impact aerobics'; MotionProfile = 'StepTouchwithaFrontClap' }
 }

@@ -268,5 +268,41 @@
     "floor": true,
     "platform": false,
     "hold": false
+  },
+  {
+    "id": 1799,
+    "name": "Supported Standing Split Kicks",
+    "primary": "GlutealExtensors",
+    "side": "ShownHandAndFootPositionThenOpposite",
+    "floor": false,
+    "platform": false,
+    "hold": false
+  },
+  {
+    "id": 1876,
+    "name": "Elevated Lunge Reach Hold",
+    "primary": "HipFlexors",
+    "side": "ShownHandAndFootPositionThenOpposite",
+    "floor": false,
+    "platform": false,
+    "hold": true
+  },
+  {
+    "id": 1914,
+    "name": "Box Step-Up Jumps",
+    "primary": "MedialAndDeepKneeExtensors",
+    "side": "ShownHandAndFootPositionThenOpposite",
+    "floor": false,
+    "platform": true,
+    "hold": false
+  },
+  {
+    "id": 1915,
+    "name": "Plyometric Push-Ups over a Low Step",
+    "primary": "Chest",
+    "side": "Alternating",
+    "floor": true,
+    "platform": true,
+    "hold": false
   }
 ]

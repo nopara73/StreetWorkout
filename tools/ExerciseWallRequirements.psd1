@@ -3,6 +3,7 @@
     # This is intentionally a single Boolean relationship: every retained ID
     # absent from this list remains available without wall equipment.
     Required = @(
+        1806, 1822, 1861, 1879,
         1728, 1729,
         1272, 1273, 1274, 1276, 1277, 1278, 1279, 1280, 1281, 1282, 1283, 1284, 1285, 1286,
         1287, 1288, 1289, 1290, 1291, 1292, 1293,

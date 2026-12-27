@@ -3,6 +3,8 @@
 # They keep one continuous 45-second block instead of separate side blocks.
 @{
     Ids = @(
+        1775, 1778, 1780, 1791, 1793, 1810, 1827, 1885,
+        1915, 1926, 1941, 1942,
         1761, 1762, 1763, 1766, 1770, 1771,
         1625,
         1621,

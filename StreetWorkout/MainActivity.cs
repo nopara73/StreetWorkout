@@ -737,7 +737,7 @@ public partial class MainActivity : Activity
             new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WrapContent,
                 ViewGroup.LayoutParams.MatchParent,
-                GravityFlags.Center));
+                GravityFlags.End | GravityFlags.CenterVertical));
         _exerciseMediaArea = FindRequiredView<FrameLayout>(
             Resource.Id.exercise_media_area);
         _exerciseMediaCard = FindRequiredView<View>(Resource.Id.exercise_media_card);

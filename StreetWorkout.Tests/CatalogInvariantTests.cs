@@ -307,9 +307,9 @@ public sealed class CatalogInvariantTests
                 soleWallContactRequired.GetBoolean() &&
                 !wallRequired.GetBoolean());
         });
-        Assert.Equal(246, exercises.Count(exercise => exercise.MuscularDemand == 0));
-        Assert.Equal(456, exercises.Count(exercise => exercise.MuscularDemand == 1));
-        Assert.Equal(261, exercises.Count(exercise => exercise.MuscularDemand == 2));
+        Assert.Equal(268, exercises.Count(exercise => exercise.MuscularDemand == 0));
+        Assert.Equal(523, exercises.Count(exercise => exercise.MuscularDemand == 1));
+        Assert.Equal(341, exercises.Count(exercise => exercise.MuscularDemand == 2));
         foreach (int level in Enumerable.Range(1, 5))
         {
             Exercise[] reactive = exercises.Where(exercise =>
@@ -331,6 +331,9 @@ public sealed class CatalogInvariantTests
                 exercise.PrimaryCanonicalGroup == canonicalGroup));
         HashSet<int> reviewedAbdominalSecondaryIds =
         [
+            1780, 1788, 1798, 1804, 1807, 1820, 1823, 1824, 1846, 1857,
+            1870, 1877, 1878, 1881, 1889, 1891, 1894, 1896, 1909, 1916,
+            1921, 1922, 1927, 1934, 1938, 1939,
             1770, 1735, 1736,
             1523, 1713, 1714,
             124, 125, 132, 176, 219, 338, 394, 408, 577, 636, 684, 790, 818, 825, 884, 885, 905, 917, 960, 973, 998, 1008, 1010, 1013, 1014, 1018, 1022, 1032,
@@ -602,7 +605,10 @@ public sealed class CatalogInvariantTests
             [180] = [180, 534, 1632, 1633, 1634, 1635],
             [1516] = [1516, 1642, 1643, 1644, 1645],
             [1206] = [1206, 1521, 1737],
-            [1768] = [1768, 1769],
+            [1251] = [1251, 1803],
+            [1524] = [1524, 1936],
+            [1768] = [1768, 1769, 1913],
+            [1805] = [1805, 1922],
         };
         Dictionary<int, int[]> actualSessionMovements = exercises
             .Where(exercise => exercise.SessionMovementId > 0)
@@ -673,9 +679,9 @@ public sealed class CatalogInvariantTests
             exercise.InsectCompatibility == ExerciseInsectCompatibility.Unreviewed);
         Assert.DoesNotContain(exercises, exercise =>
             exercise.HardFloorCompatibility == ExerciseHardFloorCompatibility.Unreviewed);
-        Assert.Equal(459, exercises.Count(exercise =>
+        Assert.Equal(472, exercises.Count(exercise =>
             exercise.HardFloorCompatibility == ExerciseHardFloorCompatibility.Compatible));
-        Assert.Equal(504, exercises.Count(exercise =>
+        Assert.Equal(660, exercises.Count(exercise =>
             exercise.HardFloorCompatibility == ExerciseHardFloorCompatibility.Incompatible));
         Assert.All(
             new[] { 37, 610, 326, 119, 194 },
@@ -740,7 +746,7 @@ public sealed class CatalogInvariantTests
             exercise.UpperBodyClothingRequirement ==
                 ExerciseUpperBodyClothingRequirement.Unreviewed);
         Assert.Equal(
-            new HashSet<int> { 134, 137, 175, 579, 580, 801, 913, 1057, 1058, 1060, 1062, 1064, 1067, 1068, 1072, 1075, 1078, 1079, 1083, 1084, 1088, 1090, 1093, 1097, 1098, 1099, 1101, 1104, 1105, 1106, 1110, 1112, 1115, 1117, 1118, 1122, 1123, 1138, 1139, 1140, 1141, 1148, 1149, 1150, 1155, 1156, 1157, 1158, 1160, 1168, 1169, 1170, 1171, 1172, 1173, 1176, 1177, 1178, 1179, 1180, 1181, 1182, 1183, 1184, 1185, 1187, 1191, 1193, 1194, 1201, 1202, 1204, 1205, 1208, 1209, 1214, 1216, 1217, 1218, 1221, 1222, 1224, 1225, 1226, 1227, 1230, 1231, 1233, 1238, 1240, 1246, 1248, 1249, 1252, 1253, 1262, 1272, 1274, 1276, 1281, 1283, 1284, 1285, 1286, 1287, 1288, 1291, 1292, 1293, 1427, 1428, 1436, 1437, 1522, 1523, 1726, 1728, 1729, 1752, 1772 },
+            new HashSet<int> { 134, 137, 175, 579, 580, 801, 913, 1057, 1058, 1060, 1062, 1064, 1067, 1068, 1072, 1075, 1078, 1079, 1083, 1084, 1088, 1090, 1093, 1097, 1098, 1099, 1101, 1104, 1105, 1106, 1110, 1112, 1115, 1117, 1118, 1122, 1123, 1138, 1139, 1140, 1141, 1148, 1149, 1150, 1155, 1156, 1157, 1158, 1160, 1168, 1169, 1170, 1171, 1172, 1173, 1176, 1177, 1178, 1179, 1180, 1181, 1182, 1183, 1184, 1185, 1187, 1191, 1193, 1194, 1201, 1202, 1204, 1205, 1208, 1209, 1214, 1216, 1217, 1218, 1221, 1222, 1224, 1225, 1226, 1227, 1230, 1231, 1233, 1238, 1240, 1246, 1248, 1249, 1252, 1253, 1262, 1272, 1274, 1276, 1281, 1283, 1284, 1285, 1286, 1287, 1288, 1291, 1292, 1293, 1427, 1428, 1436, 1437, 1522, 1523, 1726, 1728, 1729, 1752, 1772, 1789, 1801, 1802, 1809, 1814, 1826, 1827, 1836, 1838, 1858, 1865, 1885, 1886, 1887, 1896, 1918, 1919, 1920, 1933 },
             exercises.Where(exercise =>
                     exercise.UpperBodyClothingRequirement ==
                         ExerciseUpperBodyClothingRequirement.ClothingRequired)
@@ -753,12 +759,21 @@ public sealed class CatalogInvariantTests
                         ExerciseUpperBodyClothingRequirement.BareUpperBodyRequired)
                 .Select(exercise => exercise.Id)
                 .ToHashSet());
-        Assert.Equal(837, exercises.Count(exercise =>
+        Assert.Equal(987, exercises.Count(exercise =>
             exercise.UpperBodyClothingRequirement == ExerciseUpperBodyClothingRequirement.Agnostic));
         Assert.DoesNotContain(exercises, exercise =>
             exercise.ShyCompatibility == ExerciseShyCompatibility.Unreviewed);
         HashSet<int> shyIncompatibleExerciseIds =
         [
+            1781, 1783, 1784, 1786, 1787, 1788, 1789, 1791, 1794, 1796,
+            1797, 1798, 1799, 1800, 1801, 1802, 1804, 1805, 1806, 1808,
+            1814, 1817, 1819, 1822, 1823, 1824, 1825, 1826, 1828, 1830,
+            1832, 1838, 1839, 1842, 1843, 1844, 1845, 1846, 1847, 1850,
+            1851, 1852, 1854, 1855, 1857, 1858, 1859, 1860, 1864, 1867,
+            1870, 1875, 1877, 1878, 1880, 1882, 1884, 1885, 1888, 1889,
+            1891, 1892, 1893, 1895, 1896, 1897, 1899, 1901, 1904, 1907,
+            1908, 1913, 1915, 1916, 1919, 1920, 1921, 1922, 1925, 1934,
+            1936, 1938, 1939, 1942,
             1761, 1762, 1763, 1765, 1767, 1768, 1769, 1770,
             1717,
             1705, 1635, 1706, 1707, 1708, 1709, 1710, 1711, 1712, 1713, 1714, 1715, 1716,
@@ -785,7 +800,7 @@ public sealed class CatalogInvariantTests
                         ExerciseShyCompatibility.Incompatible)
                 .Select(exercise => exercise.Id)
                 .ToHashSet());
-        Assert.Equal(738, exercises.Count(exercise =>
+        Assert.Equal(823, exercises.Count(exercise =>
             exercise.ShyCompatibility == ExerciseShyCompatibility.Compatible));
         Assert.All(
             new[] { 56, 185, 377, 379, 401, 403, 557 },
@@ -873,9 +888,9 @@ public sealed class CatalogInvariantTests
             exercises.Single(exercise => exercise.Id == 265).MirrorRelationship);
         Assert.DoesNotContain(exercises, exercise =>
             exercise.MirrorRelationship == ExerciseMirrorRelationship.Unreviewed);
-        Assert.Equal(100, exercises.Count(exercise =>
+        Assert.Equal(107, exercises.Count(exercise =>
             exercise.MirrorRelationship == ExerciseMirrorRelationship.BenefitsGreatly));
-        Assert.Equal(863, exercises.Count(exercise =>
+        Assert.Equal(1025, exercises.Count(exercise =>
             exercise.MirrorRelationship == ExerciseMirrorRelationship.Agnostic));
         Assert.Equal(0, exercises.Count(exercise =>
             exercise.MirrorRelationship == ExerciseMirrorRelationship.MirrorOnly));
@@ -888,10 +903,10 @@ public sealed class CatalogInvariantTests
         Assert.Equal(40, exercises.Count(exercise =>
             exercise.MirrorRelationship == ExerciseMirrorRelationship.BenefitsGreatly &&
             exercise.MinimumMirrorCoverage == ExerciseMirrorCoverage.UpperBody));
-        Assert.Equal(60, exercises.Count(exercise =>
+        Assert.Equal(67, exercises.Count(exercise =>
             exercise.MirrorRelationship == ExerciseMirrorRelationship.BenefitsGreatly &&
             exercise.MinimumMirrorCoverage == ExerciseMirrorCoverage.FullBody));
-        Assert.Equal(863, exercises.Count(exercise =>
+        Assert.Equal(1025, exercises.Count(exercise =>
             exercise.MirrorRelationship == ExerciseMirrorRelationship.Agnostic &&
             exercise.MinimumMirrorCoverage == ExerciseMirrorCoverage.None));
         Assert.DoesNotContain(exercises, exercise => exercise.Id == 90);
@@ -961,20 +976,20 @@ public sealed class CatalogInvariantTests
         Exercise[] soleWallRequired = wallRequired
             .Where(exercise => exercise.SoleWallContactRequired)
             .ToArray();
-        Assert.Equal(58, wallRequired.Length);
-        Assert.Equal(38, baseWallRequired.Length);
+        Assert.Equal(62, wallRequired.Length);
+        Assert.Equal(40, baseWallRequired.Length);
         Assert.Equal(
-            35,
+            37,
             baseWallRequired
                 .Select(WorkoutModifierPolicy.GetSessionMovementId)
                 .Distinct()
                 .Count());
-        Assert.Equal(20, soleWallRequired.Length);
+        Assert.Equal(22, soleWallRequired.Length);
         Assert.Equal(
-            new HashSet<int> { 563, 564, 567, 568, 574, 633, 1272, 1276, 1278, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1290, 1291, 1293, 1728 },
+            new HashSet<int> { 563, 564, 567, 568, 574, 633, 1272, 1276, 1278, 1282, 1283, 1284, 1285, 1286, 1287, 1288, 1290, 1291, 1293, 1728, 1806, 1822 },
             soleWallRequired.Select(exercise => exercise.Id).ToHashSet());
         Assert.Equal(
-            19,
+            21,
             soleWallRequired
                 .Select(WorkoutModifierPolicy.GetSessionMovementId)
                 .Distinct()
@@ -1062,7 +1077,7 @@ public sealed class CatalogInvariantTests
         Exercise[] timedSideExercises = exercises
             .Where(exercise => exercise.SideSequence.UsesTimedSides())
             .ToArray();
-        Assert.Equal(413, timedSideExercises.Length);
+        Assert.Equal(514, timedSideExercises.Length);
         Dictionary<int, (string Name, ExerciseSideSequence SideSequence)>
             auditedMirroredSideSequences = new()
             {
@@ -1104,7 +1119,7 @@ public sealed class CatalogInvariantTests
             .Where(exercise =>
                 exercise.SideSequence == ExerciseSideSequence.Alternating)
             .ToArray();
-        Assert.Equal(224, alternatingExercises.Length);
+        Assert.Equal(236, alternatingExercises.Length);
         Assert.DoesNotContain(alternatingExercises, exercise => exercise.Id == 219);
         Assert.Contains(alternatingExercises, exercise => exercise.Id == 15);
         Assert.Contains(alternatingExercises, exercise => exercise.Id == 429);
@@ -1140,6 +1155,8 @@ public sealed class CatalogInvariantTests
             [1753] = ExerciseDirectionSequence.CounterclockwiseThenClockwise,
             [1761] = ExerciseDirectionSequence.ClockwiseThenCounterclockwise,
             [1763] = ExerciseDirectionSequence.ClockwiseThenCounterclockwise,
+            [1824] = ExerciseDirectionSequence.ClockwiseThenCounterclockwise,
+            [1907] = ExerciseDirectionSequence.CounterclockwiseThenClockwise,
         };
         Assert.Equal(
             auditedDirectionSequences.Keys.ToHashSet(),
@@ -1221,8 +1238,8 @@ public sealed class CatalogInvariantTests
         });
         Dictionary<int, int> expectedSequenceBlockDistribution = new()
         {
-            [1] = 505,
-            [2] = 379,
+            [1] = 571,
+            [2] = 482,
             [3] = 12,
             [4] = 26,
         };

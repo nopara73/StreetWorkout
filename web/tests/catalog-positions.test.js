@@ -7,12 +7,37 @@ import { checkFixedPositionReviews, findPositionCoverageDeficiencies } from "../
 import { frozenWorkoutProtocols } from "../workout-protocol-history.js";
 import {
   DEFAULT_WORKOUT_MODIFIERS, WORKOUT_MODIFIERS as M, WorkoutSession, canUseSingleDirection,
-  createDefaultState, getSequenceBlockCount, getWorkoutBlockAccent, getWorkoutCatalog,
+  createDefaultState, getSequenceBlockCount, getWorkoutBlockAccent, getWorkoutCatalog, getSessionMovementId,
   isCompatibleWithWorkoutModifiers,
 } from "../workout.js";
 
 const catalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 const cases = JSON.parse(readFileSync(new URL("./fixtures/catalog-position-cases.json", import.meta.url), "utf8"));
+
+test("expanded movement practice pool only applies to new workouts", () => {
+  const prior = getWorkoutCatalog(catalog, 114);
+  const expanded = getWorkoutCatalog(catalog, 115);
+  assert.ok(prior.every(e => e.id < 1774 || e.id > 1942));
+  const priorIds = new Set(prior.map(e => e.id));
+  assert.deepEqual(expanded.map(e => e.id).filter(id => !priorIds.has(id)),
+    Array.from({ length: 169 }, (_, index) => 1774 + index));
+  assert.deepEqual(getWorkoutCatalog(catalog, 0).map(e => e.id).filter(id => id >= 1774 && id <= 1942),
+    Array.from({ length: 169 }, (_, index) => 1774 + index));
+
+  const priorMovements = new Set(prior.map(getSessionMovementId));
+  const newMovements = expanded.map(getSessionMovementId).filter(id => !priorMovements.has(id));
+  assert.equal(new Set(newMovements).size, 165);
+});
+
+test("movement practice restrictions follow the demonstrated contacts and claps", () => {
+  const eligible = (id, modifiers) =>
+    isCompatibleWithWorkoutModifiers(catalog.find(e => e.id === id), modifiers);
+  assert.ok(eligible(1833, DEFAULT_WORKOUT_MODIFIERS));
+  assert.ok(!eligible(1810, DEFAULT_WORKOUT_MODIFIERS));
+  assert.ok(eligible(1810, DEFAULT_WORKOUT_MODIFIERS | M.Floor));
+  assert.ok(!eligible(1942, DEFAULT_WORKOUT_MODIFIERS));
+  assert.ok(eligible(1942, DEFAULT_WORKOUT_MODIFIERS & ~M.Silence));
+});
 
 test("movement practice additions preserve older workouts and keep both sides together", () => {
   const added = Array.from({ length: 15 }, (_, index) => 1759 + index);
@@ -63,7 +88,7 @@ test("the pose review changes only execution geometry and retains the historical
 });
 
 test("all catalog poses and runtime media have current independent reviews", async () => {
-  assert.deepEqual(await checkFixedPositionReviews(), { exercises: 963, oppositeBlocks: 413, reactionClips: 50 });
+  assert.deepEqual(await checkFixedPositionReviews(), { exercises: 1132, oppositeBlocks: 514, reactionClips: 50 });
 });
 
 test("the pose gate rejects alternating motion with a missing opposite linked/direction position", () => {

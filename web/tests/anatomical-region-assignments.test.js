@@ -79,7 +79,7 @@ for (const [id, slot, modifiers] of [[301, "r30.rotator-cuff", 0], [1214, "r30.a
   });
 
 test("catalog 96 workouts, Keeps, history and downvotes survive the additive update", () => {
-  const legacy = structuredClone(catalog.filter(e => e.id < 1720 || e.id > 1729));
+  const legacy = structuredClone(getWorkoutCatalog(catalog, 96));
   for (const entry of laterReview.entries.filter(e => e.kind === 'AnatomyCorrection')) {
     const e = legacy.find(e => e.id === entry.id);
     e.secondaryCanonicalGroups = e.secondaryCanonicalGroups.filter(g => !entry.addedSecondaryGroups.includes(g));

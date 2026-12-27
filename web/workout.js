@@ -513,10 +513,13 @@ export const MINIMUM_LEGACY_HARD_PRIMARY_MUSCLES = 3;
 // Revision 107 adds four immutable context-response tasks over existing physical families.
 // Revision 113 gives each working leg its own block in squats and sweeps.
 // Revision 114 adds Animal Flow, gymnastics and Movement Culture exercises.
-export const CURRENT_CATALOG_REVISION = 114;
+// Revision 115 expands movement practice options for new workouts.
+export const CURRENT_CATALOG_REVISION = 115;
 export const DIRECTIONAL_REACTION_REVISION = 111;
 export const STANDALONE_EXERCISE_ADMISSION_REVISION = 112;
 export const MOVEMENT_PRACTICE_REVISION = 114;
+const MOVEMENT_PRACTICE_EXPANSION_REVISION = 115;
+const MOVEMENT_PRACTICE_EXPANSION_IDS = new Set(Array.from({ length: 169 }, (_, index) => 1774 + index));
 export const MOVEMENT_PRACTICE_EXERCISE_IDS = Object.freeze([
   1759, 1760, 1761, 1762, 1763, 1764, 1765, 1766, 1767, 1768, 1769, 1770, 1771, 1772, 1773,
 ]);
@@ -4972,6 +4975,8 @@ export function getWorkoutCatalog(catalog, activeRevision, singleDirectionExerci
       ? new Set(LEGACY_REACTION_CHOICE_IDS)
       : ARCHIVED_REACTION_EXERCISE_IDS;
   catalog = catalog.filter(exercise => !excludedResponseIds.has(exercise.id));
+  if (activeRevision > 0 && activeRevision < MOVEMENT_PRACTICE_EXPANSION_REVISION)
+    catalog = catalog.filter(exercise => !MOVEMENT_PRACTICE_EXPANSION_IDS.has(exercise.id));
   if (activeRevision > 0 && activeRevision < MOVEMENT_PRACTICE_REVISION)
     catalog = catalog.filter(exercise => !MOVEMENT_PRACTICE_EXERCISE_IDS.includes(exercise.id));
   if (activeRevision > 0 && activeRevision < STANDALONE_EXERCISE_ADMISSION_REVISION)

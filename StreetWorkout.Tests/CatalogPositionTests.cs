@@ -16,6 +16,35 @@ public sealed class CatalogPositionTests
         Path.Combine(AppContext.BaseDirectory, "Assets", "exercises.json")), Options)!;
 
     [Fact]
+    public void ExpandedMovementPracticePoolOnlyAppliesToNewWorkouts()
+    {
+        Exercise[] catalog = Catalog();
+        IReadOnlyList<Exercise> prior = WorkoutCatalogPolicy.ForWorkout(catalog, 114);
+        IReadOnlyList<Exercise> expanded = WorkoutCatalogPolicy.ForWorkout(catalog, 115);
+        Assert.DoesNotContain(prior, e => e.Id is >= 1774 and <= 1942);
+        Assert.Equal(Enumerable.Range(1774, 169), expanded.ExceptBy(prior.Select(e => e.Id), e => e.Id)
+            .Select(e => e.Id).Order());
+        Assert.Equal(Enumerable.Range(1774, 169), WorkoutCatalogPolicy.ForWorkout(catalog, 0)
+            .Where(e => e.Id is >= 1774 and <= 1942).Select(e => e.Id).Order());
+
+        var priorMovements = prior.Select(WorkoutModifierPolicy.GetSessionMovementId);
+        var newMovements = expanded.Select(WorkoutModifierPolicy.GetSessionMovementId).Except(priorMovements);
+        Assert.Equal(165, newMovements.Count());
+    }
+
+    [Fact]
+    public void MovementPracticeRestrictionsFollowTheDemonstratedContactsAndClaps()
+    {
+        var exercises = Catalog().ToDictionary(e => e.Id);
+        const WorkoutModifiers defaults = ExerciseSessionService.DefaultWorkoutModifiers;
+        Assert.True(WorkoutModifierPolicy.IsCompatible(exercises[1833], defaults));
+        Assert.False(WorkoutModifierPolicy.IsCompatible(exercises[1810], defaults));
+        Assert.True(WorkoutModifierPolicy.IsCompatible(exercises[1810], defaults | WorkoutModifiers.Floor));
+        Assert.False(WorkoutModifierPolicy.IsCompatible(exercises[1942], defaults));
+        Assert.True(WorkoutModifierPolicy.IsCompatible(exercises[1942], defaults & ~WorkoutModifiers.Silence));
+    }
+
+    [Fact]
     public void MovementPracticeAdmissionsLeaveUnfinishedWorkoutsOnTheirOriginalCatalog()
     {
         Exercise[] catalog = Catalog();
