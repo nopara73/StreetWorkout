@@ -18,6 +18,11 @@ public sealed record WorkoutExecutionTimeline(
 
 public static class WorkoutDisplayPolicy
 {
+    public static int GetUnlockedModifierCount(WorkoutState state) =>
+        state.ProgressiveModifierUnlocks
+            ? state.WorkoutHistory?.Count(session => session?.Status == WorkoutSessionStatus.Completed) ?? 0
+            : int.MaxValue;
+
     public static WorkoutDisplayProgress GetProgress(
         IReadOnlyList<WorkoutGroup> activeGroups,
         WorkoutGroup currentGroup)

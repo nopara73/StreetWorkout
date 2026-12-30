@@ -193,6 +193,7 @@ test("legacy histories remain readable without double-counting inferred dates", 
   assert.equal(cadence.workoutsRemaining([old], 30, atDay(2), [atDay(1)]), 5);
 });
 
+const unlocksSource = await readFile(new URL("../modifier-unlocks.js", import.meta.url), "utf8");
 const instantSource = await readFile(new URL("../instant-controls.js", import.meta.url), "utf8");
 const durationSource = await readFile(new URL("../workout-duration.js", import.meta.url), "utf8");
 const cadenceSource = await readFile(new URL("../light-cadence.js", import.meta.url), "utf8");
@@ -242,6 +243,7 @@ function startup(history = [], duration = 10, now = atDay(4), activeWorkoutSessi
   context.window = context;
   vm.runInContext(cadenceSource, context);
   vm.runInContext(durationSource, context);
+  vm.runInContext(unlocksSource, context);
   vm.runInContext(instantSource, context);
   return { controls: context.streetWorkoutStartupControls, element, timers };
 }

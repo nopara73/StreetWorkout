@@ -474,11 +474,13 @@ const appOutputName = fingerprintedName("app", "js", fingerprintedAppSource);
 await writeFile(path.join(outputRoot, appOutputName), fingerprintedAppSource, "utf8");
 
 const indexSource = await readFile(path.join(webRoot, "index.html"), "utf8");
+const modifierUnlocksSource = await readFile(path.join(webRoot, "modifier-unlocks.js"), "utf8");
 const instantControlsSource = await readFile(
   path.join(webRoot, "instant-controls.js"),
   "utf8",
 );
-if (instantControlsSource.includes("</script") || lightCadenceSource.includes("</script") || durationSource.includes("</script")) {
+if ([instantControlsSource, modifierUnlocksSource, lightCadenceSource, durationSource]
+    .some(source => source.includes("</script"))) {
   throw new Error("The inline startup controls contain a closing script tag.");
 }
 const fingerprintedIndex = withBrandAssets(indexSource)
@@ -502,6 +504,10 @@ const fingerprintedIndex = withBrandAssets(indexSource)
     `./data/${assetVersionsOutputName}`,
   )
   .replace(
+    '<script src="./modifier-unlocks.js"></script>',
+    `<script>\n${modifierUnlocksSource}\n</script>`,
+  )
+  .replace(
     '<script src="./instant-controls.js"></script>',
     `<script>\n${instantControlsSource}\n</script>`,
   );
@@ -515,6 +521,8 @@ if (fingerprintedIndex === indexSource ||
       assetVersionsOutputName) ||
     fingerprintedIndex.includes('./workout-duration.js') ||
     !fingerprintedIndex.includes(durationSource) ||
+    fingerprintedIndex.includes('./modifier-unlocks.js') ||
+    !fingerprintedIndex.includes(modifierUnlocksSource) ||
     fingerprintedIndex.includes('./instant-controls.js') ||
     fingerprintedIndex.includes('./light-cadence.js') ||
     !fingerprintedIndex.includes(lightCadenceSource)) {

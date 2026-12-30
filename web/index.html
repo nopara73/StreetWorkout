@@ -78,7 +78,7 @@
               <div id="duration-labels" class="duration-labels" aria-hidden="true"></div>
               <div class="duration-modifiers">
                 <div class="modifier-personal-groups">
-                <div class="modifier-group modifier-context-group" role="group" aria-label="Workout conditions">
+                <div hidden id="modifier-context-group" class="modifier-group modifier-context-group" role="group" aria-label="Workout conditions">
                 <button
                   id="upper-body-clothing-modifier"
                   class="modifier-tile"
@@ -142,7 +142,7 @@
                   </button>
                 </div>
                 </div>
-                <div class="modifier-group modifier-movement-group" role="group" aria-label="Movement context">
+                <div hidden id="modifier-movement-group" class="modifier-group modifier-movement-group" role="group" aria-label="Movement context">
                 <button id="locomotion-modifier" class="modifier-tile" type="button"
                   aria-label="Locomotion space: locomotion OFF" aria-pressed="false"
                   title="locomotion OFF" data-locomotion-space="none">
@@ -194,7 +194,7 @@
                   </span>
                 </button>
                 </div>
-                <div class="modifier-group modifier-equipment-group" role="group" aria-label="Available equipment">
+                <div hidden id="modifier-equipment-group" class="modifier-group modifier-equipment-group" role="group" aria-label="Available equipment">
                 <button
                   id="wall-modifier"
                   class="modifier-tile"
@@ -482,6 +482,7 @@
     <div id="status" class="visually-hidden" aria-live="polite"></div>
     <script src="./workout-duration.js"></script>
     <script src="./light-cadence.js"></script>
+    <script src="./modifier-unlocks.js"></script>
     <script src="./instant-controls.js"></script>
   </body>
 </html>

@@ -569,6 +569,23 @@ button.modifier-tile:not(:disabled):active {
     0 0 0 4px rgb(203 237 70 / 9%);
 }
 
+.modifier-tile:disabled {
+  color: #83817d;
+  box-shadow: none;
+}
+
+.modifier-tile:disabled::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--secondary) center / 12px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='2' stroke-linejoin='round' d='M7 10V7a5 5 0 0 1 10 0v3M6 10h12v10H6Z'/%3E%3C/svg%3E");
+}
+
 .modifier-tile:focus-visible {
   outline: 3px solid rgb(18 20 22 / 46%);
   outline-offset: 3px;

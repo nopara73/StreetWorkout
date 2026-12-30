@@ -92,6 +92,7 @@
   elements.mirror.addEventListener("click", cycleMirrorEquipment);
   elements.elevation?.addEventListener("click", cycleElevationEquipment);
 
+  globalThis.streetWorkoutModifierUnlocks.setProgress(persistedSetup?.state);
   renderDuration();
   renderModifiers();
   performance.mark?.("street-workout-controls-ready");
@@ -233,7 +234,7 @@
   function readPersistedSetup() {
     try {
       const raw = JSON.parse(localStorage.getItem(storageKey));
-      if (!raw || typeof raw !== "object") {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
         return null;
       }
       const selectedMinutes = durationPolicy.normalize(raw.lastWorkoutMinutes);
@@ -265,7 +266,7 @@
           : storedModifiers,
         lightWorkoutsRemaining,
         automaticLightMode,
-        cadenceState: raw,
+        state: raw,
       };
     } catch {
       return null;
@@ -290,7 +291,7 @@
     }
     selectedMinutes = minutes;
     selectionChanged = true;
-    const raw = persistedSetup?.cadenceState ?? {};
+    const raw = persistedSetup?.state ?? {};
     lightWorkoutsRemaining = globalThis.streetWorkoutLightCadence.workoutsRemaining(
       raw.workoutHistory, selectedMinutes, Date.now(),
       raw.legacyCompletedTrainingDayUnixMilliseconds,
@@ -420,6 +421,7 @@
     renderBinaryModifier(elements.hardFloor, "hardFloor");
     renderBinaryModifier(elements.floor, "floor");
     renderBinaryModifier(elements.insect, "insect");
+    elements.insect.setAttribute("aria-label", "Insect modifier");
     renderBinaryModifier(elements.silence, "silence");
     renderBinaryModifier(elements.shy, "shy");
     renderBinaryModifier(elements.light, "light");
@@ -456,6 +458,7 @@
         ? "Mirror equipment: no mirror available"
         : `Mirror equipment: ${equipment} mirror available`,
     );
+    globalThis.streetWorkoutModifierUnlocks.apply();
   }
 
   function elevationFeedbackLabel() {

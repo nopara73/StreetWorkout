@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <layer-list android:paddingMode="stack">
+            <item android:drawable="@drawable/duration_modifier_off_background" />
+            <item android:width="16dp" android:height="16dp" android:gravity="top|end"
+                android:top="2dp" android:end="2dp">
+                <shape android:shape="oval">
+                    <solid android:color="@color/secondary_text" />
+                </shape>
+            </item>
+            <item android:width="12dp" android:height="12dp" android:gravity="top|end"
+                android:top="4dp" android:end="4dp" android:drawable="@drawable/ic_lock" />
+        </layer-list>
+    </item>
     <item
         android:drawable="@drawable/duration_modifier_on_focused_background"
         android:state_checked="true"

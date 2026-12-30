@@ -1,3 +1,5 @@
+using System.Text.Json;
+using StreetWorkout.Data;
 using StreetWorkout.Models;
 using StreetWorkout.Services;
 
@@ -7,6 +9,24 @@ public sealed class WorkoutDisplayPolicyTests
 {
     private static readonly IReadOnlySet<CanonicalMuscleGroup> Chest =
         new HashSet<CanonicalMuscleGroup> { CanonicalMuscleGroup.Chest };
+
+    [Fact]
+    public void Only_new_profiles_unlock_setup_buttons_as_workouts_finish()
+    {
+        var json = WorkoutJsonContext.Default.WorkoutState;
+        WorkoutState state = WorkoutState.CreateNew();
+        Assert.Equal(0, WorkoutDisplayPolicy.GetUnlockedModifierCount(state));
+        state.ActiveWorkoutSession = new WorkoutSessionLog();
+        state.WorkoutHistory.Add(new() { Status = WorkoutSessionStatus.Interrupted });
+        Assert.Equal(0, WorkoutDisplayPolicy.GetUnlockedModifierCount(state));
+        state.WorkoutHistory.Add(new() { Status = WorkoutSessionStatus.Completed });
+        state.WorkoutHistory.Add(new() { Status = WorkoutSessionStatus.Completed, IsLightDay = true });
+        WorkoutState restored = JsonSerializer.Deserialize(JsonSerializer.Serialize(state, json), json)!;
+        Assert.Equal(2, WorkoutDisplayPolicy.GetUnlockedModifierCount(restored));
+
+        WorkoutState existing = JsonSerializer.Deserialize("""{"version":30,"workoutHistory":[]}""", json)!;
+        Assert.Equal(int.MaxValue, WorkoutDisplayPolicy.GetUnlockedModifierCount(existing));
+    }
 
     [Fact]
     public void Progress_counts_each_logical_selection_once()

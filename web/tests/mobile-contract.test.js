@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import vm from "node:vm";
 
 test("feedback swipes cover the screen while controls and bounded emoji sizes remain equivalent", async () => {
   const root = new URL("../../", import.meta.url);
@@ -141,6 +142,7 @@ import {
   getMuscularDemandSchedulePriority,
   getReactionCueTiming,
   getWorkoutExercisePhase,
+  parseStoredState,
 } from "../workout.js";
 
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -1869,11 +1871,11 @@ test("Android persistence rejects malformed stored shapes without crashing launc
   );
   assert.match(
     stateStore,
-    /RootElement\.ValueKind != JsonValueKind\.Object[\s\S]*return new WorkoutState\(\)/,
+    /RootElement\.ValueKind != JsonValueKind\.Object[\s\S]*return WorkoutState\.CreateNew\(\)/,
   );
   assert.match(
     stateStore,
-    /versionElement\.ValueKind != JsonValueKind\.Number[\s\S]*!versionElement\.TryGetInt32\(out version\)[\s\S]*return new WorkoutState\(\)/,
+    /versionElement\.ValueKind != JsonValueKind\.Number[\s\S]*!versionElement\.TryGetInt32\(out version\)[\s\S]*return WorkoutState\.CreateNew\(\)/,
   );
   assert.match(stateStore, /catch \(JsonException\)/);
 });
@@ -2125,6 +2127,52 @@ test("session continuity, editable duration, and explicit end stay in parity", a
   assert.match(preparationWorker, /resizeActiveWorkout\(minutes\)/);
   assert.match(workoutState, /ActiveDurationSelectionGroupIds/);
   assert.match(workoutSessionLog, /DurationChanges/);
+});
+
+test("new profiles unlock one setup icon per completed workout in Android and web order", async () => {
+  const groups = new Map();
+  for (const name of ["context", "movement", "equipment"]) {
+    const id = `modifier-${name}-group`;
+    const html = webIndex.split(`id="${id}"`)[1].split("</div>")[0];
+    const native = durationLayout.split(`@+id/duration_${name}_modifier_group"`)[1].split("</LinearLayout>")[0];
+    const ids = [...html.matchAll(/<button\s+id="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(ids, [...native.matchAll(/@\+id\/(\w+)_button"/g)].map(match => match[1].replaceAll("_", "-")));
+    groups.set(id, { children: ids.map(id => ({
+      id, setAttribute(key, value) { this[key] = value; }, removeAttribute(key) { delete this[key]; },
+    })) });
+  }
+  const tiles = [...groups.values()].flatMap(group => group.children);
+  assert.equal(tiles.length, 10);
+  const context = { document: { getElementById: id => groups.get(id) } };
+  vm.runInNewContext(await source("web", "modifier-unlocks.js"), context);
+  const locks = context.streetWorkoutModifierUnlocks;
+  function check(state, count) {
+    locks.setProgress(state);
+    for (const tile of tiles) Object.assign(tile, { title: tile.id, "aria-label": tile.id, "aria-pressed": "true" });
+    locks.apply();
+    tiles.forEach((tile, index) => {
+      const locked = index >= count;
+      assert.equal(tile.disabled, locked);
+      assert.equal(tile.title, locked ? undefined : tile.id);
+      assert.equal(tile["aria-label"], locked ? "Locked" : tile.id);
+      assert.equal(tile["aria-pressed"], locked ? undefined : "true");
+    });
+  }
+  check(undefined, 0);
+  const state = parseStoredState(null);
+  state.activeWorkoutSession = { status: "InProgress" };
+  state.workoutHistory.push({ status: "Interrupted" });
+  for (let count = 0; count <= tiles.length + 1; count++) {
+    check(parseStoredState(JSON.stringify(state)), count);
+    state.workoutHistory.push({ status: "Completed", isLightDay: count === 0 });
+  }
+  check(parseStoredState('{"version":30}'), tiles.length);
+  assert.match(workoutDisplayPolicy, /ProgressiveModifierUnlocks[\s\S]*WorkoutSessionStatus.Completed[\s\S]*int.MaxValue/);
+  assert.match(mainActivity, /GetUnlockedModifierCount[\s\S]*_durationContextModifierGroup,[\s\S]*_durationMovementModifierGroup,[\s\S]*_durationEquipmentModifierGroup,[\s\S]*tile.Enabled[\s\S]*modifier_locked[\s\S]*TooltipText = null/);
+  for (const shell of [instantControls, webApp]) {
+    assert.match(shell, /streetWorkoutModifierUnlocks.setProgress/);
+    assert.match(shell, /streetWorkoutModifierUnlocks.apply/);
+  }
 });
 
 test("setup categories and the binary Floor icon match across platforms", async () => {

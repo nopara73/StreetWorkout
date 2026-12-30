@@ -18,6 +18,7 @@
     <string name="duration_seek_description_default">Workout duration</string>
     <string name="duration_options_default_description">10 minute workout selected</string>
     <string name="duration_start_default">→</string>
+    <string name="modifier_locked">Locked</string>
     <string name="upper_body_clothing_modifier_description">Upper-body clothing</string>
     <string name="upper_body_clothing_modifier_on">Upper-body clothing worn</string>
     <string name="upper_body_clothing_modifier_off">No upper-body clothing</string>

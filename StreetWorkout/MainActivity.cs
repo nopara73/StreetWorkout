@@ -1915,6 +1915,8 @@ public partial class MainActivity : Activity
         _floorModifierButton.Checked = floor;
         _floorModifierButton.SetCompoundDrawablesWithIntrinsicBounds(0, Resource.Drawable.ic_floor_on, 0, 0);
         _floorModifierButton.SetTextSize(Android.Util.ComplexUnitType.Sp, 0f);
+        // Clothing changes and rotation also refresh Floor while it is locked.
+        if (!_floorModifierButton.Enabled) return;
         _floorModifierButton.ContentDescription = GetString(description);
         if (OperatingSystem.IsAndroidVersionAtLeast(30))
             _floorModifierButton.StateDescription = GetString(description);
@@ -2340,8 +2342,51 @@ public partial class MainActivity : Activity
         }
     }
 
+    private sealed class LockedModifierAccessibilityDelegate : View.AccessibilityDelegate
+    {
+        public override void OnInitializeAccessibilityNodeInfo(
+            View host, Android.Views.Accessibility.AccessibilityNodeInfo info)
+        {
+            base.OnInitializeAccessibilityNodeInfo(host, info);
+            // A locked tile has no user-selectable on/off state.
+            info.ClassName = "android.widget.Button";
+            info.Checkable = false;
+        }
+    }
+
+    private void UpdateModifierUnlocks()
+    {
+        // Follow the setup order, leaving Light and its recovery explanation available.
+        int unlocked = WorkoutDisplayPolicy.GetUnlockedModifierCount(_state);
+        LockedModifierAccessibilityDelegate? lockedDescription = null;
+        int index = 0;
+        foreach (LinearLayout group in new[]
+                 {
+                     _durationContextModifierGroup,
+                     _durationMovementModifierGroup,
+                     _durationEquipmentModifierGroup,
+                 })
+        {
+            for (int i = 0; i < group.ChildCount; i++)
+            {
+                View tile = group.GetChildAt(i)!;
+                tile.Enabled = index++ < unlocked;
+                tile.SetAccessibilityDelegate(tile.Enabled ? null :
+                    lockedDescription ??= new LockedModifierAccessibilityDelegate());
+                if (tile.Enabled) continue;
+
+                tile.ContentDescription = GetString(Resource.String.modifier_locked);
+                if (OperatingSystem.IsAndroidVersionAtLeast(26))
+                    tile.TooltipText = null;
+                if (OperatingSystem.IsAndroidVersionAtLeast(30))
+                    tile.StateDescription = string.Empty;
+            }
+        }
+    }
+
     private void ConfigureDurationScreenForActiveWorkout(bool editing)
     {
+        UpdateModifierUnlocks();
         _durationSeekBar.Enabled = true;
         _durationDecreaseButton.Enabled = _selectedWorkoutMinutes >
             (editing ? _sessionService.GetMinimumActiveWorkoutMinutes(_state) : WorkoutDurationPolicy.MinimumMinutes);

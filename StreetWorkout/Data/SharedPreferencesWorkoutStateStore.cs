@@ -25,7 +25,7 @@ public sealed class SharedPreferencesWorkoutStateStore : IWorkoutStateStore
 
         if (string.IsNullOrWhiteSpace(json))
         {
-            return new WorkoutState();
+            return WorkoutState.CreateNew();
         }
 
         try
@@ -33,7 +33,7 @@ public sealed class SharedPreferencesWorkoutStateStore : IWorkoutStateStore
             using JsonDocument document = JsonDocument.Parse(json);
             if (document.RootElement.ValueKind != JsonValueKind.Object)
             {
-                return new WorkoutState();
+                return WorkoutState.CreateNew();
             }
 
             int version = 4;
@@ -43,7 +43,7 @@ public sealed class SharedPreferencesWorkoutStateStore : IWorkoutStateStore
                 (versionElement.ValueKind != JsonValueKind.Number ||
                  !versionElement.TryGetInt32(out version)))
             {
-                return new WorkoutState();
+                return WorkoutState.CreateNew();
             }
 
             if (version >= 5)
@@ -51,7 +51,7 @@ public sealed class SharedPreferencesWorkoutStateStore : IWorkoutStateStore
                 return JsonSerializer.Deserialize(
                         json,
                         WorkoutJsonContext.Default.WorkoutState)
-                    ?? new WorkoutState();
+                    ?? WorkoutState.CreateNew();
             }
 
             LegacyWorkoutState legacy = JsonSerializer.Deserialize(
@@ -62,7 +62,7 @@ public sealed class SharedPreferencesWorkoutStateStore : IWorkoutStateStore
         }
         catch (JsonException)
         {
-            return new WorkoutState();
+            return WorkoutState.CreateNew();
         }
     }
 

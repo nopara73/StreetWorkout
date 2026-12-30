@@ -4074,6 +4074,7 @@ export function formatExerciseId(exerciseId) {
 export function createDefaultState() {
   return {
     version: CURRENT_WORKOUT_STATE_VERSION,
+    progressiveModifierUnlocks: true,
     catalogRevision: CURRENT_CATALOG_REVISION,
     catalogIdentities: {},
     selectedExerciseIds: {},
@@ -4153,6 +4154,8 @@ function normalizeStateShape(raw) {
     ? raw[SOURCE_STATE_VERSION]
     : Number.isInteger(raw.version) ? raw.version : 0;
   state.version = sourceVersion;
+  // Existing saves predate progressive setup and retain all their controls.
+  state.progressiveModifierUnlocks = raw.progressiveModifierUnlocks === true;
   state.catalogRevision = Number.isInteger(raw.catalogRevision)
     ? raw.catalogRevision
     : 0;

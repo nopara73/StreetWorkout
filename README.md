@@ -342,8 +342,12 @@ slot with only one eligible movement must remain usable. The next preparation
 performs normal global assignment using its chosen duration, modifiers, current
 recovery and phase scores; no stale closing-time lineup overrides those choices.
 
-Street Workout groups the setup controls by workout conditions, intensity
-and available equipment.
+Street Workout groups the setup controls by workout conditions, intensity,
+movement and available equipment. New users can choose their duration and
+use Light right away. Each completed workout unlocks the next setup icon in
+screen order. Locked buttons keep their defaults and reveal their names
+when unlocked. Ending a workout early leaves progress unchanged. Existing
+profiles keep all their controls.
 
 - **Upper-body clothing**, enabled by default and shown first, is a real
   two-state setup constraint. ON excludes movements that require visible bare

@@ -2,6 +2,11 @@ namespace StreetWorkout.Models;
 
 public sealed class WorkoutState
 {
+    // Opt in only when creating a profile. Saves without this field keep every control.
+    public static WorkoutState CreateNew() => new() { ProgressiveModifierUnlocks = true };
+
+    public bool ProgressiveModifierUnlocks { get; set; }
+
     // Live permission-checked context. Never backed up with workout preferences
     // or persisted as the next session's physical setup.
     [System.Text.Json.Serialization.JsonIgnore]

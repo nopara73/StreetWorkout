@@ -35,6 +35,7 @@ function instantControls(state = createDefaultState()) {
     setTimeout: () => 1, clearTimeout() {}, requestAnimationFrame: (callback) => callback(),
   };
   vm.runInNewContext(source("../workout-duration.js"), context);
+  vm.runInNewContext(source("../modifier-unlocks.js"), context);
   vm.runInNewContext(source("../instant-controls.js"), context);
   return { control: context.window.streetWorkoutStartupControls,
     button: element("elevation-equipment"), feedback: element("modifier-feedback") };

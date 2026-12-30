@@ -786,6 +786,7 @@ function renderElevationEquipment() {
 }
 
 function renderWorkoutModifiers() {
+  if (session) globalThis.streetWorkoutModifierUnlocks.setProgress(session.state);
   renderElevationEquipment();
   const automatic = isAutomaticLightModeLocked();
   if (automatic) {
@@ -829,6 +830,8 @@ function renderWorkoutModifiers() {
           ? "Floor surface: hard and slippery floor"
           : "Floor surface: stable soft floor",
       );
+    } else if (flag === WORKOUT_MODIFIERS.Insect) {
+      element.setAttribute("aria-label", "Insect modifier");
     } else if (enabledLabel && disabledLabel) {
       element.setAttribute("aria-label", enabled ? enabledLabel : disabledLabel);
     }
@@ -879,6 +882,7 @@ function renderWorkoutModifiers() {
   elements.locomotionModifier.setAttribute("aria-pressed", String(space !== LOCOMOTION_SPACE.None));
   elements.locomotionModifier.setAttribute("aria-label", `Locomotion space: ${locomotionFeedbackLabel(space)}`);
   elements.locomotionModifier.setAttribute("title", locomotionFeedbackLabel(space));
+  globalThis.streetWorkoutModifierUnlocks.apply();
 }
 
 function renderLightModeCountdown() {
