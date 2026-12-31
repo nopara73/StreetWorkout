@@ -195,7 +195,7 @@ function replayFixture() {
   return { calls, context, downloads, video, seek };
 }
 
-test("only a repeated rewind to zero switches the exact directional clip to local replay", async () => {
+test("a repeated rewind to zero switches the exact directional clip to local replay", async () => {
   const { calls, context, downloads, video, seek } = replayFixture();
   const previousSeek = video.onseeking;
   [0, 1450, 2900, 4350].forEach(seek);
@@ -223,6 +223,24 @@ test("only a repeated rewind to zero switches the exact directional clip to loca
   context.resetVideoElement();
   assert.equal(context.localReplay, null);
   assert.deepEqual(calls.at(-1), ["release", "blob:same-clip"]);
+});
+
+test("a rewind that loses all ranges after decoding a frame recovers before it cuts a lap short", async () => {
+  const { video, seek, calls, downloads } = replayFixture();
+  video.readyState = 4;
+  video.buffered = { length: 1 };
+  seek(0);
+  video.readyState = 1;
+  video.buffered = { length: 0 };
+  seek(1450);
+  assert.equal(downloads.length, 0);
+  video.readyState = 4;
+  seek(2900);
+  assert.deepEqual(calls, ["buffering"]);
+  assert.equal(downloads.length, 1);
+  downloads[0].resolve({ ok: true, blob: async () => "complete-clip" });
+  await new Promise(setImmediate);
+  assert.equal(video.src, "blob:complete-clip");
 });
 
 test("a late clip cannot replace the next exercise and a failed replay remains retryable", async () => {

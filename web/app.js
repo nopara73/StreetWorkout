@@ -1727,7 +1727,11 @@ function loadExerciseMedia(
     const now = performance.now();
     rewinds = now - lastRewind < Math.min(300, video.duration * 500) ? rewinds + 1 : 1;
     lastRewind = now;
-    if (rewinds >= 3) replayExerciseLocally();
+    // A decoded frame with no buffered range during this rewind can also
+    // mean the player has lost the end of the clip, even if canplay follows.
+    if (rewinds >= 3 || (video.readyState >= 2 && video.buffered.length === 0)) {
+      replayExerciseLocally();
+    }
   };
   // Seek once on load. A later canplay can be a recovery mid-lap.
   elements.video.onloadedmetadata = () => {
