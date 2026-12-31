@@ -6,7 +6,7 @@ import { getMovementDurationMs, getMovementPhaseState, getMovementPresentation }
 
 const source = await readFile(new URL("../app.js", import.meta.url), "utf8");
 function functionSource(name) {
-  return source.match(new RegExp("function " + name + "\\([^)]*\\) \\{[\\s\\S]*?\\n\\}"))[0];
+  return source.match(new RegExp("(?:async )?function " + name + "\\([^)]*\\) \\{[\\s\\S]*?\\n\\}"))[0];
 }
 function invoke(name, context, ...dependencies) {
   const functions = [name, ...dependencies].map(functionSource);
@@ -126,7 +126,7 @@ test("a work block starts with the entire demonstration even after a long previe
       mediaExercise: { mode, presentation: "Motion" },
       mediaGroup: { sequenceMediaSegment: segment },
       elements: { video, holdFrame: { hidden: false } },
-      restActive: false, reactionDrillView: null,
+      restActive: false, reactionDrillView: null, localReplay: null,
       playVideo() { played.push(video.currentTime); }, startReactionCue() {},
     }, "prepareSequenceMediaSegment");
     assert.deepEqual(played, [0], mode + " " + segment);
@@ -159,6 +159,140 @@ test("buffering never rewinds a directional demonstration or resets its restored
   }
 });
 
+function replayFixture() {
+  const calls = [], downloads = [];
+  const video = {
+    duration: 1.45, currentTime: 0, style: { setProperty() {} },
+    pause() { this.paused = true; }, load() {}, removeAttribute(key) { delete this[key]; },
+  };
+  const context = {
+    localReplay: null, mediaGeneration: 0, reactionDrillView: null, getActiveReactionPlan: () => null,
+    movementRunning: true, movementPauseReason: null, lastMovementPhase: "Continuous",
+    restActive: false, reactionCueActive: false,
+    AbortController, setTimeout, clearTimeout, MEDIA_RECOVERY_TIMEOUT_MS: 12000,
+    performance: { now: () => context.now },
+    elements: {
+      video, readyPanel: { hidden: true }, movePanel: { hidden: false }, startMovement: {}, mediaError: {},
+      mediaScrim: { classList: { remove() {} } }, holdFrame: { removeAttribute() {} },
+    },
+    clearMediaRecoveryTimer() {}, setPlaybackControlsEnabled() {}, cancelDecoderWait() {}, setMediaMirrored() {},
+    getExerciseVideoPath: (_, segment) => segment + ".mp4", assetUrl: path => path + "?v=test",
+    pauseMovement(reason) { calls.push(reason); context.movementRunning = false; },
+    playVideo: () => calls.push("play"), showReviewedHoldFrame: () => calls.push("hold"),
+    showMediaError: generation => calls.push(["error", generation]),
+    fetch(url, { signal }) {
+      return new Promise(resolve => downloads.push({ url, signal, resolve }));
+    },
+    URL: { createObjectURL: blob => "blob:" + blob, revokeObjectURL: url => calls.push(["release", url]) },
+  };
+  const methods = [
+    "loadExerciseMedia", "resetVideoElement", "replayExerciseLocally", "loadLocalReplay", "handleVideoEnded",
+  ];
+  vm.runInNewContext(methods.map(functionSource).join("\n"), context);
+  context.loadExerciseMedia({ mode: "Repetition" }, { sequenceMediaSegment: "SecondDirection" });
+  video.paused = false;
+  const seek = time => { context.now = time; video.onseeking(); };
+  return { calls, context, downloads, video, seek };
+}
+
+test("only a repeated rewind to zero switches the exact directional clip to local replay", async () => {
+  const { calls, context, downloads, video, seek } = replayFixture();
+  const previousSeek = video.onseeking;
+  [0, 1450, 2900, 4350].forEach(seek);
+  video.currentTime = 0.75;
+  [4360, 4380, 4390].forEach(seek);
+  video.currentTime = 0;
+  video.paused = true;
+  [4400, 4420, 4440].forEach(seek);
+  video.paused = false;
+  [6000, 6010].forEach(seek);
+  assert.equal(downloads.length, 0);
+  seek(6020);
+  assert.deepEqual(calls, ["buffering"]);
+  assert.equal(downloads[0].url, "SecondDirection.mp4?v=test");
+  downloads[0].resolve({ ok: true, blob: async () => "same-clip" });
+  await new Promise(setImmediate);
+  assert.equal(video.src, "blob:same-clip");
+  assert.equal(video.loop, false);
+  context.movementRunning = true;
+  video.paused = false;
+  [6030, 6040, 6050].forEach(seek);
+  video.loop = true;
+  previousSeek();
+  assert.equal(downloads.length, 1);
+  context.resetVideoElement();
+  assert.equal(context.localReplay, null);
+  assert.deepEqual(calls.at(-1), ["release", "blob:same-clip"]);
+});
+
+test("a late clip cannot replace the next exercise and a failed replay remains retryable", async () => {
+  const { context, downloads, video, seek, calls } = replayFixture();
+  context.movementRunning = false;
+  [0, 10, 20].forEach(seek);
+  const staleMetadata = video.onloadedmetadata;
+  context.loadExerciseMedia({ mode: "Repetition" }, { sequenceMediaSegment: "FirstDirection" });
+  assert.ok(downloads[0].signal.aborted);
+  video.currentTime = 1.2;
+  context.prepareSequenceMediaSegment = () => { video.currentTime = 0; };
+  staleMetadata();
+  assert.equal(video.currentTime, 1.2);
+  downloads[0].resolve({ ok: true, blob: async () => "old" });
+  await new Promise(setImmediate);
+  assert.equal(video.src, "FirstDirection.mp4?v=test");
+  assert.equal(context.localReplay, null);
+  video.paused = false;
+  video.currentTime = 0;
+  [100, 110, 120].forEach(seek);
+  downloads[1].resolve({ ok: false });
+  await new Promise(setImmediate);
+  assert.deepEqual(calls, [["error", context.mediaGeneration]]);
+});
+
+test("a decoder stuck rewinding during buffering recovers without overriding a user pause", async () => {
+  const { context, video, downloads, seek, calls } = replayFixture();
+  context.movementRunning = false;
+  video.paused = true;
+  context.movementPauseReason = "user";
+  [0, 10, 20].forEach(seek);
+  assert.equal(downloads.length, 0);
+  context.movementPauseReason = "buffering";
+  [30, 40, 50].forEach(seek);
+  assert.equal(downloads.length, 1);
+  context.movementPauseReason = "user";
+  downloads[0].resolve({ ok: true, blob: async () => "paused" });
+  await new Promise(setImmediate);
+  assert.equal(video.src, "blob:paused");
+  assert.equal(context.movementPauseReason, "user");
+  assert.deepEqual(calls, []);
+});
+
+test("manual loops play only for previews and active motion, and entered holds settle once", () => {
+  const { context, calls, video } = replayFixture();
+  video.onended();
+  assert.deepEqual(calls, []);
+  context.localReplay = { url: "blob:clip" };
+  video.onended();
+  context.reactionCueActive = true;
+  context.reactionCueMoving = false;
+  video.onended();
+  context.movementRunning = false;
+  video.onended();
+  context.restActive = true;
+  video.onended();
+  assert.deepEqual(calls, ["play"]);
+  context.previewingUpcomingSequenceBlock = true;
+  video.onended();
+  context.restActive = false;
+  context.elements.readyPanel.hidden = false;
+  context.elements.movePanel.hidden = true;
+  context.mediaExercise = { mode: "Hold" };
+  video.onended();
+  context.elements.readyPanel.hidden = true;
+  context.elements.movePanel.hidden = false;
+  video.onended();
+  assert.deepEqual(calls, ["play", "play", "play", "hold"]);
+});
+
 function waitDuringPlayback(overrides = {}) {
   const calls = [], timers = [];
   const video = {
@@ -168,7 +302,7 @@ function waitDuringPlayback(overrides = {}) {
   };
   const context = {
     mediaGeneration: 2, mediaReady: true, mediaExercise: { presentation: "Motion" },
-    movementRunning: true, TIMER_INTERVAL_MS: 100, decoderWaitTimer: null,
+    movementRunning: true, TIMER_INTERVAL_MS: 100, decoderWaitTimer: null, localReplay: null,
     elements: {
       video, startMovement: {}, mediaError: {},
       mediaScrim: { classList: { remove() { calls.push("cover"); } } },
@@ -178,6 +312,7 @@ function waitDuringPlayback(overrides = {}) {
     setPlaybackControlsEnabled(value) { calls.push(value); },
     pauseMovement(reason) { calls.push(reason); },
     scheduleMediaRecoveryFailure(generation) { calls.push(generation); },
+    replayExerciseLocally() { calls.push("local"); },
   };
   const functions = ["handleVideoWaiting", "cancelDecoderWait", "markMediaReady", "showMediaError", "resetVideoElement"];
   vm.runInNewContext(functions.map(functionSource).join("\n") + "\nhandleVideoWaiting(2)", context);
@@ -260,6 +395,54 @@ test("a fully buffered clip can also recover from a brief mid-lap decoder delay"
   assert.equal(result.context.mediaReady, true);
 });
 
+test("a rewind left on the current frame continues from the same point in the local clip", async () => {
+  const { video, calls, timers } = waitDuringPlayback({ loop: true, readyState: 2 });
+  video.seeking = false;
+  video.currentTime = 0.19;
+  timers[0].fn();
+  assert.deepEqual(calls, ["local"]);
+  const replay = replayFixture();
+  replay.video.currentTime = 0.19;
+  replay.context.replayExerciseLocally();
+  replay.video.currentTime = 0;
+  replay.downloads[0].resolve({ ok: true, blob: async () => "clip" });
+  await new Promise(setImmediate);
+  replay.video.onloadedmetadata();
+  assert.equal(replay.video.currentTime, 0.19);
+});
+
+test("a fully loaded clip can advance without another playing event but a real stop still pauses", () => {
+  const { video, calls, timers } = waitDuringPlayback({
+    loop: true, readyState: 2, seeking: false, currentTime: 0.5,
+  });
+  video.currentTime = 0.66;
+  timers[0].fn();
+  assert.deepEqual(calls, []);
+  video.currentTime = 0.76;
+  timers[1].fn();
+  assert.deepEqual(calls, []);
+  timers[2].fn();
+  assert.deepEqual(calls, [false, "cover", "buffering", 2]);
+});
+
+test("first-frame stalls can replay once without retrying missing ranges or mid-lap stalls", () => {
+  for (const loop of [true, false]) {
+    const result = waitDuringPlayback({ loop, readyState: 2 });
+    result.timers[0].fn();
+    assert.deepEqual(result.calls, ["local"]);
+  }
+  const noRangeAtSeek = waitDuringPlayback({ readyState: 2, buffered: { length: 0 } });
+  assert.deepEqual(noRangeAtSeek.calls, ["local"]);
+  const partial = waitDuringPlayback({
+    readyState: 2, buffered: { length: 1, start: () => 0, end: () => 0.3 },
+  });
+  assert.deepEqual(partial.calls, [false, "cover", "buffering", 2]);
+  const local = waitDuringPlayback({ readyState: 2 });
+  local.context.localReplay = { url: "blob:clip" };
+  local.timers[0].fn();
+  assert.deepEqual(local.calls, [false, "cover", "buffering", 2]);
+});
+
 test("a network stall pauses immediately and a stuck decoder pauses within one tick", () => {
   const paused = [false, "cover", "buffering", 2];
   for (const overrides of [
@@ -285,7 +468,7 @@ function movement() {
   const context = {
     document: { hidden: false }, activeWorkoutSetup: false, mediaReady: true,
     movementPauseReason: "user", movementRemaining: 26000, movementRunning: false,
-    lastMovementPhase: "Continuous", reactionDrillView: null, reactionCueActive: false,
+    lastMovementPhase: "Continuous", reactionDrillView: null, reactionCueActive: false, localReplay: null,
     elements: { video: { paused: true, ended: false }, holdFrame: { hidden: true } },
     setMovementDeadline(ms) { calls.push(ms); context.movementRunning = true; },
     playVideo() { calls.push("play"); },
@@ -297,6 +480,17 @@ test("Resume continues the current video alongside the timer without restarting 
   const { context, calls } = movement();
   invoke("resumeMovement", context);
   assert.deepEqual(calls, [26000, "play"]);
+});
+
+test("pausing at the end of a local replay still lets the next lap resume", () => {
+  for (const mode of ["Hold", "Repetition"]) {
+    const { context, calls } = movement();
+    context.mediaExercise = { mode };
+    context.localReplay = { url: "blob:clip" };
+    context.elements.video.ended = true;
+    invoke("resumeMovement", context);
+    assert.deepEqual(calls, mode === "Hold" ? [26000] : [26000, "play"]);
+  }
 });
 
 test("Resume respects preparation, holds, reaction drills, freezes and an already playing video", () => {

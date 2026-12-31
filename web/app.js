@@ -169,6 +169,7 @@ let previewingUpcomingSequenceBlock = false;
 let mediaGeneration = 0;
 let decoderWaitTimer = null;
 let mediaReady = false;
+let localReplay = null;
 let mediaRecoveryTimer = null;
 let lastMovementPhase = null;
 let reactionDrillPlans = new Map();
@@ -1661,6 +1662,7 @@ function loadExerciseMedia(
   exercise = currentExercise,
   group = currentGroup,
   isUpcomingSequencePreview = false,
+  replayFrom = null,
 ) {
   if (!exercise || !group) {
     return;
@@ -1712,10 +1714,29 @@ function loadExerciseMedia(
 
   elements.video.hidden = false;
   elements.video.preload = "auto";
-  elements.video.loop = true;
+  elements.video.loop = replayFrom === null;
+  // Some players repeatedly seek to frame zero without starting the next
+  // lap. Three rewinds spaced less than half a lap apart (at most 300 ms)
+  // distinguish that failure from normal loops and deliberate restarts.
+  let lastRewind = -Infinity;
+  let rewinds = 0;
+  elements.video.onseeking = () => {
+    const video = elements.video;
+    if (generation !== mediaGeneration || !video.loop || video.hidden ||
+        (video.paused && movementPauseReason !== "buffering") || video.currentTime > 0.05) return;
+    const now = performance.now();
+    rewinds = now - lastRewind < Math.min(300, video.duration * 500) ? rewinds + 1 : 1;
+    lastRewind = now;
+    if (rewinds >= 3) replayExerciseLocally();
+  };
   // Seek once on load. A later canplay can be a recovery mid-lap.
   elements.video.onloadedmetadata = () => {
+    if (generation !== mediaGeneration) return;
     if (exercise.mode === "Hold" && restoreHoldPosition(exercise, generation)) return;
+    if (replayFrom > 0.05 && replayFrom < elements.video.duration) {
+      elements.video.currentTime = replayFrom;
+      return;
+    }
     prepareSequenceMediaSegment();
   };
   elements.video.oncanplay = () => {
@@ -1740,12 +1761,45 @@ function loadExerciseMedia(
   elements.video.onerror = () => {
     if (!elements.video.hidden) showMediaError(generation);
   };
-  elements.video.onended = handleVideoEnded;
-  elements.video.src = assetUrl(getExerciseVideoPath(
+  elements.video.onended = () => {
+    if (generation === mediaGeneration) handleVideoEnded();
+  };
+  const url = assetUrl(getExerciseVideoPath(
     exercise,
     group.sequenceMediaSegment ?? "Full",
   ));
+  if (replayFrom !== null) {
+    loadLocalReplay(url, generation);
+    return;
+  }
+  elements.video.src = url;
   elements.video.load();
+}
+
+function replayExerciseLocally() {
+  const position = elements.video.currentTime;
+  if (movementRunning) pauseMovement("buffering");
+  loadExerciseMedia(mediaExercise, mediaGroup, previewingUpcomingSequenceBlock, position);
+}
+
+async function loadLocalReplay(url, generation) {
+  const controller = new AbortController();
+  localReplay = { controller, url: null };
+  const timeout = setTimeout(() => controller.abort(), MEDIA_RECOVERY_TIMEOUT_MS);
+  try {
+    // Load the same versioned clip once. Later laps need no range requests.
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) throw new Error("Demonstration unavailable.");
+    const clip = await response.blob();
+    if (generation !== mediaGeneration) return;
+    localReplay.url = URL.createObjectURL(clip);
+    elements.video.src = localReplay.url;
+    elements.video.load();
+  } catch {
+    showMediaError(generation);
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function loadHoldTarget(exercise, generation) {
@@ -1781,12 +1835,18 @@ function resetVideoElement() {
   elements.video.onstalled = null;
   elements.video.onprogress = null;
   elements.video.onerror = null;
+  elements.video.onseeking = null;
   elements.video.onended = null;
   elements.video.ontimeupdate = null;
   elements.video.pause();
   elements.video.removeAttribute("src");
   elements.video.load();
   elements.video.loop = false;
+  if (localReplay) {
+    localReplay.controller.abort();
+    if (localReplay.url) URL.revokeObjectURL(localReplay.url);
+    localReplay = null;
+  }
   elements.video.style.setProperty("--media-scale-x", "1");
 }
 
@@ -1856,21 +1916,44 @@ function handleVideoWaiting(generation, allowDecoderDelay = true) {
   // a fully cached loop. Give that seek one extra tick. Repeated events must
   // not extend the deadline, and a missing byte range still pauses at once.
   const buffered = video.buffered;
-  if (allowDecoderDelay && mediaReady && buffered.length === 1 &&
-      buffered.start(0) === 0 && buffered.end(0) >= video.duration) {
+  const fullyBuffered = buffered.length === 1 && buffered.start(0) === 0 && buffered.end(0) >= video.duration;
+  if (allowDecoderDelay && mediaReady && fullyBuffered) {
     if (decoderWaitTimer !== null) return;
     const loopSeek = video.loop && video.seeking && video.currentTime < 0.05;
-    const timer = setTimeout(() => {
-      if (decoderWaitTimer !== timer) return;
-      decoderWaitTimer = null;
-      if (mediaReady && !video.paused && !video.ended) {
+    const checkProgress = delay => {
+      const position = video.currentTime;
+      const timer = setTimeout(() => {
+        if (decoderWaitTimer !== timer) return;
+        decoderWaitTimer = null;
+        if (generation !== mediaGeneration || !mediaReady || video.paused || video.ended) return;
+        // Some players report only the current frame after a rewind and
+        // cut the next lap short. Continue from the same point locally.
+        if (video.loop && !localReplay && video.readyState === 2 &&
+            (position < 0.05 || video.currentTime < position)) {
+          replayExerciseLocally();
+          return;
+        }
+        // Mid-lap, the decoder can keep presenting frames at HAVE_CURRENT_DATA
+        // without another playing event. Check again while it advances.
+        if (video.readyState === 2 && !video.seeking && video.currentTime > position) {
+          checkProgress(TIMER_INTERVAL_MS);
+          return;
+        }
         handleVideoWaiting(generation, false);
-      }
-    }, (loopSeek ? 2 : 1) * TIMER_INTERVAL_MS);
-    decoderWaitTimer = timer;
+      }, delay);
+      decoderWaitTimer = timer;
+    };
+    checkProgress((loopSeek ? 2 : 1) * TIMER_INTERVAL_MS);
     return;
   }
   cancelDecoderWait();
+  // A rewind can also stop at the first frame without a second seek.
+  // Keep the usual buffering path for mid-lap stalls and partial downloads.
+  if (mediaReady && !localReplay && (fullyBuffered || buffered.length === 0) && video.readyState === 2 &&
+      video.currentTime < 0.05 && !video.paused && !video.hidden) {
+    replayExerciseLocally();
+    return;
+  }
   mediaReady = false;
   elements.startMovement.disabled = true;
   setPlaybackControlsEnabled(false);
@@ -2063,8 +2146,7 @@ function restartMediaForPhase() {
     return;
   }
   elements.video.hidden = false;
-  elements.video.loop =
-    mediaExercise.mode !== "Hold";
+  elements.video.loop = mediaExercise.mode !== "Hold" && !localReplay;
   prepareSequenceMediaSegment(true);
   playVideo();
   startReactionCue();
@@ -2214,6 +2296,14 @@ function prepareSequenceMediaSegment(force = false) {
 function handleVideoEnded() {
   if (mediaExercise?.mode === "Hold" && !elements.movePanel.hidden) {
     showReviewedHoldFrame();
+    return;
+  }
+  if (!localReplay || elements.video.hidden) return;
+  const preview = !elements.readyPanel.hidden || (restActive && previewingUpcomingSequenceBlock);
+  const moving = movementRunning && lastMovementPhase === "Continuous" &&
+    (!reactionCueActive || reactionCueMoving);
+  if (preview || moving) {
+    playVideo();
   }
 }
 
@@ -2268,7 +2358,7 @@ function resumeMovement() {
   // from its paused frame without replaying the whistle or restarting a hold.
   const resumeVideo = lastMovementPhase === "Continuous" &&
     !reactionDrillView && elements.holdFrame.hidden &&
-    elements.video.paused && !elements.video.ended;
+    elements.video.paused && (!elements.video.ended || (localReplay && mediaExercise?.mode !== "Hold"));
   setMovementDeadline(movementRemaining);
   if (resumeVideo && movementRunning && (!reactionCueActive || reactionCueMoving)) playVideo();
 }
