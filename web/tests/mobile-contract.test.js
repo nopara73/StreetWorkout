@@ -105,8 +105,10 @@ test("a replacement video stays covered until the current player supplies a fram
     activity.indexOf("private void LoadExerciseMedia("));
   assert.match(setup, /FirstFramePresented \+=[\s\S]*SetStartAvailability\(available: true\);[\s\S]*RevealExerciseMedia\(\);/);
   assert.doesNotMatch(setup, /VideoRenderingStart|_exerciseVideo\.PostDelayed/);
-  assert.doesNotMatch(css.match(/\.media-scrim \{([^}]+)\}/)[1], /transition:/);
-  assert.match(css, /\.media-scrim\.revealed \{[^}]*transition: opacity/);
+  // A nonzero duration on * can still transition the default property "all".
+  // The loading cover must be immediate even under reduced motion.
+  assert.match(css, /\.media-scrim \{[^}]*transition: none;/);
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\) \{\s*\.media-scrim\.revealed \{[^}]*transition: opacity/);
 });
 
 test("continuous side cues keep their space when the last target disappears", async () => {

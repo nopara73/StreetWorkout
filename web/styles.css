@@ -1291,14 +1291,20 @@ button.modifier-tile:not(:disabled):active {
 .media-scrim {
   display: grid;
   place-items: center;
-  /* Cover the previous exercise immediately when its title changes. */
+  /* The global reduced-motion duration must never animate the cover. */
+  transition: none;
   opacity: 1;
 }
 
 .media-scrim.revealed {
-  transition: opacity 160ms ease;
   opacity: 0;
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .media-scrim.revealed {
+    transition: opacity 160ms ease;
+  }
 }
 
 .loading-spinner {
