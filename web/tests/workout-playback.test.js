@@ -481,6 +481,16 @@ test("a network stall pauses immediately and a stuck decoder pauses within one t
   assert.equal(result.timers.length, 1);
 });
 
+test("a hidden video cannot cover a hold target or pause the active exercise", () => {
+  const hidden = waitDuringPlayback({ hidden: true, buffered: { length: 0 } });
+  assert.deepEqual(hidden.calls, []);
+  assert.deepEqual(hidden.timers, []);
+  const justHidden = waitDuringPlayback({ loop: true, readyState: 2 });
+  justHidden.video.hidden = true;
+  justHidden.timers[0].fn();
+  assert.deepEqual(justHidden.calls, []);
+});
+
 function movement() {
   const calls = [];
   const context = {

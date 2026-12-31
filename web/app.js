@@ -1749,9 +1749,7 @@ function loadExerciseMedia(
   elements.video.onplaying = () => {
     if (!elements.video.hidden) markMediaReady(generation, true);
   };
-  elements.video.onwaiting = () => {
-    if (!elements.video.hidden) handleVideoWaiting(generation);
-  };
+  elements.video.onwaiting = () => handleVideoWaiting(generation);
   elements.video.onstalled = () => {
     if (!elements.video.paused && elements.video.readyState < 3) {
       handleVideoWaiting(generation);
@@ -1915,7 +1913,7 @@ function handleVideoWaiting(generation, allowDecoderDelay = true) {
     return;
   }
   const video = elements.video;
-  if (video.readyState >= 3) return;
+  if (video.hidden || video.readyState >= 3) return;
   // The browser can signal waiting while it seeks back to frame zero of
   // a fully cached loop. Give that seek one extra tick. Repeated events must
   // not extend the deadline, and a missing byte range still pauses at once.
@@ -1929,7 +1927,7 @@ function handleVideoWaiting(generation, allowDecoderDelay = true) {
       const timer = setTimeout(() => {
         if (decoderWaitTimer !== timer) return;
         decoderWaitTimer = null;
-        if (generation !== mediaGeneration || !mediaReady || video.paused || video.ended) return;
+        if (generation !== mediaGeneration || !mediaReady || video.hidden || video.paused || video.ended) return;
         // Some players report only the current frame after a rewind and
         // cut the next lap short. Continue from the same point locally.
         if (video.loop && !localReplay && video.readyState === 2 &&
@@ -1954,7 +1952,7 @@ function handleVideoWaiting(generation, allowDecoderDelay = true) {
   // A rewind can also stop at the first frame without a second seek.
   // Keep the usual buffering path for mid-lap stalls and partial downloads.
   if (mediaReady && !localReplay && (fullyBuffered || buffered.length === 0) && video.readyState === 2 &&
-      video.currentTime < 0.05 && !video.paused && !video.hidden) {
+      video.currentTime < 0.05 && !video.paused) {
     replayExerciseLocally();
     return;
   }
