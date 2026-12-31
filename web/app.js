@@ -2333,19 +2333,17 @@ function pauseMovement(reason) {
   if (!movementRunning) {
     return;
   }
-  movementRemaining = Math.max(1, movementEndsAt - performance.now());
+  movementRemaining = Math.max(1, Math.trunc(movementEndsAt - performance.now()));
   clearInterval(movementTimer);
   movementTimer = null;
   movementRunning = false;
   movementPauseReason = reason;
   clearReactionCue();
   if (session && currentGroup) {
-    session.pauseMovement(
-      currentGroup,
-      Math.max(1, Math.trunc(movementRemaining)),
-      reason === "user",
-    );
+    session.pauseMovement(currentGroup, movementRemaining, reason === "user");
     persistState();
+    // Draw the exact saved time even when the last timer tick was delayed.
+    renderPersistedMovementCountdown();
   }
   elements.video.pause();
   setPlaybackControlsEnabled(reason === "user" && mediaReady);

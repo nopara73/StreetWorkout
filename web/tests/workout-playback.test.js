@@ -71,6 +71,43 @@ test("cold reopening renders the saved phase and mirror without entering or star
   }
 });
 
+test("pausing between timer updates displays the saved second and progress immediately", () => {
+  for (const [remaining, continuation, expected, surface] of [
+    [25731, false, "26", "move"], [37000.4, false, "37", "move"],
+    [47891, false, "3", "rest"], [45000, false, "45", "move"],
+    [43100, true, "44", "move"], [-10, true, "1", "move"],
+  ]) {
+    const saved = [], currentGroup = { mirrorSequenceMedia: true };
+    const classList = { toggle() {} };
+    const duration = continuation ? 45000 : 50000;
+    const context = {
+      currentGroup, exerciseCatalog: [], movementRunning: true,
+      movementEndsAt: 100000 + remaining, performance: { now: () => 100000 },
+      lastMovementPhase: "Preparation", movementTimer: 1, mediaReady: true,
+      session: { isSequenceContinuationBlock: () => continuation,
+        pauseMovement: (...args) => saved.push(args) },
+      getMovementPhaseState, getMovementPresentation, getMovementCountdownDurationMs: () => duration,
+      clearInterval() {}, clearReactionCue() {}, setPlaybackControlsEnabled() {},
+      setFullPhaseSurface(value) { context.surface = value; },
+      setMediaMirrored(value) { context.mirrored = value; },
+      persistState() {}, renderPlaybackToggle() {},
+      elements: { video: { pause() {} }, movePanel: { classList }, mediaCard: { classList },
+        movementCountdown: { textContent: "32" }, movementProgressFill: { style: {} } },
+    };
+    vm.runInNewContext(["pauseMovement", "renderPersistedMovementCountdown",
+      "renderMovementSurface", "renderCountdown"].map(functionSource).join("\n") +
+      '\npauseMovement("user"); pauseMovement("user");', context);
+    const milliseconds = Math.max(1, Math.trunc(remaining));
+    assert.deepEqual(saved, [[currentGroup, milliseconds, true]]);
+    assert.equal(context.elements.movementCountdown.textContent, expected);
+    assert.equal(context.elements.movementProgressFill.style.transform, `scaleX(${milliseconds / duration})`);
+    assert.equal(context.surface, surface);
+    assert.equal(context.mirrored, surface === "move");
+    assert.equal(context.lastMovementPhase, "Preparation");
+    assert.equal(context.movementRunning, false);
+  }
+});
+
 test("reopening a paused hold continues the approach or shows its target without a loop", () => {
   for (const [remaining, duration, expected] of [
     [47891, 3350, null], [45000, 3350, 0], [44250, 3350, 750],

@@ -2425,6 +2425,14 @@ test("active movement checkpoints and invalid media recovery match across platfo
     /public void Save\(WorkoutState state\)[\s\S]*editor\.Commit\(\)/,
   );
   assert.match(mobilePause, /PauseMovement[\s\S]*_stateStore\.Save\(_state\)/);
+  assert.match(mobilePause, /PauseMovement[\s\S]*RenderMovementClock\(_countdownMillisecondsRemaining\)/);
+  const clock = methodBody(mainActivity, "private MovementPhaseState RenderMovementClock(",
+    "private int GetCurrentMovementDurationMilliseconds()");
+  assert.match(clock, /_countdownText\.Text = secondsText;/);
+  assert.match(clock, /_countdownProgress\.Progress = \(int\)boundedMilliseconds;/);
+  assert.doesNotMatch(clock, /ApplyMovementPhase|UpdateReactionCue/);
+  const webPause = methodBody(webApp, "function pauseMovement(reason)", "function resumeMovement()");
+  assert.match(webPause, /session\.pauseMovement[\s\S]*persistState\(\);[\s\S]*renderPersistedMovementCountdown\(\);/);
   assert.match(
     mobileStart,
     /BeginMovement[\s\S]*_stateStore\.SaveDeferred\(_state\)/,

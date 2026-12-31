@@ -4270,6 +4270,13 @@ public partial class MainActivity : Activity
                 _countdownMillisecondsRemaining,
                 _countdownPausedByUser);
             _stateStore.Save(_state);
+            // The last timer tick can predate the pause. Show the saved clock
+            // without entering a new phase or playing its cue until resume.
+            MovementPhaseState paused = RenderMovementClock(_countdownMillisecondsRemaining);
+            if (paused.Phase == MovementPhase.Continuous && _lastMovementPhase == MovementPhase.Preparation)
+            {
+                RenderContinuousMovementSurface(GetCurrentMovementPresentation(paused.Phase));
+            }
         }
     }
 
@@ -4396,6 +4403,13 @@ public partial class MainActivity : Activity
             0L,
             countdownDurationMilliseconds);
         _countdownMillisecondsRemaining = boundedMilliseconds;
+        MovementPhaseState state = RenderMovementClock(boundedMilliseconds);
+        ApplyMovementPhase(state);
+        if (state.Phase != MovementPhase.Complete) UpdateReactionCue();
+    }
+
+    private MovementPhaseState RenderMovementClock(long boundedMilliseconds)
+    {
         MovementPhaseState state = MovementPhaseSchedule.GetState(
             boundedMilliseconds,
             includePreparation: !_sessionService.IsSequenceContinuationBlock(
@@ -4410,8 +4424,7 @@ public partial class MainActivity : Activity
                 GetMovementCountdownDescription(state);
         }
         _countdownProgress.Progress = (int)boundedMilliseconds;
-        ApplyMovementPhase(state);
-        if (state.Phase != MovementPhase.Complete) UpdateReactionCue();
+        return state;
     }
 
     private int GetCurrentMovementDurationMilliseconds() =>
@@ -4473,10 +4486,7 @@ public partial class MainActivity : Activity
 
         MovementPhasePresentation presentation =
             GetCurrentMovementPresentation(state.Phase);
-        RenderCountdownPhase();
-        SetExerciseMediaMirrored(presentation.MirrorMedia);
-        RenderFullWorkoutPhase(Resource.Color.move_surface);
-        AnimateMediaPhase(resting: false);
+        RenderContinuousMovementSurface(presentation);
         // A restored paused phase needs its visuals without a start cue or motion.
         if (!_countdownActive) return;
         if (previousPhase is null or MovementPhase.Preparation)
@@ -4497,6 +4507,14 @@ public partial class MainActivity : Activity
         {
             RestartHoldOrResumeRepetition();
         }
+    }
+
+    private void RenderContinuousMovementSurface(MovementPhasePresentation presentation)
+    {
+        RenderCountdownPhase();
+        SetExerciseMediaMirrored(presentation.MirrorMedia);
+        RenderFullWorkoutPhase(Resource.Color.move_surface);
+        AnimateMediaPhase(resting: false);
     }
 
     private void RestartHoldOrResumeRepetition()
