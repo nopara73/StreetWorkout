@@ -7,19 +7,20 @@
     516 = @{ SideSequence = 'Continuous'; DirectionSequence = 'ForwardThenBackward' }
     588 = @{ SideSequence = 'Alternating'; DirectionSequence = 'BackwardThenForward' }
     743 = @{ SideSequence = 'Continuous'; DirectionSequence = 'BackwardThenForward' }
-    1097 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'None'; StartSeconds = 0.7; DurationSeconds = 5.4 }
-    1109 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'ForwardThenBackward'; StartSeconds = 3.1; DurationSeconds = 8.0 }
-    1112 = @{ SideSequence = 'ScreenLeftThenRight'; DirectionSequence = 'None'; StartSeconds = 2.2; DurationSeconds = 6.6 }
-    1117 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'None'; StartSeconds = 1.8; DurationSeconds = 5.4 }
-    1139 = @{ SideSequence = 'ScreenLeftThenRight'; DirectionSequence = 'None'; StartSeconds = 1.3; DurationSeconds = 6.7 }
+    1097 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'None'; StartSeconds = 0.35; DurationSeconds = 5.9 }
+    1109 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'ForwardThenBackward'; StartSeconds = 3.3; DurationSeconds = 8.45 }
+    1112 = @{ SideSequence = 'ScreenLeftThenRight'; DirectionSequence = 'None'; StartSeconds = 2.43; DurationSeconds = 7.8 }
+    1117 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'None'; StartSeconds = 3.13; DurationSeconds = 3.9 }
+    1139 = @{ SideSequence = 'ScreenLeftThenRight'; DirectionSequence = 'None'; StartSeconds = 1.35; DurationSeconds = 6.48 }
     1162 = @{ SideSequence = 'ScreenLeftThenRight'; DirectionSequence = 'None'; StartSeconds = 1.7; DurationSeconds = 3.8 }
-    1177 = @{ SideSequence = 'ScreenLeftThenRight'; DirectionSequence = 'None'; StartSeconds = 1.1; DurationSeconds = 6.1 }
+    1177 = @{ SideSequence = 'ScreenLeftThenRight'; DirectionSequence = 'None'; StartSeconds = 0.53; DurationSeconds = 7.46 }
     1180 = @{ SideSequence = 'Continuous'; DirectionSequence = 'ClockwiseThenCounterclockwise'; StartSeconds = 0.7; DurationSeconds = 11.6 }
     1214 = @{ SideSequence = 'ScreenLeftThenRight'; DirectionSequence = 'None'; StartSeconds = 3.2; DurationSeconds = 5.5 }
-    1225 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'ForwardThenBackward'; StartSeconds = 1.3; DurationSeconds = 4.9 }
-    1230 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'ForwardThenBackward'; StartSeconds = 2.8; DurationSeconds = 5.4 }
-    1244 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'None'; StartSeconds = 0.1; DurationSeconds = 7.8 }
-    1299 = @{ SideSequence = 'ScreenLeftThenRight'; DirectionSequence = 'ClockwiseThenCounterclockwise'; StartSeconds = 0.1; DurationSeconds = 2.8 }
+    1225 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'ForwardThenBackward'; StartSeconds = 1.48; DurationSeconds = 3.75 }
+    1230 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'ForwardThenBackward'; StartSeconds = 2.27; DurationSeconds = 6.25 }
+    # Finish the fourth outward sweep with the hand and knee back on the mat.
+    1244 = @{ SideSequence = 'ScreenRightThenLeft'; DirectionSequence = 'None'; StartSeconds = 0; DurationSeconds = 9.1 }
+    1299 = @{ SideSequence = 'ScreenLeftThenRight'; DirectionSequence = 'CounterclockwiseThenClockwise'; StartSeconds = 0.75; DurationSeconds = 2.55 }
 
     # Whole-pose review, 29 October 2026: alternation of the main action
     # does not exchange a fixed grip, crossing order or support/lead position.

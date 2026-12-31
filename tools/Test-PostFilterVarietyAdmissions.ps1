@@ -5,6 +5,7 @@ $assets = Join-Path $root 'StreetWorkout/Assets'
 $path = Join-Path $root 'docs/catalog-audit/post-filter-variety-review-2026-10-31.json'
 $document = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json -AsHashtable
 $reviews = Read-CatalogReviewEvidence -Path $path
+$demonstrations = Read-DemonstrationReview
 $catalog = @(Get-Content -LiteralPath (Join-Path $assets 'exercises.json') -Raw | ConvertFrom-Json)
 $media = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'ExternalExerciseMedia.psd1') -SkipLimitCheck
 $verified = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'VerifiedExerciseDemos.psd1') -SkipLimitCheck
@@ -18,7 +19,8 @@ if ($document.schemaVersion -ne 1 -or $document.catalogRevision -ne 106 -or $doc
 foreach ($id in $expected) {
     $exercise = @($catalog | Where-Object id -eq $id)
     if ($exercise.Count -ne 1) { throw "Missing post-filter exercise $id." }
-    $entry = $reviews[$id]
+    $amendment = $demonstrations[$id]
+    $entry = Resolve-DemonstrationReview -Exercise $exercise[0] -AssetsRoot $assets -Review $reviews[$id] -Amendment $amendment
     $result = Get-CatalogReviewResult -Exercise $exercise[0] -AssetsRoot $assets -Review $entry
     # New evidence must bind the current metadata directly, without historical normalization.
     if ($result.Status -cne 'PASS' -or (Get-CatalogMetadataHash $exercise[0]) -cne $entry.metadataSha256) {
@@ -38,7 +40,10 @@ foreach ($id in $expected) {
         $source.PingPong -or $source.MirrorForAlternation) { throw "Exercise $id lacks exact human media." }
     foreach ($field in @('LocalSourceFile','LocalSourceSha256','OriginalSourceSha256','OriginalSourceStartSeconds',
             'Url','SourcePage','SourceWidth','SourceHeight','DurationSeconds','FramesPerSecond','Crop')) {
-        if ($entry.source[$field] -cne $source[$field]) { throw "Exercise $id source field changed: $field." }
+        $original = if ($amendment -and $field -in 'DurationSeconds', 'Crop') {
+            $amendment.previousSource[$field]
+        } else { $source[$field] }
+        if ($entry.source[$field] -cne $original) { throw "Exercise $id source field changed: $field." }
     }
     $sourcePath = Join-Path (Join-Path $PSScriptRoot 'ReviewedSourceMedia') $source.LocalSourceFile
     if ((Get-FileHash -LiteralPath $sourcePath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $source.LocalSourceSha256) {

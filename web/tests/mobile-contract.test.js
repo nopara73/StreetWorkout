@@ -16,6 +16,9 @@ test("feedback swipes cover the screen while controls and bounded emoji sizes re
   assert.match(view, /event.target.closest\("button, a, input, select, textarea/);
   assert.match(css, /body.feedback-input \{ touch-action: none/);
   assert.match(native, /ExerciseFeedbackPolicy.Visual/);
+  assert.match(native, /progress = distance \/ ExerciseFeedbackPolicy\.Threshold\(\s*_workoutScreen\.Width \/ Dp\(1\), _workoutScreen\.Height \/ Dp\(1\)\)/);
+  assert.match(view, /distance \/ feedbackThreshold\(innerWidth, innerHeight\)/);
+  assert.match(view, />= feedbackThreshold\(innerWidth, innerHeight\)/);
   assert.match(native, /content.SetClipChildren\(false\);[\s\S]*content.SetClipToPadding\(false\)/);
   assert.match(css, /\.exercise-media-area.feedback-stage[^}]*overflow: visible/);
   assert.match(view, /feedbackVisual/);
@@ -61,6 +64,18 @@ test("moving videos and held poses support the same mirrored side on both platfo
   const webApp = await readFile(new URL("web/app.js", root), "utf8");
   assert.match(webApp, /const scale = mirrored \? "-1" : "1";[\s\S]*elements\.video\.style\.setProperty\("--media-scale-x", scale\);[\s\S]*elements\.holdFrame\.style\.setProperty\("--media-scale-x", scale\);/);
   assert.match(webStyles, /scaleX\(var\(--media-scale-x, 1\)\)/);
+});
+
+test("continuous side cues keep their space when the last target disappears", async () => {
+  const root = new URL("../../", import.meta.url);
+  const native = await readFile(new URL("StreetWorkout/ReactionDrillView.cs", root), "utf8");
+  const view = await readFile(new URL("web/reaction-drill-view.js", root), "utf8");
+  const css = await readFile(new URL("web/styles.css", root), "utf8");
+  assert.match(native, /RenderContinuous\(ReactionDrill\? drill[^}]*drill\.Phase == "Complete"\s*\? ViewStates\.Invisible/);
+  assert.match(view, /if \(this\.continuous\) this\.root\.append\(this\.target\)/);
+  const track = css.match(/\.reaction-drill\.continuous \.reaction-target\[hidden\]\s*\{([^}]+)\}/)?.[1];
+  assert.match(track, /display:\s*grid\s*!important/);
+  assert.match(track, /visibility:\s*hidden/);
 });
 
 test("Oura is an explicit Android-only capability with a read-only private bridge", async () => {
@@ -135,6 +150,7 @@ import {
   RESOLUTIONS,
   REST_DURATION_MS,
   SCOPED_CATALOG_INVALIDATIONS_BY_REVISION,
+  TRAINING_CLAIM_ASSOCIATION_CHANGES_BY_REVISION,
   SCOPED_SCORE_INVALIDATIONS_BY_REVISION,
   SUPPORTED_MINUTES,
   WORKOUT_MODIFIERS,
@@ -1339,11 +1355,52 @@ test("reaction cues use the same five schedules and legacy gate on both platform
   }
   assert.match(exerciseModel, /int ReactionCueLevel/);
   assert.match(mainActivity, /UpdateReactionCue\(\)[\s\S]*ApplyCurrentMediaPlaybackState\(\)/);
-  assert.match(mainActivity, /Move on green\. Freeze on red\./);
+  const instructions = "Move on green. Freeze on red. 45 seconds.";
+  assert.ok(mainActivity.includes(instructions));
+  assert.match(mainActivity, /IsCurrentReactionCueEnabled\(\)\s*\? GetStopAndGoDescription\(presentation\)/);
+  assert.match(mainActivity, /GetMovementCueDescription\(presentation, defaultCue: ""\)/);
   assert.match(webApp, /updateReactionCue\(\)[\s\S]*elements\.video\.pause\(\)/);
-  assert.match(webApp, /Move on green; freeze on red/);
+  assert.ok(webApp.includes(instructions));
+  assert.match(webApp, /movementAnnouncement\(presentation, isCurrentReactionCueEnabled\(\)\)/);
   assert.match(workoutLayout, /reaction_cue_indicator/);
   assert.match(webIndex, /id="reaction-cue"/);
+});
+
+test("saved direction announcements match the packaged clip on entry and manual resume", () => {
+  assert.match(mainActivity, /GetPresentation\(workoutGroup, phase, _exerciseDatabase\.Exercises\)/);
+  assert.match(movementPresentationPolicy,
+    /clip\.MediaSegment == group\.SequenceMediaSegment[\s\S]*clip\.SideCue == group\.SequenceSideCue[\s\S]*clip\.MirrorMedia == group\.MirrorSequenceMedia[\s\S]*direction = clip\.DirectionCue/);
+  assert.match(webApp, /getMovementPresentation\(currentGroup, phase, exerciseCatalog\)/);
+  assert.match(webApp, /movementPosition\(getMovementPresentation\(currentGroup, lastMovementPhase, exerciseCatalog\)\)/);
+  assert.match(mainActivity, /_lastMovementPhase == MovementPhase\.Continuous\s*\? GetMovementCueDescription[\s\S]*Exercise resumed\. \{position\}\./);
+  assert.match(webApp, /Exercise resumed\. \$\{position\}\./);
+});
+
+test("restoring an entered hold uses elapsed work, then the still for final feedback", () => {
+  assert.match(movementPresentationPolicy, /TotalDurationSeconds \* 1_000L - remainingMilliseconds/);
+  assert.match(mainActivity,
+    /if \(restoringHold\)[\s\S]*_loopExerciseVideo = false;[\s\S]*_freezeHoldAtEnd = true;/);
+  assert.match(mainActivity,
+    /GetHoldPositionMilliseconds\(\s*_countdownMillisecondsRemaining, mediaPlayer\.Duration\)[\s\S]*FreezeHoldOnFinalFrame\(\)[\s\S]*_exerciseVideo\.SeekTo\(position\)/);
+  assert.match(mainActivity,
+    /PendingRestGroupId == workoutGroup\.Id[\s\S]*!_sessionService\.IsIntermediateSequenceBlock[\s\S]*if \(usesStill \|\| holdDuringRest\)/);
+  assert.match(webApp, /getMovementDurationMs\(\) - movementRemaining[\s\S]*elapsed >= duration\) loadHoldTarget/);
+  assert.match(webApp, /pendingRestGroupId === group\.id && !session\.isIntermediateSequenceBlock\(group\)/);
+  assert.match(webApp, /renderPersistedMovementCountdown\(\) \{[\s\S]*renderMovementSurface\(state.phase\)/);
+});
+
+test("move and freeze cues keep the center of the demonstration clear", () => {
+  const nativeCue = workoutLayout.match(/android:id="@\+id\/reaction_cue_indicator"[^>]+/)[0];
+  assert.match(nativeCue, /android:layout_gravity="top\|start"/);
+  assert.match(nativeCue, /android:layout_margin="8dp"/);
+  assert.match(mainActivity,
+    /Math\.Clamp\(\(int\)Math\.Round\(contentSize \* 0\.17\), DpInt\(40\), DpInt\(72\)\)/);
+
+  const webCue = webStyles.match(/\.reaction-cue\s*\{([^}]+)\}/)[1];
+  assert.match(webCue, /width:\s*clamp\(40px, 17%, 72px\)/);
+  assert.match(webCue, /inset-block-start:\s*8px/);
+  assert.match(webCue, /inset-inline-start:\s*8px/);
+  assert.doesNotMatch(webCue, /translate/);
 });
 
 test("web and mobile group setups before using demand and muscle order as tie breakers", () => {
@@ -1580,7 +1637,7 @@ test("movement and intermediate rest retain phase accents; feedback uses the exe
   );
 });
 
-test("Android landscape keeps controls left and the demonstration on the right", () => {
+test("landscape keeps controls left and the demonstration on the right", () => {
   const workoutLayoutMethod = methodBody(
     mainActivity,
     "private void ApplyWorkoutLayout(",
@@ -1598,10 +1655,54 @@ test("Android landscape keeps controls left and the demonstration on the right",
     workoutLayoutMethod,
     /MoveWorkoutView\(_workoutHeader, _workoutInsetContent, 0\)[\s\S]*MoveWorkoutView\(_exerciseMediaArea, _workoutInsetContent, 1\)[\s\S]*MoveWorkoutView\(_workoutActionHost, _workoutInsetContent, 2\)/,
   );
-  assert.match(
-    webStyles,
-    /\.workout-header[\s\S]*grid-column: 1[\s\S]*\.exercise-media-area[\s\S]*grid-column: 2[\s\S]*\.workout-action-host[\s\S]*grid-column: 1/,
+  const landscape = webStyles.slice(
+    webStyles.indexOf("@media (orientation: landscape) {"),
+    webStyles.indexOf("@media (min-width: 1000px)"),
   );
+  assert.match(landscape, /\.workout-content\s*{[^}]*display: grid/);
+  assert.match(landscape, /\.workout-header\s*{[^}]*grid-column: 1[^}]*grid-row: 1/);
+  assert.match(landscape, /\.exercise-media-area\s*{[^}]*grid-column: 2[^}]*grid-row: 1 \/ span 2/);
+  assert.match(landscape, /\.workout-action-host\s*{[^}]*grid-column: 1[^}]*grid-row: 2/);
+});
+
+test("the demonstration fits inside its phase border and joins the caption during feedback", async () => {
+  const feedback = await source("StreetWorkout", "MainActivity.ExerciseFeedback.cs");
+  const background = await source("StreetWorkout", "Resources", "drawable", "media_content_background.xml");
+  const inner = workoutLayout.slice(workoutLayout.indexOf('@+id/exercise_media_content'));
+  assert.match(background, /<corners android:radius="20dp"/);
+  assert.match(inner, /@drawable\/media_content_background[\s\S]*@\+id\/exercise_video[\s\S]*@\+id\/hold_frame_image/);
+  assert.match(mainActivity, /_exerciseMediaContent\.ClipToOutline = true;/);
+  assert.match(mainActivity, /_exerciseMediaContent\.AddView\(_reactionDrillView/);
+  assert.match(feedback, /_feedbackSheet\.ClipToOutline = true;[\s\S]*_exerciseMediaContent\.ClipToOutline = false;/);
+  assert.match(feedback, /_feedbackSheet\.ClipToOutline = false;[\s\S]*_exerciseMediaContent\.ClipToOutline = true;/);
+  assert.match(webStyles, /\.exercise-media-card video,\s*\.hold-frame\s*\{[^}]*border-radius: 20px/);
+  assert.match(webStyles, /\.hold-frame\s*\{\s*position: absolute;\s*inset: 0;/);
+  assert.match(webStyles, /\.feedback-stage \.exercise-media-card video,[^{}]*\.feedback-stage \.hold-frame[^{}]*\{ border-radius: 0;/);
+});
+
+test("workout titles wrap evenly and mobile demos fit both available dimensions", () => {
+  assert.match(workoutLayout, /android:id="@\+id\/exercise_name"[^>]*android:breakStrategy="balanced"/);
+  assert.match(webStyles, /\.exercise-name\s*{[^}]*text-wrap: balance/);
+  assert.match(
+    mainActivity,
+    /int width = _exerciseMediaArea\.Width;[\s\S]*int height = _exerciseMediaArea\.Height;[\s\S]*CardLayout\(Math\.Min\(width, height\), 0, 0, false\)/,
+  );
+  assert.match(webStyles, /\.exercise-media-area:not\(\.feedback-stage\)\s*{[^}]*container-type: size/);
+  assert.match(webStyles, /\.exercise-media-card\s*{[^}]*width: min\(100cqw, 100cqh\)/);
+});
+
+test("short feedback cards put the complete caption beside the square without covering controls", async () => {
+  const feedback = await source("StreetWorkout", "MainActivity.ExerciseFeedback.cs");
+  const policy = await source("StreetWorkout", "Services", "ExerciseFeedbackPolicy.cs");
+  assert.match(feedback, /_feedbackCaption\.SetAutoSizeTextTypeUniformWithConfiguration/);
+  assert.match(feedback, /_feedbackSheet\.ContentDescription = \$"Feedback for \{_feedbackCaption\.Text\}\. \{guidance\}"/);
+  assert.doesNotMatch(feedback, /_feedbackCaption\.SetMaxLines/);
+  assert.match(mainActivity, /ExerciseFeedbackPolicy\.MeasureCard\(width, height/);
+  assert.match(mainActivity, /Fit\(_exerciseMediaCard, size, size,\s*card\.Beside \? GravityFlags\.Start/);
+  assert.match(mainActivity, /Fit\(_feedbackCaption,[\s\S]*card\.Beside \? GravityFlags\.End : GravityFlags\.Bottom/);
+  assert.match(policy, /width >= Dp\(200\) && height <= Dp\(236\)/);
+  assert.match(policy, /Math\.Round\(width \* \.45\), availableHeight/);
+  assert.match(webStyles, /@container \(min-width: 200px\) and \(max-height: 236px\)[\s\S]*--demo-size: min\(45cqw, 100cqh - 16px\)[\s\S]*grid-template-columns: var\(--demo-size\) minmax\(0, 1fr\)/);
 });
 
 test("exercise names copy from a mobile long press on both platforms", () => {
@@ -2750,6 +2851,13 @@ test("web catalog migration matches the mobile workout contract", () => {
       [...exerciseIds],
     ]),
     scopedCatalogInvalidations(catalogMigrationRules),
+  );
+  assert.deepEqual(
+    [...TRAINING_CLAIM_ASSOCIATION_CHANGES_BY_REVISION].map(([revision, exerciseIds]) => [
+      revision,
+      [...exerciseIds],
+    ]),
+    scopedCatalogInvalidations(catalogMigrationRules, "TrainingClaimAssociationChangesByRevision ="),
   );
   assert.deepEqual(
     [...SCOPED_SCORE_INVALIDATIONS_BY_REVISION].map(([revision, exerciseIds]) => [

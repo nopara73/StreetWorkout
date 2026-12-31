@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import test from "node:test";
 import { getWorkoutCatalog, EXECUTION_CORRECTION_EXERCISE_IDS, BODY_CIRCLE_EXERCISE_ID,
-  getSessionMovementId, getSequenceBlockCount,
+  getSessionMovementId, getSequenceBlockCount, getMovementPresentation,
   WorkoutSession, createDefaultState } from "../workout.js";
 import { exerciseIdentityName } from "../exercise-names.js";
 
@@ -64,9 +64,35 @@ test("reviewed execution protocols include complete sides and directions", () =>
   }
   const ankle = catalog.find(e => e.id === 1299);
   assert.deepEqual(ankle.sequenceBlocks.map(b => [b.sideCue, b.directionCue, b.mirrorMedia]), [
-    ["ScreenLeft", "Clockwise", false], ["ScreenLeft", "Counterclockwise", false],
-    ["ScreenRight", "Counterclockwise", true], ["ScreenRight", "Clockwise", true],
+    ["ScreenLeft", "Counterclockwise", false], ["ScreenLeft", "Clockwise", false],
+    ["ScreenRight", "Clockwise", true], ["ScreenRight", "Counterclockwise", true],
   ]);
+  // The first foot traces a counterclockwise path on screen. Only the cue
+  // changes. Never reorder the clips or the active foot in a saved workout.
+  for (const revision of [83, 100, 115]) {
+    const previous = getWorkoutCatalog(catalog, revision).find(e => e.id === ankle.id);
+    assert.equal(previous.directionSequence, "ClockwiseThenCounterclockwise");
+    assert.deepEqual(previous.sequenceBlocks, ankle.sequenceBlocks.map(block => ({
+      ...block, directionCue: block.directionCue === "Clockwise" ? "Counterclockwise" : "Clockwise",
+    })));
+    for (const [index, saved] of previous.sequenceBlocks.entries()) {
+      const group = Object.freeze({
+        exerciseOverrideId: saved.exerciseId, sequenceBlockIndex: index, sequenceBlockCount: 4,
+        sequenceSideCue: saved.sideCue, sequenceDirectionCue: saved.directionCue,
+        mirrorSequenceMedia: saved.mirrorMedia, sequenceMediaSegment: saved.mediaSegment,
+      });
+      const present = candidate => getMovementPresentation(candidate, "Continuous", catalog);
+      assert.deepEqual(present(group), {
+        sideCue: saved.sideCue, directionCue: ankle.sequenceBlocks[index].directionCue, mirrorMedia: saved.mirrorMedia,
+      });
+      for (const change of [
+        { mirrorSequenceMedia: !saved.mirrorMedia }, { sequenceSideCue: "None" },
+        { sequenceMediaSegment: "Full" }, { sequenceBlockIndex: index ^ 1 },
+      ]) assert.equal(present({ ...group, ...change }).directionCue, saved.directionCue);
+      assert.equal(getMovementPresentation(group, "Complete", catalog).directionCue, "None");
+      assert.equal(group.sequenceDirectionCue, saved.directionCue);
+    }
+  }
 });
 
 test("unfinished revision 82 workouts retain original phases and media", async () => {

@@ -68,6 +68,49 @@ public sealed class CompleteFitnessRatingTests
     }
 
     [Fact]
+    public void Revision116PreservesEarlierSelectionAndDifficultyEvidenceForTheFiveReassessments()
+    {
+        using JsonDocument fixture = Fixture();
+        using var stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Assets", "fitness_ratings.json"));
+        FitnessRatingCatalog ratings = FitnessProfilePolicy.Load(stream);
+        var examples = fixture.RootElement.GetProperty("revision116").EnumerateArray().ToArray();
+        FitnessRatingCatalog before = ratings.ForSelection(115), after = ratings.ForSelection(116);
+        Assert.Equal(examples.Select(entry => entry.GetProperty("id").GetInt32()), after.Keys.Where(id =>
+            !before.GetTrainingCharacteristics(id)!.SequenceEqual(after.GetTrainingCharacteristics(id)!) ||
+            !before[id].Zip(after[id]).All(pair => pair.First.SequenceEqual(pair.Second))).Order());
+        foreach (int revision in new[] { 111, 112, 115, 116, 0 })
+        {
+            var selection = ratings.ForSelection(revision);
+            foreach (var entry in examples)
+            {
+                int id = entry.GetProperty("id").GetInt32();
+                var claims = entry.GetProperty(revision is > 0 and < 116 ? "earlier" : "current")
+                    .Deserialize<Dictionary<string, int[]>>()!;
+                int strongest = claims.Values.SelectMany(set => set).Max();
+                var state = StateFor(id);
+                state.ActiveCatalogRevision = revision;
+                state.WorkoutHistory[0].Decisions[0].Outcome = ExerciseOutcome.Tick;
+                var profile = FitnessProfilePolicy.Inspect([Exercise(id)], state, ratings);
+                for (int index = 0; index < profile.Length; index++)
+                {
+                    claims.TryGetValue(FitnessProfilePolicy.Dimensions[index], out var levels);
+                    Assert.Equal(levels ?? [1], selection[id][index]);
+                    Assert.Equal(levels != null, selection.HasTrainingClaim(id, index));
+                    if (levels?.Contains(strongest) == true)
+                        Assert.Equal(levels, Assert.Single(profile[index].Contributions).RatedLevels);
+                    else
+                        Assert.Empty(profile[index].Contributions);
+                }
+            }
+        }
+        var subset = Load(fixture.RootElement.GetProperty("ratings").GetRawText());
+        Assert.Equal(subset.Keys, subset.ForSelection(115).Keys);
+        before[1163][0][0] = 3;
+        Assert.Equal(new[] { 2 }, ratings.ForSelection(115)[1163][0]);
+        Assert.Equal(new[] { 1 }, ratings[1163][0]);
+    }
+
+    [Fact]
     public void EmptyAndInvalidRatingsFailOnEveryCharacteristicWithoutDefaults()
     {
         using JsonDocument fixture = Fixture();

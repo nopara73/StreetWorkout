@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import test from "node:test";
-import { beforeSurfaceReview } from "./catalog-review-history.js";
+import { beforeSurfaceReview, reviewedAssetHash } from "./catalog-review-history.js";
 import { WorkoutSession, createDefaultState, getWorkoutCatalog, getSessionMovementId, isCompatibleWithWorkoutModifiers as isExerciseCompatible, WORKOUT_MODIFIERS as M, CURRENT_CATALOG_REVISION } from "../workout.js";
 
 const catalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
@@ -30,7 +30,8 @@ test("restored assignments remain bound to reviewed metadata and exact runtime m
       `metadata ${entry.id}`);
     for (const [asset, expected] of Object.entries(entry.assets)) {
       const data = readFileSync(new URL("../../StreetWorkout/Assets/" + asset, import.meta.url));
-      assert.equal(createHash("sha256").update(data).digest("hex"), expected, asset);
+      assert.equal(createHash("sha256").update(data).digest("hex"),
+        reviewedAssetHash(entry.id, asset, expected), asset);
     }
     for (const [dimension, check] of Object.entries(entry.checks)) {
       assert.ok(check.reason.length > 0, `${entry.id} ${dimension}`);
@@ -61,7 +62,8 @@ test("follow-up assignments remain bound to reviewed metadata and exact runtime 
       `metadata ${entry.id}`);
     for (const [asset, expected] of Object.entries(entry.assets)) {
       const data = readFileSync(new URL("../../StreetWorkout/Assets/" + asset, import.meta.url));
-      assert.equal(createHash("sha256").update(data).digest("hex"), expected, asset);
+      assert.equal(createHash("sha256").update(data).digest("hex"),
+        reviewedAssetHash(entry.id, asset, expected), asset);
     }
     for (const [dimension, check] of Object.entries(entry.checks)) {
       assert.ok(check.reason.length > 0, `${entry.id} ${dimension}`);

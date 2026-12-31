@@ -5,6 +5,8 @@ import { FITNESS_DIMENSIONS, parseFitnessRatings, inspectFitnessProfile,
   calculateFavouriteFitnessProfile, hasFitnessTrainingClaim, isFitnessEligible,
   isFitnessSequenceEligible, serializeFitnessRatings } from '../fitness-profile.js';
 
+import { fitnessRatingsForSelection } from '../workout.js';
+
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/complete-fitness-ratings-cases.json', import.meta.url), 'utf8'));
 const exercises = [{ id: 1, name: 'minimum demand' }, { id: 2, name: 'reviewed training' }];
 const stateFor = id => ({ workoutHistory: [{ sessionId: 1, decisions: [
@@ -25,6 +27,37 @@ test('every runtime exercise has ten explicit nonempty ratings from 1 through 3'
       assert.ok(set.every(level => Number.isInteger(level) && level >= 1 && level <= 3));
     }
   }
+});
+
+test('revision 116 changes only five assessments and keeps unfinished selection and feedback together', () => {
+  const source = JSON.parse(readFileSync(new URL('../../StreetWorkout/Assets/fitness_ratings.json', import.meta.url), 'utf8'));
+  const ratings = parseFitnessRatings(source);
+  const before = fitnessRatingsForSelection(ratings, 115);
+  const after = fitnessRatingsForSelection(ratings, 116);
+  const assessment = (rows, id) => JSON.stringify([rows.get(id), rows.trainingCharacteristics.get(id)]);
+  assert.deepEqual([...after.keys()].filter(id => assessment(before, id) !== assessment(after, id)).sort((a, b) => a - b),
+    fixture.revision116.map(entry => entry.id));
+  for (const activeCatalogRevision of [111, 112, 115, 116, 0]) {
+    const selection = fitnessRatingsForSelection(ratings, activeCatalogRevision);
+    for (const { id, earlier, current } of fixture.revision116) {
+      const claims = activeCatalogRevision && activeCatalogRevision < 116 ? earlier : current;
+      const strongest = Math.max(...Object.values(claims).flat());
+      const state = { ...stateFor(id), activeCatalogRevision };
+      state.workoutHistory[0].decisions[0].outcome = 'tick';
+      const profile = inspectFitnessProfile([{ id, name: 'movement ' + id }], state, ratings);
+      FITNESS_DIMENSIONS.forEach((axis, index) => {
+        assert.deepEqual(selection.get(id)[index], claims[axis] ?? [1]);
+        assert.equal(hasFitnessTrainingClaim(selection, id, index), Object.hasOwn(claims, axis));
+        assert.deepEqual(profile[index].contributions.map(evidence => evidence.ratedLevels),
+          claims[axis]?.includes(strongest) ? [claims[axis]] : []);
+      });
+    }
+  }
+  const subset = parseFitnessRatings(fixture.ratings);
+  assert.deepEqual([...fitnessRatingsForSelection(subset, 115).keys()], [...subset.keys()]);
+  before.get(1163)[0][0] = 3;
+  assert.deepEqual(fitnessRatingsForSelection(ratings, 115).get(1163)[0], [2]);
+  assert.deepEqual(ratings.get(1163)[0], [1]);
 });
 
 test('empty and invalid ratings fail on every characteristic instead of receiving a default', () => {

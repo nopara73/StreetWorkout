@@ -43,9 +43,45 @@ public sealed class ExecutionProtocolTests
             }
         }
         Exercise ankle = catalog.Single(e => e.Id == 1299);
+        Assert.Equal(new[] { ExerciseSequenceDirectionCue.Counterclockwise, ExerciseSequenceDirectionCue.Clockwise,
+            ExerciseSequenceDirectionCue.Clockwise, ExerciseSequenceDirectionCue.Counterclockwise },
+            ankle.SequenceBlocks.Select(b => b.DirectionCue));
+    }
+
+    [Theory]
+    [InlineData(83)]
+    [InlineData(100)]
+    [InlineData(115)]
+    public void AnkleCircleCueCorrectionPreservesSavedBlockOrder(int revision)
+    {
+        Exercise[] catalog = LoadCatalog();
+        Exercise current = catalog.Single(e => e.Id == 1299);
+        Exercise previous = WorkoutCatalogPolicy.ForWorkout(catalog, revision).Single(e => e.Id == current.Id);
+        Assert.Equal(ExerciseDirectionSequence.ClockwiseThenCounterclockwise, previous.DirectionSequence);
         Assert.Equal(new[] { ExerciseSequenceDirectionCue.Clockwise, ExerciseSequenceDirectionCue.Counterclockwise,
             ExerciseSequenceDirectionCue.Counterclockwise, ExerciseSequenceDirectionCue.Clockwise },
-            ankle.SequenceBlocks.Select(b => b.DirectionCue));
+            previous.SequenceBlocks.Select(b => b.DirectionCue));
+        Assert.Equal(current.SequenceBlocks.Select(b => (b.SideCue, b.MirrorMedia, b.MediaSegment)),
+            previous.SequenceBlocks.Select(b => (b.SideCue, b.MirrorMedia, b.MediaSegment)));
+        for (int index = 0; index < previous.SequenceBlocks.Length; index++)
+        {
+            ExerciseSequenceBlock saved = previous.SequenceBlocks[index];
+            var group = new WorkoutGroup("saved", "Foot", 1, new HashSet<CanonicalMuscleGroup>(),
+                ExerciseOverrideId: saved.ExerciseId, SequenceBlockIndex: index, SequenceBlockCount: 4,
+                SequenceSideCue: saved.SideCue, SequenceDirectionCue: saved.DirectionCue,
+                MirrorSequenceMedia: saved.MirrorMedia, SequenceMediaSegment: saved.MediaSegment);
+            MovementPhasePresentation Present(WorkoutGroup g) =>
+                MovementPhasePresentationPolicy.GetPresentation(g, MovementPhase.Continuous, catalog);
+            Assert.Equal(new MovementPhasePresentation(saved.SideCue, current.SequenceBlocks[index].DirectionCue,
+                saved.MirrorMedia), Present(group));
+            Assert.Equal(saved.DirectionCue, Present(group with { MirrorSequenceMedia = !saved.MirrorMedia }).DirectionCue);
+            Assert.Equal(saved.DirectionCue, Present(group with { SequenceSideCue = ExerciseSequenceSideCue.None }).DirectionCue);
+            Assert.Equal(saved.DirectionCue, Present(group with { SequenceMediaSegment = ExerciseSequenceMediaSegment.Full }).DirectionCue);
+            Assert.Equal(saved.DirectionCue, Present(group with { SequenceBlockIndex = index ^ 1 }).DirectionCue);
+            Assert.Equal(ExerciseSequenceDirectionCue.None,
+                MovementPhasePresentationPolicy.GetPresentation(group, MovementPhase.Complete, catalog).DirectionCue);
+            Assert.Equal(saved.DirectionCue, group.SequenceDirectionCue);
+        }
     }
 
     [Theory]

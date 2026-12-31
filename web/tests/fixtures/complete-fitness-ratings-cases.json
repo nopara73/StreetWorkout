@@ -1,5 +1,32 @@
 {
   "schemaVersion": 1,
+  "revision116": [
+    {
+      "id": 825,
+      "earlier": { "muscularStrength": [1], "muscularEndurance": [2], "flexibility": [1], "balance": [2, 3], "coordination": [2] },
+      "current": { "muscularStrength": [1], "muscularEndurance": [2], "flexibility": [1], "coordination": [1] }
+    },
+    {
+      "id": 1009,
+      "earlier": { "flexibility": [1], "coordination": [1] },
+      "current": { "muscularStrength": [1], "muscularEndurance": [2], "flexibility": [2], "coordination": [1] }
+    },
+    {
+      "id": 1163,
+      "earlier": { "cardiorespiratoryEndurance": [2], "muscularStrength": [1], "muscularEndurance": [2], "coordination": [1], "speed": [1] },
+      "current": { "muscularStrength": [1], "muscularEndurance": [1, 2], "coordination": [1] }
+    },
+    {
+      "id": 1286,
+      "earlier": { "muscularStrength": [1, 2], "muscularEndurance": [1, 2], "coordination": [2] },
+      "current": { "muscularStrength": [2], "muscularEndurance": [2] }
+    },
+    {
+      "id": 1435,
+      "earlier": { "cardiorespiratoryEndurance": [1, 2], "muscularEndurance": [2], "coordination": [1], "power": [2], "speed": [1] },
+      "current": { "cardiorespiratoryEndurance": [1], "muscularStrength": [1], "muscularEndurance": [2], "coordination": [1], "power": [1] }
+    }
+  ],
   "ratings": {
     "schemaVersion": 3,
     "dimensions": [

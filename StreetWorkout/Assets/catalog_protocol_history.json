@@ -1133,6 +1133,352 @@
           ]
         }
       ]
+    },
+    {
+      "beforeRevision": 116,
+      "exercises": [
+        {
+          "id": 1087,
+          "sideSequence": "Continuous",
+          "directionSequence": "None",
+          "sequenceBlocks": [
+            {
+              "exerciseId": 1087,
+              "sideCue": "None",
+              "directionCue": "None",
+              "mirrorMedia": false,
+              "mediaSegment": "Full"
+            }
+          ]
+        },
+        {
+          "id": 1299,
+          "sideSequence": "ScreenLeftThenRight",
+          "directionSequence": "ClockwiseThenCounterclockwise",
+          "sequenceBlocks": [
+            {
+              "exerciseId": 1299,
+              "sideCue": "ScreenLeft",
+              "directionCue": "Clockwise",
+              "mirrorMedia": false,
+              "mediaSegment": "FirstDirection"
+            },
+            {
+              "exerciseId": 1299,
+              "sideCue": "ScreenLeft",
+              "directionCue": "Counterclockwise",
+              "mirrorMedia": false,
+              "mediaSegment": "SecondDirection"
+            },
+            {
+              "exerciseId": 1299,
+              "sideCue": "ScreenRight",
+              "directionCue": "Counterclockwise",
+              "mirrorMedia": true,
+              "mediaSegment": "FirstDirection"
+            },
+            {
+              "exerciseId": 1299,
+              "sideCue": "ScreenRight",
+              "directionCue": "Clockwise",
+              "mirrorMedia": true,
+              "mediaSegment": "SecondDirection"
+            }
+          ]
+        }
+      ],
+      "trainingClaims": {
+        "124": {
+          "primaryCanonicalGroup": "MedialAndDeepKneeExtensors",
+          "secondaryCanonicalGroups": [
+            "LateralKneeExtensors",
+            "GlutealExtensors",
+            "HipAbductors",
+            "HipFlexors",
+            "AbdominalWall"
+          ]
+        },
+        "636": {
+          "primaryCanonicalGroup": "GlutealExtensors",
+          "secondaryCanonicalGroups": [
+            "MedialAndDeepKneeExtensors",
+            "LateralKneeExtensors",
+            "HipFlexors",
+            "HipAbductors",
+            "AbdominalWall",
+            "ShoulderAbductors"
+          ]
+        },
+        "914": {
+          "primaryCanonicalGroup": "AbdominalWall",
+          "secondaryCanonicalGroups": [
+            "HipFlexors",
+            "ShoulderAbductors"
+          ]
+        },
+        "1087": {
+          "primaryCanonicalGroup": "ShoulderAdductorsAndExtensors",
+          "secondaryCanonicalGroups": [
+            "PosteriorThighAndKneeFlexors",
+            "CalfDeepPosteriorLegAndPlantarFoot"
+          ]
+        },
+        "1163": {
+          "primaryCanonicalGroup": "AbdominalWall",
+          "secondaryCanonicalGroups": [
+            "HipFlexors"
+          ]
+        },
+        "1165": {
+          "primaryCanonicalGroup": "HipAbductors",
+          "secondaryCanonicalGroups": [
+            "AbdominalWall"
+          ]
+        }
+      },
+      "fitnessRatings": {
+        "schemaVersion": 3,
+        "dimensions": [
+          "cardiorespiratoryEndurance",
+          "muscularStrength",
+          "muscularEndurance",
+          "flexibility",
+          "agility",
+          "balance",
+          "coordination",
+          "power",
+          "reactionTime",
+          "speed"
+        ],
+        "ratings": {
+          "825": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "1009": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "1163": [
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "1286": [
+            [
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "1435": [
+            [
+              1,
+              2
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "trainingCharacteristics": {
+          "825": [
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "1009": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "1163": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "1286": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "1435": [
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ]
+        }
+      }
     }
   ]
 }

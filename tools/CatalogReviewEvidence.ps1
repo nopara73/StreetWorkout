@@ -192,3 +192,99 @@ function Read-CatalogReviewEvidence {
     }
     return $byId
 }
+
+# Resolve the media that Generate-ExerciseCatalog actually uses. A replacement
+# can override the base source, then an execution review can narrow the clip.
+function Get-DemonstrationSources {
+    param([int[]]$Ids, [string]$ToolsRoot = $PSScriptRoot)
+    $media = Import-PowerShellDataFile (Join-Path $ToolsRoot 'ExternalExerciseMedia.psd1') -SkipLimitCheck
+    $replacements = Import-PowerShellDataFile (Join-Path $ToolsRoot 'CatalogExerciseReplacements.psd1') -SkipLimitCheck
+    $timing = Import-PowerShellDataFile (Join-Path $ToolsRoot 'ExerciseExecutionCorrections.psd1')
+    $directions = Import-PowerShellDataFile (Join-Path $ToolsRoot 'ExerciseDirectionMediaTransforms.psd1')
+    $holds = Import-PowerShellDataFile (Join-Path $ToolsRoot 'HoldExerciseFrames.psd1') -SkipLimitCheck
+    $transforms = Import-PowerShellDataFile (Join-Path $ToolsRoot 'ExactExerciseMediaTransforms.psd1')
+    $sources = @{}
+    foreach ($id in $Ids) {
+        # Opposite wrist circles reverse the reviewed inward GIF. The legacy
+        # replacement media for the outward ID never enters the generator.
+        $transform = $transforms[$id]
+        $sourceId = if ($transform) { [int]$transform.Source } else { $id }
+        $replacement = $replacements[$sourceId]
+        $source = if ($replacement) { $replacement.Media.Clone() } else { $media[$sourceId].Clone() }
+        if ($transform) {
+            foreach ($key in $transform.Keys) { $source["Transform$key"] = $transform[$key] }
+        }
+        $source.HoldFramePercent = if ($replacements[$id]) { [int]$replacements[$id].HoldFramePercent } else { [int]$holds[$id] }
+        if ($timing[$sourceId] -and $timing[$sourceId].ContainsKey('StartSeconds')) {
+            $source.StartSeconds = $timing[$sourceId].StartSeconds
+            $source.DurationSeconds = $timing[$sourceId].DurationSeconds
+        }
+        if ($directions[$id]) {
+            foreach ($key in $directions[$id].Keys) { $source["Direction$key"] = $directions[$id][$key] }
+        }
+        $sources[$id] = $source
+    }
+    return $sources
+}
+
+function Assert-DemonstrationSource {
+    param([int]$Id, [System.Collections.IDictionary]$Source, [System.Collections.IDictionary]$Review)
+    if (-not $Source -or -not $Review -or $Source.Count -ne $Review.Count -or
+        $Source.Human -isnot [bool] -or -not $Source.Human -or
+        $Source.Video -isnot [bool] -or -not $Source.Video -or
+        $Source.PingPong -isnot [bool] -or $Source.PingPong -or
+        $Source.MirrorForAlternation -isnot [bool] -or $Source.MirrorForAlternation -or
+        $Source.LocalSourceSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+        $Source.LocalSourceFile -cnotmatch '^[a-zA-Z0-9_][a-zA-Z0-9_.-]*\.mp4$') {
+        throw "Invalid demonstration source for exercise $Id."
+    }
+    foreach ($field in $Source.Keys) {
+        # Compare scalar JSON values to distinguish numbers from strings and
+        # booleans. PowerShell's ordinary comparison coerces the right operand.
+        if ($field -cnotin $Review.Keys -or
+            (ConvertTo-Json -InputObject $Source[$field] -Compress) -cne
+            (ConvertTo-Json -InputObject $Review[$field] -Compress)) {
+            throw "Reviewed demonstration $Id differs from the generator at $field."
+        }
+    }
+}
+
+function Read-DemonstrationReview {
+    $reviews = Read-CatalogReviewEvidence -Path (Join-Path $PSScriptRoot '../docs/catalog-audit/demonstration-review-2027-01-01.json')
+    $sources = Get-DemonstrationSources -Ids $reviews.Keys
+    foreach ($id in $reviews.Keys) {
+        Assert-DemonstrationSource -Id $id -Source $sources[$id] -Review $reviews[$id].source
+    }
+    return $reviews
+}
+
+function Resolve-DemonstrationReview {
+    param(
+        [Parameter(Mandatory)]$Exercise,
+        [Parameter(Mandatory)][string]$AssetsRoot,
+        [Parameter(Mandatory)][System.Collections.IDictionary]$Review,
+        [System.Collections.IDictionary]$Amendment
+    )
+    if ($null -eq $Amendment) { return $Review }
+
+    # Link both complete sets of runtime assets. Keep the earlier admission's
+    # metadata, evidence and verdicts subject to their own checks as well.
+    $id = [int]$Exercise.id
+    if ($Review.id -ne $id -or $Amendment.id -ne $id -or
+        $Review.assets -isnot [System.Collections.IDictionary] -or
+        $Amendment.previousAssets -isnot [System.Collections.IDictionary] -or
+        $Review.assets.Count -ne $Amendment.previousAssets.Count -or
+        @($Review.assets.Keys | Where-Object {
+            $Review.assets[$_] -cne $Amendment.previousAssets[$_]
+        }).Count -gt 0) {
+        throw "Exercise $id does not match the prior demonstration review."
+    }
+    $current = Get-CatalogReviewResult -Exercise $Exercise -AssetsRoot $AssetsRoot -Review $Amendment
+    if ($current.Status -cne 'PASS' -or (Get-CatalogMetadataHash $Exercise) -cne $Amendment.metadataSha256) {
+        throw "Exercise $id requires an exact current demonstration review. $($current.Reason)"
+    }
+    $linked = [ordered]@{}
+    foreach ($key in $Review.Keys) { $linked[$key] = $Review[$key] }
+    $linked.assets = $Amendment.assets
+    return $linked
+}

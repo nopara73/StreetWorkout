@@ -4889,5 +4889,43 @@
     "originalSourceStartSeconds": 143.26,
     "durationSeconds": 1.8,
     "provenance": "The lead foot steps out as the hands clap in front of the chest. The trailing foot taps in as the arms swing down and back. Both directions appear in the same grounded cycle."
+  },
+  {
+    "file": "backward-running-20270101-1053.mp4",
+    "sha256": "c73760a52c8ea6d08652255c5a626f122de179624f2443a351a259e80c81e77c",
+    "sourceExerciseId": 1053,
+    "sourcePage": "https://www.dvidshub.net/video/558557/back-peddle-reach",
+    "publisher": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command, via DVIDS",
+    "license": "Public domain",
+    "originalSource": "https://d34w7g4gy10iej.cloudfront.net/video/1710/DOD_104966648/DOD_104966648-1024x576-1769k.mp4",
+    "originalSourceSha256": "4d31d3928267ce1e3746661add4794161ac6ea407e961bcf2e002b0a69af9407",
+    "originalSourceStartSeconds": 16.683333,
+    "durationSeconds": 2.335667,
+    "provenance": "Back Peddle Reach, DVIDS 558557. The silent excerpt retains original frames 500 through 570 in order. Revision 116 uses the consecutive backward strides across the training bay. In the October excerpt, only the title and exposure changed."
+  },
+  {
+    "file": "seated-trunk-rotation-20270101-1413.mp4",
+    "sha256": "ecc34939f8a560b6a9b4fda981c6642e2e4932c75d6768cde36ce20dda40232d",
+    "sourceExerciseId": 1413,
+    "sourcePage": "https://us.physitrack.com/home-exercise-video/seated-trunk-twist",
+    "publisher": "Physitrack, Seated trunk twist",
+    "originalSource": "https://media.physitrack.com/exercises/679aa81f-c76d-4194-be4c-8032015abcd1/en/video_1280x720.mp4",
+    "originalSourceSha256": "c1259375c35c3981afd685dc5de938845bc3fec3c076584732da1d8576f48f3f",
+    "originalSourceStartSeconds": 4.08,
+    "durationSeconds": 15.6,
+    "provenance": "The silent human excerpt contains frames 102 through 491 at the original 25 fps, losslessly cropped to 900 by 538 at (190, 90) to exclude the outer matte. Both turns and the return to center follow the same crossed-arm position. The earlier excerpt stayed near one end of the turn."
+  },
+  {
+    "file": "shuffle-20270101-1043.mp4",
+    "sha256": "9b437560a38b65e16af7b4d3c5a093035c9a97bf65ba9d63eddceb7a1af8137b",
+    "sourceExerciseId": 1043,
+    "sourcePage": "https://www.dvidshub.net/video/558590/side-slide-w-arm-swing",
+    "publisher": "Capt. Matthew Holfinger, U.S. Marine Corps Training and Education Command, via DVIDS",
+    "license": "Public domain",
+    "originalSource": "https://d34w7g4gy10iej.cloudfront.net/video/1710/DOD_104966780/DOD_104966780-1024x576-1769k.mp4",
+    "originalSourceSha256": "4c02732259b3b7d1afc6f8d2bac164c1253f72dda9a9685033f89c237c8ba42b",
+    "originalSourceStartSeconds": 13.4134,
+    "durationSeconds": 3.570233,
+    "provenance": "Side Slide w/Arm Swing, DVIDS 558590. Two silent passes in the original order, frames 402–457 and 493–543 inclusive at 30000/1001 fps. A straight cut at the left edge skips the part where the athlete leaves the shot. The decoded pixels of all 107 frames match the source."
   }
 ]

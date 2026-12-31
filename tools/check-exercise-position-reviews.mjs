@@ -46,12 +46,18 @@ export async function checkFixedPositionReviews(assetsRoot = assets) {
   const reaction = JSON.parse(await readFile(path.join(assets, "reaction_drills.json"), "utf8"));
   resolveReactionDrills(reaction, catalog);
   const mediaChecks = [];
+  let holdFrames = 0;
   for (const row of review.exercises) {
     assert.ok(["Symmetric", "WholeLoop", "OppositeBlocks"].includes(row.coverage), `Unreviewed pose ${row.id}`);
     assert.ok(row.reason, `Missing review reasoning ${row.id}`);
     const exercise = catalog.find(e => e.id === row.id);
     const files = [exercise.video];
-    if (exercise.presentation === "Still") files.push(`exercise_hold_frames/exercise_${String(row.id).padStart(4,"0")}.png`);
+    // Motion holds play the entry once and then use the same static target
+    // path as a still hold for the rest of the block.
+    if (exercise.mode === "Hold") {
+      files.push(`exercise_hold_frames/exercise_${String(row.id).padStart(4,"0")}.png`);
+      holdFrames++;
+    }
     if (exercise.directionSequence !== "None") files.push(`exercise_direction_videos/exercise_${String(row.id).padStart(4,"0")}.mp4`);
     assert.deepEqual(Object.keys(row.media), files, `Reviewed media inventory changed for ${row.id}`);
     for (const file of files) mediaChecks.push([assetsRoot, file, row.media[file], `Pose review is stale: ${file}`]);
@@ -65,7 +71,7 @@ export async function checkFixedPositionReviews(assetsRoot = assets) {
   const history = JSON.parse(await readFile(path.join(assets, "catalog_protocol_history.json"), "utf8"));
   assert.deepEqual(frozenWorkoutProtocols, history, "Web must use the Android protocol history");
   return { exercises: catalog.length, oppositeBlocks: review.exercises.filter(e=>e.coverage==="OppositeBlocks").length,
-    reactionClips: responseFiles.length };
+    holdFrames, reactionClips: responseFiles.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

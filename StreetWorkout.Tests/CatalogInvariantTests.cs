@@ -1119,7 +1119,8 @@ public sealed class CatalogInvariantTests
             .Where(exercise =>
                 exercise.SideSequence == ExerciseSideSequence.Alternating)
             .ToArray();
-        Assert.Equal(236, alternatingExercises.Length);
+        Assert.Equal(237, alternatingExercises.Length);
+        Assert.Contains(alternatingExercises, exercise => exercise.Id == 1087);
         Assert.DoesNotContain(alternatingExercises, exercise => exercise.Id == 219);
         Assert.Contains(alternatingExercises, exercise => exercise.Id == 15);
         Assert.Contains(alternatingExercises, exercise => exercise.Id == 429);
@@ -1144,7 +1145,7 @@ public sealed class CatalogInvariantTests
             [1180] = ExerciseDirectionSequence.ClockwiseThenCounterclockwise,
             [1225] = ExerciseDirectionSequence.ForwardThenBackward,
             [1230] = ExerciseDirectionSequence.ForwardThenBackward,
-            [1299] = ExerciseDirectionSequence.ClockwiseThenCounterclockwise,
+            [1299] = ExerciseDirectionSequence.CounterclockwiseThenClockwise,
             [1303] = ExerciseDirectionSequence.ClockwiseThenCounterclockwise,
             [406] = ExerciseDirectionSequence.ClockwiseThenCounterclockwise,
             [409] = ExerciseDirectionSequence.ClockwiseThenCounterclockwise,

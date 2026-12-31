@@ -1,10 +1,10 @@
 {
   "scoringVersion": 6,
   "status": "provisional",
-  "assessedOn": "2026-12-26",
+  "assessedOn": "2027-01-01",
   "blockSeconds": 45,
-  "catalogRevision": 115,
-  "catalogSha256": "7e0e48e61ffd8d37d7acde19ea4bc10a9b03aaf0098c87cf253795c8ce8431b4",
+  "catalogRevision": 116,
+  "catalogSha256": "2b9e4435ae382cdc89b74da9d1e9de3a44f38ec069c600df08638eaa32595622",
   "dimensions": [
     "cardiorespiratoryEndurance",
     "muscularStrength",
@@ -1311,8 +1311,7 @@
         148,
         292,
         539,
-        542,
-        825
+        542
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
@@ -1463,6 +1462,57 @@
         "reactionTime": false,
         "speed": false
       }
+    },
+    "bilateral-hinge-and-turn": {
+      "basis": "Both feet support the hinge. The athlete pivots on a forefoot during the turn. Repeated trunk and hip extension load the posterior chain, and the alternating turns add simple timing.",
+      "exerciseIds": [
+        825
+      ],
+      "levels": {
+        "cardiorespiratoryEndurance": [
+          1
+        ],
+        "muscularStrength": [
+          1
+        ],
+        "muscularEndurance": [
+          2
+        ],
+        "flexibility": [
+          1
+        ],
+        "agility": [
+          1
+        ],
+        "balance": [
+          1
+        ],
+        "coordination": [
+          1
+        ],
+        "power": [
+          1
+        ],
+        "reactionTime": [
+          1
+        ],
+        "speed": [
+          1
+        ]
+      },
+      "trainingCharacteristics": {
+        "cardiorespiratoryEndurance": false,
+        "muscularStrength": true,
+        "muscularEndurance": true,
+        "flexibility": true,
+        "agility": false,
+        "balance": false,
+        "coordination": true,
+        "power": false,
+        "reactionTime": false,
+        "speed": false
+      },
+      "trainingConditions": "Use an unloaded two-foot stance. Hinge with the hands reaching toward the floor and stand to turn the torso to alternating sides. Keep the feet in contact during each pivot."
     },
     "local-self-resistance": {
       "basis": "Deliberate opposing force from the other hand, leg, or wall can meaningfully load the named local action. The estimate assumes active resistance throughout the 45-second block, without inferring a measured maximal load.",
@@ -3218,7 +3268,6 @@
         804,
         954,
         1008,
-        1009,
         1010,
         1011,
         1014,
@@ -4097,7 +4146,8 @@
     "light-lateral-lunge-reach": {
       "basis": "The shallow lateral lunge and reach give mild leg loading, active adductor/trunk range, and a simple coordinated weight shift.",
       "exerciseIds": [
-        733
+        733,
+        1009
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
@@ -4897,8 +4947,7 @@
         428,
         462,
         464,
-        1051,
-        1435
+        1051
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
@@ -4946,6 +4995,57 @@
         "reactionTime": false,
         "speed": true
       }
+    },
+    "hand-supported-bunny-hops": {
+      "basis": "The hands take weight as both feet hop forward from a crouch. The short flight requires a modest leg impulse. Repeated transfers train local endurance and coordination without an upright rebound or sprint.",
+      "exerciseIds": [
+        1435
+      ],
+      "levels": {
+        "cardiorespiratoryEndurance": [
+          1
+        ],
+        "muscularStrength": [
+          1
+        ],
+        "muscularEndurance": [
+          2
+        ],
+        "flexibility": [
+          1
+        ],
+        "agility": [
+          1
+        ],
+        "balance": [
+          1
+        ],
+        "coordination": [
+          1
+        ],
+        "power": [
+          1
+        ],
+        "reactionTime": [
+          1
+        ],
+        "speed": [
+          1
+        ]
+      },
+      "trainingCharacteristics": {
+        "cardiorespiratoryEndurance": true,
+        "muscularStrength": true,
+        "muscularEndurance": true,
+        "flexibility": false,
+        "agility": false,
+        "balance": false,
+        "coordination": true,
+        "power": true,
+        "reactionTime": false,
+        "speed": false
+      },
+      "trainingConditions": "Plant both hands ahead and move both feet toward them. Repeat the short hops with controlled landings and room to travel. Brief resets can share the 45 seconds."
     },
     "mixed-jump-rope-pattern": {
       "basis": "Changing the feet or coordinating a clap/strike with repeated hops adds task-specific timing to rhythmic whole-body and elastic lower-leg work.",
@@ -6004,7 +6104,6 @@
         1260,
         1263,
         1271,
-        1286,
         1289
       ],
       "levels": {
@@ -6544,8 +6643,7 @@
     "mountain-climbers": {
       "basis": "Repeated knee drives from a plank combine rhythmic whole-body work with local trunk/shoulder endurance and simple leg-cycle timing.",
       "exerciseIds": [
-        1116,
-        1163
+        1116
       ],
       "levels": {
         "cardiorespiratoryEndurance": [
@@ -6653,6 +6751,7 @@
         1109,
         1128,
         1131,
+        1163,
         1186,
         1219,
         1220,
@@ -6712,6 +6811,7 @@
         1092,
         1118,
         1170,
+        1286,
         1427,
         1428,
         1429

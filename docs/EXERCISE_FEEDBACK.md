@@ -11,7 +11,11 @@ After the final block of an atomic exercise sequence, the whole feedback screen 
 
 Both difficulty responses remove Keeps for the declined movement and inform the fitness profile. Opening settings pauses the rest and releases the feedback gesture, so swipes on the settings screen cannot rate an exercise.
 
-The card follows the pointer in both axes. The current displacement selects a direction, with a 12 dp/pixel centre dead zone and 20% axis hysteresis. Crossing back through the centre or directly to the opposite side changes the preview; the initial direction is never locked. Releasing beyond 38% of the card width (bounded to 96–144 dp/pixels) confirms once. Short drags return without a response. Direction hints are hidden at rest and appear during a deliberate drag. A 40 dp/pixel leftward pull, brief hold and spring back every 4.2 seconds demonstrates the gesture, revealing 💩 briefly without recording feedback. Grabbing it transfers the current position to the finger.
+The workout screen follows the pointer in both axes. A 12 dp/pixel centre dead zone and 20% axis hysteresis keep the preview stable near diagonals. Crossing back through the centre or directly to the opposite side changes the preview.
+
+Releasing at or beyond 36% of the shorter window edge confirms once. A 390 × 844 window and its 844 × 390 rotation both need 140.4 dp/pixels of travel along the chosen axis. Short drags return without a response. The automatic timeout animation keeps its width-based horizontal path.
+
+Direction hints appear during a deliberate drag. Every 4.2 seconds a 40 dp/pixel leftward pull, brief hold and spring back demonstrates the gesture. It reveals 💩 briefly without recording feedback. Grabbing it transfers the current position to the finger.
 
 Touching and holding pauses the rest clock, including a stationary hold. Releasing resumes only if it was running and the user has not manually paused it. The separate pause control remains available. Backgrounding cancels direct manipulation and leaves the saved rest paused. Reduced-motion settings suppress instructional and confirmation movement without removing the feedback actions.
 

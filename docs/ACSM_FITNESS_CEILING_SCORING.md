@@ -1,6 +1,6 @@
 # Provisional exercise training levels
 
-Version 6, 23 December 2026. Each exercise has an explicit, nonempty set of
+Version 6, reviewed 1 January 2027. Each exercise has an explicit, nonempty set of
 levels from 1 through 3 for each of the ten fitness characteristics. The
 [profile](FITNESS_PROFILE.md) and the workout planner use the same scale.
 
@@ -16,6 +16,24 @@ muscular endurance, flexibility, agility, balance, coordination, power, reaction
 time and speed. ACSM supplies the component framework. These three levels
 are provisional training categories. The references do not supply validated
 physiological thresholds for the app's ratings.
+
+## Revision 116 demonstration review
+
+Five assessments changed after comparing the recorded movement with its
+training profile. The scale and the 45-second work interval stay the same.
+
+| Exercise | Training claims for new workouts | What the demonstration shows |
+| --- | --- | --- |
+| Deadlifts with Alternating Torso Twists (825) | Strength 1, muscular endurance 2, flexibility 1, coordination 1 | Both feet stay down as the athlete hinges, rises and pivots. This removes the single-leg balance claim. |
+| Alternating Side Lunges with Overhead Reach (1009) | Strength 1, muscular endurance 2, flexibility 2, coordination 1 | Repeated lateral loading and the overhead reach combine sustained leg work with hip mobility. |
+| Downward Dog Leg Sweeps (1163) | Strength 1, muscular endurance 1–2, coordination 1 | The leg sweeps back over a steady support. The former mountain-climber profile overstated speed and cardiovascular demand. |
+| Single-Leg Wall Glute Bridge Hold (1286) | Strength 2, muscular endurance 2 | The athlete holds the hips up on one supporting leg. Holding this position does not require repeated limb changes. |
+| Bunny Hops (1435) | Cardiorespiratory endurance 1, strength 1, muscular endurance 2, coordination 1, power 1 | Weight transfers to the hands between short forward hops. This reduces the impact and rebound demands of upright pogo jumps. |
+
+The previous five ratings and training claims are stored in
+`catalog_protocol_history.json`. Workouts started before revision 116 retain
+their assessment when selecting a replacement, interpreting feedback or
+comparing fitness at completion. The update preserves scores and Keeps.
 
 ## Single-movement reaction drills
 

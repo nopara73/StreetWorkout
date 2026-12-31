@@ -125,6 +125,28 @@ try {
         catch { $rejected = $true }
         if (-not $rejected) { throw "Changed older $kind must reject historical evidence." }
     }
+    $source = @{
+        Human = $true; Video = $true; MirrorForAlternation = $false; PingPong = $false
+        LocalSourceSha256 = 'a' * 64; LocalSourceFile = 'approved.mp4'
+        StartSeconds = 0; DurationSeconds = 4.5; Crop = 'crop=300:300:0:0'
+        HoldFramePercent = 50; DirectionMode = 'HorizontalMirror'
+    }
+    Assert-DemonstrationSource -Id 1 -Source $source -Review $source
+    foreach ($field in $source.Keys) {
+        $altered = $source.Clone()
+        $altered[$field] = if ($field -eq 'DurationSeconds') { '4.5' } else { 'changed' }
+        $rejected = $false
+        try { Assert-DemonstrationSource -Id 1 -Source $source -Review $altered }
+        catch { $rejected = $true }
+        if (-not $rejected) { throw "Changed $field must invalidate the demonstration." }
+    }
+    foreach ($invalid in @('../file.mp4', 'wildcard-*.mp4', '..', 'file.png')) {
+        $source.LocalSourceFile = $invalid
+        $rejected = $false
+        try { Assert-DemonstrationSource -Id 1 -Source $source -Review $source }
+        catch { $rejected = $true }
+        if (-not $rejected) { throw 'Unsafe demonstration path was accepted.' }
+    }
     Write-Output 'Review evidence tests passed: missing, partial, failed, changed metadata, video, hold, direction, reaction response, preview and protocol assets.'
 }
 finally {

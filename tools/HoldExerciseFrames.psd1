@@ -132,7 +132,7 @@
     1106 = 50
     1113 = 35
     1119 = 40
-    1123 = 45
+    1123 = 50 # Hands pulling the supporting thigh in, foot off the mat.
     1130 = 40
     1133 = 45
     1137 = 45
@@ -142,11 +142,11 @@
     1150 = 40
     1153 = 40
     1167 = 25
-    1173 = 40
+    1173 = 65 # Side-lying with the top hand guiding the lower forearm.
     1189 = 40
     1197 = 40
     1203 = 45
-    1204 = 40
+    1204 = 50 # Chin tucked and head just clear of the mat.
     1206 = 45
     1207 = 45
     1209 = 40

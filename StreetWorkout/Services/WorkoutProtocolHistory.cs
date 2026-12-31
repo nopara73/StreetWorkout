@@ -9,8 +9,10 @@ public static class WorkoutProtocolHistory
 {
     private sealed record Protocol(int Id, ExerciseSideSequence SideSequence,
         ExerciseDirectionSequence DirectionSequence, ExerciseSequenceBlock[] SequenceBlocks);
+    private sealed record TrainingClaims(CanonicalMuscleGroup Primary, CanonicalMuscleGroup[] Secondary);
     private sealed record Snapshot(int BeforeRevision, Protocol[] Exercises,
-        IReadOnlyDictionary<int, ExerciseHardFloorCompatibility> HardFloorCompatibility);
+        IReadOnlyDictionary<int, ExerciseHardFloorCompatibility> HardFloorCompatibility,
+        IReadOnlyDictionary<int, TrainingClaims> Claims, FitnessRatingCatalog? FitnessRatings);
 
     private static readonly Snapshot[] Frozen = Load();
 
@@ -44,7 +46,27 @@ public static class WorkoutProtocolHistory
             snapshot.TryGetProperty("hardFloorCompatibility", out JsonElement hardFloor)
                 ? hardFloor.EnumerateObject().ToDictionary(entry => int.Parse(entry.Name),
                     entry => Enum.Parse<ExerciseHardFloorCompatibility>(entry.Value.GetString()!))
-                : new Dictionary<int, ExerciseHardFloorCompatibility>());
+                : new Dictionary<int, ExerciseHardFloorCompatibility>(),
+            snapshot.TryGetProperty("trainingClaims", out JsonElement claims)
+                ? claims.EnumerateObject().ToDictionary(entry => int.Parse(entry.Name),
+                    entry => new TrainingClaims(
+                        Enum.Parse<CanonicalMuscleGroup>(entry.Value.GetProperty("primaryCanonicalGroup").GetString()!),
+                        entry.Value.GetProperty("secondaryCanonicalGroups").EnumerateArray()
+                            .Select(group => Enum.Parse<CanonicalMuscleGroup>(group.GetString()!)).ToArray()))
+                : new Dictionary<int, TrainingClaims>(),
+            snapshot.TryGetProperty("fitnessRatings", out JsonElement ratings)
+                ? FitnessProfilePolicy.Parse(ratings) : null);
+
+    // Use the same assessment for a saved workout's selection, difficulty
+    // evidence and completion comparison. New workouts use current ratings.
+    internal static FitnessRatingCatalog ForFitness(FitnessRatingCatalog ratings, int revision)
+    {
+        if (revision <= 0) return ratings;
+        foreach (Snapshot snapshot in Frozen)
+            if (revision < snapshot.BeforeRevision && snapshot.FitnessRatings is { } earlier)
+                ratings = ratings.WithEarlierRatings(earlier);
+        return ratings;
+    }
 
     public static IReadOnlyList<Exercise> ForWorkout(IReadOnlyList<Exercise> catalog, int revision)
     {
@@ -58,12 +80,14 @@ public static class WorkoutProtocolHistory
                 Protocol? protocol = snapshot.Exercises.FirstOrDefault(p => p.Id == exercise.Id);
                 bool hasSurfaceCorrection = snapshot.HardFloorCompatibility.TryGetValue(
                     exercise.Id, out ExerciseHardFloorCompatibility hardFloorCompatibility);
-                if (protocol is null && !hasSurfaceCorrection) return exercise;
+                snapshot.Claims.TryGetValue(exercise.Id, out TrainingClaims? claims);
+                if (protocol is null && !hasSurfaceCorrection && claims is null) return exercise;
                 return exercise.WithWorkoutMetadata(
                     protocol?.SideSequence ?? exercise.SideSequence,
                     protocol?.SequenceBlocks.ToArray() ?? exercise.SequenceBlocks,
                     exercise.ShyCompatibility, directions: protocol?.DirectionSequence,
-                    hardFloorCompatibility: hasSurfaceCorrection ? hardFloorCompatibility : null);
+                    hardFloorCompatibility: hasSurfaceCorrection ? hardFloorCompatibility : null,
+                    primaryGroup: claims?.Primary, secondaryGroups: claims?.Secondary.ToArray());
             }).ToArray();
         }
         return catalog;

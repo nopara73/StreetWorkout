@@ -5,6 +5,7 @@ $assetsRoot = Join-Path $repositoryRoot 'StreetWorkout/Assets'
 $documentPath = Join-Path $repositoryRoot 'docs/catalog-audit/anatomical-variety-review-2026-10-26.json'
 $document = Get-Content -LiteralPath $documentPath -Raw | ConvertFrom-Json -AsHashtable
 $reviews = Read-CatalogReviewEvidence -Path $documentPath
+$demonstrations = Read-DemonstrationReview
 $expectedIds = @(1069, 1071, 1209, 1216, 1292) + @(1720..1729)
 if ($document.catalogRevision -ne 98 -or $document.status -cne 'PASS' -or
     (@($reviews.Keys | Sort-Object) -join ',') -cne (@($expectedIds | Sort-Object) -join ',')) {
@@ -18,7 +19,8 @@ $verified = Import-PowerShellDataFile -LiteralPath (Join-Path $PSScriptRoot 'Ver
 foreach ($id in $expectedIds) {
     $exercise = @($catalog | Where-Object id -eq $id)
     if ($exercise.Count -ne 1) { throw "Missing admitted exercise $id." }
-    $entry = $reviews[$id]
+    $amendmentMedia = $demonstrations[$id]
+    $entry = Resolve-DemonstrationReview -Exercise $exercise[0] -AssetsRoot $assetsRoot -Review $reviews[$id] -Amendment $amendmentMedia
     $reviewedExercise = $exercise[0]
     $protocol = @($protocolHistory.exercises | Where-Object id -eq $id)
     if ($protocol.Count -gt 0) {
@@ -45,6 +47,7 @@ foreach ($id in $expectedIds) {
         }
     }
     if ($id -lt 1720) { continue }
+    $original = if ($amendmentMedia) { $amendmentMedia.previousSource } else { $media[$id] }
     if ($id -notin $verified.ReviewedExternal -or -not $media.ContainsKey($id) -or
         -not $media[$id].Human -or -not $media[$id].Video -or
         $media[$id].PingPong -or $media[$id].MirrorForAlternation -or
@@ -54,8 +57,8 @@ foreach ($id in $expectedIds) {
         $entry.source.page -cne $media[$id].SourcePage -or
         $entry.source.video -cne $media[$id].Url -or
         $entry.source.originalStartSeconds -ne $media[$id].OriginalSourceStartSeconds -or
-        $entry.source.durationSeconds -ne $media[$id].DurationSeconds -or
-        $entry.source.crop -cne $media[$id].Crop -or
+        $entry.source.durationSeconds -ne $original.DurationSeconds -or
+        $entry.source.crop -cne $original.Crop -or
         $entry.source.framesPerSecond -ne $media[$id].FramesPerSecond -or
         $entry.source.sourceWidth -ne $media[$id].SourceWidth -or
         $entry.source.sourceHeight -ne $media[$id].SourceHeight) {

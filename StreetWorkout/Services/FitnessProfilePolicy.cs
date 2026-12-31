@@ -25,12 +25,30 @@ public sealed class FitnessRatingCatalog : System.Collections.ObjectModel.ReadOn
         _revision112 = revision112;
     }
 
-    internal FitnessRatingCatalog ForSelection(int catalogRevision) => catalogRevision switch
+    internal FitnessRatingCatalog ForSelection(int catalogRevision)
     {
-        WorkoutCatalogPolicy.StandaloneExerciseAdmissionRevision => _revision112 ?? _withContinuousChoices ?? this,
-        0 or > WorkoutCatalogPolicy.StandaloneExerciseAdmissionRevision => _withContinuousChoices ?? this,
-        _ => this,
-    };
+        var selection = catalogRevision switch
+        {
+            WorkoutCatalogPolicy.StandaloneExerciseAdmissionRevision => _revision112 ?? _withContinuousChoices ?? this,
+            0 or > WorkoutCatalogPolicy.StandaloneExerciseAdmissionRevision => _withContinuousChoices ?? this,
+            _ => this,
+        };
+        return WorkoutProtocolHistory.ForFitness(selection, catalogRevision);
+    }
+
+    internal FitnessRatingCatalog WithEarlierRatings(FitnessRatingCatalog earlier)
+    {
+        var ratings = new Dictionary<int, int[][]>(this);
+        var claims = new Dictionary<int, bool[]>(_trainingCharacteristics);
+        foreach (var (id, levels) in earlier)
+        {
+            // A historical assessment can never supply a missing exercise.
+            if (!ContainsKey(id)) continue;
+            ratings[id] = levels.Select(set => set.ToArray()).ToArray();
+            claims[id] = [.. earlier._trainingCharacteristics[id]];
+        }
+        return new FitnessRatingCatalog(ratings, claims);
+    }
 
     public IReadOnlyList<bool>? GetTrainingCharacteristics(int exerciseId) =>
         _trainingCharacteristics.GetValueOrDefault(exerciseId);
@@ -76,7 +94,11 @@ public static class FitnessProfilePolicy
     public static FitnessRatingCatalog Load(Stream source)
     {
         using JsonDocument document = JsonDocument.Parse(source);
-        JsonElement root = document.RootElement;
+        return Parse(document.RootElement);
+    }
+
+    internal static FitnessRatingCatalog Parse(JsonElement root)
+    {
         if (root.GetProperty("schemaVersion").GetInt32() != 3 ||
             !root.GetProperty("dimensions").EnumerateArray()
                 .Select(value => value.GetString()).SequenceEqual(Dimensions))
@@ -183,6 +205,8 @@ public static class FitnessProfilePolicy
         WorkoutState state,
         IReadOnlyDictionary<int, int[][]> ratings)
     {
+        if (ratings is FitnessRatingCatalog catalog)
+            ratings = WorkoutProtocolHistory.ForFitness(catalog, state.ActiveCatalogRevision);
         var latest = LatestMovementDecisions(exercises, state);
 
         var contributions = Dimensions.Select(_ => new List<FitnessEvidence>()).ToArray();

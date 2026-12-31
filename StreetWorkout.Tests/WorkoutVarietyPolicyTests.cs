@@ -142,10 +142,10 @@ public sealed class WorkoutVarietyPolicyTests
     }
 
     [Fact]
-    public void ReviewedExercisesRetainThreeLevelRatingsAndTrainingClaims()
+    public void PreAdmissionWorkoutsRetainThreeLevelRatingsAndTrainingClaims()
     {
         using var profiles = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Assets", "post-filter-variety-profiles.json")));
-        var ratings = Ratings();
+        var ratings = Ratings().ForSelection(profiles.RootElement.GetProperty("previousRevision").GetInt32());
         var rows = profiles.RootElement.GetProperty("existingRatingIds").EnumerateArray().Select(value =>
             new object[] { value.GetInt32(), ratings[value.GetInt32()], ratings.GetTrainingCharacteristics(value.GetInt32())! }).ToArray();
         string hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(rows)))).ToLowerInvariant();

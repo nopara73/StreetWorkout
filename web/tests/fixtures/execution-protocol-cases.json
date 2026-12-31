@@ -139,7 +139,7 @@
     "id": 1299,
     "previousSide": "Alternating",
     "side": "ScreenLeftThenRight",
-    "direction": "ClockwiseThenCounterclockwise",
+    "direction": "CounterclockwiseThenClockwise",
     "blocks": 4,
     "previousVideoSha256": "5caa252fc3fe6904a97eaa53321b9742fc34514189330530932d231bfac6fa4b"
   }

@@ -36,7 +36,8 @@ public static class CatalogMigrationRules
     // Revision 113 gives each working leg its own block in squats and sweeps.
     // Revision 114 adds Animal Flow, gymnastics and Movement Culture exercises.
     // Revision 115 expands movement practice options for new workouts.
-    public const int CurrentCatalogRevision = 115;
+    // Revision 116 aligns labels, demonstrations and training claims with the visible movement.
+    public const int CurrentCatalogRevision = 116;
     private const int HardFloorSlipperinessCatalogRevision = 53;
     private const int ReusedShyAuditCatalogRevision = 70;
     private const int LastCumulativeWorkoutStateRevision = 3;
@@ -117,6 +118,7 @@ public static class CatalogMigrationRules
                     913, 914, 915, 916, 919, 939, 943, 948, 949, 954, 958, 960, 962,
                     969, 971, 973, 986, 987, 993, 996, 997, 998, 999, 1000,
                 },
+                [116] = new HashSet<int> { 124, 636, 914, 1087, 1163, 1165 },
             };
 
     private sealed record PriorReviewedReplacementIdentity(

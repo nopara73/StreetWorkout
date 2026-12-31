@@ -73,6 +73,20 @@ exercise-media source. The relevant sources include the U.S. Marine Corps
 [Force Fitness demonstrations](https://www.dvidshub.net/video/642014/power-skip-distance),
 NHS physiotherapy, Jr. NBA, Runner's World, Strength Running and runcoach.
 
+Revision 116 replaces the Backward Running title card with the running pass
+from [Back Peddle Reach](https://www.dvidshub.net/video/558557/back-peddle-reach).
+The athlete faces screen right and travels left through alternating strides.
+The previous clip changed its caption over a stationary subject.
+`tools/Test-FieldExerciseMotion.ps1` checks for repeated movement below
+the titles in field drills. The visual review still checks the direction,
+stride pattern and timing of each pass.
+
+Side Shuffle with Arm Swings now shows both passes from
+[Side Slide w/Arm Swing](https://www.dvidshub.net/video/558590/side-slide-w-arm-swing).
+A straight cut connects the leftward and rightward passes where the arms
+cross. It skips the turn where the athlete stepped outside the camera frame.
+Both passes retain the original cadence.
+
 Review covers the full packaged loop, crop, seam, normal speed, feet-only contact,
 shoes, equipment, travel, and every Ready/45-second movement/15-second rest
 presentation. Carioca and lateral crossover skipping use two complete, mirrored

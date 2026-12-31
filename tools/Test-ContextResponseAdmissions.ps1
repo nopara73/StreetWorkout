@@ -5,6 +5,7 @@ $assets = Join-Path $root 'StreetWorkout/Assets'
 $path = Join-Path $root 'docs/catalog-audit/context-response-review-2026-10-31.json'
 $document = Get-Content $path -Raw | ConvertFrom-Json -AsHashtable
 $reviews = Read-CatalogReviewEvidence $path
+$demonstrations = Read-DemonstrationReview
 $cases = Get-Content (Join-Path $root 'web/tests/fixtures/context-response-cases.json') -Raw | ConvertFrom-Json
 $catalog = @(Get-Content (Join-Path $assets 'exercises.json') -Raw | ConvertFrom-Json)
 $drills = Get-Content (Join-Path $assets 'reaction_drills.json') -Raw | ConvertFrom-Json
@@ -61,6 +62,15 @@ foreach ($case in $cases.families) {
             if ($source.$field -cne $exercise.$field) { throw "A response changed its physical restriction: $field." }
         }
         $movie = Join-Path $assets $source.video
+        $revision = $demonstrations[[int]$source.id]
+        if ($revision) {
+            $hash = (Get-FileHash $movie -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($revision.assets[$source.video] -cne $hash -or
+                $revision.previousAssets[$source.video] -cne $action.sourceVideoSha256) {
+                throw "Unreviewed change to response source $($source.id)."
+            }
+            $movie = Join-Path $PSScriptRoot ('ReviewedReactionSources/' + (Split-Path $movie -Leaf))
+        }
         $seconds = [double](& ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 $movie)
         if ($LASTEXITCODE -ne 0 -or $action.sourceStartSeconds -ne 0 -or $action.durationSeconds -gt 10 -or
             [Math]::Abs($action.durationSeconds - $seconds) -gt 0.06 -or

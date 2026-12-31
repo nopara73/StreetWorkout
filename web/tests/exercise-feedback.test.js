@@ -8,6 +8,25 @@ const fixtures = JSON.parse(await readFile(new URL("./fixtures/exercise-feedback
 const catalog = JSON.parse(await readFile(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url)));
 test("direction emoji agree with Android's shared feedback vocabulary", () => assert.deepEqual(feedbackSymbols, fixtures.symbols));
 
+test("feedback names the exercise when choosing, restoring and undoing a response", () => {
+  let label;
+  const classList = { toggle() {} };
+  const view = Object.assign(Object.create(ExerciseFeedbackView.prototype), {
+    active: true, actions: {}, stage: { classList },
+    footer: { classList, querySelector: () => ({}) },
+    receipt: { classList, setAttribute() {} },
+    caption: { textContent: "Side-Step Knee Drive with Alternating Side Punches" },
+    card: { setAttribute(key, value) { if (key === "aria-label") label = value; } }
+  });
+  view.render(null);
+  const instructions = `Feedback for ${view.caption.textContent}. Swipe left for Meh, right for Love it, up for too easy, down for too hard.`;
+  assert.equal(label, instructions);
+  view.render("tick");
+  assert.equal(label, `Feedback for ${view.caption.textContent}. Love it. Feedback saved. Undo available.`);
+  view.render(null);
+  assert.equal(label, instructions);
+});
+
 // A controllable animation clock checks the real view's completion/lifecycle
 // contract independently of the workout timer or a browser's frame rate.
 function transitionView(reduced = false) {
@@ -125,6 +144,34 @@ test("commit threshold matches the preview's screen-relative displacement", () =
   assert.equal(feedbackDistance(-90, 3, "x"), 90);
   assert.equal(feedbackDistance(90, 3, "x"), -90);
 });
+
+test("all four swipes can finish from the middle of a short landscape screen", () => {
+  for (const [width, height, expected] of fixtures.gestureThresholds) {
+    globalThis.innerWidth = width;
+    globalThis.innerHeight = height;
+    assert.ok(Math.abs(feedbackThreshold(width, height) - expected) < 1e-8);
+    assert.ok(expected < Math.min(width, height) / 2);
+    for (const [value, dx, dy] of [["tick", 1, 0], ["x", -1, 0], ["easy", 0, -1], ["hard", 0, 1]]) {
+      for (const delta of [-1, 1]) {
+        const distance = expected + delta;
+        const responses = [], previews = [];
+        const view = Object.assign(Object.create(ExerciseFeedbackView.prototype), {
+          gesture: { id: 1, startX: width / 2, startY: height / 2 },
+          surface: { style: {}, hasPointerCapture: () => false },
+          stage: { classList: { remove() {} } },
+          hooks: { hold() {} }, reduced: () => true, animate() {},
+          preview(name, progress) { previews.push([name, progress]); },
+          commit(name) { responses.push(name); },
+        });
+        view.up({ pointerId: 1, clientX: width / 2 + distance * dx, clientY: height / 2 + distance * dy });
+        assert.equal(previews[0][0], value);
+        assert.ok(Math.abs(previews[0][1] - distance / expected) < 1e-8);
+        assert.deepEqual(responses, delta > 0 ? [value] : []);
+      }
+    }
+  }
+});
+
 function setup() {
   const session = new WorkoutSession(catalog, createDefaultState(), () => .4);
   session.initialize(); session.startWorkout(3, M.None);

@@ -1,56 +1,64 @@
 # Street Workout demonstration quality audit
 
-Street Workout now ships a strictly human-demonstrated exercise catalog.
-All **508** bundled exercises show an actual person performing the movement.
-Synthetic, schematic, anatomical, and 3D demonstrations are excluded from
-both the runtime catalog and the application package.
+Of **1132** bundled exercise records, **1131** show a person performing the movement.
+[Standing Pelvic-Floor Slow Squeeze and Release](https://www.youtube.com/watch?v=JFJtUtKQCuM) (918) uses a reviewed medical visualization
+because an exterior view cannot show the muscle contracting and releasing.
+
+The package includes 227 hold images. For 221 holds the image is visible
+throughout. The other 6 show the entry before settling on the image.
+25 records include a second direction video.
+
+The table counts all bundled records, including those retained for older
+workouts. A record can contribute to several groups, with one primary assignment.
+For distinct selectable movements, see the [coverage ledger](docs/catalog-audit/modifier_coverage_deficits_current.json).
 
 | Canonical muscle group | Primary exercises | All meaningful assignments |
 | --- | ---: | ---: |
-| Medial and deep knee extensors | 33 | 171 |
-| Posterior thigh and knee flexors | 20 | 74 |
-| Major hip adductors | 17 | 55 |
-| Lateral knee extensors | 26 | 172 |
-| Gluteal extensors | 17 | 186 |
-| Spinal extensors | 13 | 45 |
-| Calf, deep posterior leg and plantar foot | 33 | 160 |
-| Soleus | 11 | 87 |
-| Scapular girdle | 14 | 169 |
-| Shoulder adductors and extensors | 16 | 71 |
-| Abdominal wall | 13 | 192 |
-| Hip abductors | 29 | 104 |
-| Chest | 18 | 69 |
-| Elbow extensors | 17 | 51 |
-| Hip flexors | 38 | 106 |
-| Anterior/lateral lower leg and dorsal foot | 12 | 48 |
-| Deep hip rotators | 19 | 49 |
-| Shoulder abductors | 25 | 151 |
-| Forearm flexors and pronators | 8 | 58 |
-| Deep and intersegmental back | 22 | 80 |
-| Elbow flexors | 15 | 45 |
-| Breathing muscles | 2 | 36 |
-| Forearm extensors and supinators | 12 | 40 |
-| Rotator cuff | 14 | 75 |
-| Accessory hip adductors | 11 | 41 |
-| Posterior neck and suboccipital muscles | 12 | 35 |
-| Cranial muscles | 22 | 34 |
-| Anterior/lateral neck and hyoid muscles | 14 | 34 |
-| Intrinsic hand | 5 | 39 |
-| Pelvic floor and perineum | 0 | 45 |
+| Medial and deep knee extensors | 152 | 250 |
+| Posterior thigh and knee flexors | 64 | 142 |
+| Major hip adductors | 27 | 119 |
+| Lateral knee extensors | 34 | 229 |
+| Gluteal extensors | 65 | 305 |
+| Spinal extensors | 31 | 86 |
+| Calf, deep posterior leg and plantar foot | 41 | 134 |
+| Soleus | 14 | 106 |
+| Scapular girdle | 23 | 51 |
+| Shoulder adductors and extensors | 22 | 57 |
+| Abdominal wall | 122 | 197 |
+| Hip abductors | 46 | 83 |
+| Chest | 63 | 110 |
+| Elbow extensors | 40 | 141 |
+| Hip flexors | 97 | 228 |
+| Anterior/lateral lower leg and dorsal foot | 9 | 65 |
+| Deep hip rotators | 22 | 48 |
+| Shoulder abductors | 116 | 305 |
+| Forearm flexors and pronators | 7 | 27 |
+| Deep and intersegmental back | 29 | 41 |
+| Elbow flexors | 6 | 16 |
+| Breathing muscles | 10 | 16 |
+| Forearm extensors and supinators | 12 | 25 |
+| Rotator cuff | 14 | 89 |
+| Accessory hip adductors | 1 | 28 |
+| Posterior neck and suboccipital muscles | 13 | 35 |
+| Cranial muscles | 22 | 31 |
+| Anterior/lateral neck and hyoid muscles | 17 | 33 |
+| Intrinsic hand | 12 | 13 |
+| Pelvic floor and perineum | 1 | 13 |
 
 ## Retained source quality
 
-- Direct human-footage demonstrations: **504**
-- Exact copies of human footage: **0**
-- Exact deterministic transforms of human footage: **4**
+| Source | Records |
+| --- | ---: |
+| Direct human footage | 1097 |
+| Exact copies of reviewed human footage | 32 |
+| Exact transforms of reviewed human footage | 2 |
+| Approved internal anatomy visualizations | 1 |
 
-Copy and transform targets are retained only when their reviewed source is
-human footage and the target movement has identical mechanics. This rule is
-validated by the catalog generator and this audit script.
+The [source inventory](tools/VerifiedExerciseDemos.psd1) lists each exercise once.
+Copies and transforms require a direct human source and a review of the final movement.
 
-The retained ID inventory is in `tools/VerifiedExerciseDemos.psd1`; source,
-copy, and transform mappings live in the corresponding media manifests.
+## Review records
 
-The complete 2026-08-29 demonstration-to-metadata review, including one
-ledger row for every pre-audit exercise and every exact correction, is in
-`docs/CATALOG_DEMONSTRATION_INTEGRITY_AUDIT.md`.
+- The [revision 116 review](docs/catalog-audit/demonstration-review-2027-01-01.json) links the previous and current media, generator settings and timed workout checks.
+- [Workout captures](docs/catalog-audit/evidence/2027-01-01-demonstrations) show the setup, movement and transition for each revised exercise.
+- [The August 2026 review](docs/CATALOG_DEMONSTRATION_INTEGRITY_AUDIT.md) documents the earlier inventory and corrections.

@@ -1,0 +1,814 @@
+{
+  "schemaVersion": 1,
+  "previousRevision": 115,
+  "catalogRevision": 116,
+  "reviewedOn": "2027-01-01",
+  "method": "Compared the title with the demonstrated action, stance, support, arm and leg positions and direction. Where the physical task is identical the same name can appear under distinct stored identities. A previous title only resolves for the original exercise ID and video path.",
+  "entries": [
+    {
+      "id": 100,
+      "identityName": "Bent-Knee Leg Swing with Pause",
+      "previousName": "Bent-Knee Leg Swing with Pause",
+      "name": "Step-Back to Knee Drive with Pause",
+      "video": "exercise_videos/exercise_0100.mp4"
+    },
+    {
+      "id": 105,
+      "identityName": "Wide Turned-Out Squat",
+      "previousName": "Wide Turned-Out Squat",
+      "name": "Second-Position Demi-Plié",
+      "video": "exercise_videos/exercise_0105.mp4"
+    },
+    {
+      "id": 107,
+      "identityName": "Wide Plie Squats",
+      "previousName": "Wide Plie Squats",
+      "name": "Wide Plié Squats",
+      "video": "exercise_videos/exercise_0107.mp4"
+    },
+    {
+      "id": 120,
+      "identityName": "Split Squat Pulse",
+      "previousName": "Split Squat Pulse",
+      "name": "Split Squat Pulses",
+      "video": "exercise_videos/exercise_0120.mp4"
+    },
+    {
+      "id": 124,
+      "identityName": "Alternating Curtsy Lunge with Side Crunch",
+      "previousName": "Alternating Curtsy Lunge with Side Crunch",
+      "name": "Alternating Curtsy Lunges to Side Crunches",
+      "video": "exercise_videos/exercise_0124.mp4"
+    },
+    {
+      "id": 153,
+      "identityName": "Wall-Supported Standing Hip Extension",
+      "previousName": "Wall-Supported Standing Hip Extension",
+      "name": "Wall-Supported Glute Kickback",
+      "video": "exercise_videos/exercise_0153.mp4"
+    },
+    {
+      "id": 156,
+      "identityName": "Alternating Curtsy-Lunge-to-Squat",
+      "previousName": "Alternating Curtsy-Lunge-to-Squat",
+      "name": "Alternating Curtsy Lunges with Squats",
+      "video": "exercise_videos/exercise_0156.mp4"
+    },
+    {
+      "id": 159,
+      "identityName": "Standing Fire-Hydrant Kick",
+      "previousName": "Standing Fire-Hydrant Kick",
+      "name": "Standing Fire Hydrant with Side Kick",
+      "video": "exercise_videos/exercise_0159.mp4"
+    },
+    {
+      "id": 184,
+      "identityName": "Split-Squat Pulse",
+      "previousName": "Split-Squat Pulse",
+      "name": "Split Squat Pulses",
+      "video": "exercise_videos/exercise_0184.mp4"
+    },
+    {
+      "id": 188,
+      "identityName": "Narrow Turned-Out Shallow Squat",
+      "previousName": "Narrow Turned-Out Shallow Squat",
+      "name": "First-Position Demi-Plié",
+      "video": "exercise_videos/exercise_0188.mp4"
+    },
+    {
+      "id": 190,
+      "identityName": "Ballet Grand Plie",
+      "previousName": "Ballet Grand Plie",
+      "name": "First-Position Grand Plié",
+      "video": "exercise_videos/exercise_0190.mp4"
+    },
+    {
+      "id": 204,
+      "identityName": "Jab-Cross-Hook-Uppercut Combo",
+      "previousName": "Jab-Cross-Hook-Uppercut Combo",
+      "name": "Jab, Cross, Hook and Uppercut Combo",
+      "video": "exercise_videos/exercise_0204.mp4"
+    },
+    {
+      "id": 205,
+      "identityName": "Jab-Cross-Speed-Bag Combo",
+      "previousName": "Jab-Cross-Speed-Bag Combo",
+      "name": "Jab, Cross and Speed Bag Combo",
+      "video": "exercise_videos/exercise_0205.mp4"
+    },
+    {
+      "id": 214,
+      "identityName": "Single-Arm Wrist Circles",
+      "previousName": "Single-Arm Wrist Circles",
+      "name": "Single-Arm Inward Wrist Circles",
+      "video": "exercise_videos/exercise_0214.mp4"
+    },
+    {
+      "id": 223,
+      "identityName": "Controlled Wrist Circles",
+      "previousName": "Controlled Wrist Circles",
+      "name": "Single-Arm Inward Wrist Circles",
+      "video": "exercise_videos/exercise_0223.mp4"
+    },
+    {
+      "id": 232,
+      "identityName": "Extended Side Angle Hold",
+      "previousName": "Extended Side Angle Hold",
+      "name": "Extended Side Angle Pose with Forearm on Thigh",
+      "video": "exercise_videos/exercise_0232.mp4"
+    },
+    {
+      "id": 252,
+      "identityName": "Internally Rotated Double Calf Raise",
+      "previousName": "Internally Rotated Double Calf Raise",
+      "name": "Toes-In Calf Raises",
+      "video": "exercise_videos/exercise_0252.mp4"
+    },
+    {
+      "id": 253,
+      "identityName": "Parallel Double Calf Raise",
+      "previousName": "Parallel Double Calf Raise",
+      "name": "Parallel Calf Raises",
+      "video": "exercise_videos/exercise_0253.mp4"
+    },
+    {
+      "id": 254,
+      "identityName": "Turned-Out Double Calf Raise",
+      "previousName": "Turned-Out Double Calf Raise",
+      "name": "Toes-Out Calf Raises",
+      "video": "exercise_videos/exercise_0254.mp4"
+    },
+    {
+      "id": 256,
+      "identityName": "Overhead Side-Stretch Hold",
+      "previousName": "Overhead Side-Stretch Hold",
+      "name": "Overhead Side Bend Hold",
+      "video": "exercise_videos/exercise_0256.mp4"
+    },
+    {
+      "id": 257,
+      "identityName": "Finger Spreading with Arms Held Forward",
+      "previousName": "Finger Spreading with Arms Held Forward",
+      "name": "Finger Spreads with Arms Extended",
+      "video": "exercise_videos/exercise_0257.mp4"
+    },
+    {
+      "id": 289,
+      "identityName": "Fist Opening and Closing with Arms Held Forward",
+      "previousName": "Fist Opening and Closing with Arms Held Forward",
+      "name": "Fist Clenches with Arms Extended",
+      "video": "exercise_videos/exercise_0289.mp4"
+    },
+    {
+      "id": 302,
+      "identityName": "Marching Forward Arm Circles",
+      "previousName": "Marching Forward Arm Circles",
+      "name": "March with Forward Arm Circles",
+      "video": "exercise_videos/exercise_0302.mp4"
+    },
+    {
+      "id": 304,
+      "identityName": "Marching Backward Arm Circles",
+      "previousName": "Marching Backward Arm Circles",
+      "name": "March with Backward Arm Circles",
+      "video": "exercise_videos/exercise_0304.mp4"
+    },
+    {
+      "id": 307,
+      "identityName": "Self-Resisted Neck Flexion Isometric",
+      "previousName": "Self-Resisted Neck Flexion Isometric",
+      "name": "Self-Resisted Neck Flexion Hold",
+      "video": "exercise_videos/exercise_0307.mp4"
+    },
+    {
+      "id": 308,
+      "identityName": "Self-Resisted Neck Side-Bend Isometric",
+      "previousName": "Self-Resisted Neck Side-Bend Isometric",
+      "name": "Self-Resisted Neck Side Bend Hold",
+      "video": "exercise_videos/exercise_0308.mp4"
+    },
+    {
+      "id": 309,
+      "identityName": "Self-Resisted Neck Rotation Hold with Head Turned",
+      "previousName": "Self-Resisted Neck Rotation Hold with Head Turned",
+      "name": "Self-Resisted Neck Rotation Hold",
+      "video": "exercise_videos/exercise_0309.mp4"
+    },
+    {
+      "id": 310,
+      "identityName": "Self-Resisted Neck Extension Isometric",
+      "previousName": "Self-Resisted Neck Extension Isometric",
+      "name": "Self-Resisted Neck Extension Hold",
+      "video": "exercise_videos/exercise_0310.mp4"
+    },
+    {
+      "id": 329,
+      "identityName": "Standing Shoulder CAR",
+      "previousName": "Standing Controlled Arm Circles",
+      "name": "Controlled Single-Arm Circles",
+      "video": "exercise_videos/exercise_0329.mp4"
+    },
+    {
+      "id": 393,
+      "identityName": "Single-Leg Deadlift to Runner March",
+      "previousName": "Single-Leg Deadlift to Runner March",
+      "name": "Single-Leg Deadlift to Knee Drive",
+      "video": "exercise_videos/exercise_0393.mp4"
+    },
+    {
+      "id": 413,
+      "identityName": "March in Place with Sideward Eye Shifts Between Thumbs",
+      "previousName": "March in Place with Sideward Eye Shifts Between Thumbs",
+      "name": "March with Gaze Shifts Between Thumbs",
+      "video": "exercise_videos/exercise_0413.mp4"
+    },
+    {
+      "id": 422,
+      "identityName": "Turn Head Left and Right",
+      "previousName": "Turn Head Left and Right",
+      "name": "Head Turns to One Side",
+      "video": "exercise_videos/exercise_0422.mp4"
+    },
+    {
+      "id": 459,
+      "identityName": "Goal Post Jacks",
+      "previousName": "Goal Post Jacks",
+      "name": "Goalpost Jacks",
+      "video": "exercise_videos/exercise_0459.mp4"
+    },
+    {
+      "id": 462,
+      "identityName": "Two-Foot Fake Jump Rope",
+      "previousName": "Two-Foot Fake Jump Rope",
+      "name": "Two-Foot Imaginary Jump Rope",
+      "video": "exercise_videos/exercise_0462.mp4"
+    },
+    {
+      "id": 463,
+      "identityName": "Fake Jump Rope with High Knees",
+      "previousName": "Fake Jump Rope with High Knees",
+      "name": "Imaginary Jump Rope with High Knees",
+      "video": "exercise_videos/exercise_0463.mp4"
+    },
+    {
+      "id": 464,
+      "identityName": "Fake Jump Rope with Heel Taps",
+      "previousName": "Fake Jump Rope with Heel Taps",
+      "name": "Imaginary Jump Rope with Heel Taps",
+      "video": "exercise_videos/exercise_0464.mp4"
+    },
+    {
+      "id": 480,
+      "identityName": "Three-Part Arm Inhale with Forceful Fold Exhale",
+      "previousName": "Three-Part Arm Inhale with Forceful Fold Exhale",
+      "name": "Breath of Joy (Three-Part Inhale, Ha Exhale)",
+      "video": "exercise_videos/exercise_0480.mp4"
+    },
+    {
+      "id": 502,
+      "identityName": "Standing Levator-Scapulae Stretch",
+      "previousName": "Standing Levator-Scapulae Stretch",
+      "name": "Standing Levator Scapulae Stretch",
+      "video": "exercise_videos/exercise_0502.mp4"
+    },
+    {
+      "id": 503,
+      "identityName": "Overhead-Assisted Upper-Trapezius Stretch",
+      "previousName": "Overhead-Assisted Upper-Trapezius Stretch",
+      "name": "Assisted Upper Trapezius Stretch",
+      "video": "exercise_videos/exercise_0503.mp4"
+    },
+    {
+      "id": 504,
+      "identityName": "Hands-on-Head Posterior-Neck Stretch",
+      "previousName": "Hands-on-Head Posterior-Neck Stretch",
+      "name": "Neck Flexion Stretch with Hands on Head",
+      "video": "exercise_videos/exercise_0504.mp4"
+    },
+    {
+      "id": 510,
+      "identityName": "Clasped-Hands Chest-Opening Forward-Fold Hold",
+      "previousName": "Clasped-Hands Chest-Opening Forward-Fold Hold",
+      "name": "Forward Fold with Hands Clasped Behind",
+      "video": "exercise_videos/exercise_0510.mp4"
+    },
+    {
+      "id": 517,
+      "identityName": "Standing Breath of Joy with Ha Exhale",
+      "previousName": "Standing Breath of Joy with Ha Exhale",
+      "name": "Breath of Joy (Three-Part Inhale, Ha Exhale)",
+      "video": "exercise_videos/exercise_0517.mp4"
+    },
+    {
+      "id": 521,
+      "identityName": "Stretch and Scrunch Face",
+      "previousName": "Stretch and Scrunch Face",
+      "name": "Facial Stretches and Scrunches",
+      "video": "exercise_videos/exercise_0521.mp4"
+    },
+    {
+      "id": 523,
+      "identityName": "Pass an Arm Wave from Hand to Hand",
+      "previousName": "Pass an Arm Wave from Hand to Hand",
+      "name": "Hand-to-Hand Arm Wave",
+      "video": "exercise_videos/exercise_0523.mp4"
+    },
+    {
+      "id": 524,
+      "identityName": "Front Double-Biceps Posing",
+      "previousName": "Front Double-Biceps Posing",
+      "name": "Front Double Biceps Pose",
+      "video": "exercise_videos/exercise_0524.mp4"
+    },
+    {
+      "id": 525,
+      "identityName": "Front Lat-Spread Posing",
+      "previousName": "Front Lat-Spread Posing",
+      "name": "Front Lat Spread Pose",
+      "video": "exercise_videos/exercise_0525.mp4"
+    },
+    {
+      "id": 526,
+      "identityName": "Side-Chest Posing",
+      "previousName": "Side-Chest Posing",
+      "name": "Side Chest Pose",
+      "video": "exercise_videos/exercise_0526.mp4"
+    },
+    {
+      "id": 527,
+      "identityName": "Side-Triceps Posing",
+      "previousName": "Side-Triceps Posing",
+      "name": "Side Triceps Pose",
+      "video": "exercise_videos/exercise_0527.mp4"
+    },
+    {
+      "id": 528,
+      "identityName": "Abdominals-and-Thighs Posing",
+      "previousName": "Abdominals-and-Thighs Posing",
+      "name": "Abs and Thighs Pose",
+      "video": "exercise_videos/exercise_0528.mp4"
+    },
+    {
+      "id": 531,
+      "identityName": "Single-Arm Shoulder CAR",
+      "previousName": "Single-Arm Controlled Circles",
+      "name": "Controlled Single-Arm Circles",
+      "video": "exercise_videos/exercise_0531.mp4"
+    },
+    {
+      "id": 537,
+      "identityName": "Alternating Single-Leg Deadlifts to Runner March",
+      "previousName": "Alternating Single-Leg Deadlifts to Runner March",
+      "name": "Alternating Single-Leg Deadlifts to Knee Drives",
+      "video": "exercise_videos/exercise_0537.mp4"
+    },
+    {
+      "id": 542,
+      "identityName": "Standing Bird-Dog Reach",
+      "previousName": "Standing Bird-Dog Reach",
+      "name": "Standing Bird Dog",
+      "video": "exercise_videos/exercise_0542.mp4"
+    },
+    {
+      "id": 544,
+      "identityName": "Standing Overhead Slam",
+      "previousName": "Standing Overhead Slam",
+      "name": "Bodyweight Overhead Slams",
+      "video": "exercise_videos/exercise_0544.mp4"
+    },
+    {
+      "id": 551,
+      "identityName": "Squat to Overhead Reach and Calf Raise",
+      "previousName": "Squat to Overhead Reach and Calf Raise",
+      "name": "Squat to Calf Raise with Overhead Reach",
+      "video": "exercise_videos/exercise_0551.mp4"
+    },
+    {
+      "id": 555,
+      "identityName": "Heel Raise with Walking Arms",
+      "previousName": "Heel Raise with Walking Arms",
+      "name": "Calf Raises with Marching Arms",
+      "video": "exercise_videos/exercise_0555.mp4"
+    },
+    {
+      "id": 561,
+      "identityName": "Tiptoe Turn with Head Spot",
+      "previousName": "Tiptoe Turn with Head Spot",
+      "name": "Tiptoe Turns with Spotting",
+      "video": "exercise_videos/exercise_0561.mp4"
+    },
+    {
+      "id": 569,
+      "identityName": "Unsupported Single-Leg Straight-Knee Calf Raise",
+      "previousName": "Unsupported Single-Leg Straight-Knee Calf Raise",
+      "name": "Straight-Knee Single-Leg Calf Raises",
+      "video": "exercise_videos/exercise_0569.mp4"
+    },
+    {
+      "id": 570,
+      "identityName": "Calf Raise with Arm Reach and Fist Close",
+      "previousName": "Calf Raise with Arm Reach and Fist Close",
+      "name": "Calf Raises with Forward Reach and Fist Squeeze",
+      "video": "exercise_videos/exercise_0570.mp4"
+    },
+    {
+      "id": 573,
+      "identityName": "Backs-of-Hands Wrist Stretch",
+      "previousName": "Backs-of-Hands Wrist Stretch",
+      "name": "Wrist Stretch with Backs of Hands Together",
+      "video": "exercise_videos/exercise_0573.mp4"
+    },
+    {
+      "id": 580,
+      "identityName": "Wall Angel",
+      "previousName": "Wall Angel",
+      "name": "Wall Angels",
+      "video": "exercise_videos/exercise_0580.mp4"
+    },
+    {
+      "id": 591,
+      "identityName": "Shadow Boxing",
+      "previousName": "Shadow Boxing",
+      "name": "Shadowboxing",
+      "video": "exercise_videos/exercise_0591.mp4"
+    },
+    {
+      "id": 615,
+      "identityName": "Alternating Hamstring Curl with Prayer-to-Open Arms",
+      "previousName": "Alternating Hamstring Curl with Prayer-to-Open Arms",
+      "name": "Alternating Hamstring Curls with Arm Openers",
+      "video": "exercise_videos/exercise_0615.mp4"
+    },
+    {
+      "id": 636,
+      "identityName": "Curtsy Lunge to Alternating Side Crunch",
+      "previousName": "Curtsy Lunge to Alternating Side Crunch",
+      "name": "Alternating Curtsy Lunges to Side Crunches",
+      "video": "exercise_videos/exercise_0636.mp4"
+    },
+    {
+      "id": 648,
+      "identityName": "Standing Back-Leg Lift",
+      "previousName": "Standing Back-Leg Lift",
+      "name": "Standing Rear Leg Lifts with Forward Reach",
+      "video": "exercise_videos/exercise_0648.mp4"
+    },
+    {
+      "id": 649,
+      "identityName": "Standing Side-Leg Raise with Knee Extension",
+      "previousName": "Standing Side-Leg Raise with Knee Extension",
+      "name": "Standing Fire Hydrant with Side Kick",
+      "video": "exercise_videos/exercise_0649.mp4"
+    },
+    {
+      "id": 666,
+      "identityName": "Ballet Arabesque",
+      "previousName": "Ballet Arabesque",
+      "name": "Ballet Arabesque Lifts",
+      "video": "exercise_videos/exercise_0666.mp4"
+    },
+    {
+      "id": 677,
+      "identityName": "Standing Goalpost Arm Hold",
+      "previousName": "Standing Goalpost Arm Hold",
+      "name": "Goalpost Arm Hold",
+      "video": "exercise_videos/exercise_0677.mp4"
+    },
+    {
+      "id": 712,
+      "identityName": "Standing Arms-Back Chest-Opener Hold",
+      "previousName": "Standing Arms-Back Chest-Opener Hold",
+      "name": "Chest Stretch with Hands Clasped Behind",
+      "video": "exercise_videos/exercise_0712.mp4"
+    },
+    {
+      "id": 740,
+      "identityName": "Clasped-Hand Upper-Back Stretch",
+      "previousName": "Clasped-Hand Upper-Back Stretch",
+      "name": "Upper Back Stretch with Hands Clasped",
+      "video": "exercise_videos/exercise_0740.mp4"
+    },
+    {
+      "id": 745,
+      "identityName": "One-Arm Curl Against Other Hand",
+      "previousName": "One-Arm Curl Against Other Hand",
+      "name": "Self-Resisted Biceps Curls",
+      "video": "exercise_videos/exercise_0745.mp4"
+    },
+    {
+      "id": 746,
+      "identityName": "Staggered Calf-and-Ankle Stretch",
+      "previousName": "Staggered Calf-and-Ankle Stretch",
+      "name": "Staggered-Stance Calf Stretch",
+      "video": "exercise_videos/exercise_0746.mp4"
+    },
+    {
+      "id": 751,
+      "identityName": "Standing Neck Half Rolls",
+      "previousName": "Standing Neck Half Rolls",
+      "name": "Standing Neck Half-Circles",
+      "video": "exercise_videos/exercise_0751.mp4"
+    },
+    {
+      "id": 755,
+      "identityName": "Outward Wrist Circles",
+      "previousName": "Outward Wrist Circles",
+      "name": "Single-Arm Outward Wrist Circles",
+      "video": "exercise_videos/exercise_0755.mp4"
+    },
+    {
+      "id": 756,
+      "identityName": "Outward Controlled Wrist Circles",
+      "previousName": "Outward Controlled Wrist Circles",
+      "name": "Single-Arm Outward Wrist Circles",
+      "video": "exercise_videos/exercise_0756.mp4"
+    },
+    {
+      "id": 790,
+      "identityName": "Most-Muscular Posing, Hands on Thighs",
+      "previousName": "Most-Muscular Posing, Hands on Thighs",
+      "name": "Most Muscular Pose with Hands on Thighs",
+      "video": "exercise_videos/exercise_0790.mp4"
+    },
+    {
+      "id": 804,
+      "identityName": "Alternating Arms-Spread Torso Twist",
+      "previousName": "Alternating Arms-Spread Torso Twist",
+      "name": "Standing Torso Twists with Elbows Out",
+      "video": "exercise_videos/exercise_0804.mp4"
+    },
+    {
+      "id": 825,
+      "identityName": "Alternating Deadlift with Body Twist",
+      "previousName": "Alternating Deadlift with Body Twist",
+      "name": "Deadlifts with Alternating Torso Twists",
+      "video": "exercise_videos/exercise_0825.mp4"
+    },
+    {
+      "id": 831,
+      "identityName": "Alternating Knee-Up Reverse Fly",
+      "previousName": "Alternating Knee-Up Reverse Fly",
+      "name": "Reverse Fly with Alternating Knee Raises",
+      "video": "exercise_videos/exercise_0831.mp4"
+    },
+    {
+      "id": 834,
+      "identityName": "Single-Side Diagonal Knee Drive with Overhead Pull",
+      "previousName": "Single-Side Diagonal Knee Drive with Overhead Pull",
+      "name": "Diagonal Knee Drives with Overhead Pull",
+      "video": "exercise_videos/exercise_0834.mp4"
+    },
+    {
+      "id": 836,
+      "identityName": "Alternating Side-Step Squat with Back Squeeze",
+      "previousName": "Alternating Side-Step Squat with Back Squeeze",
+      "name": "Side-Step Squats with Shoulder Blade Squeeze",
+      "video": "exercise_videos/exercise_0836.mp4"
+    },
+    {
+      "id": 845,
+      "identityName": "Overhead Side-Bend Hold",
+      "previousName": "Overhead Side-Bend Hold",
+      "name": "Overhead Side Bend Hold",
+      "video": "exercise_videos/exercise_0845.mp4"
+    },
+    {
+      "id": 905,
+      "identityName": "Wide-Plié Alternating Side Bend",
+      "previousName": "Wide-Plié Alternating Side Bend",
+      "name": "Alternating Side Bends in a Wide Plié",
+      "video": "exercise_videos/exercise_0905.mp4"
+    },
+    {
+      "id": 914,
+      "identityName": "Single-Side Diagonal Knee Pull-Down",
+      "previousName": "Single-Side Diagonal Knee Pull-Down",
+      "name": "Diagonal Knee Drives with Overhead Pull",
+      "video": "exercise_videos/exercise_0914.mp4"
+    },
+    {
+      "id": 915,
+      "identityName": "Single-Side Split-Stance Knee Drive with Overhead Reach",
+      "previousName": "Single-Side Split-Stance Knee Drive with Overhead Reach",
+      "name": "Split-Stance Knee Drives with Overhead Reach",
+      "video": "exercise_videos/exercise_0915.mp4"
+    },
+    {
+      "id": 916,
+      "identityName": "Standing Pelvic-Tilt Repetitions",
+      "previousName": "Standing Pelvic-Tilt Repetitions",
+      "name": "Standing Pelvic Tilts",
+      "video": "exercise_videos/exercise_0916.mp4"
+    },
+    {
+      "id": 943,
+      "identityName": "Alternating Knee-Up Arms Raise",
+      "previousName": "Alternating Knee-Up Arms Raise",
+      "name": "Alternating Knee Raises with Overhead Reach",
+      "video": "exercise_videos/exercise_0943.mp4"
+    },
+    {
+      "id": 948,
+      "identityName": "Standing Wood Chop",
+      "previousName": "Standing Wood Chop",
+      "name": "Standing High-to-Low Wood Chop",
+      "video": "exercise_videos/exercise_0948.mp4"
+    },
+    {
+      "id": 958,
+      "identityName": "Standing Overhead Side-Stretch Hold",
+      "previousName": "Standing Overhead Side-Stretch Hold",
+      "name": "Overhead Side Bend Hold",
+      "video": "exercise_videos/exercise_0958.mp4"
+    },
+    {
+      "id": 969,
+      "identityName": "Chair-Pose Hold",
+      "previousName": "Chair-Pose Hold",
+      "name": "Chair Pose",
+      "video": "exercise_videos/exercise_0969.mp4"
+    },
+    {
+      "id": 971,
+      "identityName": "Wide-Squat Alternating Knee Raise",
+      "previousName": "Wide-Squat Alternating Knee Raise",
+      "name": "Wide Squats with Alternating Knee Raises",
+      "video": "exercise_videos/exercise_0971.mp4"
+    },
+    {
+      "id": 973,
+      "identityName": "Alternating Reverse-Lunge Torso Twist",
+      "previousName": "Alternating Reverse-Lunge Torso Twist",
+      "name": "Alternating Reverse Lunges with a Twist",
+      "video": "exercise_videos/exercise_0973.mp4"
+    },
+    {
+      "id": 986,
+      "identityName": "Deep-Squat Side-to-Side Shift",
+      "previousName": "Deep-Squat Side-to-Side Shift",
+      "name": "Side-to-Side Shifts in a Deep Squat",
+      "video": "exercise_videos/exercise_0986.mp4"
+    },
+    {
+      "id": 987,
+      "identityName": "Wide-Plié Alternating Heel Lifts",
+      "previousName": "Wide-Plié Alternating Heel Lifts",
+      "name": "Alternating Heel Raises in a Wide Plié",
+      "video": "exercise_videos/exercise_0987.mp4"
+    },
+    {
+      "id": 993,
+      "identityName": "Standing Stomach Vacuum, Then Release",
+      "previousName": "Standing Stomach Vacuum, Then Release",
+      "name": "Standing Stomach Vacuum and Release",
+      "video": "exercise_videos/exercise_0993.mp4"
+    },
+    {
+      "id": 1005,
+      "identityName": "Breathe Into Belly Through Nose, Out Through Mouth",
+      "previousName": "Breathe Into Belly Through Nose, Out Through Mouth",
+      "name": "Belly Breathing (Nose In, Mouth Out)",
+      "video": "exercise_videos/exercise_1005.mp4"
+    },
+    {
+      "id": 1009,
+      "identityName": "Lunge Sideways and Reach Both Arms Overhead",
+      "previousName": "Lunge Sideways and Reach Both Arms Overhead",
+      "name": "Alternating Side Lunges with Overhead Reach",
+      "video": "exercise_videos/exercise_1009.mp4"
+    },
+    {
+      "id": 1010,
+      "identityName": "Roll Torso Side to Side with Overhead Arm Sweeps",
+      "previousName": "Roll Torso Side to Side with Overhead Arm Sweeps",
+      "name": "Standing Torso Rolls with Overhead Arm Sweeps",
+      "video": "exercise_videos/exercise_1010.mp4"
+    },
+    {
+      "id": 1025,
+      "identityName": "Standing Back Claps",
+      "previousName": "Standing Back Claps",
+      "name": "Alternating Arm Crossovers",
+      "video": "exercise_videos/exercise_1025.mp4"
+    },
+    {
+      "id": 1028,
+      "identityName": "Chair-Pose Thigh Squeeze Hold",
+      "previousName": "Chair-Pose Thigh Squeeze Hold",
+      "name": "Chair Pose with Thigh Squeeze",
+      "video": "exercise_videos/exercise_1028.mp4"
+    },
+    {
+      "id": 1031,
+      "identityName": "Chair Squats with Thigh Squeeze",
+      "previousName": "Chair Squats with Thigh Squeeze",
+      "name": "Narrow Squats with Thigh Squeeze",
+      "video": "exercise_videos/exercise_1031.mp4"
+    },
+    {
+      "id": 1058,
+      "identityName": "Lying 90-Degree Hamstring Extensions",
+      "previousName": "Lying 90-Degree Hamstring Extensions",
+      "name": "Active 90/90 Hamstring Stretch",
+      "video": "exercise_videos/exercise_1058.mp4"
+    },
+    {
+      "id": 1087,
+      "identityName": "Plank to Downward Dog",
+      "previousName": "Plank to Downward Dog",
+      "name": "Downward Dog Heel Pedals",
+      "video": "exercise_videos/exercise_1087.mp4"
+    },
+    {
+      "id": 1133,
+      "identityName": "Downward Dog Calf Stretch",
+      "previousName": "Downward Dog Calf Stretch",
+      "name": "Split-Stance Calf Stretch with Hands Down",
+      "video": "exercise_videos/exercise_1133.mp4"
+    },
+    {
+      "id": 1148,
+      "identityName": "Lying Knee-Over-Side Stretch",
+      "previousName": "Lying Knee-Over-Side Stretch",
+      "name": "Lying Figure-Four Stretch with Twist",
+      "video": "exercise_videos/exercise_1148.mp4"
+    },
+    {
+      "id": 1154,
+      "identityName": "Russian Twists with Feet Down",
+      "previousName": "Russian Twists with Feet Down",
+      "name": "Roll-Ups with Alternating Twists",
+      "video": "exercise_videos/exercise_1154.mp4"
+    },
+    {
+      "id": 1163,
+      "identityName": "Twisting Plank Knee Drives",
+      "previousName": "Twisting Plank Knee Drives",
+      "name": "Downward Dog Leg Sweeps",
+      "video": "exercise_videos/exercise_1163.mp4"
+    },
+    {
+      "id": 1165,
+      "identityName": "Side Plank with Top-Leg Raises",
+      "previousName": "Side Plank with Top-Leg Raises",
+      "name": "Side Plank with Bottom-Leg Raises",
+      "video": "exercise_videos/exercise_1165.mp4"
+    },
+    {
+      "id": 1201,
+      "identityName": "Lying Head-Lift Rotations",
+      "previousName": "Lying Head-Lift Rotations",
+      "name": "Lying Head Turns with Chin Tucked",
+      "video": "exercise_videos/exercise_1201.mp4"
+    },
+    {
+      "id": 1204,
+      "identityName": "Lying Chin-Tuck Head Hold",
+      "previousName": "Lying Chin-Tuck Head Hold",
+      "name": "Head-Lift Hold with Chin Tucked",
+      "video": "exercise_videos/exercise_1204.mp4"
+    },
+    {
+      "id": 1229,
+      "identityName": "Extended Side-Angle Pose",
+      "previousName": "Extended Side-Angle Pose",
+      "name": "Extended Side Angle Pose",
+      "video": "exercise_videos/exercise_1229.mp4"
+    },
+    {
+      "id": 1231,
+      "identityName": "Six-Inch Leg Hold",
+      "previousName": "Six-Inch Leg Hold",
+      "name": "Straight-Leg Hold with Shoulders Raised",
+      "video": "exercise_videos/exercise_1231.mp4"
+    },
+    {
+      "id": 1258,
+      "identityName": "Push-Ups with Cross-Body Leg Kick",
+      "previousName": "Push-Ups with Cross-Body Leg Kick",
+      "name": "Push-Ups with Cross-Body Kicks",
+      "video": "exercise_videos/exercise_1258.mp4"
+    },
+    {
+      "id": 1263,
+      "identityName": "Walking Push-Ups",
+      "previousName": "Walking Push-Ups",
+      "name": "Lateral Walking Push-Ups",
+      "video": "exercise_videos/exercise_1263.mp4"
+    },
+    {
+      "id": 1937,
+      "identityName": "Kneeling Forearm Kickbacks",
+      "previousName": "Kneeling Forearm Kickbacks",
+      "name": "Kneeling Leg Kickbacks on Forearms",
+      "video": "exercise_videos/exercise_1937.mp4"
+    },
+    {
+      "id": 1938,
+      "identityName": "Headstand Straddle Closures",
+      "previousName": "Headstand Straddle Closures",
+      "name": "Headstand Straddle to Legs Together",
+      "video": "exercise_videos/exercise_1938.mp4"
+    }
+  ]
+}

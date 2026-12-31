@@ -1,3 +1,5 @@
+import { frozenWorkoutProtocols } from "./workout-protocol-history.js";
+
 export const FITNESS_DIMENSIONS = Object.freeze([
   "cardiorespiratoryEndurance", "muscularStrength", "muscularEndurance",
   "flexibility", "agility", "balance", "coordination", "power", "reactionTime", "speed",
@@ -132,6 +134,30 @@ export function parseFitnessRatings(source) {
   return ratings;
 }
 
+const ratingHistory = frozenWorkoutProtocols.laterSnapshots
+  .filter(snapshot => snapshot.fitnessRatings)
+  .map(snapshot => ({ beforeRevision: snapshot.beforeRevision, ratings: parseFitnessRatings(snapshot.fitnessRatings) }))
+  .sort((a, b) => b.beforeRevision - a.beforeRevision);
+
+// A saved workout uses the original levels and training claims both when
+// choosing a replacement and when interpreting its difficulty feedback.
+export function fitnessRatingsForWorkout(ratings, revision) {
+  if (!(revision > 0) || !ratings.trainingCharacteristics) return ratings;
+  for (const snapshot of ratingHistory) {
+    if (revision >= snapshot.beforeRevision) continue;
+    const earlier = new Map(ratings);
+    const claims = new Map(ratings.trainingCharacteristics);
+    for (const [id, levels] of snapshot.ratings) {
+      if (!ratings.has(id)) continue;
+      earlier.set(id, levels.map(set => [...set]));
+      claims.set(id, [...snapshot.ratings.trainingCharacteristics.get(id)]);
+    }
+    Object.defineProperty(earlier, "trainingCharacteristics", { value: claims });
+    ratings = earlier;
+  }
+  return ratings;
+}
+
 export function serializeFitnessRatings(ratings) {
   if (!(ratings.trainingCharacteristics instanceof Map))
     throw new Error("Reviewed training characteristics are required for worker transport.");
@@ -159,6 +185,7 @@ export function calculateFitnessProfile(exercises, state, ratings) {
 }
 
 export function inspectFitnessProfile(exercises, state, ratings) {
+  ratings = fitnessRatingsForWorkout(ratings, state.activeCatalogRevision);
   const latest = latestFitnessMovementDecisions(exercises, state);
   const profile = FITNESS_DIMENSIONS.map(() => ({ mean: 0, contributions: [], bestLevels: [] }));
   for (const [movementId, { exercise, decision }] of [...latest].sort((a, b) => a[0] - b[0])) {

@@ -48,6 +48,21 @@ const varietyReview = JSON.parse(readFileSync(new URL(
   "../../docs/catalog-audit/post-filter-variety-review-2026-10-31.json", import.meta.url), "utf8"));
 const contextReview = JSON.parse(readFileSync(new URL(
   '../../docs/catalog-audit/context-response-review-2026-10-31.json', import.meta.url), 'utf8'));
+let mediaChanges;
+
+// Keep the original anatomy and floor reviews immutable. A new clip can only
+// replace the exact bytes those reviews examined, including each hold or direction.
+export function reviewedAssetHash(id, path, previousHash) {
+  if (!mediaChanges) {
+    const review = JSON.parse(readFileSync(new URL(
+      "../../docs/catalog-audit/demonstration-review-2027-01-01.json", import.meta.url), "utf8"));
+    mediaChanges = new Map(review.entries.map(entry => [entry.id, entry]));
+  }
+  const change = mediaChanges.get(id);
+  if (!change) return previousHash;
+  assert.equal(change.previousAssets[path], previousHash, `Missing earlier review for ${id} ${path}`);
+  return change.assets[path];
+}
 
 // Dated fingerprints retain every field. Restore only the separately reviewed
 // later surface correction when comparing metadata from an earlier review.

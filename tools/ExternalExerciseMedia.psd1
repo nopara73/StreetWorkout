@@ -17,7 +17,7 @@
         StartSeconds = 0
         DurationSeconds = 21.1
         FramesPerSecond = 20
-        Crop = 'crop=480:480:187:0'
+        Crop = 'crop=294:444:254:18'
         MirrorForAlternation = $false
     }
     37 = @{
@@ -35,7 +35,7 @@
         StartSeconds = 0
         DurationSeconds = 4.3
         FramesPerSecond = 20
-        Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+        Crop = 'crop=500:360:68:0'
         MirrorForAlternation = $false
     }
     41 = @{
@@ -92,7 +92,7 @@
         StartSeconds = 0
         DurationSeconds = 2.15
         FramesPerSecond = 20
-        Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+        Crop = 'crop=288:360:150:0,pad=372:372:42:6:color=0xF7FAFC'
         MirrorForAlternation = $false
     }
     59 = @{
@@ -123,7 +123,7 @@
         StartSeconds = 0
         DurationSeconds = 3.25
         FramesPerSecond = 20
-        Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+        Crop = 'crop=348:348:148:0'
         MirrorForAlternation = $false
     }
     55 = @{
@@ -215,7 +215,7 @@
     }
     93 = @{
         PingPong = $false
-        Crop = 'crop=500:360:60:0,pad=500:500:0:70'
+        Crop = 'crop=442:360:106:0,eq=gamma=1.20:contrast=1.04'
         LocalSourceSha256 = '28e3179402e5ca53b4b10dd16979b99ee2ed85afe01ccd3566d0decfd19171ee'
         LocalSourceFile = 'catalog-audit-0093-0.62-3.13.mp4'
         SourceHeight = 360
@@ -246,7 +246,7 @@
         StartSeconds = 0
         DurationSeconds = 4.35
         FramesPerSecond = 20
-        Crop = 'pad=450:450:0:45:color=black'
+        Crop = 'crop=366:334:10:12'
         MirrorForAlternation = $false
     }
     111 = @{
@@ -264,7 +264,7 @@
         StartSeconds = 0
         DurationSeconds = 1.9
         FramesPerSecond = 20
-        Crop = 'crop=420:360:100:0,pad=420:420:0:30:color=black'
+        Crop = 'crop=320:348:176:12'
         MirrorForAlternation = $false
     }
     112 = @{
@@ -285,7 +285,7 @@
     }
     121 = @{
         PingPong = $false
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40:color=black'
+        Crop = 'crop=668:668:292:14'
         LocalSourceSha256 = 'abaa3657fb9d14e11c9cfddf39f9d2a17cd883e6ee901502730bfe4263263ebc'
         LocalSourceFile = 'catalog-audit-0121-0.02-6.5.mp4'
         SourceHeight = 720
@@ -334,7 +334,7 @@
         StartSeconds = 0
         DurationSeconds = 7.15
         FramesPerSecond = 20
-        Crop = 'crop=680:680:300:0'
+        Crop = 'crop=488:614:396:38,pad=614:614:62:0:white'
         MirrorForAlternation = $false
     }
     125 = @{
@@ -352,7 +352,7 @@
         StartSeconds = 0
         DurationSeconds = 4.95
         FramesPerSecond = 20
-        Crop = 'crop=400:360:100:0,pad=400:400:0:20:color=black'
+        Crop = 'crop=316:316:146:42'
         MirrorForAlternation = $false
     }
     126 = @{
@@ -383,12 +383,12 @@
         StartSeconds = 0
         DurationSeconds = 12.15
         FramesPerSecond = 20
-        Crop = 'crop=440:360:100:0,pad=440:440:0:40:color=black'
+        Crop = 'crop=320:350:176:10'
         MirrorForAlternation = $false
     }
     136 = @{
         PingPong = $false
-        Crop = 'crop=400:360:120:0,pad=400:400:0:20:color=black'
+        Crop = 'crop=296:296:172:46'
         LocalSourceSha256 = '992f12f65bf3da8b5a89d75a9c67a6a74bf76c925f527b99decbce5ef0986058'
         LocalSourceFile = 'catalog-audit-0136-221.3-2.2.mp4'
         SourceHeight = 360
@@ -419,7 +419,7 @@
         StartSeconds = 0
         DurationSeconds = 2.48
         FramesPerSecond = 20
-        Crop = 'crop=440:360:120:0,pad=440:440:0:40:black'
+        Crop = 'crop=302:286:182:74'
         MirrorForAlternation = $false
     }
     157 = @{ File = '0257-X7jbxra.gif'; MirrorForAlternation = $true }
@@ -438,7 +438,7 @@
         StartSeconds = 0
         DurationSeconds = 3.94
         FramesPerSecond = 20
-        Crop = 'crop=360:360:120:0'
+        Crop = 'crop=240:310:208:42,eq=gamma=1.12:contrast=1.06'
         MirrorForAlternation = $false
     }
     176 = @{
@@ -455,7 +455,7 @@
     }
     181 = @{
         PingPong = $false
-        Crop = 'crop=480:360:60:0,pad=480:480:0:60:black'
+        Crop = 'crop=378:316:142:44'
         LocalSourceSha256 = 'd845e3f72b35bec0262f125bafc57ead5a1cafa1752771e47c31c962ed47aa3e'
         LocalSourceFile = 'catalog-audit-0181-128.35-3.68.mp4'
         SourceHeight = 360
@@ -626,7 +626,7 @@
     }
     235 = @{ File = '1428-2zNKRUB.gif'; MirrorForAlternation = $false }
     238 = @{
-        Crop = 'crop=480:360:80:0,pad=480:480:0:60:black'
+        Crop = 'crop=392:302:148:30'
         SourceHeight = 360
         SourceWidth = 640
         LocalSourceSha256 = '47c171f4e3d564d8c6d7d814006639cacce5575150b58fbac62fc94f6622b9d0'
@@ -910,7 +910,7 @@
         StartSeconds = 0
         DurationSeconds = 3.95
         FramesPerSecond = 20
-        Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+        Crop = 'crop=706:582:318:104'
         MirrorForAlternation = $false
     }
     677 = @{
@@ -1151,7 +1151,7 @@
         StartSeconds = 0
         DurationSeconds = 1.25
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=470:680:490:0,eq=gamma=1.10:contrast=1.03'
         MirrorForAlternation = $false
     }
     949 = @{
@@ -1169,12 +1169,12 @@
         StartSeconds = 0
         DurationSeconds = 1.4
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=470:680:490:0,eq=gamma=1.10:contrast=1.03'
         MirrorForAlternation = $false
     }
     969 = @{
         PingPong = $false
-        Crop = 'crop=iw:ih:0:0'
+        Crop = 'crop=674:876:14:330'
         SourceHeight = 1280
         SourceWidth = 720
         LocalSourceSha256 = 'a4c22ef1adde3969c5babd0091b4bccc2bd23df788023b8ecc6af9b6481c484c'
@@ -1240,7 +1240,7 @@
     }
     104 = @{
         PingPong = $false
-        Crop = 'crop=420:360:100:0,pad=420:420:0:30:color=black'
+        Crop = 'crop=320:320:150:16,eq=gamma=1.18:contrast=1.04'
         LocalSourceSha256 = '73e162fe6a47d81e207998ce3f7e368b54e4a225af9fea0d71dca3448ad6c538'
         LocalSourceFile = 'catalog-audit-0104-24.6-7.2.mp4'
         SourceHeight = 360
@@ -1330,7 +1330,7 @@
     }
     118 = @{
         PingPong = $false
-        Crop = 'crop=500:500:430:60'
+        Crop = 'crop=408:408:478:92'
         LocalSourceSha256 = '7fcdb27192565daf0c88dab8452fd3d7640f33b62c44dcfca73e6002819a905f'
         LocalSourceFile = 'catalog-audit-0118-0.65-9.3.mp4'
         SourceHeight = 720
@@ -1361,7 +1361,7 @@
         StartSeconds = 0
         DurationSeconds = 9.5
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120:color=black'
+        Crop = 'crop=862:720:218:0'
         MirrorForAlternation = $false
     }
     120 = @{
@@ -1378,7 +1378,7 @@
     }
     122 = @{
         PingPong = $false
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40:color=black'
+        Crop = 'crop=670:670:250:18'
         LocalSourceSha256 = '55fc3f403c52495d0696a99b5a7468f2da32465d4c58ad9ca58a5f85429573e4'
         LocalSourceFile = 'catalog-audit-0122-0.02-5.9.mp4'
         SourceHeight = 720
@@ -1396,7 +1396,7 @@
     }
     129 = @{
         PingPong = $false
-        Crop = 'crop=420:360:120:0,pad=420:420:0:30:color=black'
+        Crop = 'crop=328:328:172:30'
         LocalSourceSha256 = 'f958c19f224849fc0c4100433f6bc62f5200f30325be05a77b7f235463bcd9ab'
         LocalSourceFile = 'catalog-audit-0129-7.76-2.02.mp4'
         SourceHeight = 360
@@ -1427,7 +1427,7 @@
         StartSeconds = 0
         DurationSeconds = 6.55
         FramesPerSecond = 20
-        Crop = 'crop=500:360:90:0,pad=500:500:0:70:color=black'
+        Crop = 'crop=346:346:170:10'
         MirrorForAlternation = $false
     }
     131 = @{
@@ -1445,12 +1445,12 @@
         StartSeconds = 0
         DurationSeconds = 2.9
         FramesPerSecond = 20
-        Crop = 'crop=720:720:280:0'
+        Crop = 'crop=720:720:338:0'
         MirrorForAlternation = $false
     }
     132 = @{
         PingPong = $false
-        Crop = 'crop=400:360:140:0,pad=400:400:0:20:color=black'
+        Crop = 'crop=360:360:148:0'
         LocalSourceSha256 = 'e7f9bdb57656fad7f2301fad5041db1bc75de305c05fbe7b77d3b9745aa6164e'
         LocalSourceFile = 'catalog-audit-0132-6.1-3.25.mp4'
         SourceHeight = 360
@@ -1534,7 +1534,7 @@
     }
     145 = @{
         PingPong = $false
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40:black'
+        Crop = 'crop=720:720:264:0'
         LocalSourceSha256 = '4fd669f0acf6a20f357558a88874d64709fdde1c031d154bf0fca47314b5fa33'
         LocalSourceFile = 'catalog-audit-0145-18-2.mp4'
         SourceHeight = 720
@@ -1552,7 +1552,7 @@
     }
     151 = @{
         PingPong = $false
-        Crop = 'crop=400:360:100:0,pad=400:400:0:20:black'
+        Crop = 'crop=360:360:148:0'
         LocalSourceSha256 = '9bcf287e5651dfd5ec1a38455cbcbc519cb7aea969ec6347dd5856928c4ad190'
         LocalSourceFile = 'catalog-audit-0151-1.25-1.7.mp4'
         SourceHeight = 360
@@ -1598,7 +1598,7 @@
         StartSeconds = 0
         DurationSeconds = 2.82
         FramesPerSecond = 20
-        Crop = 'crop=400:360:120:0,pad=400:400:0:20:black'
+        Crop = 'crop=310:310:176:38'
         MirrorForAlternation = $false
     }
     142 = @{
@@ -1621,7 +1621,7 @@
     }
     148 = @{
         PingPong = $false
-        Crop = 'crop=600:360:20:0,pad=600:600:0:120:black'
+        Crop = 'crop=534:360:56:0'
         LocalSourceSha256 = '6fe8a5b1a2dd76fbeaab21dace017eba6b87d42d9753f19856e1c0eabdd84711'
         LocalSourceFile = 'catalog-audit-0148-38.7-4.4.mp4'
         SourceHeight = 360
@@ -1652,7 +1652,7 @@
         StartSeconds = 0
         DurationSeconds = 2.32
         FramesPerSecond = 20
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40:black'
+        Crop = 'crop=548:548:428:116,eq=gamma=1.13:contrast=1.04'
         MirrorForAlternation = $false
     }
     159 = @{
@@ -1687,7 +1687,7 @@
     }
     173 = @{
         PingPong = $false
-        Crop = 'crop=400:360:130:0,pad=400:400:0:20:black'
+        Crop = 'crop=352:352:136:4,eq=gamma=1.25:contrast=1.05'
         LocalSourceSha256 = '6fd55c342cf96e193833f0de875abfc53d4802d1ba61c77ef6ebfd9374c9123b'
         LocalSourceFile = 'catalog-audit-0173-0.23-1.3.mp4'
         SourceHeight = 360
@@ -1742,7 +1742,7 @@
     }
     190 = @{
         PingPong = $false
-        Crop = 'crop=560:360:40:0,pad=560:560:0:100:black'
+        Crop = 'crop=386:360:112:0'
         LocalSourceSha256 = 'bfdbb48a3c5e73c56ce2a84a3f618b2ce0637411bc7dc5232c12c456e8b94f54'
         LocalSourceFile = 'catalog-audit-0190-27.95-6.82.mp4'
         SourceHeight = 360
@@ -1877,12 +1877,12 @@
         StartSeconds = 0
         DurationSeconds = 2.9
         FramesPerSecond = 20
-        Crop = 'crop=380:360:120:0,pad=380:380:0:10:black'
+        Crop = 'crop=360:360:128:0,eq=gamma=1.17:contrast=1.06'
         MirrorForAlternation = $false
     }
     139 = @{
         PingPong = $false
-        Crop = 'crop=360:360:120:0'
+        Crop = 'crop=312:320:186:36'
         LocalSourceSha256 = 'f1c3d342767b614d07ec36e012e5c0dc1a91b95d69043a8f7d43b39ec98c8ef1'
         LocalSourceFile = 'catalog-audit-0139-6.4-2.25.mp4'
         SourceHeight = 360
@@ -1900,7 +1900,7 @@
     }
     141 = @{
         PingPong = $false
-        Crop = 'crop=400:360:100:0,pad=400:400:0:20:black'
+        Crop = 'crop=292:292:272:54'
         LocalSourceSha256 = '690e810111fbf7d77e7f39cdc7b1999ca8986bfac54fbb3a072036b51654849e'
         LocalSourceFile = 'catalog-audit-0141-5.95-1.8.mp4'
         SourceHeight = 360
@@ -1973,7 +1973,7 @@
         StartSeconds = 0
         DurationSeconds = 4.7
         FramesPerSecond = 20
-        Crop = 'crop=250:340:245:5,pad=340:340:45:0:color=black'
+        Crop = 'crop=256:282:222:68'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -2004,7 +2004,7 @@
         StartSeconds = 0
         DurationSeconds = 2.62
         FramesPerSecond = 20
-        Crop = 'crop=800:720:200:0,pad=800:800:0:40:black'
+        Crop = 'crop=676:676:314:42'
         MirrorForAlternation = $false
     }
     179 = @{
@@ -2071,7 +2071,7 @@
         StartSeconds = 0
         DurationSeconds = 7.75
         FramesPerSecond = 20
-        Crop = 'crop=450:360:0:0,pad=450:450:0:45:black'
+        Crop = 'crop=348:348:56:4'
         MirrorForAlternation = $false
     }
     194 = @{
@@ -2112,7 +2112,7 @@
     }
     197 = @{
         PingPong = $false
-        Crop = 'crop=802:720:0:0,pad=802:802:0:41:black'
+        Crop = 'crop=720:720:0:0'
         LocalSourceSha256 = '543c686b169f3408106eebf111e0f56d4af71bdf660a10f7f1ebf38f7d4a05d0'
         LocalSourceFile = 'catalog-audit-0197-1.38-2.17.mp4'
         SourceHeight = 720
@@ -2162,7 +2162,7 @@
         StartSeconds = 0
         DurationSeconds = 2.1
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=216:290:230:70'
         MirrorForAlternation = $false
     }
     961 = @{ File = '3213-WCAvOfC.gif'; MirrorForAlternation = $false }
@@ -2814,7 +2814,7 @@
         StartSeconds = 0
         DurationSeconds = 3.6
         FramesPerSecond = 20
-        Crop = 'crop=680:680:300:0'
+        Crop = 'crop=514:514:384:138'
         MirrorForAlternation = $false
     }
     110 = @{
@@ -2832,7 +2832,7 @@
         StartSeconds = 0
         DurationSeconds = 2.47
         FramesPerSecond = 20
-        Crop = 'crop=680:680:300:0'
+        Crop = 'crop=514:514:384:138'
         MirrorForAlternation = $false
     }
     146 = @{
@@ -2863,7 +2863,7 @@
         StartSeconds = 0
         DurationSeconds = 5.1
         FramesPerSecond = 20
-        Crop = 'crop=880:720:200:0,pad=880:880:0:80:black'
+        Crop = 'crop=564:564:358:88'
         MirrorForAlternation = $false
     }
     174 = @{
@@ -2881,7 +2881,7 @@
         StartSeconds = 0
         DurationSeconds = 2.52
         FramesPerSecond = 20
-        Crop = 'crop=800:720:200:0,pad=800:800:0:40:black'
+        Crop = 'crop=580:580:374:78'
         MirrorForAlternation = $false
     }
     303 = @{
@@ -2899,7 +2899,7 @@
         StartSeconds = 0
         DurationSeconds = 4.6
         FramesPerSecond = 20
-        Crop = 'crop=880:720:200:0,pad=880:880:0:80'
+        Crop = 'crop=604:604:338:48'
         MirrorForAlternation = $false
     }
     314 = @{
@@ -2943,7 +2943,7 @@
         StartSeconds = 0
         DurationSeconds = 1
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=492:492:402:160'
         MirrorForAlternation = $false
     }
     636 = @{
@@ -3000,7 +3000,7 @@
         StartSeconds = 0
         DurationSeconds = 5.4
         FramesPerSecond = 20
-        Crop = 'crop=700:650:280:5,pad=700:700:0:25:color=white'
+        Crop = 'crop=640:538:320:114'
         MirrorForAlternation = $false
     }
     804 = @{
@@ -3018,7 +3018,7 @@
         StartSeconds = 0
         DurationSeconds = 2.5
         FramesPerSecond = 20
-        Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+        Crop = 'crop=574:574:356:84'
         MirrorForAlternation = $false
     }
     825 = @{
@@ -3036,7 +3036,7 @@
         StartSeconds = 0
         DurationSeconds = 7.3
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=544:544:368:108'
         MirrorForAlternation = $false
     }
     831 = @{
@@ -3054,7 +3054,7 @@
         StartSeconds = 0
         DurationSeconds = 3.5
         FramesPerSecond = 20
-        Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+        Crop = 'crop=574:574:356:84'
         MirrorForAlternation = $false
     }
     834 = @{
@@ -3085,7 +3085,7 @@
         StartSeconds = 0
         DurationSeconds = 4.75
         FramesPerSecond = 20
-        Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+        Crop = 'crop=544:544:368:108'
         MirrorForAlternation = $false
     }
     906 = @{
@@ -3121,7 +3121,7 @@
         StartSeconds = 0
         DurationSeconds = 3.4
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=610:610:336:42'
         MirrorForAlternation = $false
     }
     954 = @{
@@ -3139,7 +3139,7 @@
         StartSeconds = 0
         DurationSeconds = 2.3
         FramesPerSecond = 20
-        Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+        Crop = 'crop=606:606:338:52'
         MirrorForAlternation = $false
     }
     973 = @{
@@ -3157,7 +3157,7 @@
         StartSeconds = 0
         DurationSeconds = 7.5
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=546:546:368:106'
         MirrorForAlternation = $false
     }
 
@@ -3195,7 +3195,7 @@
         StartSeconds = 0
         DurationSeconds = 3.55
         FramesPerSecond = 20
-        Crop = 'crop=400:360:120:0,pad=400:400:0:20:color=black'
+        Crop = 'crop=322:322:148:28'
         MirrorForAlternation = $false
     }
     128 = @{
@@ -3213,7 +3213,7 @@
         StartSeconds = 0
         DurationSeconds = 3.8
         FramesPerSecond = 20
-        Crop = 'crop=420:360:90:0,pad=420:420:0:30:color=black'
+        Crop = 'crop=332:332:150:26'
         MirrorForAlternation = $false
     }
     144 = @{
@@ -3379,7 +3379,7 @@
         StartSeconds = 0
         DurationSeconds = 8.8
         FramesPerSecond = 20
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40'
+        Crop = 'crop=662:662:302:10'
         MirrorForAlternation = $false
     }
     400 = @{
@@ -3397,7 +3397,7 @@
         StartSeconds = 0
         DurationSeconds = 6.8
         FramesPerSecond = 20
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40'
+        Crop = 'crop=662:662:302:10'
         MirrorForAlternation = $false
     }
     401 = @{
@@ -3415,7 +3415,7 @@
         StartSeconds = 0
         DurationSeconds = 12.1
         FramesPerSecond = 20
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40'
+        Crop = 'crop=662:662:302:10'
         MirrorForAlternation = $false
     }
     402 = @{
@@ -3433,7 +3433,7 @@
         StartSeconds = 0
         DurationSeconds = 7.5
         FramesPerSecond = 20
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40'
+        Crop = 'crop=662:662:302:10'
         MirrorForAlternation = $false
     }
     403 = @{
@@ -3451,7 +3451,7 @@
         StartSeconds = 0
         DurationSeconds = 10.4
         FramesPerSecond = 20
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40'
+        Crop = 'crop=662:662:302:10'
         MirrorForAlternation = $false
     }
     404 = @{
@@ -3469,7 +3469,7 @@
         StartSeconds = 0
         DurationSeconds = 9.0
         FramesPerSecond = 20
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40'
+        Crop = 'crop=662:662:302:10'
         MirrorForAlternation = $false
     }
     405 = @{
@@ -3487,7 +3487,7 @@
         StartSeconds = 0
         DurationSeconds = 7.0
         FramesPerSecond = 20
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40'
+        Crop = 'crop=662:662:302:10'
         MirrorForAlternation = $false
     }
     406 = @{
@@ -3518,7 +3518,7 @@
         StartSeconds = 0
         DurationSeconds = 10
         FramesPerSecond = 20
-        Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+        Crop = 'crop=350:332:190:22'
         MirrorForAlternation = $false
     }
     620 = @{
@@ -3536,7 +3536,7 @@
         StartSeconds = 0
         DurationSeconds = 8
         FramesPerSecond = 20
-        Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+        Crop = 'crop=350:332:190:22'
         MirrorForAlternation = $false
     }
     648 = @{
@@ -3554,7 +3554,7 @@
         StartSeconds = 0
         DurationSeconds = 3.4
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=308:308:136:48'
         MirrorForAlternation = $false
     }
     649 = @{
@@ -3600,7 +3600,7 @@
         StartSeconds = 0
         DurationSeconds = 8.4
         FramesPerSecond = 20
-        Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+        Crop = 'crop=298:298:164:52'
         MirrorForAlternation = $false
     }
     910 = @{
@@ -3636,7 +3636,7 @@
         StartSeconds = 0
         DurationSeconds = 3.8
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=360:360:98:0'
         MirrorForAlternation = $false
     }
     939 = @{
@@ -3654,7 +3654,7 @@
         StartSeconds = 0
         DurationSeconds = 4.8
         FramesPerSecond = 20
-        Crop = 'crop=360:360:50:0'
+        Crop = 'crop=288:288:112:62'
         MirrorForAlternation = $false
     }
 
@@ -3688,7 +3688,7 @@
         StartSeconds = 0
         DurationSeconds = 3.1
         FramesPerSecond = 20
-        Crop = 'crop=400:360:130:0,pad=400:400:0:20:color=black'
+        Crop = 'crop=216:282:230:76'
         MirrorForAlternation = $false
     }
     147 = @{
@@ -3706,7 +3706,7 @@
         StartSeconds = 0
         DurationSeconds = 1.28
         FramesPerSecond = 20
-        Crop = 'crop=400:360:120:0,pad=400:400:0:20:black'
+        Crop = 'crop=252:312:196:44'
         MirrorForAlternation = $false
     }
     156 = @{
@@ -3724,7 +3724,7 @@
         StartSeconds = 0
         DurationSeconds = 5.68
         FramesPerSecond = 20
-        Crop = 'crop=400:360:120:0,pad=400:400:0:20:black'
+        Crop = 'crop=208:274:240:86,pad=274:274:32:0:white'
         MirrorForAlternation = $false
     }
     200 = @{
@@ -3773,7 +3773,7 @@
         StartSeconds = 0
         DurationSeconds = 1.95
         FramesPerSecond = 20
-        Crop = 'crop=360:360:160:0'
+        Crop = 'crop=308:344:176:16'
         MirrorForAlternation = $false
     }
     315 = @{
@@ -3791,7 +3791,7 @@
         StartSeconds = 0
         DurationSeconds = 5.9
         FramesPerSecond = 20
-        Crop = 'crop=360:360:160:0'
+        Crop = 'crop=290:350:194:10'
         MirrorForAlternation = $false
     }
     326 = @{
@@ -3835,7 +3835,7 @@
         StartSeconds = 0
         DurationSeconds = 3.85
         FramesPerSecond = 20
-        Crop = 'crop=360:360:160:0'
+        Crop = 'crop=308:354:176:6'
         MirrorForAlternation = $false
     }
     341 = @{
@@ -3853,7 +3853,7 @@
         StartSeconds = 0
         DurationSeconds = 2.6
         FramesPerSecond = 20
-        Crop = 'crop=360:360:160:0'
+        Crop = 'crop=228:300:216:60'
         MirrorForAlternation = $false
     }
     544 = @{
@@ -3871,7 +3871,7 @@
         StartSeconds = 0
         DurationSeconds = 1.5
         FramesPerSecond = 20
-        Crop = 'crop=360:360:140:0'
+        Crop = 'crop=192:324:254:36,pad=324:324:66:0:white'
         MirrorForAlternation = $false
     }
     914 = @{
@@ -3889,7 +3889,7 @@
         StartSeconds = 0
         DurationSeconds = 1.15
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=200:322:240:38,pad=322:322:60:0:white'
         MirrorForAlternation = $false
     }
     962 = @{
@@ -4387,7 +4387,7 @@
         StartSeconds = 0
         DurationSeconds = 2.05
         FramesPerSecond = 20
-        Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+        Crop = 'crop=352:352:150:0'
         MirrorForAlternation = $false
     }
     256 = @{
@@ -4457,7 +4457,7 @@
         StartSeconds = 0
         DurationSeconds = 1.85
         FramesPerSecond = 20
-        Crop = 'crop=800:720:240:0,pad=800:800:0:40'
+        Crop = 'crop=316:640:502:32'
         MirrorForAlternation = $false
     }
     262 = @{
@@ -4579,7 +4579,7 @@
         StartSeconds = 0
         DurationSeconds = 1.6
         FramesPerSecond = 20
-        Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+        Crop = 'crop=360:360:128:0'
         MirrorForAlternation = $false
     }
     272 = @{
@@ -4667,7 +4667,7 @@
         StartSeconds = 0
         DurationSeconds = 2
         FramesPerSecond = 20
-        Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+        Crop = 'crop=474:360:0:0'
         MirrorForAlternation = $false
     }
     278 = @{
@@ -5032,7 +5032,7 @@
         StartSeconds = 0
         DurationSeconds = 6.5
         FramesPerSecond = 20
-        Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+        Crop = 'crop=360:360:128:0'
         MirrorForAlternation = $false
     }
     97 = @{
@@ -5079,7 +5079,7 @@
         StartSeconds = 0
         DurationSeconds = 1
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=454:622:380:58,pad=622:622:84:0:white'
         MirrorForAlternation = $false
     }
     741 = @{
@@ -5163,7 +5163,7 @@
         StartSeconds = 0
         DurationSeconds = 1
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=506:506:402:146'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -5235,7 +5235,7 @@
         StartSeconds = 0
         DurationSeconds = 7.2
         FramesPerSecond = 20
-        Crop = 'crop=ih:ih:(iw-ih)/2:0'
+        Crop = 'crop=400:400:446:112'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -5272,7 +5272,7 @@
         StartSeconds = 0
         DurationSeconds = 2.0
         FramesPerSecond = 20
-        Crop = 'crop=360:338:120:0,pad=360:360:0:11:color=black'
+        Crop = 'crop=320:320:148:18'
         MirrorForAlternation = $false
     }
     137 = @{
@@ -5290,7 +5290,7 @@
         StartSeconds = 0
         DurationSeconds = 5.2
         FramesPerSecond = 20
-        Crop = 'crop=400:360:110:0,pad=400:400:0:20:color=black'
+        Crop = 'crop=350:350:138:0'
         MirrorForAlternation = $false
     }
     149 = @{
@@ -5359,7 +5359,7 @@
         StartSeconds = 0
         DurationSeconds = 2
         FramesPerSecond = 20
-        Crop = 'crop=400:360:120:0,pad=400:400:0:20:black'
+        Crop = 'crop=360:360:174:0,eq=gamma=1.16:contrast=1.06'
         MirrorForAlternation = $false
     }
     165 = @{
@@ -5392,7 +5392,7 @@
         StartSeconds = 0
         DurationSeconds = 2.82
         FramesPerSecond = 20
-        Crop = 'crop=400:360:100:0,pad=400:400:0:20:black'
+        Crop = 'crop=358:358:88:0'
         MirrorForAlternation = $false
     }
     172 = @{
@@ -5410,7 +5410,7 @@
         StartSeconds = 0
         DurationSeconds = 1.06
         FramesPerSecond = 20
-        Crop = 'crop=400:360:80:0,pad=400:400:0:20:black'
+        Crop = 'crop=340:340:112:14'
         MirrorForAlternation = $false
     }
     175 = @{
@@ -5428,7 +5428,7 @@
         StartSeconds = 0
         DurationSeconds = 2.1
         FramesPerSecond = 20
-        Crop = 'crop=400:360:120:0,pad=400:400:0:20:black'
+        Crop = 'crop=360:360:98:0'
         MirrorForAlternation = $false
     }
     579 = @{
@@ -5482,7 +5482,7 @@
         StartSeconds = 0
         DurationSeconds = 3.2
         FramesPerSecond = 20
-        Crop = 'crop=560:360:0:0'
+        Crop = 'crop=334:360:116:0'
         MirrorForAlternation = $false
     }
     585 = @{
@@ -5518,7 +5518,7 @@
         StartSeconds = 0
         DurationSeconds = 1
         FramesPerSecond = 20
-        Crop = 'crop=360:360:210:0'
+        Crop = 'crop=292:360:318:0'
         MirrorForAlternation = $false
     }
     587 = @{
@@ -5594,7 +5594,7 @@
         MirrorForAlternation = $false
     }
     702 = @{
-        Crop = 'crop=360:530:0:65,pad=530:530:85:0:color=black'
+        Crop = 'crop=360:590:0:24'
         LocalSourceSha256 = 'aaa96a60df6557eed951bed38c5866a8a6dd50489ad6c13a2f0c4dcbfbef7cf7'
         LocalSourceFile = 'catalog-audit-0702-22.2-3.05.mp4'
         SourceHeight = 640
@@ -5787,7 +5787,7 @@
         StartSeconds = 0
         DurationSeconds = 6.6
         FramesPerSecond = 20
-        Crop = 'crop=500:600:440:20,pad=600:600:50:0:color=white'
+        Crop = 'crop=334:334:488:62'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -5985,7 +5985,7 @@
         StartSeconds = 0
         DurationSeconds = 5.1
         FramesPerSecond = 20
-        Crop = 'crop=720:720:280:0'
+        Crop = 'crop=624:658:326:42'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -6074,7 +6074,7 @@
         StartSeconds = 0
         DurationSeconds = 1.4
         FramesPerSecond = 20
-        Crop = 'crop=720:720:290:0'
+        Crop = 'crop=532:532:370:112,eq=gamma=1.18:contrast=1.08'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -6218,7 +6218,7 @@
         StartSeconds = 0
         DurationSeconds = 3.1
         FramesPerSecond = 20
-        Crop = 'crop=720:720:0:0'
+        Crop = 'crop=624:688:294:18'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -6236,6 +6236,7 @@
         SourceHeight = 576
         StartSeconds = 0
         DurationSeconds = 10.010
+        Crop = 'crop=626:576:288:0,eq=contrast=1.08'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6252,6 +6253,7 @@
         SourceHeight = 576
         StartSeconds = 0
         DurationSeconds = 13.013
+        Crop = 'crop=668:576:292:0,eq=contrast=1.08'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6267,7 +6269,8 @@
         SourceWidth = 1024
         SourceHeight = 576
         StartSeconds = 0
-        DurationSeconds = 14.014
+        DurationSeconds = 11.7
+        Crop = 'crop=704:576:242:0,eq=contrast=1.08'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6284,6 +6287,7 @@
         SourceHeight = 576
         StartSeconds = 0
         DurationSeconds = 8.475
+        Crop = 'crop=850:576:136:0,eq=contrast=1.06'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6300,6 +6304,7 @@
         SourceHeight = 576
         StartSeconds = 0
         DurationSeconds = 11.011
+        Crop = 'crop=660:576:306:0,eq=contrast=1.08'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6316,6 +6321,7 @@
         SourceHeight = 576
         StartSeconds = 0
         DurationSeconds = 13.013
+        Crop = 'crop=672:576:304:0,eq=contrast=1.08'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6332,6 +6338,7 @@
         SourceHeight = 576
         StartSeconds = 0
         DurationSeconds = 14.014
+        Crop = 'crop=672:576:304:0,eq=contrast=1.08'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6348,6 +6355,7 @@
         SourceHeight = 576
         StartSeconds = 0
         DurationSeconds = 11.478
+        Crop = 'crop=850:576:174:0'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6362,8 +6370,9 @@
         LocalSourceSha256 = 'bddf07b8a6e06cb356cd27f183885b1edd76bac41881eace3684bea3e53b6fc7'
         SourceWidth = 1024
         SourceHeight = 576
-        StartSeconds = 0
-        DurationSeconds = 4.805
+        StartSeconds = 0.50
+        DurationSeconds = 3.52
+        Crop = 'crop=940:576:52:0,eq=gamma=1.30:contrast=1.05'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6380,6 +6389,7 @@
         SourceHeight = 576
         StartSeconds = 0
         DurationSeconds = 3.804
+        Crop = 'crop=1024:576:0:0,eq=gamma=1.30:contrast=1.05'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6390,12 +6400,15 @@
         SourcePage = 'https://www.dvidshub.net/video/558590/side-slide-w-arm-swing'
         Human = $true
         Video = $true
-        LocalSourceFile = 'locomotion-20261014-1043.mp4'
-        LocalSourceSha256 = 'cf6affaf9aa7cff960dd60ff481926c596144653b682b00b4efd0b62951e9464'
+        LocalSourceFile = 'shuffle-20270101-1043.mp4'
+        LocalSourceSha256 = '9b437560a38b65e16af7b4d3c5a093035c9a97bf65ba9d63eddceb7a1af8137b'
+        OriginalSourceSha256 = '4c02732259b3b7d1afc6f8d2bac164c1253f72dda9a9685033f89c237c8ba42b'
+        OriginalSourceStartSeconds = 13.4134
         SourceWidth = 1024
         SourceHeight = 576
         StartSeconds = 0
-        DurationSeconds = 4.505
+        DurationSeconds = 3.55
+        Crop = 'crop=1024:508:0:34,eq=gamma=1.25:contrast=1.16'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6412,6 +6425,7 @@
         SourceHeight = 576
         StartSeconds = 0
         DurationSeconds = 2.168833
+        Crop = 'crop=742:512:264:0,eq=contrast=1.06'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6428,6 +6442,7 @@
         SourceHeight = 576
         StartSeconds = 0
         DurationSeconds = 9.009
+        Crop = 'crop=784:576:204:0,eq=contrast=1.08'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6444,6 +6459,7 @@
         SourceHeight = 576
         StartSeconds = 0
         DurationSeconds = 16.016
+        Crop = 'crop=576:576:210:0,eq=contrast=1.08'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6459,7 +6475,8 @@
         SourceWidth = 1024
         SourceHeight = 576
         StartSeconds = 0
-        DurationSeconds = 11.511
+        DurationSeconds = 8.95
+        Crop = 'crop=810:576:194:0,eq=contrast=1.08'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6479,7 +6496,7 @@
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=512:288:256:0,pad=512:512:0:112'
+        Crop = 'crop=512:288:256:0,eq=gamma=1.15:contrast=1.03'
     }
     1049 = @{
         File = 'locomotion-1049.mp4'
@@ -6544,20 +6561,23 @@
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=512:288:256:0,pad=512:512:0:112'
+        Crop = 'crop=284:284:426:0,eq=gamma=1.15:contrast=1.03'
     }
     1053 = @{
         File = 'locomotion-1053.mp4'
-        Url = 'https://www.youtube.com/watch?v=PU6qPvT6sAc'
-        SourcePage = 'https://www.youtube.com/watch?v=PU6qPvT6sAc'
+        Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1710/DOD_104966648/DOD_104966648-1024x576-1769k.mp4'
+        SourcePage = 'https://www.dvidshub.net/video/558557/back-peddle-reach'
         Human = $true
         Video = $true
-        LocalSourceFile = 'locomotion-20261014-1053.mp4'
-        LocalSourceSha256 = 'd299e9ff561f30861a9169864c7b3a8a75f528df1b3b4b3f25c5439206b14697'
-        SourceWidth = 1280
-        SourceHeight = 720
-        StartSeconds = 0
-        DurationSeconds = 4.104
+        LocalSourceFile = 'backward-running-20270101-1053.mp4'
+        LocalSourceSha256 = 'c73760a52c8ea6d08652255c5a626f122de179624f2443a351a259e80c81e77c'
+        OriginalSourceSha256 = '4d31d3928267ce1e3746661add4794161ac6ea407e961bcf2e002b0a69af9407'
+        OriginalSourceStartSeconds = 16.683333
+        SourceWidth = 1024
+        SourceHeight = 576
+        StartSeconds = 0.484
+        DurationSeconds = 1.45
+        Crop = 'crop=902:502:112:48,eq=gamma=1.10:contrast=1.09'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6591,7 +6611,7 @@
         StartSeconds = 0
         DurationSeconds = 1.5015
         FramesPerSecond = 20
-        Crop = 'crop=880:720:0:0,pad=880:880:0:80'
+        Crop = 'crop=614:708:282:12'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -6642,6 +6662,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 8.074733
+        Crop = 'crop=624:448:164:92,pad=624:624:0:88:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6738,6 +6759,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 11.144467
+        Crop = 'crop=568:364:222:148,pad=568:568:0:102:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6770,6 +6792,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 10.210200
+        Crop = 'crop=808:400:124:140,pad=808:808:0:204:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -6786,6 +6809,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 10.710700
+        Crop = 'crop=788:404:82:104,pad=788:788:0:192:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7074,6 +7098,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 10.610600
+        Crop = 'crop=788:484:110:56,pad=788:788:0:152:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7106,6 +7131,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 5.805800
+        Crop = 'crop=604:424:194:98,pad=604:604:0:90:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7192,16 +7218,17 @@
     }
     1093 = @{
         File = 'floor-1093.mp4'
-        Url = 'https://storage.googleapis.com/sworkit-assets/video/ios/glute-bridge.mp4'
-        SourcePage = 'https://storage.googleapis.com/sworkit-assets/video/ios/glute-bridge.mp4'
+        Url = 'https://storage.googleapis.com/sworkit-assets/video/ios/bridge-pose.mp4'
+        SourcePage = 'https://storage.googleapis.com/sworkit-assets/video/ios/bridge-pose.mp4'
         Human = $true
         Video = $true
-        LocalSourceFile = 'floor-20261015-1093.mp4'
-        LocalSourceSha256 = 'e7871337d5181103c082bec66aa15b58f3c2b5b0f514e0c7ff2fdf3c3295f7ac'
+        LocalSourceFile = 'floor-20261015-1067.mp4'
+        LocalSourceSha256 = '394b0a0cf92f98ecf5506b16c6f6385ca7374fb4ce72d54c14465e7f44dc81c3'
         SourceWidth = 960
         SourceHeight = 540
         StartSeconds = 0
-        DurationSeconds = 8.008000
+        DurationSeconds = 10.7107
+        Crop = 'crop=788:404:82:104,pad=788:788:0:192:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7266,6 +7293,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 13.480133
+        Crop = 'crop=656:268:154:208,pad=656:656:0:194:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7314,6 +7342,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 21.755056
+        Crop = 'crop=560:504:188:36,pad=560:560:0:28:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7346,6 +7375,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 10.143467
+        Crop = 'crop=482:368:224:172,pad=482:482:0:56:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7378,6 +7408,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 7.073733
+        Crop = 'crop=560:540:202:0,pad=560:560:0:10:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7426,6 +7457,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 4.738067
+        Crop = 'crop=768:464:56:76,pad=768:768:0:152:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7458,6 +7490,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 27.093722
+        Crop = 'crop=744:460:100:76,pad=744:744:0:142:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7506,6 +7539,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 21.521500
+        Crop = 'crop=936:408:12:118,pad=936:936:0:264:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7520,8 +7554,9 @@
         LocalSourceSha256 = '89f6c948617521ae90948c9b8637871dcf1ce73150ec1e7220210577ea723e99'
         SourceWidth = 960
         SourceHeight = 540
-        StartSeconds = 0
-        DurationSeconds = 15.749067
+        StartSeconds = 4.75
+        DurationSeconds = 2.05
+        Crop = 'crop=578:322:190:218,pad=578:578:0:128:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7538,6 +7573,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 22.822800
+        Crop = 'crop=576:510:188:30,pad=576:576:0:32:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7586,6 +7622,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 18.618589
+        Crop = 'crop=936:430:12:64,pad=936:936:0:252:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7666,6 +7703,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 10.110100
+        Crop = 'crop=834:482:4:58,pad=834:834:0:176:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7681,7 +7719,8 @@
         SourceWidth = 960
         SourceHeight = 540
         StartSeconds = 0
-        DurationSeconds = 30.900000
+        DurationSeconds = 15.450000
+        Crop = 'crop=660:492:144:32,pad=660:660:0:84:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7842,6 +7881,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 13.313300
+        Crop = 'crop=650:450:186:88,pad=650:650:0:100:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7922,6 +7962,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 12.345667
+        Crop = 'crop=464:292:340:230,pad=464:464:0:86:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7938,6 +7979,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 20.453767
+        Crop = 'crop=648:306:140:172,pad=648:648:0:170:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -7968,8 +8010,9 @@
         LocalSourceSha256 = 'b700776a7360199f6a0fabdaa3ae20a029e6b52d83bc34ef46ea4212bfdd220a'
         SourceWidth = 960
         SourceHeight = 540
-        StartSeconds = 0
-        DurationSeconds = 10.043367
+        StartSeconds = 0.2
+        DurationSeconds = 9.65
+        Crop = 'crop=656:268:144:244,pad=656:656:0:194:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8178,6 +8221,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 15.148467
+        Crop = 'crop=624:388:182:142,pad=624:624:0:118:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8322,6 +8366,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 10.610600
+        Crop = 'crop=784:476:132:64,pad=784:784:0:154:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8354,6 +8399,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 9.876533
+        Crop = 'crop=674:334:206:206,pad=674:674:0:170:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8370,6 +8416,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 10.744067
+        Crop = 'crop=700:392:160:138,pad=700:700:0:154:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8418,6 +8465,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 6.172833
+        Crop = 'crop=600:404:214:84,pad=600:600:0:98:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8480,8 +8528,9 @@
         LocalSourceSha256 = 'c4cff7fe5b9425531092bd57e43b07cfcb735dd8da39f30e6ea3449527ff3eb1'
         SourceWidth = 960
         SourceHeight = 540
-        StartSeconds = 0
-        DurationSeconds = 40.140100
+        StartSeconds = 20.100000
+        DurationSeconds = 9.500000
+        Crop = 'crop=512:320:176:208,pad=512:512:0:96:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8546,6 +8595,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 24.057367
+        Crop = 'crop=656:436:144:36,pad=656:656:0:110:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8594,6 +8644,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 27.494133
+        Crop = 'crop=644:388:144:88,pad=644:644:0:128:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8610,6 +8661,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 12.479133
+        Crop = 'crop=540:484:202:48,pad=540:540:0:28:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8626,6 +8678,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 5.538867
+        Crop = 'crop=792:364:118:176,pad=792:792:0:214:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8642,6 +8695,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 11.344667
+        Crop = 'crop=560:396:144:140,pad=560:560:0:82:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8738,6 +8792,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 19.419389
+        Crop = 'crop=782:506:124:34,pad=782:782:0:138:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8850,6 +8905,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 16.783433
+        Crop = 'crop=552:482:192:58,pad=552:552:0:34:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8866,6 +8922,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 35.033333
+        Crop = 'crop=630:512:164:28,pad=630:630:0:58:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8882,6 +8939,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 6.206200
+        Crop = 'crop=444:400:290:140,pad=444:444:0:22:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -8933,7 +8991,7 @@
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=480:300:460:120'
+        Crop = 'crop=292:292:464:204'
     }
     1202 = @{
         File = 'floor-1202.mp4'
@@ -8950,7 +9008,7 @@
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=480:300:460:120'
+        Crop = 'crop=326:326:506:180'
     }
     1203 = @{
         File = 'floor-1203.mp4'
@@ -8979,11 +9037,11 @@
         SourceWidth = 960
         SourceHeight = 540
         StartSeconds = 0
-        DurationSeconds = 10.810800
+        DurationSeconds = 5.400000
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=480:300:460:120'
+        Crop = 'crop=300:300:476:200'
     }
     1205 = @{
         File = 'floor-1205.mp4'
@@ -9011,8 +9069,9 @@
         LocalSourceSha256 = 'a4c32bf1e2e09a74ce838b44204c80224c78ca635003551129b94489d7785091'
         SourceWidth = 960
         SourceHeight = 540
-        StartSeconds = 0
-        DurationSeconds = 21.020989
+        StartSeconds = 8.05
+        DurationSeconds = 3.05
+        Crop = 'crop=366:306:290:234,pad=366:366:0:30:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9045,6 +9104,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 10.276933
+        Crop = 'crop=676:336:144:196,pad=676:676:0:170:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9059,8 +9119,9 @@
         LocalSourceSha256 = '858995810fb983baaf4e2695493146b473bfbd633f1cf2596c8eb7115ab87733'
         SourceWidth = 960
         SourceHeight = 540
-        StartSeconds = 0
-        DurationSeconds = 18.466667
+        StartSeconds = 6.55
+        DurationSeconds = 2.05
+        Crop = 'crop=468:420:172:56,pad=468:468:0:24:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9077,6 +9138,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 3.703689
+        Crop = 'crop=468:456:242:76,pad=468:468:0:6:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9109,6 +9171,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 11.945256
+        Crop = 'crop=616:540:182:0,pad=616:616:0:38:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9125,6 +9188,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 21.421400
+        Crop = 'crop=644:516:140:24,pad=644:644:0:64:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9157,6 +9221,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 9.609600
+        Crop = 'crop=528:528:230:10'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9189,6 +9254,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 8.842156
+        Crop = 'crop=932:428:16:108,pad=932:932:0:252:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9205,6 +9271,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 8.591922
+        Crop = 'crop=788:536:72:4,pad=788:788:0:126:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9269,6 +9336,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 13.866667
+        Crop = 'crop=540:540:214:0'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9299,8 +9367,9 @@
         LocalSourceSha256 = '5e4fa1d25ab7ed6797cec2ec0899763bbdba74a4dbd23310f0b100d20b568a62'
         SourceWidth = 960
         SourceHeight = 540
-        StartSeconds = 0
-        DurationSeconds = 21.100000
+        StartSeconds = 0.65
+        DurationSeconds = 5.95
+        Crop = 'crop=692:328:144:160,pad=692:692:0:182:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9317,6 +9386,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 14.280922
+        Crop = 'crop=710:456:128:68,pad=710:710:0:126:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9349,6 +9419,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 11.878533
+        Crop = 'crop=756:348:124:188,pad=756:756:0:204:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9365,6 +9436,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 9.976633
+        Crop = 'crop=512:392:220:100,pad=512:512:0:60:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9397,6 +9469,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 21.988622
+        Crop = 'crop=710:460:128:64,pad=710:710:0:124:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9427,8 +9500,9 @@
         LocalSourceSha256 = '7fb07bfe73acb3b3f94f272bce0f3136dce0b1a2e565355732e8fd118ccd16ed'
         SourceWidth = 960
         SourceHeight = 540
-        StartSeconds = 0
-        DurationSeconds = 17.884533
+        StartSeconds = 3.1
+        DurationSeconds = 11.6
+        Crop = 'crop=720:456:130:82,pad=720:720:0:132:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9461,6 +9535,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 17.484133
+        Crop = 'crop=694:466:138:70,pad=694:694:0:114:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9477,6 +9552,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 11.911889
+        Crop = 'crop=662:478:138:62,pad=662:662:0:92:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9509,6 +9585,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 13.279933
+        Crop = 'crop=644:348:154:188,pad=644:644:0:148:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9557,6 +9634,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 9.009000
+        Crop = 'crop=552:540:136:0,pad=552:552:0:6:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9587,8 +9665,9 @@
         LocalSourceSha256 = '1e9a04dcf5bfcbea46b6246ad26323e64037adc6d12f0bd4fecdb9b04571ae86'
         SourceWidth = 960
         SourceHeight = 540
-        StartSeconds = 0
-        DurationSeconds = 8.008000
+        StartSeconds = 2.35
+        DurationSeconds = 2.05
+        Crop = 'crop=456:304:272:236,pad=456:456:0:76:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9621,6 +9700,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 18.818789
+        Crop = 'crop=816:412:96:128,pad=816:816:0:202:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9635,8 +9715,9 @@
         LocalSourceSha256 = 'ee83d81a3bd1e9dd72169aa5ddf33fc5cfe2ab4aa5255028a458d32369c72cea'
         SourceWidth = 960
         SourceHeight = 540
-        StartSeconds = 0
-        DurationSeconds = 21.454756
+        StartSeconds = 7.75
+        DurationSeconds = 2.05
+        Crop = 'crop=484:320:232:220,pad=484:484:0:82:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9667,8 +9748,9 @@
         LocalSourceSha256 = '86a9f2d561843a4cad125585945d7bb41144c146b837528fa107939dd9a3dc98'
         SourceWidth = 960
         SourceHeight = 540
-        StartSeconds = 0
-        DurationSeconds = 19.619600
+        StartSeconds = 0.9
+        DurationSeconds = 17.9
+        Crop = 'crop=612:540:166:0,pad=612:612:0:36:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9685,6 +9767,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 12.345667
+        Crop = 'crop=684:296:130:244,pad=684:684:0:194:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9701,6 +9784,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 14.347667
+        Crop = 'crop=380:380:248:152'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9749,6 +9833,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 9.009000
+        Crop = 'crop=804:352:44:184,pad=804:804:0:226:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9765,6 +9850,7 @@
         SourceHeight = 540
         StartSeconds = 0
         DurationSeconds = 7.474133
+        Crop = 'crop=724:472:106:66,pad=724:724:0:126:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -9784,7 +9870,7 @@
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=800:450:240:200'
+        Crop = 'crop=640:508:386:84'
     }
     1255 = @{
         File = 'floor-1255.mp4'
@@ -9801,7 +9887,7 @@
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=800:450:240:200'
+        Crop = 'crop=414:414:416:270'
     }
     1256 = @{
         File = 'floor-1256.mp4'
@@ -9818,7 +9904,7 @@
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=800:450:240:200'
+        Crop = 'crop=414:414:416:270'
     }
     1257 = @{
         File = 'floor-1257.mp4'
@@ -9830,12 +9916,12 @@
         LocalSourceSha256 = 'd3c12790bf5dad8c72bbc36ddd6c37aa502ac255db6aa16f7902c5f130034722'
         SourceWidth = 1280
         SourceHeight = 720
-        StartSeconds = 0
-        DurationSeconds = 5.972633
+        StartSeconds = 0.267
+        DurationSeconds = 4.67
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=800:450:240:200'
+        Crop = 'crop=920:560:220:140'
     }
     1258 = @{
         File = 'floor-1258.mp4'
@@ -9847,12 +9933,12 @@
         LocalSourceSha256 = '8a1604144e2f4217ba172ab85380fde9a7251125eb4cd9b7c44c9ecab4a0aef3'
         SourceWidth = 1280
         SourceHeight = 720
-        StartSeconds = 0
-        DurationSeconds = 9.209200
+        StartSeconds = 1.435
+        DurationSeconds = 5.64
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=800:450:240:200'
+        Crop = 'crop=640:456:302:222'
     }
     1259 = @{
         File = 'floor-1259.mp4'
@@ -9864,12 +9950,12 @@
         LocalSourceSha256 = 'db1b8b267a3871553c1ef2f0a1521b1eac0d493d1131c93ca99e63cba52bd19d'
         SourceWidth = 1280
         SourceHeight = 720
-        StartSeconds = 0
-        DurationSeconds = 9.776433
+        StartSeconds = 0.3
+        DurationSeconds = 6.605
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=800:450:240:200'
+        Crop = 'crop=454:454:432:242'
     }
     1260 = @{
         File = 'floor-1260.mp4'
@@ -9881,12 +9967,12 @@
         LocalSourceSha256 = '444765a375a80f6a55722a7bd054b4229c30ccd77e723929594ce057f3ed69a5'
         SourceWidth = 1280
         SourceHeight = 720
-        StartSeconds = 0
-        DurationSeconds = 7.307300
+        StartSeconds = 1.468
+        DurationSeconds = 3.6
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=800:450:240:200'
+        Crop = 'crop=436:436:420:246'
     }
     1261 = @{
         File = 'floor-1261.mp4'
@@ -9898,12 +9984,12 @@
         LocalSourceSha256 = 'eb1ca69cc51e7f550b35ddf318dedd71248b7cb622a0097cc9c2d9f7ad09cf4d'
         SourceWidth = 1280
         SourceHeight = 720
-        StartSeconds = 0
-        DurationSeconds = 4.971633
+        StartSeconds = 1.268
+        DurationSeconds = 3.57
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=800:450:240:200'
+        Crop = 'crop=600:450:390:214'
     }
     1262 = @{
         File = 'floor-1262.mp4'
@@ -9915,12 +10001,12 @@
         LocalSourceSha256 = 'e81e633d1bee9c922b99ab9cec607b0ddc3852915ab3e38b21740b6d5fac3454'
         SourceWidth = 1280
         SourceHeight = 720
-        StartSeconds = 0
-        DurationSeconds = 8.508500
+        StartSeconds = 1.235
+        DurationSeconds = 4.67
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=800:450:240:200'
+        Crop = 'crop=600:450:394:216'
     }
     1263 = @{
         File = 'floor-1263.mp4'
@@ -9932,12 +10018,12 @@
         LocalSourceSha256 = 'a141c8de0fef7f42a9e279cd6af4a2735449d82d8e5a69b0d57488d590932243'
         SourceWidth = 1280
         SourceHeight = 720
-        StartSeconds = 0
-        DurationSeconds = 6.973633
+        StartSeconds = 0.44
+        DurationSeconds = 5.53
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=800:450:240:200'
+        Crop = 'crop=552:516:346:196'
     }
     1264 = @{
         File = 'floor-1264.mp4'
@@ -9954,7 +10040,7 @@
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=1280:620:0:100'
+        Crop = 'crop=890:554:64:110'
     }
     1265 = @{
         File = 'floor-1265.mp4'
@@ -9971,7 +10057,7 @@
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=1280:620:0:100'
+        Crop = 'crop=1000:608:46:104'
     }
     1266 = @{
         File = 'floor-1266.mp4'
@@ -10056,7 +10142,7 @@
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=1280:620:0:100'
+        Crop = 'crop=1056:664:12:34'
     }
     1271 = @{
         File = 'floor-1271.mp4'
@@ -10073,7 +10159,7 @@
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
-        Crop = 'crop=1280:620:0:100'
+        Crop = 'crop=972:646:16:38'
     }
 
     # Floor admissions, 15 October 2026.
@@ -10105,6 +10191,7 @@
         SourceHeight = 720
         StartSeconds = 0
         DurationSeconds = 10.000000
+        Crop = 'crop=704:704:404:8'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10120,7 +10207,8 @@
         SourceWidth = 1280
         SourceHeight = 720
         StartSeconds = 0
-        DurationSeconds = 10.520000
+        DurationSeconds = 8.35
+        Crop = 'crop=816:720:404:0,pad=816:816:0:48:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10151,8 +10239,9 @@
         LocalSourceSha256 = '30b4cd20213c52af3a8e5765658b928eb27f304c409ccb44cdfca6b968880dee'
         SourceWidth = 1280
         SourceHeight = 720
-        StartSeconds = 0
-        DurationSeconds = 17.000000
+        StartSeconds = 8.72
+        DurationSeconds = 8.2
+        Crop = 'crop=664:656:362:24,pad=664:664:0:4:white'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10217,6 +10306,7 @@
         SourceHeight = 720
         StartSeconds = 0
         DurationSeconds = 16.400000
+        Crop = 'crop=1032:558:128:132'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10233,6 +10323,7 @@
         SourceHeight = 720
         StartSeconds = 0
         DurationSeconds = 4.504500
+        Crop = 'crop=888:500:392:210,pad=918:500:0:0:color=0xF7FAFC'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10265,6 +10356,7 @@
         SourceHeight = 720
         StartSeconds = 0
         DurationSeconds = 8.975633
+        Crop = 'crop=668:608:306:34'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10281,6 +10373,7 @@
         SourceHeight = 720
         StartSeconds = 0
         DurationSeconds = 15.015000
+        Crop = 'crop=784:540:312:180'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10313,6 +10406,7 @@
         SourceHeight = 720
         StartSeconds = 0
         DurationSeconds = 14.981633
+        Crop = 'crop=998:516:78:204'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10329,6 +10423,7 @@
         SourceHeight = 720
         StartSeconds = 0
         DurationSeconds = 14.981633
+        Crop = 'crop=918:516:156:204'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10361,6 +10456,7 @@
         SourceHeight = 720
         StartSeconds = 0
         DurationSeconds = 12.000000
+        Crop = 'crop=608:590:338:72,eq=gamma=1.11:contrast=1.06'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10377,6 +10473,7 @@
         SourceHeight = 720
         StartSeconds = 0
         DurationSeconds = 15.000000
+        Crop = 'crop=744:720:220:0'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10393,6 +10490,7 @@
         SourceHeight = 720
         StartSeconds = 0
         DurationSeconds = 5.000000
+        Crop = 'crop=648:508:318:172'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10407,8 +10505,9 @@
         LocalSourceSha256 = '0bf84a3c687f0f01e39e555ab7f0cb8147578f99ddbf05593b3a2653183e9958'
         SourceWidth = 1280
         SourceHeight = 720
-        StartSeconds = 0
-        DurationSeconds = 25.000000
+        StartSeconds = 3.8
+        DurationSeconds = 16.65
+        Crop = 'crop=796:580:200:128'
         FramesPerSecond = 20
         PingPong = $false
         MirrorForAlternation = $false
@@ -10512,7 +10611,8 @@
         StartSeconds = 0
         DurationSeconds = 15
         FramesPerSecond = 20
-        Crop = 'crop=640:640:240:0'
+        # Follow the camera pan so the planted foot stays in place.
+        Crop = 'crop=400:400:303-0.35*(n-18+abs(n-18)):245-0.39*(n-20+abs(n-20))'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10526,10 +10626,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 0
-        DurationSeconds = 6.1
+        StartSeconds = 0.3
+        DurationSeconds = 5.2
         FramesPerSecond = 20
-        Crop = 'crop=340:620:370:70,pad=620:620:140:0:black'
+        Crop = 'crop=388:646:326:54'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10580,7 +10680,7 @@
         StartSeconds = 0
         DurationSeconds = 3.76
         FramesPerSecond = 25
-        Crop = 'crop=660:660:310:30'
+        Crop = 'crop=504:504:330:112'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10599,7 +10699,7 @@
         StartSeconds = 15.5
         DurationSeconds = 4.5
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=552:552:322:104'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10616,7 +10716,7 @@
         StartSeconds = 0.8
         DurationSeconds = 5.5
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=802:720:224:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10630,10 +10730,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 4.5
-        DurationSeconds = 9.5
+        StartSeconds = 6.72
+        DurationSeconds = 9.16
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=788:552:270:118,pad=788:788:0:118:white'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10650,7 +10750,7 @@
         StartSeconds = 1.0
         DurationSeconds = 6.0
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=864:540:160:90,pad=864:864:0:162:white'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10664,10 +10764,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 15.4
-        DurationSeconds = 9.6
+        StartSeconds = 14.2
+        DurationSeconds = 6.5
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=704:704:282:14'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10681,10 +10781,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 29.8
-        DurationSeconds = 7.4
+        StartSeconds = 29.2
+        DurationSeconds = 9.0
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=720:720:308:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10698,10 +10798,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 3.0
-        DurationSeconds = 9.0
+        StartSeconds = 3.06
+        DurationSeconds = 8.54
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=716:720:272:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10715,10 +10815,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 12.5
-        DurationSeconds = 10.5
+        StartSeconds = 24.2
+        DurationSeconds = 6.6
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=1080:720:144:0,hflip,pad=1080:1080:0:180:white'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10735,7 +10835,7 @@
         StartSeconds = 0.8
         DurationSeconds = 8.8
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=720:720:256:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10752,7 +10852,7 @@
         StartSeconds = 0.7
         DurationSeconds = 9.8
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=768:720:194:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10769,7 +10869,7 @@
         StartSeconds = 11.1
         DurationSeconds = 2.2
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=700:700:256:20'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10786,24 +10886,26 @@
         StartSeconds = 11.6
         DurationSeconds = 2.4
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=714:714:268:6'
         PingPong = $false
         MirrorForAlternation = $false
     }
     1413 = @{
         File = 'elevation-1413.mp4'
-        Url = 'https://media.physitrack.com/exercises/65079d27-aa6e-4481-8cf3-d14c579be77d/en/video_1280x720.mp4'
-        SourcePage = 'https://au.physitrack.com/home-exercise-video/seated-trunk-rotation-with-arms-crossed'
-        LocalSourceFile = 'elevation-1413-source.mp4'
-        LocalSourceSha256 = 'f672c48b1c3a50ecec88b16638a7b524b1a4434ac4a0a5821aefc29e6e9a2fe0'
-        SourceWidth = 1280
-        SourceHeight = 720
+        Url = 'https://media.physitrack.com/exercises/679aa81f-c76d-4194-be4c-8032015abcd1/en/video_1280x720.mp4'
+        SourcePage = 'https://us.physitrack.com/home-exercise-video/seated-trunk-twist'
+        LocalSourceFile = 'seated-trunk-rotation-20270101-1413.mp4'
+        LocalSourceSha256 = 'ecc34939f8a560b6a9b4fda981c6642e2e4932c75d6768cde36ce20dda40232d'
+        OriginalSourceSha256 = 'c1259375c35c3981afd685dc5de938845bc3fec3c076584732da1d8576f48f3f'
+        OriginalSourceStartSeconds = 4.08
+        SourceWidth = 900
+        SourceHeight = 538
         Human = $true
         Video = $true
-        StartSeconds = 3.2
-        DurationSeconds = 6.6
+        StartSeconds = 0.08
+        DurationSeconds = 15.45
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=538:538:192:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10820,7 +10922,7 @@
         StartSeconds = 15.7
         DurationSeconds = 1.7
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=660:660:326:32'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10834,10 +10936,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 0.6
-        DurationSeconds = 8.5
+        StartSeconds = 2.44
+        DurationSeconds = 9.0
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=588:538:314:90'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10854,7 +10956,7 @@
         StartSeconds = 1.6
         DurationSeconds = 9.4
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=720:720:240:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10871,7 +10973,7 @@
         StartSeconds = 7.5
         DurationSeconds = 5.0
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=744:720:286:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10888,7 +10990,7 @@
         StartSeconds = 7.0
         DurationSeconds = 2.8
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=690:690:366:22'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10905,7 +11007,7 @@
         StartSeconds = 4.2
         DurationSeconds = 3.0
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=742:720:272:0,pad=776:776:16:36:color=0xF7FAFC'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10922,7 +11024,7 @@
         StartSeconds = 5.5
         DurationSeconds = 5.0
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=720:720:318:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10936,10 +11038,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 2.7
-        DurationSeconds = 4.1
+        StartSeconds = 2.76
+        DurationSeconds = 4.28
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=538:720:372:0,pad=752:752:106:20:color=0xF7FAFC'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10953,10 +11055,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 11.1
-        DurationSeconds = 5.8
+        StartSeconds = 11
+        DurationSeconds = 5.72
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=720:720:352:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10970,10 +11072,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 1.8
-        DurationSeconds = 8.8
+        StartSeconds = 1.02
+        DurationSeconds = 9.98
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=720:720:278:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -10987,10 +11089,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 1.0
-        DurationSeconds = 8.0
+        StartSeconds = 1.12
+        DurationSeconds = 6.96
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=716:716:302:2'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11004,10 +11106,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 53.0
-        DurationSeconds = 8.5
+        StartSeconds = 53.053
+        DurationSeconds = 7.54
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=672:672:354:42'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11024,7 +11126,7 @@
         StartSeconds = 0.8
         DurationSeconds = 6.0
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=824:570:220:102'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11041,7 +11143,7 @@
         StartSeconds = 0.2
         DurationSeconds = 9.4
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=732:568:192:152'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11058,7 +11160,7 @@
         StartSeconds = 0.8
         DurationSeconds = 7.0
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=846:540:178:90,pad=846:846:0:152:white'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11075,7 +11177,7 @@
         StartSeconds = 1.0
         DurationSeconds = 9.0
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=908:600:188:120'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11089,10 +11191,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 0.2
-        DurationSeconds = 23.1
+        StartSeconds = 1.4
+        DurationSeconds = 21.05
         FramesPerSecond = 20
-        Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+        Crop = 'crop=904:720:188:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11111,7 +11213,7 @@
         StartSeconds = 67
         DurationSeconds = 9.5
         FramesPerSecond = 20
-        Crop = 'crop=1280:620:0:100'
+        Crop = 'crop=820:632:168:88'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11128,7 +11230,7 @@
         StartSeconds = 116
         DurationSeconds = 15.5
         FramesPerSecond = 20
-        Crop = 'crop=1280:620:0:100'
+        Crop = 'crop=928:646:104:74'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11142,10 +11244,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 156.5
-        DurationSeconds = 3.5
+        StartSeconds = 156.56
+        DurationSeconds = 1.84
         FramesPerSecond = 20
-        Crop = 'crop=1280:720:0:0'
+        Crop = 'crop=890:720:174:0'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11159,10 +11261,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 13.4
-        DurationSeconds = 5.8
+        StartSeconds = 14.44
+        DurationSeconds = 1.88
         FramesPerSecond = 20
-        Crop = 'crop=1280:720:0:0'
+        Crop = 'crop=624:624:246:78'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11176,10 +11278,10 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 22.6
-        DurationSeconds = 7.2
+        StartSeconds = 23.18
+        DurationSeconds = 1.92
         FramesPerSecond = 20
-        Crop = 'crop=1280:720:0:0'
+        Crop = 'crop=1188:584:60:116,pad=1188:1188:0:302:white'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11196,7 +11298,7 @@
         StartSeconds = 0.1
         DurationSeconds = 10.6
         FramesPerSecond = 20
-        Crop = 'crop=1280:676:0:0'
+        Crop = 'crop=940:634:158:42,eq=gamma=1.18:contrast=1.04'
         PingPong = $false
         MirrorForAlternation = $false
     }
@@ -11227,69 +11329,69 @@
         SourceHeight = 720
         Human = $true
         Video = $true
-        StartSeconds = 17
-        DurationSeconds = 14
+        StartSeconds = 28.62
+        DurationSeconds = 4.88
         FramesPerSecond = 20
-        Crop = 'crop=800:620:480:100'
+        Crop = 'crop=506:506:674:148'
         PingPong = $false
         MirrorForAlternation = $false
     }
 
     # Fitness coverage admissions, 21 October 2026.
-    1506 = @{ File = 'fitness-1506.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/-65afcbf83d314.mp4'; SourcePage = 'https://www.caliverse.app/exercises/handstand-push-up-1395'; LocalSourceFile = 'fitness-1506-source.mp4'; LocalSourceSha256 = '5c52ccbdb238ef7f4e4f28b6254a1cef4d527fd62dced83de1bbedf507142a0c'; OriginalSourceSha256 = '2375fb8b0354367bc961448c65ddb91943d2ab3f3b6724180201d82f7e8672d2'; OriginalSourceStartSeconds = 4.25; SourceWidth = 480; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 6.172833; FramesPerSecond = 20; Crop = 'crop=480:480:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1507 = @{ File = 'fitness-1507.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/-65afc64f37f00.mp4'; SourcePage = 'https://www.caliverse.app/exercises/handstand-shoulder-taps-1392'; LocalSourceFile = 'fitness-1507-source.mp4'; LocalSourceSha256 = 'f9ff7907432604146b07a880dfdd4bdbaaf633e6f2cf5b76a3eac4fb3e7feda9'; OriginalSourceSha256 = '6c4866a0d669b794f0501e937bbc902085e31cce660a12889d9fd2b805f95da4'; OriginalSourceStartSeconds = 1.75; SourceWidth = 480; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.837167; FramesPerSecond = 20; Crop = 'crop=480:480:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1508 = @{ File = 'fitness-1508.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/-6597e780e673c.mp4'; SourcePage = 'https://www.caliverse.app/exercises/handstand-360-rotation-1376'; LocalSourceFile = 'fitness-1508-source.mp4'; LocalSourceSha256 = 'b6c108659c8aaecffe1f71d5263efe52a1aa664ce757177016ddaef596c4d68e'; OriginalSourceSha256 = '038562b4afacdf6b43668adb93076b0259d467616f25e84de8e1b56827316ad9'; OriginalSourceStartSeconds = 2.3; SourceWidth = 480; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 7.674333; FramesPerSecond = 20; Crop = 'crop=480:480:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1509 = @{ File = 'fitness-1509.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/-656f2b3ce99a9.mp4'; SourcePage = 'https://www.caliverse.app/exercises/handstand-walks-1369'; LocalSourceFile = 'fitness-1509-source.mp4'; LocalSourceSha256 = '4eee76ca009eee17d5672be880c4b7ec86be8b53b542c226d90c7df6d701a77d'; OriginalSourceSha256 = '1493df1398a074c302c349f69ae8ea3d1f82406e7781de70262f7a658b16f69e'; OriginalSourceStartSeconds = 0; SourceWidth = 480; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 11.1111; FramesPerSecond = 20; Crop = 'crop=480:480:0:0'; PingPong = $false; MirrorForAlternation = $false }
+    1506 = @{ File = 'fitness-1506.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/-65afcbf83d314.mp4'; SourcePage = 'https://www.caliverse.app/exercises/handstand-push-up-1395'; LocalSourceFile = 'fitness-1506-source.mp4'; LocalSourceSha256 = '5c52ccbdb238ef7f4e4f28b6254a1cef4d527fd62dced83de1bbedf507142a0c'; OriginalSourceSha256 = '2375fb8b0354367bc961448c65ddb91943d2ab3f3b6724180201d82f7e8672d2'; OriginalSourceStartSeconds = 4.25; SourceWidth = 480; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 6.172833; FramesPerSecond = 20; Crop = 'crop=460:460:10:12,eq=gamma=1.38:contrast=1.07'; PingPong = $false; MirrorForAlternation = $false }
+    1507 = @{ File = 'fitness-1507.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/-65afc64f37f00.mp4'; SourcePage = 'https://www.caliverse.app/exercises/handstand-shoulder-taps-1392'; LocalSourceFile = 'fitness-1507-source.mp4'; LocalSourceSha256 = 'f9ff7907432604146b07a880dfdd4bdbaaf633e6f2cf5b76a3eac4fb3e7feda9'; OriginalSourceSha256 = '6c4866a0d669b794f0501e937bbc902085e31cce660a12889d9fd2b805f95da4'; OriginalSourceStartSeconds = 1.75; SourceWidth = 480; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.837167; FramesPerSecond = 20; Crop = 'crop=480:480:0:0,eq=gamma=1.38:contrast=1.07'; PingPong = $false; MirrorForAlternation = $false }
+    1508 = @{ File = 'fitness-1508.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/-6597e780e673c.mp4'; SourcePage = 'https://www.caliverse.app/exercises/handstand-360-rotation-1376'; LocalSourceFile = 'fitness-1508-source.mp4'; LocalSourceSha256 = 'b6c108659c8aaecffe1f71d5263efe52a1aa664ce757177016ddaef596c4d68e'; OriginalSourceSha256 = '038562b4afacdf6b43668adb93076b0259d467616f25e84de8e1b56827316ad9'; OriginalSourceStartSeconds = 2.3; SourceWidth = 480; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 7.674333; FramesPerSecond = 20; Crop = 'crop=480:480:0:0,eq=gamma=1.38:contrast=1.07'; PingPong = $false; MirrorForAlternation = $false }
+    1509 = @{ File = 'fitness-1509.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/-656f2b3ce99a9.mp4'; SourcePage = 'https://www.caliverse.app/exercises/handstand-walks-1369'; LocalSourceFile = 'fitness-1509-source.mp4'; LocalSourceSha256 = '4eee76ca009eee17d5672be880c4b7ec86be8b53b542c226d90c7df6d701a77d'; OriginalSourceSha256 = '1493df1398a074c302c349f69ae8ea3d1f82406e7781de70262f7a658b16f69e'; OriginalSourceStartSeconds = 0; SourceWidth = 480; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 11.1111; FramesPerSecond = 20; Crop = 'crop=480:480:0:0,eq=gamma=1.38:contrast=1.07'; PingPong = $false; MirrorForAlternation = $false }
     1516 = @{ File = 'fitness-1516.mp4'; Url = 'https://www.youtube.com/watch?v=yOlILrlX2kw'; SourcePage = 'https://www.acefitness.org/continuing-education/certified/july-2020/7585/multisport-agility-an-ace-integrated-fitness-training-model-workout/'; LocalSourceFile = 'fitness-1516-source.mp4'; LocalSourceSha256 = '40985c9bebd3f6d488814c8d957c2c8053dc762e14bcf98e46910c14211ab12b'; OriginalSourceSha256 = '26f1083377b64a33961b8cf56bd8b34c1d771f9847cc0de146c88bcc1f73016e'; OriginalSourceStartSeconds = 5.35; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 12.0; FramesPerSecond = 20; Crop = 'crop=1000:720:280:0'; PingPong = $false; MirrorForAlternation = $false }
-    1521 = @{ File = 'fitness-1521.mp4'; Url = 'https://www.youtube.com/watch?v=58nxC7SVIto'; SourcePage = 'https://www.youtube.com/watch?v=58nxC7SVIto'; LocalSourceFile = 'fitness-1521-source.mp4'; LocalSourceSha256 = 'a1d8fad8458a297af6eaf7621888f47b492de6538f4f3bade45ed03e3d0878b6'; OriginalSourceSha256 = '637074a8636777eb455406491280364a5fed9de71dd57e3c49a5e37b589b80ea'; OriginalSourceStartSeconds = 595.4; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.4; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1522 = @{ File = 'fitness-1522.mp4'; Url = 'https://www.youtube.com/watch?v=brynxf5TIYk'; SourcePage = 'https://www.youtube.com/watch?v=brynxf5TIYk'; LocalSourceFile = 'fitness-1522-source.mp4'; LocalSourceSha256 = '8ca3d74f96c4dad80718d8701d45b39619f7e454a4e11ba89c509922d13bb34c'; OriginalSourceSha256 = '17617002e471847e0c54f67a03823d98a7ce69a780db2cec382c50484948682d'; OriginalSourceStartSeconds = 23.6; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.6; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
+    1521 = @{ File = 'fitness-1521.mp4'; Url = 'https://www.youtube.com/watch?v=58nxC7SVIto'; SourcePage = 'https://www.youtube.com/watch?v=58nxC7SVIto'; LocalSourceFile = 'fitness-1521-source.mp4'; LocalSourceSha256 = 'a1d8fad8458a297af6eaf7621888f47b492de6538f4f3bade45ed03e3d0878b6'; OriginalSourceSha256 = '637074a8636777eb455406491280364a5fed9de71dd57e3c49a5e37b589b80ea'; OriginalSourceStartSeconds = 595.4; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.4; FramesPerSecond = 20; Crop = 'crop=720:720:292:0'; PingPong = $false; MirrorForAlternation = $false }
+    1522 = @{ File = 'fitness-1522.mp4'; Url = 'https://www.youtube.com/watch?v=brynxf5TIYk'; SourcePage = 'https://www.youtube.com/watch?v=brynxf5TIYk'; LocalSourceFile = 'fitness-1522-source.mp4'; LocalSourceSha256 = '8ca3d74f96c4dad80718d8701d45b39619f7e454a4e11ba89c509922d13bb34c'; OriginalSourceSha256 = '17617002e471847e0c54f67a03823d98a7ce69a780db2cec382c50484948682d'; OriginalSourceStartSeconds = 23.6; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 1.66; DurationSeconds = 0.94; FramesPerSecond = 20; Crop = 'crop=1280:488:0:232,eq=gamma=1.48:contrast=1.08:brightness=0.06,pad=1280:1280:0:396:white'; PingPong = $false; MirrorForAlternation = $false }
     1523 = @{ File = 'fitness-1523.mp4'; Url = 'https://www.youtube.com/watch?v=U-cBuYnVJBI'; SourcePage = 'https://www.youtube.com/watch?v=U-cBuYnVJBI'; LocalSourceFile = 'fitness-1523-source.mp4'; LocalSourceSha256 = 'c3a899c7ed68ac18b3482b92872770e1092bad06024631118690bf9761e5f1ac'; OriginalSourceSha256 = '9cd8e38f7a72d77cfdcf81c5600b126e16e3c86f7eb2324c46dd302738f0faf0'; OriginalSourceStartSeconds = 834.3; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 6.2; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1524 = @{ File = 'fitness-1524.mp4'; Url = 'https://www.youtube.com/watch?v=yxoNzkQ8QNo'; SourcePage = 'https://www.youtube.com/watch?v=yxoNzkQ8QNo'; LocalSourceFile = 'fitness-1524-source.mp4'; LocalSourceSha256 = '483f6de43dd9a7ab0e9a54875074560811be0abb426d994792e908b4b7a467b5'; OriginalSourceSha256 = '0028dd2cdc37f39c3a79f05c95c74379b0c3716a6ce17a66bfa9637201141b94'; OriginalSourceStartSeconds = 40.3; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.16; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1525 = @{ File = 'fitness-1525.mp4'; Url = 'https://www.youtube.com/watch?v=58nxC7SVIto'; SourcePage = 'https://www.youtube.com/watch?v=58nxC7SVIto'; LocalSourceFile = 'fitness-1525-source.mp4'; LocalSourceSha256 = 'ce5ad2e9aabe7f4e393d2fd0ee884f0da8504f505f147f866fc41d998bc4698c'; OriginalSourceSha256 = '637074a8636777eb455406491280364a5fed9de71dd57e3c49a5e37b589b80ea'; OriginalSourceStartSeconds = 608.1; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.96; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1531 = @{ File = 'fitness-1531.mp4'; Url = 'https://www.youtube.com/watch?v=uXg7jO_mUJI'; SourcePage = 'https://www.youtube.com/watch?v=uXg7jO_mUJI'; LocalSourceFile = 'fitness-1531-source.mp4'; LocalSourceSha256 = 'c092dfbe62f0ff8a5aa53530cbcfc88b3bf89e3014b419e5bed2679045f35cad'; OriginalSourceSha256 = '2197172639f2c535015063aa13ce9e407cfdd2e3f5c25bdcb5aa7e9a8ce6f688'; OriginalSourceStartSeconds = 26.0; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.635967; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1532 = @{ File = 'fitness-1532.mp4'; Url = 'https://www.youtube.com/watch?v=nHIt6tLlfUY'; SourcePage = 'https://www.youtube.com/watch?v=nHIt6tLlfUY'; LocalSourceFile = 'fitness-1532-source.mp4'; LocalSourceSha256 = '2311f98dac8429b938c820383a3263116519e640b261cd030ce01136a900413b'; OriginalSourceSha256 = '4df16d26578135cba543a9cf495303570ece595386ad491de2c420ef1eb95733'; OriginalSourceStartSeconds = 0.25; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.933333; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
+    1531 = @{ File = 'fitness-1531.mp4'; Url = 'https://www.youtube.com/watch?v=uXg7jO_mUJI'; SourcePage = 'https://www.youtube.com/watch?v=uXg7jO_mUJI'; LocalSourceFile = 'fitness-1531-source.mp4'; LocalSourceSha256 = 'c092dfbe62f0ff8a5aa53530cbcfc88b3bf89e3014b419e5bed2679045f35cad'; OriginalSourceSha256 = '2197172639f2c535015063aa13ce9e407cfdd2e3f5c25bdcb5aa7e9a8ce6f688'; OriginalSourceStartSeconds = 26.0; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.0; FramesPerSecond = 20; Crop = 'crop=978:548:132:154'; PingPong = $false; MirrorForAlternation = $false }
+    1532 = @{ File = 'fitness-1532.mp4'; Url = 'https://www.youtube.com/watch?v=nHIt6tLlfUY'; SourcePage = 'https://www.youtube.com/watch?v=nHIt6tLlfUY'; LocalSourceFile = 'fitness-1532-source.mp4'; LocalSourceSha256 = '2311f98dac8429b938c820383a3263116519e640b261cd030ce01136a900413b'; OriginalSourceSha256 = '4df16d26578135cba543a9cf495303570ece595386ad491de2c420ef1eb95733'; OriginalSourceStartSeconds = 0.25; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0.38; DurationSeconds = 1.55; FramesPerSecond = 20; Crop = 'crop=1056:696:0:24,eq=gamma=1.16:contrast=1.04'; PingPong = $false; MirrorForAlternation = $false }
     1533 = @{ File = 'fitness-1533.mp4'; Url = 'https://www.youtube.com/watch?v=pjMhiDcQrNE'; SourcePage = 'https://www.youtube.com/watch?v=pjMhiDcQrNE'; LocalSourceFile = 'fitness-1533-source.mp4'; LocalSourceSha256 = '6dd230c01ae8b35598a6fa65500a80fdaa6728db15a866c82e6c621dd2bdf072'; OriginalSourceSha256 = '71a2dc1cec31d07bc166ca1030886c6fa7038c1292c47ab3c8748076f279f06a'; OriginalSourceStartSeconds = 0.1; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.1041; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1534 = @{ File = 'fitness-1534.mp4'; Url = 'https://www.youtube.com/watch?v=fZoJVVuqY3U'; SourcePage = 'https://www.youtube.com/watch?v=fZoJVVuqY3U'; LocalSourceFile = 'fitness-1534-source.mp4'; LocalSourceSha256 = 'e615f2ba2237ecd1ca99b1fe8a87779f42339c5636d8848f84b165e8c50748e1'; OriginalSourceSha256 = '42f27de4bd743339c8e9a78934f1cb00c2de0569fe1bdd440dfcbba284243ca1'; OriginalSourceStartSeconds = 2.8; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.872533; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1535 = @{ File = 'fitness-1535.mp4'; Url = 'https://www.youtube.com/watch?v=bvsPgBbYF5U'; SourcePage = 'https://www.youtube.com/watch?v=bvsPgBbYF5U'; LocalSourceFile = 'fitness-1535-source.mp4'; LocalSourceSha256 = 'bc9a7f83c56644e88b857192e6aa6f9a885af9bf605e30210d0f57530851bda3'; OriginalSourceSha256 = '45bcbc47006dc352b08141401e4a35350f0b2c6bf436d5c91940b9515da3c8de'; OriginalSourceStartSeconds = 3.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.25; FramesPerSecond = 20; Crop = 'crop=1000:540:140:100'; PingPong = $false; MirrorForAlternation = $false }
-    1540 = @{ File = 'fitness-1540.mp4'; Url = 'https://www.youtube.com/watch?v=mqvlR9YkWAo'; SourcePage = 'https://www.youtube.com/watch?v=mqvlR9YkWAo'; LocalSourceFile = 'fitness-1540-source.mp4'; LocalSourceSha256 = 'e2a8dd7dc246890bc7a69369be81cfe90271ab2d7de23d2ca9f2b95cb179ebb0'; OriginalSourceSha256 = 'f840fa85b77241783bb4916873f2e41d30229f12f7286900266907929ac58400'; OriginalSourceStartSeconds = 17.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.266933; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
+    1535 = @{ File = 'fitness-1535.mp4'; Url = 'https://www.youtube.com/watch?v=bvsPgBbYF5U'; SourcePage = 'https://www.youtube.com/watch?v=bvsPgBbYF5U'; LocalSourceFile = 'fitness-1535-source.mp4'; LocalSourceSha256 = 'bc9a7f83c56644e88b857192e6aa6f9a885af9bf605e30210d0f57530851bda3'; OriginalSourceSha256 = '45bcbc47006dc352b08141401e4a35350f0b2c6bf436d5c91940b9515da3c8de'; OriginalSourceStartSeconds = 3.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0.041; DurationSeconds = 4.2; FramesPerSecond = 20; Crop = 'crop=860:400:168:188'; PingPong = $false; MirrorForAlternation = $false }
+    1540 = @{ File = 'fitness-1540.mp4'; Url = 'https://www.youtube.com/watch?v=mqvlR9YkWAo'; SourcePage = 'https://www.youtube.com/watch?v=mqvlR9YkWAo'; LocalSourceFile = 'fitness-1540-source.mp4'; LocalSourceSha256 = 'e2a8dd7dc246890bc7a69369be81cfe90271ab2d7de23d2ca9f2b95cb179ebb0'; OriginalSourceSha256 = 'f840fa85b77241783bb4916873f2e41d30229f12f7286900266907929ac58400'; OriginalSourceStartSeconds = 17.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.266933; FramesPerSecond = 20; Crop = 'crop=772:720:450:0,pad=772:772:0:6:color=0xF7FAFC'; PingPong = $false; MirrorForAlternation = $false }
 
     # Profile contributor admissions, 22 October 2026.
     1701 = @{ File = 'fitness-1701.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/94-60160cf1c5294.mp4'; SourcePage = 'https://www.caliverse.app/exercises/one-arm-push-up-94'; LocalSourceFile = 'fitness-1701-source.mp4'; LocalSourceSha256 = '491b6754f7ab465f3a32403fa80becadfcc622d9284a9ee5ed19c0cfacd62d44'; OriginalSourceSha256 = 'a3e2d5e578c3f3eb32b8f70e0f5b7eb51dcbd663eefc777ac4c2cb2e288504f5'; OriginalSourceStartSeconds = 2.0; SourceWidth = 1080; SourceHeight = 1080; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 7.966667; FramesPerSecond = 20; Crop = 'crop=1080:1080:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1702 = @{ File = 'fitness-1702.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/-5fbd504eeb33f.mp4'; SourcePage = 'https://www.caliverse.app/exercises/planche-tuck-on-the-floor-535'; LocalSourceFile = 'fitness-1702-source.mp4'; LocalSourceSha256 = 'da9a0b8540dae87f17fc4e442a3a7101b43bed0cc40ce3b4b6c0ab39c6b820ef'; OriginalSourceSha256 = '7ddd532d921fc94e9b3679cc75230f1fc42d057ebdd5134244404b798b62010f'; OriginalSourceStartSeconds = 0; SourceWidth = 1080; SourceHeight = 1080; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 10.6; FramesPerSecond = 20; Crop = 'crop=1080:1080:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1703 = @{ File = 'fitness-1703.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/564-5fcf5437dd698.mp4'; SourcePage = 'https://www.caliverse.app/exercises/crow-564'; LocalSourceFile = 'fitness-1703-source.mp4'; LocalSourceSha256 = 'c829638358362e36f598aabf634778a85ef9cdfa3065389f8911b78346d7a193'; OriginalSourceSha256 = 'f8fa6babeaa2be493d02904acdcc6c98320cf680db312fea085776642fa07b2b'; OriginalSourceStartSeconds = 0; SourceWidth = 1080; SourceHeight = 1080; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 14.9; FramesPerSecond = 20; Crop = 'crop=1080:1080:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1704 = @{ File = 'fitness-1704.mp4'; Url = 'https://www.youtube.com/watch?v=CMaX_UhDml0'; SourcePage = 'https://www.youtube.com/watch?v=CMaX_UhDml0'; LocalSourceFile = 'fitness-1704-source.mp4'; LocalSourceSha256 = 'e0389b6e88c8389e5eb1ad804ff9c6addb252760066f6aa28a1a6ef7f9c82927'; OriginalSourceSha256 = '7acb4761942d156455471bc83843f151768e61d7a1c067bb77d66522791505fb'; OriginalSourceStartSeconds = 182.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 8.7; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1705 = @{ File = 'fitness-1705.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/-65afbd797af3c.mp4'; SourcePage = 'https://www.caliverse.app/exercises/press-to-handstand-1388'; LocalSourceFile = 'fitness-1705-source.mp4'; LocalSourceSha256 = '87ef67677330720a33ad7105014e95c469a5289ba49ae8b07315e99215e04be5'; OriginalSourceSha256 = '31458ac5379c2b8cb599620d69013f0b246bc9de9bbd22a149364d1b305bcf49'; OriginalSourceStartSeconds = 0; SourceWidth = 480; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 13.0; FramesPerSecond = 20; Crop = 'crop=480:480:0:0'; PingPong = $false; MirrorForAlternation = $false }
+    1704 = @{ File = 'fitness-1704.mp4'; Url = 'https://www.youtube.com/watch?v=CMaX_UhDml0'; SourcePage = 'https://www.youtube.com/watch?v=CMaX_UhDml0'; LocalSourceFile = 'fitness-1704-source.mp4'; LocalSourceSha256 = 'e0389b6e88c8389e5eb1ad804ff9c6addb252760066f6aa28a1a6ef7f9c82927'; OriginalSourceSha256 = '7acb4761942d156455471bc83843f151768e61d7a1c067bb77d66522791505fb'; OriginalSourceStartSeconds = 182.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 5.4; DurationSeconds = 3.3; FramesPerSecond = 20; Crop = 'crop=1190:680:26:40,eq=gamma=1.4:brightness=0.045,pad=1190:1190:0:254:white'; PingPong = $false; MirrorForAlternation = $false }
+    1705 = @{ File = 'fitness-1705.mp4'; Url = 'https://cdn.caliverse.app/videos/exercises/-65afbd797af3c.mp4'; SourcePage = 'https://www.caliverse.app/exercises/press-to-handstand-1388'; LocalSourceFile = 'fitness-1705-source.mp4'; LocalSourceSha256 = '87ef67677330720a33ad7105014e95c469a5289ba49ae8b07315e99215e04be5'; OriginalSourceSha256 = '31458ac5379c2b8cb599620d69013f0b246bc9de9bbd22a149364d1b305bcf49'; OriginalSourceStartSeconds = 0; SourceWidth = 480; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 13.0; FramesPerSecond = 20; Crop = 'crop=480:480:0:0,eq=gamma=1.38:contrast=1.07'; PingPong = $false; MirrorForAlternation = $false }
 
     # Precise skill admissions, 23 October 2026.
-    1706 = @{ File = 'fitness-1706.mp4'; Url = 'https://www.youtube.com/watch?v=SGq0FuJe9WM'; SourcePage = 'https://www.youtube.com/watch?v=SGq0FuJe9WM'; LocalSourceFile = 'fitness-1706-source.mp4'; LocalSourceSha256 = 'af5ddf61e9319301680fb64ff643b33039011c4f0b5185c3f431674805737e1b'; OriginalSourceSha256 = '319919fa4e390918d1e8dad8cdd6ad8dd8eb397284e14df96fb709bb44feb296'; OriginalSourceStartSeconds = 62.3; SourceWidth = 854; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.3; FramesPerSecond = 20; Crop = 'crop=854:480:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1707 = @{ File = 'fitness-1707.mp4'; Url = 'https://www.youtube.com/watch?v=E87oiDd1L10'; SourcePage = 'https://www.youtube.com/watch?v=E87oiDd1L10'; LocalSourceFile = 'fitness-1707-source.mp4'; LocalSourceSha256 = 'cd1eed8bfc6b3fc4f4bde8dc7c2637cd716d54e04c8a37a644f913d4d4f1b55a'; OriginalSourceSha256 = 'f0a6804edb733294a12e53842decb0430bf0f4d9ec6dee7391e32c092ad34981'; OriginalSourceStartSeconds = 33.4; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.4; FramesPerSecond = 20; Crop = 'crop=640:360:0:0'; PingPong = $false; MirrorForAlternation = $false }
+    1706 = @{ File = 'fitness-1706.mp4'; Url = 'https://www.youtube.com/watch?v=SGq0FuJe9WM'; SourcePage = 'https://www.youtube.com/watch?v=SGq0FuJe9WM'; LocalSourceFile = 'fitness-1706-source.mp4'; LocalSourceSha256 = 'af5ddf61e9319301680fb64ff643b33039011c4f0b5185c3f431674805737e1b'; OriginalSourceSha256 = '319919fa4e390918d1e8dad8cdd6ad8dd8eb397284e14df96fb709bb44feb296'; OriginalSourceStartSeconds = 62.3; SourceWidth = 854; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0.05; DurationSeconds = 3.24; FramesPerSecond = 20; Crop = 'crop=704:392:52:0'; PingPong = $false; MirrorForAlternation = $false }
+    1707 = @{ File = 'fitness-1707.mp4'; Url = 'https://www.youtube.com/watch?v=E87oiDd1L10'; SourcePage = 'https://www.youtube.com/watch?v=E87oiDd1L10'; LocalSourceFile = 'fitness-1707-source.mp4'; LocalSourceSha256 = 'cd1eed8bfc6b3fc4f4bde8dc7c2637cd716d54e04c8a37a644f913d4d4f1b55a'; OriginalSourceSha256 = 'f0a6804edb733294a12e53842decb0430bf0f4d9ec6dee7391e32c092ad34981'; OriginalSourceStartSeconds = 33.4; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.34; FramesPerSecond = 20; Crop = 'crop=386:284:22:72'; PingPong = $false; MirrorForAlternation = $false }
     1708 = @{ File = 'fitness-1708.mp4'; Url = 'https://www.youtube.com/watch?v=XlkrqSnLRMM'; SourcePage = 'https://www.youtube.com/watch?v=XlkrqSnLRMM'; LocalSourceFile = 'fitness-1708-source.mp4'; LocalSourceSha256 = '85929cc16924f246ccb47ed3b05b60ccbb418a8d66e0ad6538775a26e724e7aa'; OriginalSourceSha256 = 'f2eff019a42c649e9e0816635d258ab5d65ec362f6853092eed2026ee9b46660'; OriginalSourceStartSeconds = 52.3; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.768435; FramesPerSecond = 20; Crop = 'crop=640:360:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1709 = @{ File = 'fitness-1709.mp4'; Url = 'https://www.youtube.com/watch?v=_Gln69TxkOo'; SourcePage = 'https://www.youtube.com/watch?v=_Gln69TxkOo'; LocalSourceFile = 'fitness-1709-source.mp4'; LocalSourceSha256 = '79f89f5154aaacfe949deea030843c41cf4c35137f2b21ba7f67a9c9cd5d17ff'; OriginalSourceSha256 = '84f7bb8df109b4f9fb72deaa1ca819800eb51c5f9d883400f32dbc70e61bcfde'; OriginalSourceStartSeconds = 33.0; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 7.6; FramesPerSecond = 20; Crop = 'crop=640:360:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1710 = @{ File = 'fitness-1710.mp4'; Url = 'https://www.youtube.com/watch?v=Xzw3k5THr-Y'; SourcePage = 'https://www.youtube.com/watch?v=Xzw3k5THr-Y'; LocalSourceFile = 'fitness-1710-source.mp4'; LocalSourceSha256 = 'd299d7e056d7febc45ae37c97a25dadee195eb7b49470f145ba52d62266b21f7'; OriginalSourceSha256 = 'd36396a759ba52e3c2eadbb1eb87c149ad30787c5ac85a39098950f0d67512d8'; OriginalSourceStartSeconds = 96.7; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.169833; FramesPerSecond = 20; Crop = 'crop=640:360:0:0'; PingPong = $false; MirrorForAlternation = $false }
+    1710 = @{ File = 'fitness-1710.mp4'; Url = 'https://www.youtube.com/watch?v=Xzw3k5THr-Y'; SourcePage = 'https://www.youtube.com/watch?v=Xzw3k5THr-Y'; LocalSourceFile = 'fitness-1710-source.mp4'; LocalSourceSha256 = 'd299d7e056d7febc45ae37c97a25dadee195eb7b49470f145ba52d62266b21f7'; OriginalSourceSha256 = 'd36396a759ba52e3c2eadbb1eb87c149ad30787c5ac85a39098950f0d67512d8'; OriginalSourceStartSeconds = 96.7; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.169833; FramesPerSecond = 20; Crop = 'crop=286:286:290:46'; PingPong = $false; MirrorForAlternation = $false }
     1711 = @{ File = 'fitness-1711.mp4'; Url = 'https://www.youtube.com/watch?v=cjL0-4DbpYY'; SourcePage = 'https://www.youtube.com/watch?v=cjL0-4DbpYY'; LocalSourceFile = 'fitness-1711-source.mp4'; LocalSourceSha256 = '121ac6f5fcd84572a68586498a3954df8632ffb57495b71d4adce6eee2ce0129'; OriginalSourceSha256 = '51e47633310139575e24944c1d3dd05e405c0ba840365d41f4980a0909210e3b'; OriginalSourceStartSeconds = 36.5; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 11.5; FramesPerSecond = 20; Crop = 'crop=640:360:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1712 = @{ File = 'fitness-1712.mp4'; Url = 'https://www.youtube.com/watch?v=hLKoKIAp6Eg'; SourcePage = 'https://www.youtube.com/watch?v=hLKoKIAp6Eg'; LocalSourceFile = 'fitness-1712-source.mp4'; LocalSourceSha256 = 'a30d44b7571f54ad6c79764a6b2d1f3eed840da3c88a6114cb6cac77ecf6eb21'; OriginalSourceSha256 = '907097ac2954bbc900ce8cbc3f1e9a7113fb70dae194e8bff4d1f41dd6788599'; OriginalSourceStartSeconds = 0.1; SourceWidth = 854; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 6.68; FramesPerSecond = 20; Crop = 'crop=854:480:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1713 = @{ File = 'fitness-1713.mp4'; Url = 'https://www.youtube.com/watch?v=7K9f-rJ3Zf8'; SourcePage = 'https://www.youtube.com/watch?v=7K9f-rJ3Zf8'; LocalSourceFile = 'fitness-1713-source.mp4'; LocalSourceSha256 = '33c210e34d78e43838a2141adcf051551b03bf7166d9f70a1a5cf6b1e70ee51c'; OriginalSourceSha256 = '802c14012a2e17e42b28d8d212ed239c2e077f6ea83563065036f59e0490f863'; OriginalSourceStartSeconds = 78.0; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 10.5; FramesPerSecond = 20; Crop = 'crop=640:360:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1714 = @{ File = 'fitness-1714.mp4'; Url = 'https://www.youtube.com/watch?v=MhmCsj-EpJw'; SourcePage = 'https://www.youtube.com/watch?v=MhmCsj-EpJw'; LocalSourceFile = 'fitness-1714-source.mp4'; LocalSourceSha256 = '5bb89221f59e750bd37ce42e7f6e0bf3d6a0622e2c81e754175de5b87b3aad92'; OriginalSourceSha256 = '5388c4f6414faaa3795b0e798635e08a7192488d4aab34cf4d8a4563793c0424'; OriginalSourceStartSeconds = 30.0; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 20.6; FramesPerSecond = 20; Crop = 'crop=640:360:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1715 = @{ File = 'fitness-1715.mp4'; Url = 'https://www.youtube.com/watch?v=dKy4QoU6Mv0'; SourcePage = 'https://www.youtube.com/watch?v=dKy4QoU6Mv0'; LocalSourceFile = 'fitness-1715-source.mp4'; LocalSourceSha256 = 'b8350f2ca76197b9a30aaa7cdb50d48b2fa3965dacdf94d8dd7112287daec709'; OriginalSourceSha256 = 'eba1ba038e9d78fa9cbb8b5bb960fc5bd12176d109d0ba644382732cfcf3db83'; OriginalSourceStartSeconds = 110.2; SourceWidth = 854; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.0; FramesPerSecond = 20; Crop = 'crop=854:480:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1716 = @{ File = 'fitness-1716.mp4'; Url = 'https://www.youtube.com/watch?v=dKy4QoU6Mv0'; SourcePage = 'https://www.youtube.com/watch?v=dKy4QoU6Mv0'; LocalSourceFile = 'fitness-1716-source.mp4'; LocalSourceSha256 = 'a59c31b07ae6b7d425536888f4d9367fce2ef99e1786a80a791ee4b0b749cd4a'; OriginalSourceSha256 = 'eba1ba038e9d78fa9cbb8b5bb960fc5bd12176d109d0ba644382732cfcf3db83'; OriginalSourceStartSeconds = 51.4; SourceWidth = 854; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.1; FramesPerSecond = 20; Crop = 'crop=854:480:0:0'; PingPong = $false; MirrorForAlternation = $false }
+    1715 = @{ File = 'fitness-1715.mp4'; Url = 'https://www.youtube.com/watch?v=dKy4QoU6Mv0'; SourcePage = 'https://www.youtube.com/watch?v=dKy4QoU6Mv0'; LocalSourceFile = 'fitness-1715-source.mp4'; LocalSourceSha256 = 'b8350f2ca76197b9a30aaa7cdb50d48b2fa3965dacdf94d8dd7112287daec709'; OriginalSourceSha256 = 'eba1ba038e9d78fa9cbb8b5bb960fc5bd12176d109d0ba644382732cfcf3db83'; OriginalSourceStartSeconds = 110.2; SourceWidth = 854; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.0; FramesPerSecond = 20; Crop = 'crop=734:404:120:76,eq=gamma=1.20:contrast=1.05'; PingPong = $false; MirrorForAlternation = $false }
+    1716 = @{ File = 'fitness-1716.mp4'; Url = 'https://www.youtube.com/watch?v=dKy4QoU6Mv0'; SourcePage = 'https://www.youtube.com/watch?v=dKy4QoU6Mv0'; LocalSourceFile = 'fitness-1716-source.mp4'; LocalSourceSha256 = 'a59c31b07ae6b7d425536888f4d9367fce2ef99e1786a80a791ee4b0b749cd4a'; OriginalSourceSha256 = 'eba1ba038e9d78fa9cbb8b5bb960fc5bd12176d109d0ba644382732cfcf3db83'; OriginalSourceStartSeconds = 51.4; SourceWidth = 854; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.1; FramesPerSecond = 20; Crop = 'crop=854:364:0:116-76*clip((t-1.04)/0.08\,0\,1)*clip((1.36-t)/0.12\,0\,1),pad=854:854:0:244:white'; PingPong = $false; MirrorForAlternation = $false }
 
     # Ability gap additions, 23 October 2026.
-    1717 = @{ File = 'fitness-1717.mp4'; Url = 'https://www.youtube.com/watch?v=SfLaCKaljU4'; SourcePage = 'https://gmb.io/press-handstand/'; LocalSourceFile = 'fitness-1717-source.mp4'; LocalSourceSha256 = 'd2545d0d24c707ce13bd1e14d00612e6c68288a271c116376f79a4c77995d15f'; OriginalSourceSha256 = '15806ef342cbcad845148d0db0f842ca2713a63a86ba1442856750a64432ab1f'; OriginalSourceStartSeconds = 575.0; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.1; FramesPerSecond = 20; Crop = 'crop=640:360:0:0'; PingPong = $false; MirrorForAlternation = $false }
+    1717 = @{ File = 'fitness-1717.mp4'; Url = 'https://www.youtube.com/watch?v=SfLaCKaljU4'; SourcePage = 'https://gmb.io/press-handstand/'; LocalSourceFile = 'fitness-1717-source.mp4'; LocalSourceSha256 = 'd2545d0d24c707ce13bd1e14d00612e6c68288a271c116376f79a4c77995d15f'; OriginalSourceSha256 = '15806ef342cbcad845148d0db0f842ca2713a63a86ba1442856750a64432ab1f'; OriginalSourceStartSeconds = 575.0; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.1; FramesPerSecond = 20; Crop = 'crop=400:360:122:0,pad=400:400:0:20:white'; PingPong = $false; MirrorForAlternation = $false }
 
 
     # ZoPD gap admissions, 24 October 2026.
     1718 = @{ File = 'fitness-1718.mp4'; Url = 'https://www.fig-aerobic.com/apiv3/video/getVideo/1349559/19082325_hd.mp4'; SourcePage = 'https://www.fig-aerobic.com/B-186-STRADDLE-PLANCHE_a695.html'; LocalSourceFile = 'fitness-1718-source.mp4'; LocalSourceSha256 = '9dc2f8ecb95703cb0f9014827351059eb23f350605b5599e1bf67b4b7e700964'; OriginalSourceSha256 = '6f8e5a12b3bce677c48f08070f4b22a34e1a049945a63b0e4cf78d6a56a5b71a'; OriginalSourceStartSeconds = 6.6; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 7.6; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1719 = @{ File = 'fitness-1719.mp4'; Url = 'https://www.youtube.com/watch?v=4IISjdSCw5k'; SourcePage = 'https://www.youtube.com/watch?v=4IISjdSCw5k'; LocalSourceFile = 'fitness-1719-source.mp4'; LocalSourceSha256 = '8eb3cdddc1d4a487c795d53d34d35a61b220fc712fd36b7576a7c79e0ec613bf'; OriginalSourceSha256 = 'e617137b15293ea9ad39145601c88f6e46c0fbbcb484c9ee983aa0db4af12c40'; OriginalSourceStartSeconds = 2.2; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.0; FramesPerSecond = 20; Crop = 'crop=1280:720:0:0'; PingPong = $false; MirrorForAlternation = $false }
     # Anatomical variety admissions, 26 October 2026.
-    1720 = @{ File = 'variety-1720.mp4'; Url = 'https://www.youtube.com/watch?v=9bb6cLmKf1U'; SourcePage = 'https://www.southtees.nhs.uk/services/physiotherapy/hand-therapy/hand-therapy-exercise-videos/'; LocalSourceFile = 'variety-1720-source.mp4'; LocalSourceSha256 = 'a414d289324b4ed387715782b7c12ba6b60f5e7634fe4fd444d6ad314bdfaf66'; OriginalSourceSha256 = '3e2d19c0d4497e82407eaa7dc8432fb9d61afdc0b60b681252081a53fae44dd8'; OriginalSourceStartSeconds = 31.1; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 7.6; FramesPerSecond = 20; Crop = 'crop=900:570:0:0,pad=900:900:0:165:white'; PingPong = $false; MirrorForAlternation = $false }
-    1721 = @{ File = 'variety-1721.mp4'; Url = 'https://www.youtube.com/watch?v=9bb6cLmKf1U'; SourcePage = 'https://www.southtees.nhs.uk/services/physiotherapy/hand-therapy/hand-therapy-exercise-videos/'; LocalSourceFile = 'variety-1721-source.mp4'; LocalSourceSha256 = '685560bbd95cf43c2e767d24d99d9ecd2b8a38a77d6d4893c20cb7632d1e72f8'; OriginalSourceSha256 = '3e2d19c0d4497e82407eaa7dc8432fb9d61afdc0b60b681252081a53fae44dd8'; OriginalSourceStartSeconds = 47.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 12.3; FramesPerSecond = 20; Crop = 'crop=1040:500:0:30,pad=1040:1040:0:270:white'; PingPong = $false; MirrorForAlternation = $false }
+    1720 = @{ File = 'variety-1720.mp4'; Url = 'https://www.youtube.com/watch?v=9bb6cLmKf1U'; SourcePage = 'https://www.southtees.nhs.uk/services/physiotherapy/hand-therapy/hand-therapy-exercise-videos/'; LocalSourceFile = 'variety-1720-source.mp4'; LocalSourceSha256 = 'a414d289324b4ed387715782b7c12ba6b60f5e7634fe4fd444d6ad314bdfaf66'; OriginalSourceSha256 = '3e2d19c0d4497e82407eaa7dc8432fb9d61afdc0b60b681252081a53fae44dd8'; OriginalSourceStartSeconds = 31.1; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 7.6; FramesPerSecond = 20; Crop = 'crop=700:492:138:32,pad=700:700:0:104:white'; PingPong = $false; MirrorForAlternation = $false }
+    1721 = @{ File = 'variety-1721.mp4'; Url = 'https://www.youtube.com/watch?v=9bb6cLmKf1U'; SourcePage = 'https://www.southtees.nhs.uk/services/physiotherapy/hand-therapy/hand-therapy-exercise-videos/'; LocalSourceFile = 'variety-1721-source.mp4'; LocalSourceSha256 = '685560bbd95cf43c2e767d24d99d9ecd2b8a38a77d6d4893c20cb7632d1e72f8'; OriginalSourceSha256 = '3e2d19c0d4497e82407eaa7dc8432fb9d61afdc0b60b681252081a53fae44dd8'; OriginalSourceStartSeconds = 47.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0.16; DurationSeconds = 10.12; FramesPerSecond = 20; Crop = 'crop=674:602:390:92'; PingPong = $false; MirrorForAlternation = $false }
     1722 = @{ File = 'variety-1722.mp4'; Url = 'https://www.youtube.com/watch?v=9bb6cLmKf1U'; SourcePage = 'https://www.southtees.nhs.uk/services/physiotherapy/hand-therapy/hand-therapy-exercise-videos/'; LocalSourceFile = 'variety-1722-source.mp4'; LocalSourceSha256 = '69f135eb76a1385b682f18d9520e2b324e52c93a35c1e122a0060ba82c68b9b7'; OriginalSourceSha256 = '3e2d19c0d4497e82407eaa7dc8432fb9d61afdc0b60b681252081a53fae44dd8'; OriginalSourceStartSeconds = 117; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 12; FramesPerSecond = 20; Crop = 'crop=800:720:400:0,pad=800:800:0:40:white'; PingPong = $false; MirrorForAlternation = $false }
     1723 = @{ File = 'variety-1723.mp4'; Url = 'https://www.youtube.com/watch?v=FCayWbsOeN4'; SourcePage = 'https://www.chcpmsk.org.uk/uploads/resource/document/65/Thumb_osteoarthritis_exercises_-_MODERATE.pdf'; LocalSourceFile = 'variety-1723-source.mp4'; LocalSourceSha256 = '995c37753c70dbe99fd9166478353979409a81b860dd24c568808301c77ea469'; OriginalSourceSha256 = 'f95bc80f24f2dbca1330b9c4d7ee89a702430b2fef622d01f65aab23ebfab342'; OriginalSourceStartSeconds = 1; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 10; FramesPerSecond = 20; Crop = 'crop=900:510:200:210,pad=900:900:0:195:white'; PingPong = $false; MirrorForAlternation = $false }
     1724 = @{ File = 'variety-1724.mp4'; Url = 'https://www.youtube.com/watch?v=0ZCNRqVqP68'; SourcePage = 'https://www.youtube.com/watch?v=0ZCNRqVqP68'; LocalSourceFile = 'variety-1724-source.mp4'; LocalSourceSha256 = '48081fd9f5a4304e5ee345f1fdb99adcf678c1ecb829f7eb69aaf0f30e917a5c'; OriginalSourceSha256 = '2e4f42b04b4a51dcb2f9d81c7aba97f88cc4a929cab19d0f6a5ffd2a3343243d'; OriginalSourceStartSeconds = 0.25; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 10.3; FramesPerSecond = 20; Crop = 'crop=640:720:0:0,pad=720:720:40:0:white'; PingPong = $false; MirrorForAlternation = $false }
-    1725 = @{ File = 'variety-1725.mp4'; Url = 'https://www.youtube.com/watch?v=0ZCNRqVqP68'; SourcePage = 'https://www.youtube.com/watch?v=0ZCNRqVqP68'; LocalSourceFile = 'variety-1725-source.mp4'; LocalSourceSha256 = '13448932ce4424e481f35deb9b26fd0809a6e052cf7bf8e114f4360d997d1c80'; OriginalSourceSha256 = '2e4f42b04b4a51dcb2f9d81c7aba97f88cc4a929cab19d0f6a5ffd2a3343243d'; OriginalSourceStartSeconds = 23.55; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 26.15; FramesPerSecond = 20; Crop = 'crop=640:720:0:0,pad=720:720:40:0:white'; PingPong = $false; MirrorForAlternation = $false }
+    1725 = @{ File = 'variety-1725.mp4'; Url = 'https://www.youtube.com/watch?v=0ZCNRqVqP68'; SourcePage = 'https://www.youtube.com/watch?v=0ZCNRqVqP68'; LocalSourceFile = 'variety-1725-source.mp4'; LocalSourceSha256 = '13448932ce4424e481f35deb9b26fd0809a6e052cf7bf8e114f4360d997d1c80'; OriginalSourceSha256 = '2e4f42b04b4a51dcb2f9d81c7aba97f88cc4a929cab19d0f6a5ffd2a3343243d'; OriginalSourceStartSeconds = 23.55; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 6.4; DurationSeconds = 16.8; FramesPerSecond = 20; Crop = 'crop=640:640:0:0'; PingPong = $false; MirrorForAlternation = $false }
     # Anatomical variety admissions, 26 October 2026.
-    1726 = @{ File = 'variety-1726.mp4'; Url = 'https://media.physitrack.com/exercises/f463ad6d-9548-48a8-a3af-6156c89b49ea/en/video_1280x720.mp4'; SourcePage = 'https://us.physitrack.com/home-exercise-video/supine-butterfly-stretch'; LocalSourceFile = 'variety-1726-source.mp4'; LocalSourceSha256 = '96306867952c3a4ca902a2740a4909e9924109a0360e4f59ce40d26a20ce717a'; OriginalSourceSha256 = 'c6877734a67c3166c764202ef141bab6e97e12c7f0bd181999a03ab8f8ad5a7f'; OriginalSourceStartSeconds = 1.4; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9; FramesPerSecond = 20; Crop = 'crop=940:560:180:100,pad=940:940:0:190:black'; PingPong = $false; MirrorForAlternation = $false }
-    1727 = @{ File = 'variety-1727.mp4'; Url = 'https://www.youtube.com/watch?v=ntP8eQY74Cw'; SourcePage = 'https://www.youtube.com/watch?v=ntP8eQY74Cw'; LocalSourceFile = 'variety-1727-source.mp4'; LocalSourceSha256 = '8980c6cecd1b0b17923f9fd81f4c9193eab5b49e6b8a92754637ee35fefabb72'; OriginalSourceSha256 = '6afc4c9db57c69945756f6fe32e5bf1905dccbcb817407568c400c508aa40843'; OriginalSourceStartSeconds = 1103.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.5; FramesPerSecond = 20; Crop = 'crop=900:720:150:0,pad=900:900:0:90:white'; PingPong = $false; MirrorForAlternation = $false }
+    1726 = @{ File = 'variety-1726.mp4'; Url = 'https://media.physitrack.com/exercises/f463ad6d-9548-48a8-a3af-6156c89b49ea/en/video_1280x720.mp4'; SourcePage = 'https://us.physitrack.com/home-exercise-video/supine-butterfly-stretch'; LocalSourceFile = 'variety-1726-source.mp4'; LocalSourceSha256 = '96306867952c3a4ca902a2740a4909e9924109a0360e4f59ce40d26a20ce717a'; OriginalSourceSha256 = 'c6877734a67c3166c764202ef141bab6e97e12c7f0bd181999a03ab8f8ad5a7f'; OriginalSourceStartSeconds = 1.4; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9; FramesPerSecond = 20; Crop = 'crop=938:532:170:94'; PingPong = $false; MirrorForAlternation = $false }
+    1727 = @{ File = 'variety-1727.mp4'; Url = 'https://www.youtube.com/watch?v=ntP8eQY74Cw'; SourcePage = 'https://www.youtube.com/watch?v=ntP8eQY74Cw'; LocalSourceFile = 'variety-1727-source.mp4'; LocalSourceSha256 = '8980c6cecd1b0b17923f9fd81f4c9193eab5b49e6b8a92754637ee35fefabb72'; OriginalSourceSha256 = '6afc4c9db57c69945756f6fe32e5bf1905dccbcb817407568c400c508aa40843'; OriginalSourceStartSeconds = 1103.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.5; FramesPerSecond = 20; Crop = 'crop=764:720:266:0'; PingPong = $false; MirrorForAlternation = $false }
     1728 = @{ File = 'variety-1728.mp4'; Url = 'https://www.youtube.com/watch?v=ptnwi13j6v8'; SourcePage = 'https://www.youtube.com/watch?v=ptnwi13j6v8'; LocalSourceFile = 'variety-1728-source.mp4'; LocalSourceSha256 = 'bdb30d8f587b41f772087af85c43b228a0407d60b6e5b41a0800017d5ca6a91e'; OriginalSourceSha256 = '265d15149042abc55c43fa670aacd0a4472664616de8916528976322d54a7f43'; OriginalSourceStartSeconds = 99.2; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.6; FramesPerSecond = 20; Crop = 'crop=640:370:300:340,pad=640:640:0:135:white'; PingPong = $false; MirrorForAlternation = $false }
     1729 = @{ File = 'variety-1729.mp4'; Url = 'https://www.youtube.com/watch?v=ptnwi13j6v8'; SourcePage = 'https://www.youtube.com/watch?v=ptnwi13j6v8'; LocalSourceFile = 'variety-1729-source.mp4'; LocalSourceSha256 = 'f5e0bb5611a2e7bcb3e67ccc482481e9b60331ccad9c4b4b60f9bbe2d7c714bf'; OriginalSourceSha256 = '265d15149042abc55c43fa670aacd0a4472664616de8916528976322d54a7f43'; OriginalSourceStartSeconds = 504.2; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.6; FramesPerSecond = 20; Crop = 'crop=600:510:340:200,pad=600:600:0:45:white'; PingPong = $false; MirrorForAlternation = $false }
     1730 = @{ File = 'post-filter-1730.mp4'; Url = 'https://www.youtube.com/watch?v=BRF4EICO2G0'; SourcePage = 'https://www.handhealth.com/finger-fitness'; LocalSourceFile = 'post-filter-1730-source.mp4'; LocalSourceSha256 = 'ad5f22be8ac3d3fea40a9e3fb4d9edfb3fa8e61a40cd1ded60371a6ac2a298be'; OriginalSourceSha256 = '7de2ef8a4b0a96a4d429e62fcc85b3277111375cdda584f4c98fe41577f0c65d'; OriginalSourceStartSeconds = 82; SourceWidth = 600; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 32.8; FramesPerSecond = 20; Crop = 'crop=600:420:0:60,pad=600:600:0:90:white'; PingPong = $false; MirrorForAlternation = $false }
@@ -11300,29 +11402,29 @@
     1735 = @{ File = 'post-filter-1735.mp4'; Url = 'https://www.youtube.com/watch?v=AWWa3QltAH4'; SourcePage = 'https://www.youtube.com/watch?v=AWWa3QltAH4'; LocalSourceFile = 'post-filter-1735-source.mp4'; LocalSourceSha256 = '5841818130ff2f011d5e6283bc100207a6e054cf4f93491b46f6906e6056ea06'; OriginalSourceSha256 = 'a94fef5be763bbe69f73008fc549bb082bc0b06e1ecd1561a331c91b04adfeda'; OriginalSourceStartSeconds = 28; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.4; FramesPerSecond = 20; Crop = 'crop=1280:650:0:70,pad=1280:1280:0:315:white'; PingPong = $false; MirrorForAlternation = $false }
     1736 = @{ File = 'post-filter-1736.mp4'; Url = 'https://www.youtube.com/watch?v=f--wJV22Kas'; SourcePage = 'https://www.youtube.com/watch?v=f--wJV22Kas'; LocalSourceFile = 'post-filter-1736-source.mp4'; LocalSourceSha256 = 'a577018ad3d00bb39e684507c5e6b298dab310307ef6c66cb5802af78395d353'; OriginalSourceSha256 = '74c066ee6dd5511b50ccf381327f1014274b529859b552ca73743fde50c58656'; OriginalSourceStartSeconds = 47; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.4; FramesPerSecond = 20; Crop = 'crop=700:600:350:100,pad=700:700:0:50:white'; PingPong = $false; MirrorForAlternation = $false }
     1737 = @{ File = 'post-filter-1737.mp4'; Url = 'https://www.youtube.com/watch?v=bLbvNBUlORY'; SourcePage = 'https://www.youtube.com/watch?v=bLbvNBUlORY'; LocalSourceFile = 'post-filter-1737-source.mp4'; LocalSourceSha256 = 'd6cc2ca4f6ed742de108d65f1afac55426d3e2f15ef472759952dd6718a9d0c8'; OriginalSourceSha256 = '3846658ed0e0d35aa60617f2ff77f8a1c247e591698bb5afe0e56c5242f174b3'; OriginalSourceStartSeconds = 20; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.4; FramesPerSecond = 20; Crop = 'crop=600:480:350:220,pad=600:600:0:60:white'; PingPong = $false; MirrorForAlternation = $false }
-    1738 = @{ File = 'post-filter-1738.mp4'; Url = 'https://www.youtube.com/watch?v=kt0lxacUAAs'; SourcePage = 'https://www.erca.go.jp/yobou/event/r02remote02/'; LocalSourceFile = 'post-filter-1738-source.mp4'; LocalSourceSha256 = '1301276f357f69c53f0e6da6b3de5e4605d14d88411319d98a86e90112235b85'; OriginalSourceSha256 = 'eb1d2164f100f446889242db4f23bdeb0d1f7e09a23e5f750439bdd481647d93'; OriginalSourceStartSeconds = 778.3; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 12.2; FramesPerSecond = 20; Crop = 'crop=460:580:150:80,pad=580:580:60:0:white'; PingPong = $false; MirrorForAlternation = $false }
-    1739 = @{ File = 'post-filter-1739.mp4'; Url = 'https://www.youtube.com/watch?v=kt0lxacUAAs'; SourcePage = 'https://www.erca.go.jp/yobou/event/r02remote02/'; LocalSourceFile = 'post-filter-1739-source.mp4'; LocalSourceSha256 = '251bca971d59adf7df38bb7732ac4cbd451050728c66be477aade2ae213964c0'; OriginalSourceSha256 = 'eb1d2164f100f446889242db4f23bdeb0d1f7e09a23e5f750439bdd481647d93'; OriginalSourceStartSeconds = 939.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 12.2; FramesPerSecond = 20; Crop = 'crop=460:580:150:80,pad=580:580:60:0:white'; PingPong = $false; MirrorForAlternation = $false }
-    1740 = @{ File = 'post-filter-1740.mp4'; Url = 'https://www.youtube.com/watch?v=kt0lxacUAAs'; SourcePage = 'https://www.erca.go.jp/yobou/event/r02remote02/'; LocalSourceFile = 'post-filter-1740-source.mp4'; LocalSourceSha256 = '97821394c3bba03c7ec50df6bb9261317452fea2491f56225b66b18826b1a279'; OriginalSourceSha256 = 'eb1d2164f100f446889242db4f23bdeb0d1f7e09a23e5f750439bdd481647d93'; OriginalSourceStartSeconds = 993.1; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 15.1; FramesPerSecond = 20; Crop = 'crop=460:580:150:80,pad=580:580:60:0:white'; PingPong = $false; MirrorForAlternation = $false }
-    1752 = @{ File = 'ordinary-1752.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/0710/DOD_100484585/DOD_100484585.mp4'; SourcePage = 'https://www.dvidshub.net/video/154518/fit-duty-pilates-1-legs-core'; LocalSourceFile = 'ordinary-1752-source.mp4'; LocalSourceSha256 = '7b4104933c95bc22e5546233532764e8940d0834d2df75e0c9852a1e75787fc5'; OriginalSourceSha256 = '56ad45f5b01a18390bac69559721f8dbfb434212a7479f1173f50a47ff0a1b02'; OriginalSourceStartSeconds = 1070.85; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 6.533333; FramesPerSecond = 15; Crop = 'crop=360:300:252:130,pad=360:360:0:30:black'; PingPong = $false; MirrorForAlternation = $false }
-    1753 = @{ File = 'ordinary-1753.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/0710/DOD_100484579/DOD_100484579.mp4'; SourcePage = 'https://www.dvidshub.net/video/154516/fit-duty-pilates-3-hips-upper-legs'; LocalSourceFile = 'ordinary-1753-source.mp4'; LocalSourceSha256 = 'c8262cbefdcf712f5824aa789c21afda56f276de932ae8ce0d11d02c97e62ff8'; OriginalSourceSha256 = 'd81de4107c37f481da82f15c08bfb41eab598097b38059fce84412a3dd9300ef'; OriginalSourceStartSeconds = 535.266667; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.733333; FramesPerSecond = 15; Crop = 'crop=312:208:86:190,pad=312:312:0:52:black'; PingPong = $false; MirrorForAlternation = $false }
-    1754 = @{ File = 'ordinary-1754.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/0710/DOD_100484579/DOD_100484579.mp4'; SourcePage = 'https://www.dvidshub.net/video/154516/fit-duty-pilates-3-hips-upper-legs'; LocalSourceFile = 'ordinary-1754-source.mp4'; LocalSourceSha256 = '863117f0f67fc30e706e3c0037a942403bdb98beb759ff10b31dec9a4ba9f933'; OriginalSourceSha256 = 'd81de4107c37f481da82f15c08bfb41eab598097b38059fce84412a3dd9300ef'; OriginalSourceStartSeconds = 1026.27; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.933333; FramesPerSecond = 15; Crop = 'crop=444:370:130:110,pad=444:444:0:37:black'; PingPong = $false; MirrorForAlternation = $false }
-    1755 = @{ File = 'ordinary-1755.mp4'; Url = 'https://upload.wikimedia.org/wikipedia/commons/1/16/Basic_single_leg_squat.webm'; SourcePage = 'https://commons.wikimedia.org/wiki/File:Basic_single_leg_squat.webm'; LocalSourceFile = 'ordinary-1755-source.mp4'; LocalSourceSha256 = 'c29f6cbf8cab23b55e6b7cef715739cf55ad6a5609309da8768214b3b6104218'; OriginalSourceSha256 = 'ab4602823ad00de3409eb50d2c65c6b1ce5566c5dca6753555ff2b19107db88e'; OriginalSourceStartSeconds = 1.27; SourceWidth = 480; SourceHeight = 640; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.433333; FramesPerSecond = 30; Crop = 'crop=280:320:110:142,pad=320:320:20:0:black'; PingPong = $false; MirrorForAlternation = $false }
+    1738 = @{ File = 'post-filter-1738.mp4'; Url = 'https://www.youtube.com/watch?v=kt0lxacUAAs'; SourcePage = 'https://www.erca.go.jp/yobou/event/r02remote02/'; LocalSourceFile = 'post-filter-1738-source.mp4'; LocalSourceSha256 = '1301276f357f69c53f0e6da6b3de5e4605d14d88411319d98a86e90112235b85'; OriginalSourceSha256 = 'eb1d2164f100f446889242db4f23bdeb0d1f7e09a23e5f750439bdd481647d93'; OriginalSourceStartSeconds = 778.3; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 12.2; FramesPerSecond = 20; Crop = 'crop=306:546:206:102,pad=560:560:126:0:color=0xF7FAFC'; PingPong = $false; MirrorForAlternation = $false }
+    1739 = @{ File = 'post-filter-1739.mp4'; Url = 'https://www.youtube.com/watch?v=kt0lxacUAAs'; SourcePage = 'https://www.erca.go.jp/yobou/event/r02remote02/'; LocalSourceFile = 'post-filter-1739-source.mp4'; LocalSourceSha256 = '251bca971d59adf7df38bb7732ac4cbd451050728c66be477aade2ae213964c0'; OriginalSourceSha256 = 'eb1d2164f100f446889242db4f23bdeb0d1f7e09a23e5f750439bdd481647d93'; OriginalSourceStartSeconds = 939.5; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 1.168; DurationSeconds = 10.644; FramesPerSecond = 20; Crop = 'crop=298:530:208:118,pad=550:550:126:0:color=0xF7FAFC'; PingPong = $false; MirrorForAlternation = $false }
+    1740 = @{ File = 'post-filter-1740.mp4'; Url = 'https://www.youtube.com/watch?v=kt0lxacUAAs'; SourcePage = 'https://www.erca.go.jp/yobou/event/r02remote02/'; LocalSourceFile = 'post-filter-1740-source.mp4'; LocalSourceSha256 = '97821394c3bba03c7ec50df6bb9261317452fea2491f56225b66b18826b1a279'; OriginalSourceSha256 = 'eb1d2164f100f446889242db4f23bdeb0d1f7e09a23e5f750439bdd481647d93'; OriginalSourceStartSeconds = 993.1; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 15.1; FramesPerSecond = 20; Crop = 'crop=304:558:202:90,pad=576:576:136:0:color=0xF7FAFC'; PingPong = $false; MirrorForAlternation = $false }
+    1752 = @{ File = 'ordinary-1752.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/0710/DOD_100484585/DOD_100484585.mp4'; SourcePage = 'https://www.dvidshub.net/video/154518/fit-duty-pilates-1-legs-core'; LocalSourceFile = 'ordinary-1752-source.mp4'; LocalSourceSha256 = '7b4104933c95bc22e5546233532764e8940d0834d2df75e0c9852a1e75787fc5'; OriginalSourceSha256 = '56ad45f5b01a18390bac69559721f8dbfb434212a7479f1173f50a47ff0a1b02'; OriginalSourceStartSeconds = 1070.85; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 6.533333; FramesPerSecond = 15; Crop = 'crop=382:292:234:136,eq=gamma=1.12,pad=382:382:0:44:white'; PingPong = $false; MirrorForAlternation = $false }
+    1753 = @{ File = 'ordinary-1753.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/0710/DOD_100484579/DOD_100484579.mp4'; SourcePage = 'https://www.dvidshub.net/video/154516/fit-duty-pilates-3-hips-upper-legs'; LocalSourceFile = 'ordinary-1753-source.mp4'; LocalSourceSha256 = 'c8262cbefdcf712f5824aa789c21afda56f276de932ae8ce0d11d02c97e62ff8'; OriginalSourceSha256 = 'd81de4107c37f481da82f15c08bfb41eab598097b38059fce84412a3dd9300ef'; OriginalSourceStartSeconds = 535.266667; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.733333; FramesPerSecond = 15; Crop = 'crop=324:210:76:190,eq=gamma=1.12,pad=324:324:0:56:white'; PingPong = $false; MirrorForAlternation = $false }
+    1754 = @{ File = 'ordinary-1754.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/0710/DOD_100484579/DOD_100484579.mp4'; SourcePage = 'https://www.dvidshub.net/video/154516/fit-duty-pilates-3-hips-upper-legs'; LocalSourceFile = 'ordinary-1754-source.mp4'; LocalSourceSha256 = '863117f0f67fc30e706e3c0037a942403bdb98beb759ff10b31dec9a4ba9f933'; OriginalSourceSha256 = 'd81de4107c37f481da82f15c08bfb41eab598097b38059fce84412a3dd9300ef'; OriginalSourceStartSeconds = 1026.27; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.933333; FramesPerSecond = 15; Crop = 'crop=452:324:80:148'; PingPong = $false; MirrorForAlternation = $false }
+    1755 = @{ File = 'ordinary-1755.mp4'; Url = 'https://upload.wikimedia.org/wikipedia/commons/1/16/Basic_single_leg_squat.webm'; SourcePage = 'https://commons.wikimedia.org/wiki/File:Basic_single_leg_squat.webm'; LocalSourceFile = 'ordinary-1755-source.mp4'; LocalSourceSha256 = 'c29f6cbf8cab23b55e6b7cef715739cf55ad6a5609309da8768214b3b6104218'; OriginalSourceSha256 = 'ab4602823ad00de3409eb50d2c65c6b1ce5566c5dca6753555ff2b19107db88e'; OriginalSourceStartSeconds = 1.27; SourceWidth = 480; SourceHeight = 640; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.433333; FramesPerSecond = 30; Crop = 'crop=248:248:104:182'; PingPong = $false; MirrorForAlternation = $false }
     1756 = @{ File = 'ordinary-1756.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849856/DOD_104849856-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551844/trunk-circles'; LocalSourceFile = 'ordinary-1756-source.mp4'; LocalSourceSha256 = 'a86e3fb29fc6041c298f8b8f0cc8d053d40b19d9920ace7d8db6557fe308e2f8'; OriginalSourceSha256 = '5095be71e318228c0cc5686d1fc52696368ac71577bea5f032872635a39ceff6'; OriginalSourceStartSeconds = 12; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 12.4; FramesPerSecond = 20; Crop = 'crop=480:550:240:8,pad=550:550:35:0:black'; PingPong = $false; MirrorForAlternation = $false }
     1757 = @{ File = 'ordinary-1757.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849862/DOD_104849862-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551847/trunk-flexion-and-extension'; LocalSourceFile = 'ordinary-1757-source.mp4'; LocalSourceSha256 = 'dd76cddf0b4fb4c6a477d9930c154f45ce252cd683036eb8528e9449ab8a70d9'; OriginalSourceSha256 = '34c913beb0275f5bbb3ec5c86aa7f8ec7e0f91386ca5819ecec7fab85530a6b1'; OriginalSourceStartSeconds = 16.10; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9.2; FramesPerSecond = 20; Crop = 'crop=420:556:244:0,pad=556:556:68:0:black'; PingPong = $false; MirrorForAlternation = $false }
     1758 = @{ File = 'ordinary-1758.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104840879/DOD_104840879-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551411/lateral-squat-wave'; LocalSourceFile = 'ordinary-1758-source.mp4'; LocalSourceSha256 = '95d84850d69790b01b6b17043af2921af89097027d30455c6308b46bb6b69bd3'; OriginalSourceSha256 = '62ae2efd64433dcc0c18c0c406b81f7d8017bd30ac790cb4e9835fbd4868bb13'; OriginalSourceStartSeconds = 18.4; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.3; FramesPerSecond = 20; Crop = 'crop=530:530:440:40'; PingPong = $false; MirrorForAlternation = $false }
-    1759 = @{ File = 'movement-1759.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2005/DOD_107825987/DOD_107825987-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/753726/4-way-bear-crawl'; LocalSourceFile = 'movement-1761-source.mp4'; LocalSourceSha256 = '07bf93e82dace4b3069e3fdb711b3619a5adb0e85b0876020f7fcc1978f05807'; OriginalSourceSha256 = '8662d71dd21ab8202754588dcb8d3e24ac09af41098028dfdad0838672a430d2'; OriginalSourceStartSeconds = 13.39; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.2; FramesPerSecond = 20; Crop = 'crop=710:440:176:112'; PingPong = $false; MirrorForAlternation = $false }
+    1759 = @{ File = 'movement-1759.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2005/DOD_107825987/DOD_107825987-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/753726/4-way-bear-crawl'; LocalSourceFile = 'movement-1761-source.mp4'; LocalSourceSha256 = '07bf93e82dace4b3069e3fdb711b3619a5adb0e85b0876020f7fcc1978f05807'; OriginalSourceSha256 = '8662d71dd21ab8202754588dcb8d3e24ac09af41098028dfdad0838672a430d2'; OriginalSourceStartSeconds = 13.39; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.2; FramesPerSecond = 20; Crop = 'crop=560:382:288:154'; PingPong = $false; MirrorForAlternation = $false }
     1760 = @{ File = 'movement-1760.mp4'; Url = 'https://storage.googleapis.com/sworkit-assets/video/ios/swiper.mp4'; SourcePage = 'https://storage.googleapis.com/sworkit-assets/video/ios/swiper.mp4'; LocalSourceFile = 'floor-20261015-1235.mp4'; LocalSourceSha256 = 'bf7b357de96ff53ce81a065791476ac1ede6d64f0c331f7c7488276ae6f866b6'; SourceWidth = 960; SourceHeight = 540; Human = $true; Video = $true; StartSeconds = 0.04; DurationSeconds = 0.25; FramesPerSecond = 20; Crop = 'crop=540:444:182:88'; PingPong = $false; MirrorForAlternation = $false }
     1761 = @{ File = 'movement-1761.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2005/DOD_107825987/DOD_107825987-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/753726/4-way-bear-crawl'; LocalSourceFile = 'movement-1761-source.mp4'; LocalSourceSha256 = '07bf93e82dace4b3069e3fdb711b3619a5adb0e85b0876020f7fcc1978f05807'; OriginalSourceSha256 = '8662d71dd21ab8202754588dcb8d3e24ac09af41098028dfdad0838672a430d2'; OriginalSourceStartSeconds = 13.39; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 12.7; FramesPerSecond = 20; Crop = 'crop=898:454:44:112'; PingPong = $false; MirrorForAlternation = $false }
     1762 = @{ File = 'movement-1762.mp4'; Url = 'https://www.youtube.com/watch?v=kjFb40DwwLs'; SourcePage = 'https://redefiningstrength.com/crawling-exercises-21-fun-crawls-to-include-in-your-workouts/'; LocalSourceFile = 'floor-travel-crawls-full-source.mp4'; LocalSourceSha256 = '034f4ae8dddb08a9893185b1d0dee8ca10ef2693c1eb8a2c9d88887afa904a11'; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 35.15; DurationSeconds = 3.85; FramesPerSecond = 20; Crop = 'crop=1020:574:80:105'; PingPong = $false; MirrorForAlternation = $false }
     1763 = @{ File = 'movement-1763.mp4'; Url = 'https://www.youtube.com/watch?v=kjFb40DwwLs'; SourcePage = 'https://redefiningstrength.com/crawling-exercises-21-fun-crawls-to-include-in-your-workouts/'; LocalSourceFile = 'floor-travel-crawls-full-source.mp4'; LocalSourceSha256 = '034f4ae8dddb08a9893185b1d0dee8ca10ef2693c1eb8a2c9d88887afa904a11'; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 81.82; DurationSeconds = 5.45; FramesPerSecond = 20; Crop = 'crop=1000:704:130:16'; PingPong = $false; MirrorForAlternation = $false }
     1764 = @{ File = 'movement-1764.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104837443/DOD_104837443-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551146/squat-to-stand'; LocalSourceFile = 'movement-1764-source.mp4'; LocalSourceSha256 = '2f90c23bc374ec1103dc46a6351598daa8273ea2c64290357aa17c60d779e519'; OriginalSourceSha256 = '887c33d650a60827f9e43c121238bc10f0ce5a5a6277d751c0034598a7cb8002'; OriginalSourceStartSeconds = 20.05; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.85; FramesPerSecond = 20; Crop = 'crop=426:444:278:128'; PingPong = $false; MirrorForAlternation = $false }
     1765 = @{ File = 'movement-1765.mp4'; Url = 'https://upload.wikimedia.org/wikipedia/commons/6/67/Negativa_invertida2.gif'; SourcePage = 'https://commons.wikimedia.org/wiki/File:Negativa_invertida2.gif'; LocalSourceFile = 'movement-1765-source.mp4'; LocalSourceSha256 = 'c4d47c272a863107f36acfcde7451ff26e5098c813776dacdb1be19e79c2ffd2'; OriginalSourceSha256 = '83cefae774d821cb3e4faf9e42dbb552b50912339908c5a05a0bb67d14ffed9f'; OriginalSourceStartSeconds = 0; SourceWidth = 360; SourceHeight = 240; Human = $true; Video = $true; StartSeconds = 0.95; DurationSeconds = 0.45; FramesPerSecond = 20; Crop = 'crop=190:158:96:80'; PingPong = $false; MirrorForAlternation = $false }
-    1766 = @{ File = 'movement-1766.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849881/DOD_104849881-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551857/walking-lunge-elbow-to-instep'; LocalSourceFile = 'movement-1766-source.mp4'; LocalSourceSha256 = 'dc56a988aacba25000f248042c299b7e8500157202744bc9387ce1db2ca4c91b'; OriginalSourceSha256 = 'da7d1fb5b35f5b3041ebf24fc5ac3353ec2e98cb6e25e11cf6282e9aeac2c545'; OriginalSourceStartSeconds = 19.14; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 11.85; FramesPerSecond = 20; Crop = 'crop=854:528:156:10'; PingPong = $false; MirrorForAlternation = $false }
+    1766 = @{ File = 'movement-1766.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849881/DOD_104849881-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551857/walking-lunge-elbow-to-instep'; LocalSourceFile = 'movement-1766-source.mp4'; LocalSourceSha256 = 'dc56a988aacba25000f248042c299b7e8500157202744bc9387ce1db2ca4c91b'; OriginalSourceSha256 = 'da7d1fb5b35f5b3041ebf24fc5ac3353ec2e98cb6e25e11cf6282e9aeac2c545'; OriginalSourceStartSeconds = 19.14; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 11.85; FramesPerSecond = 20; Crop = 'crop=556:516:440:4,pad=556:556:0:20:white'; PingPong = $false; MirrorForAlternation = $false }
     1767 = @{ File = 'movement-1767.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1905/DOD_106712407/DOD_106712407.mp4'; SourcePage = 'https://www.dvidshub.net/video/677352/donkey-kick'; LocalSourceFile = 'movement-1767-source.mp4'; LocalSourceSha256 = 'b42a47dd7a6d83f8ca57157a46bd915cab8262ecc9b1d9502c6f8e9796e9fb6b'; OriginalSourceSha256 = '58f32c1ae9f7e4e606f602524077b6d5e98b626aa96d7f834668942d7c4d317b'; OriginalSourceStartSeconds = 0.1; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.9; FramesPerSecond = 20; Crop = 'crop=272:292:194:94'; PingPong = $false; MirrorForAlternation = $false }
     1768 = @{ File = 'movement-1768.mp4'; Url = 'https://videos.pexels.com/video-files/8402114/8402114-hd_1080_1920_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-doing-a-handstand-8402114/'; LocalSourceFile = 'movement-1768-source.mp4'; LocalSourceSha256 = '42f05f60b8c08fa01a59e31a2d273d1c0a098af70d55d05722c76c600eaf454e'; OriginalSourceSha256 = 'b785bff04b27eba1e356ebe662c9112473563be71a446418180e725e29a350c2'; OriginalSourceStartSeconds = 3.55; SourceWidth = 1080; SourceHeight = 1920; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.15; FramesPerSecond = 20; Crop = 'crop=974:1614:104:64'; PingPong = $false; MirrorForAlternation = $false }
     1769 = @{ File = 'movement-1769.mp4'; Url = 'https://videos.pexels.com/video-files/5362371/5362371-uhd_2560_1440_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/man-doing-a-handstand-5362371/'; LocalSourceFile = 'movement-1769-source.mp4'; LocalSourceSha256 = '2c4150defa5e73a6fc2f0700619080f3f2284793aea20ea352565363abadb734'; OriginalSourceSha256 = 'f93dafd5b43318d27083e6d7748ba62514fed304216cd4560b9ad2c1c8a01b57'; OriginalSourceStartSeconds = 1.85; SourceWidth = 2560; SourceHeight = 1440; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.95; FramesPerSecond = 20; Crop = 'crop=1320:1056:602:232'; PingPong = $false; MirrorForAlternation = $false }
-    1770 = @{ File = 'movement-1770.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849765/DOD_104849765-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551828/spiderman'; LocalSourceFile = 'movement-1770-source.mp4'; LocalSourceSha256 = 'fd34d0001e5b41ec0856cd6d12ce6801d96d7a8fa60feb132bc91e442ceed213'; OriginalSourceSha256 = '3a3ff470a0c8cd8ed1a7ed7b49f585fa453b000fcd75f3c4ecfd31a0cf4f3fd0'; OriginalSourceStartSeconds = 16.48; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.9; FramesPerSecond = 20; Crop = 'crop=828:388:76:140'; PingPong = $false; MirrorForAlternation = $false }
-    1771 = @{ File = 'movement-1771.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849764/DOD_104849764-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551827/single-leg-balance'; LocalSourceFile = 'movement-1771-source.mp4'; LocalSourceSha256 = '4a1e01a5bb54776d2d6a93c658c05c0be9a430b2577fc29a990f2fde08c26f0d'; OriginalSourceSha256 = 'da0b970fd798960c8e326547b067ade4bc4b8d980bd44c7bf9ee3d76b99560bd'; OriginalSourceStartSeconds = 16.02; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 6.9; FramesPerSecond = 20; Crop = 'crop=764:552:248:12'; PingPong = $false; MirrorForAlternation = $false }
+    1770 = @{ File = 'movement-1770.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849765/DOD_104849765-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551828/spiderman'; LocalSourceFile = 'movement-1770-source.mp4'; LocalSourceSha256 = 'fd34d0001e5b41ec0856cd6d12ce6801d96d7a8fa60feb132bc91e442ceed213'; OriginalSourceSha256 = '3a3ff470a0c8cd8ed1a7ed7b49f585fa453b000fcd75f3c4ecfd31a0cf4f3fd0'; OriginalSourceStartSeconds = 16.48; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.9; FramesPerSecond = 20; Crop = 'crop=832:410:108:146,eq=contrast=1.08'; PingPong = $false; MirrorForAlternation = $false }
+    1771 = @{ File = 'movement-1771.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849764/DOD_104849764-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551827/single-leg-balance'; LocalSourceFile = 'movement-1771-source.mp4'; LocalSourceSha256 = '4a1e01a5bb54776d2d6a93c658c05c0be9a430b2577fc29a990f2fde08c26f0d'; OriginalSourceSha256 = 'da0b970fd798960c8e326547b067ade4bc4b8d980bd44c7bf9ee3d76b99560bd'; OriginalSourceStartSeconds = 16.02; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 6.9; FramesPerSecond = 20; Crop = 'crop=688:566:328:6,eq=contrast=1.08'; PingPong = $false; MirrorForAlternation = $false }
     1772 = @{ File = 'movement-1772.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849847/DOD_104849847-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551838/supine-leg-overs'; LocalSourceFile = 'movement-1772-source.mp4'; LocalSourceSha256 = '4bfcd80d8845929bc00d04fee7cdcda8207d9971b312f30f7dba87513e61c7c2'; OriginalSourceSha256 = 'a6cdf119872ce0c4e092008e4ab8612893db64349f7c787f970d8aacf9b72b41'; OriginalSourceStartSeconds = 15.17; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 8.9; FramesPerSecond = 20; Crop = 'crop=942:544:48:32'; PingPong = $false; MirrorForAlternation = $false }
     1773 = @{ File = 'movement-1773.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104849764/DOD_104849764-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551827/single-leg-balance'; LocalSourceFile = 'movement-1771-source.mp4'; LocalSourceSha256 = '4a1e01a5bb54776d2d6a93c658c05c0be9a430b2577fc29a990f2fde08c26f0d'; OriginalSourceSha256 = 'da0b970fd798960c8e326547b067ade4bc4b8d980bd44c7bf9ee3d76b99560bd'; OriginalSourceStartSeconds = 16.02; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 1.30; DurationSeconds = 0.80; FramesPerSecond = 20; Crop = 'crop=422:416:502:106'; PingPong = $false; MirrorForAlternation = $false }
     1774 = @{ File = 'movement-1774.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104816951/DOD_104816951-640x360-691k.mp4'; SourcePage = 'https://www.dvidshub.net/video/549347/lateral-squat-jump'; LocalSourceFile = 'movement-1774-source.mp4'; LocalSourceSha256 = 'f33a6682b01d0bb8d6599141f506113c5e1b3f98869c61d699d63794e9f00ee7'; OriginalSourceSha256 = '033b253d38d78cdf1dcf22b6e9eb5ff0fb8cc96e757b9e6a469a596a64a422aa'; OriginalSourceStartSeconds = 16.03; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.65; FramesPerSecond = 20; Crop = 'crop=500:360:38:0'; PingPong = $false; MirrorForAlternation = $false }
@@ -11330,24 +11432,24 @@
     1776 = @{ File = 'movement-1776.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104823899/DOD_104823899-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/549962/star-jump'; LocalSourceFile = 'movement-1776-source.mp4'; LocalSourceSha256 = '9b18244e711f79ec221cd7f212de11ac7994391acf4f2afe3fd45f2a4d58123d'; OriginalSourceSha256 = '16694da0279ea1a51dbd52da9f5b68e2b61f0d424ead6d54a06f0a214794b34c'; OriginalSourceStartSeconds = 26.94; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.95; FramesPerSecond = 20; Crop = 'crop=636:576:194:0'; PingPong = $false; MirrorForAlternation = $false }
     1777 = @{ File = 'movement-1777.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104837417/DOD_104837417-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551144/sprinter-stretching'; LocalSourceFile = 'movement-1777-source.mp4'; LocalSourceSha256 = 'b80aeea629e0fd0ca112c75e5f132b7d1a2debc4d9b25002ef533f089eb14cf6'; OriginalSourceSha256 = 'f50bfa85bd83cc72b5406a0a8d89a50095a35e1f481f6878a15a41a5db75f0ea'; OriginalSourceStartSeconds = 33.02; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.65; FramesPerSecond = 20; Crop = 'crop=594:438:72:120'; PingPong = $false; MirrorForAlternation = $false }
     1778 = @{ File = 'movement-1778.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104840908/DOD_104840908-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/551422/plank-leg-extension'; LocalSourceFile = 'movement-1778-source.mp4'; LocalSourceSha256 = 'fdd608487b898ca91b293dc91e155610bd1b5c7226e722470e4b7baee8ea513a'; OriginalSourceSha256 = '77602eb33c3d28d84db40f0e567e1ce28515839f021409b84f8bb240c56e9d6a'; OriginalSourceStartSeconds = 13.02; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.55; FramesPerSecond = 20; Crop = 'crop=778:402:102:168'; PingPong = $false; MirrorForAlternation = $false }
-    1779 = @{ File = 'movement-1779.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1710/DOD_104966707/DOD_104966707-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/558565/frog-thrust'; LocalSourceFile = 'movement-1779-source.mp4'; LocalSourceSha256 = '97111e5c62928933cc9daa8a18cfbd597d7cf468ffc4c240ac38e7d9ff54d70f'; OriginalSourceSha256 = 'e6bb831387e7f8e7be1abe954bfd779d897f0811dff1688b15d0dcbb3eec2bfc'; OriginalSourceStartSeconds = 12.62; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.55; FramesPerSecond = 20; Crop = 'crop=716:438:72:138'; PingPong = $false; MirrorForAlternation = $false }
-    1780 = @{ File = 'movement-1780.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1710/DOD_104966727/DOD_104966727-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/558570/groiners'; LocalSourceFile = 'movement-1780-source.mp4'; LocalSourceSha256 = 'dae9a834aaede3eeff9cfb85b36ab7f5ad68b52bf3cff33c496bc4e4dfa95de9'; OriginalSourceSha256 = 'd4de265000ee752062b3b6d184f30d19b30ea4837245b32cc1985ef2de15777e'; OriginalSourceStartSeconds = 18.46; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.05; FramesPerSecond = 20; Crop = 'crop=838:408:52:162'; PingPong = $false; MirrorForAlternation = $false }
-    1781 = @{ File = 'movement-1781.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106173382/DOD_106173382-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/636850/clap-to-chest-pushups'; LocalSourceFile = 'movement-1781-source.mp4'; LocalSourceSha256 = 'adaaac21f66943756c52e859a7cf138a1f391a344baf4bc83de51069b679ad5a'; OriginalSourceSha256 = '19fabd719505e6a7eb6663aa4f39365d5fbcab2c7c4df331751363bb04e854c7'; OriginalSourceStartSeconds = 10.68; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.35; FramesPerSecond = 20; Crop = 'crop=472:276:276:300'; PingPong = $false; MirrorForAlternation = $false }
-    1782 = @{ File = 'movement-1782.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1905/DOD_106712458/DOD_106712458-640x480-922k.mp4'; SourcePage = 'https://www.dvidshub.net/video/677358/hip-circles'; LocalSourceFile = 'movement-1782-source.mp4'; LocalSourceSha256 = 'ec91cadedfb7a43c081c507c11b96a4799de379a8a7e320f5306479379e83e85'; OriginalSourceSha256 = '297fd65848419a12142d579c82efdaec48aa9d833047e3fc517042d5983c96b0'; OriginalSourceStartSeconds = 6.59; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.45; FramesPerSecond = 20; Crop = 'crop=274:202:218:182'; PingPong = $false; MirrorForAlternation = $false }
+    1779 = @{ File = 'movement-1779.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1710/DOD_104966707/DOD_104966707-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/558565/frog-thrust'; LocalSourceFile = 'movement-1779-source.mp4'; LocalSourceSha256 = '97111e5c62928933cc9daa8a18cfbd597d7cf468ffc4c240ac38e7d9ff54d70f'; OriginalSourceSha256 = 'e6bb831387e7f8e7be1abe954bfd779d897f0811dff1688b15d0dcbb3eec2bfc'; OriginalSourceStartSeconds = 12.62; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.55; FramesPerSecond = 20; Crop = 'crop=582:400:108:176,eq=contrast=1.06'; PingPong = $false; MirrorForAlternation = $false }
+    1780 = @{ File = 'movement-1780.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1710/DOD_104966727/DOD_104966727-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/558570/groiners'; LocalSourceFile = 'movement-1780-source.mp4'; LocalSourceSha256 = 'dae9a834aaede3eeff9cfb85b36ab7f5ad68b52bf3cff33c496bc4e4dfa95de9'; OriginalSourceSha256 = 'd4de265000ee752062b3b6d184f30d19b30ea4837245b32cc1985ef2de15777e'; OriginalSourceStartSeconds = 18.46; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.05; FramesPerSecond = 20; Crop = 'crop=602:372:94:204,eq=contrast=1.06'; PingPong = $false; MirrorForAlternation = $false }
+    1781 = @{ File = 'movement-1781.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106173382/DOD_106173382-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/636850/clap-to-chest-pushups'; LocalSourceFile = 'movement-1781-source.mp4'; LocalSourceSha256 = 'adaaac21f66943756c52e859a7cf138a1f391a344baf4bc83de51069b679ad5a'; OriginalSourceSha256 = '19fabd719505e6a7eb6663aa4f39365d5fbcab2c7c4df331751363bb04e854c7'; OriginalSourceStartSeconds = 10.68; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.35; FramesPerSecond = 20; Crop = 'crop=388:274:318:300,eq=gamma=1.32:contrast=1.07'; PingPong = $false; MirrorForAlternation = $false }
+    1782 = @{ File = 'movement-1782.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1905/DOD_106712458/DOD_106712458-640x480-922k.mp4'; SourcePage = 'https://www.dvidshub.net/video/677358/hip-circles'; LocalSourceFile = 'movement-1782-source.mp4'; LocalSourceSha256 = 'ec91cadedfb7a43c081c507c11b96a4799de379a8a7e320f5306479379e83e85'; OriginalSourceSha256 = '297fd65848419a12142d579c82efdaec48aa9d833047e3fc517042d5983c96b0'; OriginalSourceStartSeconds = 6.59; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.45; FramesPerSecond = 20; Crop = 'crop=234:170:228:224,pad=234:234:0:32:white'; PingPong = $false; MirrorForAlternation = $false }
     1783 = @{ File = 'movement-1783.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1906/DOD_106947786/DOD_106947786-640x480-922k.mp4'; SourcePage = 'https://www.dvidshub.net/video/692517/pike-jump'; LocalSourceFile = 'movement-1783-source.mp4'; LocalSourceSha256 = '11a42a6f852fd586a718cca213b01742d6b9d929cbef96d8181b292d1b213b65'; OriginalSourceSha256 = '05b98237ef754c0b105c64f2717602639c0a3004175cf110495677364cf328d3'; OriginalSourceStartSeconds = 0.22; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.25; FramesPerSecond = 20; Crop = 'crop=384:336:96:52'; PingPong = $false; MirrorForAlternation = $false }
     1784 = @{ File = 'movement-1784.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1906/DOD_106947800/DOD_106947800.mp4'; SourcePage = 'https://www.dvidshub.net/video/692522/plyo-push-ups-hands-out'; LocalSourceFile = 'movement-1784-source.mp4'; LocalSourceSha256 = 'cfb7248fbfb73c4b608603e1571acdd0f7897c9ba1fa0e8457ac0db8ea08a75e'; OriginalSourceSha256 = 'f27e0b555b4f77f89d317f66b23912f2b7070c07745dfe5551ded5607a9a9c9b'; OriginalSourceStartSeconds = 4.67; SourceWidth = 720; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.25; FramesPerSecond = 20; Crop = 'crop=548:336:72:68'; PingPong = $false; MirrorForAlternation = $false }
     1785 = @{ File = 'movement-1785.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2005/DOD_107825986/DOD_107825986-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/753725/passive-wrist-stretch'; LocalSourceFile = 'movement-1785-source.mp4'; LocalSourceSha256 = '1ed091945f6f07b17e39cfc47d5425035514fe8cf72afaa8b17ab2dfc101e4bc'; OriginalSourceSha256 = '6a3d3a48e137b8ded8751a19ebb15534b1aa005f219c5709ea9ca99e18f6f193'; OriginalSourceStartSeconds = 21.04; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.8; FramesPerSecond = 20; Crop = 'crop=440:316:266:190'; PingPong = $false; MirrorForAlternation = $false }
     1786 = @{ File = 'movement-1786.mp4'; Url = 'https://videos.pexels.com/video-files/5363316/5363316-sd_360_640_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-man-doing-a-hand-stand-5363316/'; LocalSourceFile = 'movement-1786-source.mp4'; LocalSourceSha256 = '7f4138401dee6c48dc8d9ed666e769c03d65f442f9aaff1a73e8089fe55b95e9'; OriginalSourceSha256 = '652e140d7c7a2a0d4960378a1b4fcb3108e65b61624a639556e956725714ed02'; OriginalSourceStartSeconds = 0.0; SourceWidth = 360; SourceHeight = 640; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.35; FramesPerSecond = 20; Crop = 'crop=360:416:0:134'; PingPong = $false; MirrorForAlternation = $false }
     1787 = @{ File = 'movement-1787.mp4'; Url = 'https://videos.pexels.com/video-files/7525587/7525587-sd_640_360_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-pregnant-woman-doing-prenatal-exercise-7525587/'; LocalSourceFile = 'movement-1787-source.mp4'; LocalSourceSha256 = '047afd77d55ee51f61d4ea710fed3c0ea358985350a1c0b8debb49aad7a4e692'; OriginalSourceSha256 = 'ab75656c912fff45666e304f345f334e8d520eb6c1f06479469f13d3eaee1484'; OriginalSourceStartSeconds = 0.72; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 12.9; FramesPerSecond = 20; Crop = 'crop=538:316:96:36'; PingPong = $false; MirrorForAlternation = $false }
     1788 = @{ File = 'movement-1788.mp4'; Url = 'https://videos.pexels.com/video-files/6809420/6809420-sd_506_960_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-doing-acrobatic-stunt-6809420/'; LocalSourceFile = 'movement-1788-source.mp4'; LocalSourceSha256 = '668d2293b561df33f4e12f03f1733aeb998d53d295aff757f6428a6184117ee6'; OriginalSourceSha256 = '076402342491c4adfaf815349f6cdff604f72768be5ca857697227926d229a54'; OriginalSourceStartSeconds = 53.78; SourceWidth = 506; SourceHeight = 960; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=506:614:0:240'; PingPong = $false; MirrorForAlternation = $false }
-    1789 = @{ File = 'movement-1789.mp4'; Url = 'https://videos.pexels.com/video-files/7326134/7326134-hd_1280_720_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-dancing-ballet-7326134/'; LocalSourceFile = 'movement-1789-source.mp4'; LocalSourceSha256 = '8a01fed7245247e49700980bd131d254ab948a6561f81068bea448d4d7217320'; OriginalSourceSha256 = '029e1feb465e203d25f568d5690715ffaa3161eaedb589d893c067c987889089'; OriginalSourceStartSeconds = 8.42; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.55; FramesPerSecond = 20; Crop = 'crop=666:678:346:14'; PingPong = $false; MirrorForAlternation = $false }
+    1789 = @{ File = 'movement-1789.mp4'; Url = 'https://videos.pexels.com/video-files/7326134/7326134-hd_1280_720_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-dancing-ballet-7326134/'; LocalSourceFile = 'movement-1789-source.mp4'; LocalSourceSha256 = '8a01fed7245247e49700980bd131d254ab948a6561f81068bea448d4d7217320'; OriginalSourceSha256 = '029e1feb465e203d25f568d5690715ffaa3161eaedb589d893c067c987889089'; OriginalSourceStartSeconds = 8.42; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.55; FramesPerSecond = 20; Crop = 'crop=626:574:366:98,eq=contrast=1.12'; PingPong = $false; MirrorForAlternation = $false }
     1790 = @{ File = 'movement-1790.mp4'; Url = 'https://videos.pexels.com/video-files/7591715/7591715-hd_720_1280_50fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-stretching-her-legs-upward-7591715/'; LocalSourceFile = 'movement-1790-source.mp4'; LocalSourceSha256 = 'f6c31518f113bedb4ebffd9189676ae30d516ba15b0431014dbeb90f20e5f1af'; OriginalSourceSha256 = 'ef49111f43c2e766453e7a9a34642d8baa67d536689071976dddb2746b9c5611'; OriginalSourceStartSeconds = 11.46; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=512:626:50:602'; PingPong = $false; MirrorForAlternation = $false }
     1791 = @{ File = 'movement-1791.mp4'; Url = 'https://videos.pexels.com/video-files/4352388/4352388-sd_640_360_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-doing-yoga-4352388/'; LocalSourceFile = 'movement-1791-source.mp4'; LocalSourceSha256 = '00861d4b39580b0d10c3838a774b260ecaa5683800340fea27e5b303527409e7'; OriginalSourceSha256 = '44c32a3a59452d46cd100fe6fe4e316e420526587797e23e7945a4eb5edc6770'; OriginalSourceStartSeconds = 1.48; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.15; FramesPerSecond = 20; Crop = 'crop=524:332:0:10'; PingPong = $false; MirrorForAlternation = $false }
     1792 = @{ File = 'movement-1792.mp4'; Url = 'https://videos.pexels.com/video-files/5770783/5770783-sd_960_506_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-man-doing-stretching-exercises-5770783/'; LocalSourceFile = 'movement-1792-source.mp4'; LocalSourceSha256 = 'f1447a8738a2e166ac46585eccdbfe09dcca7a236713d805d5a1dcde6da41bd5'; OriginalSourceSha256 = 'fc96913ee541660d63bb7df90fe0d8dd09846525f4a92ee053250a5c6db4a73b'; OriginalSourceStartSeconds = 14.24; SourceWidth = 960; SourceHeight = 506; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=672:410:96:96'; PingPong = $false; MirrorForAlternation = $false }
     1793 = @{ File = 'movement-1793.mp4'; Url = 'https://videos.pexels.com/video-files/4069096/4069096-sd_640_360_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-young-man-doing-leg-stretching-exercise-over-the-boardwalk-4069096/'; LocalSourceFile = 'movement-1793-source.mp4'; LocalSourceSha256 = '759f190b7dd9d7b08ac86120624e19ff0237af60c8ca5770e160597141ef18dc'; OriginalSourceSha256 = '9309108cad068dd4506ada84e6f3331935fbe31f4b815770d2d115016d7ccc06'; OriginalSourceStartSeconds = 9.1; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 8.6; FramesPerSecond = 20; Crop = 'crop=480:360:76:0'; PingPong = $false; MirrorForAlternation = $false }
     1794 = @{ File = 'movement-1794.mp4'; Url = 'https://videos.pexels.com/video-files/5593376/5593376-hd_1280_720_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-man-doing-handstand-on-grass-field-5593376/'; LocalSourceFile = 'movement-1794-source.mp4'; LocalSourceSha256 = '37a05ba2d7d199a4a1c14911d7b041efbae51916af9ff0976fc179a92aa2f71a'; OriginalSourceSha256 = 'cf2cac1020651af24685df9482eb88cc34382546114d88bbc42afda1905bd92c'; OriginalSourceStartSeconds = 18.15; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=602:654:320:44'; PingPong = $false; MirrorForAlternation = $false }
     1795 = @{ File = 'movement-1795.mp4'; Url = 'https://videos.pexels.com/video-files/7017843/7017843-sd_640_360_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/an-elderly-woman-showing-her-flexibility-7017843/'; LocalSourceFile = 'movement-1795-source.mp4'; LocalSourceSha256 = '6a2d2d80b106b98a590fe14e95c2913b7174544564f3f035a86de1ceed4dbfe3'; OriginalSourceSha256 = '41e3f807183c82743e0ed963ac7bc4a8e81aeffdc0346f925c181a384c94c6db'; OriginalSourceStartSeconds = 5.2; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=460:306:154:54'; PingPong = $false; MirrorForAlternation = $false }
-    1796 = @{ File = 'movement-1796.mp4'; Url = 'https://videos.pexels.com/video-files/32156315/13710702_1080_1920_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/dynamic-breakdance-move-outside-modern-building-32156315/'; LocalSourceFile = 'movement-1796-source.mp4'; LocalSourceSha256 = '6809ee4e7c2cb247199783fdbc4fcfd2766245c98ed105e50697707d31c4c673'; OriginalSourceSha256 = 'ed9ed38d02474f765dff52be5c29904137d71328a7a12bcae8cf12e72b3c1022'; OriginalSourceStartSeconds = 1.38; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=684:704:8:308'; PingPong = $false; MirrorForAlternation = $false }
+    1796 = @{ File = 'movement-1796.mp4'; Url = 'https://videos.pexels.com/video-files/32156315/13710702_1080_1920_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/dynamic-breakdance-move-outside-modern-building-32156315/'; LocalSourceFile = 'movement-1796-source.mp4'; LocalSourceSha256 = '6809ee4e7c2cb247199783fdbc4fcfd2766245c98ed105e50697707d31c4c673'; OriginalSourceSha256 = 'ed9ed38d02474f765dff52be5c29904137d71328a7a12bcae8cf12e72b3c1022'; OriginalSourceStartSeconds = 1.38; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=558:558:14:344,eq=gamma=1.1:contrast=1.06'; PingPong = $false; MirrorForAlternation = $false }
     1797 = @{ File = 'movement-1797.mp4'; Url = 'https://videos.pexels.com/video-files/8534786/8534786-hd_1280_720_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/flexible-woman-doing-yoga-outdoors-8534786/'; LocalSourceFile = 'movement-1797-source.mp4'; LocalSourceSha256 = '6028ae68460be73ae87eba2f6c581af996e2f33be746a7ec6f77006752aaf80c'; OriginalSourceSha256 = '6161ee7abb8e180b0b3aeffdcc974f3506602013cd619236ffbb24749e9ed3d5'; OriginalSourceStartSeconds = 26.17; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 12.75; FramesPerSecond = 20; Crop = 'crop=590:590:396:116'; PingPong = $false; MirrorForAlternation = $false }
     1798 = @{ File = 'movement-1798.mp4'; Url = 'https://videos.pexels.com/video-files/8534786/8534786-hd_1280_720_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/flexible-woman-doing-yoga-outdoors-8534786/'; LocalSourceFile = 'movement-1798-source.mp4'; LocalSourceSha256 = '6f9e4fdeabffadf9b10cb01ae84c1294f54e109ab5a28fd7292c679b8e6e1934'; OriginalSourceSha256 = '6161ee7abb8e180b0b3aeffdcc974f3506602013cd619236ffbb24749e9ed3d5'; OriginalSourceStartSeconds = 58.62; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 18.3; FramesPerSecond = 20; Crop = 'crop=602:606:358:100'; PingPong = $false; MirrorForAlternation = $false }
     1799 = @{ File = 'movement-1799.mp4'; Url = 'https://videos.pexels.com/video-files/8462198/8462198-sd_506_960_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/man-doing-stretching-8462198/'; LocalSourceFile = 'movement-1799-source.mp4'; LocalSourceSha256 = 'dcff0acf8dbee66bedf588fdd853e135ee01ec9de55f0d8a9c92659f13430b05'; OriginalSourceSha256 = 'ba889213cc682c8c45a6dbfe3d720f815df056523ea7e1e45903115174f3a6fb'; OriginalSourceStartSeconds = 13.29; SourceWidth = 506; SourceHeight = 960; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.7; FramesPerSecond = 20; Crop = 'crop=416:634:70:288'; PingPong = $false; MirrorForAlternation = $false }
@@ -11368,7 +11470,7 @@
     1814 = @{ File = 'movement-1814.mp4'; Url = 'https://videos.pexels.com/video-files/7662550/7662550-sd_960_506_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-doing-yoga-exercise-7662550/'; LocalSourceFile = 'movement-1814-source.mp4'; LocalSourceSha256 = '3e2cbb244dd57bd5bff3cfbafe4520611ca6b4bc5e124688defda68533bccef9'; OriginalSourceSha256 = '145c44d96bb91d1fb2a116ac0e87c9c3e77b9134c83342d8566c1ee5be07c8b4'; OriginalSourceStartSeconds = 6.12; SourceWidth = 960; SourceHeight = 506; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=864:424:20:66'; PingPong = $false; MirrorForAlternation = $false }
     1815 = @{ File = 'movement-1815.mp4'; Url = 'https://videos.pexels.com/video-files/6298144/6298144-uhd_2560_1440_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-doing-yoga-6298144/'; LocalSourceFile = 'movement-1815-source.mp4'; LocalSourceSha256 = 'ab64501ee76a02c511b3e1521351d01401c5c37a463e4178065371b3d4e6f886'; OriginalSourceSha256 = 'f5c6379e92a879a58cc5d000aeae9cdd6f2b8e502d20fcf75649e1b7bdfc1a30'; OriginalSourceStartSeconds = 5.12; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=780:496:180:116'; PingPong = $false; MirrorForAlternation = $false }
     1816 = @{ File = 'movement-1816.mp4'; Url = 'https://videos.pexels.com/video-files/9058239/9058239-sd_640_360_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/elderly-man-working-out-9058239/'; LocalSourceFile = 'movement-1816-source.mp4'; LocalSourceSha256 = 'bc4a759aba48c378161e673ab3ef92a214c17f52df21230d77c8fb146d48dcbe'; OriginalSourceSha256 = 'b126dcc8741acd937d7f28eff36208b3361037f0b8edc4b5f6d1605bae38acf5'; OriginalSourceStartSeconds = 1.46; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.2; FramesPerSecond = 20; Crop = 'crop=640:360:0:0'; PingPong = $false; MirrorForAlternation = $false }
-    1817 = @{ File = 'movement-1817.mp4'; Url = 'https://videos.pexels.com/video-files/31794154/13544518_640_360_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/man-performing-yoga-workout-in-spacious-loft-31794154/'; LocalSourceFile = 'movement-1817-source.mp4'; LocalSourceSha256 = '8384e33106a70b8dd25819c913fbcee1faeb41e475499f9a2fb7ccd8f94329fe'; OriginalSourceSha256 = '614e94ae6453c5dc202b28f98ec1c458212204f77c4cb09cc5c37027a15191b3'; OriginalSourceStartSeconds = 0.0; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9.45; FramesPerSecond = 20; Crop = 'crop=524:342:0:0'; PingPong = $false; MirrorForAlternation = $false }
+    1817 = @{ File = 'movement-1817.mp4'; Url = 'https://videos.pexels.com/video-files/31794154/13544518_640_360_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/man-performing-yoga-workout-in-spacious-loft-31794154/'; LocalSourceFile = 'movement-1817-source.mp4'; LocalSourceSha256 = '8384e33106a70b8dd25819c913fbcee1faeb41e475499f9a2fb7ccd8f94329fe'; OriginalSourceSha256 = '614e94ae6453c5dc202b28f98ec1c458212204f77c4cb09cc5c37027a15191b3'; OriginalSourceStartSeconds = 0.0; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9.45; FramesPerSecond = 20; Crop = 'crop=510:360:0:0,eq=gamma=1.1:contrast=1.1,pad=510:510:0:74:white'; PingPong = $false; MirrorForAlternation = $false }
     1818 = @{ File = 'movement-1818.mp4'; Url = 'https://videos.pexels.com/video-files/36524818/15487545_1280_720_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/peaceful-yoga-session-indoors-for-wellness-36524818/'; LocalSourceFile = 'movement-1818-source.mp4'; LocalSourceSha256 = '43177a2306c9fa88a162eaa017c8365ee15a54edfe4050c9c1aaaf6117323646'; OriginalSourceSha256 = '849819a0595d899fa005718448220c9dcfed1b04d7303d4bcd3862d76fa6eefe'; OriginalSourceStartSeconds = 18.66; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.05; FramesPerSecond = 20; Crop = 'crop=678:504:308:188'; PingPong = $false; MirrorForAlternation = $false }
     1819 = @{ File = 'movement-1819.mp4'; Url = 'https://videos.pexels.com/video-files/8097563/8097563-hd_1280_720_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/person-doing-stretching-8097563/'; LocalSourceFile = 'movement-1819-source.mp4'; LocalSourceSha256 = '5dc06aac10622b13adea49112d2689baf20a0ecaaab4fe7510e38913490f575a'; OriginalSourceSha256 = '29d27cf0c79e7821e0a455ffcbff335799d3c8264ee2a7c8fd73d4509f7f671b'; OriginalSourceStartSeconds = 0.49; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.45; FramesPerSecond = 20; Crop = 'crop=922:620:0:50'; PingPong = $false; MirrorForAlternation = $false }
     1820 = @{ File = 'movement-1820.mp4'; Url = 'https://videos.pexels.com/video-files/8534791/8534791-hd_1280_720_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-yoga-outdoors-8534791/'; LocalSourceFile = 'movement-1820-source.mp4'; LocalSourceSha256 = '9d39c04723980e56481f2a491612775877bbb07e173360dda164af720de66775'; OriginalSourceSha256 = '9936ca1d889833f5d0fdf1f0be3de63bc84c0b3bba2455c567ae810eb7c7fd25'; OriginalSourceStartSeconds = 29.68; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.75; FramesPerSecond = 20; Crop = 'crop=576:576:384:130'; PingPong = $false; MirrorForAlternation = $false }
@@ -11376,9 +11478,9 @@
     1822 = @{ File = 'movement-1822.mp4'; Url = 'https://videos.pexels.com/video-files/5029212/5029212-hd_1280_720_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-a-handstand-5029212/'; LocalSourceFile = 'movement-1822-source.mp4'; LocalSourceSha256 = '309209f184d892bd59ddc2921245af3614f04ea1bede3127efce99d0c8aa4ff0'; OriginalSourceSha256 = 'b5d5f17f3fd216ed9b282c78f0c2bbf22c6a0918ac95372f89efac509e3cb297'; OriginalSourceStartSeconds = 1.28; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=474:684:268:22'; PingPong = $false; MirrorForAlternation = $false }
     1823 = @{ File = 'movement-1823.mp4'; Url = 'https://videos.pexels.com/video-files/4267357/4267357-sd_640_360_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-yoga-4267357/'; LocalSourceFile = 'movement-1823-source.mp4'; LocalSourceSha256 = '20dd052daf05ad54e91897586907cfcb8c5c33a431ee2e0e068aa93f55155577'; OriginalSourceSha256 = '3f73bd3c53f96571a0878596ab6cefd6c99a220626ee243019dbdeca984e9d24'; OriginalSourceStartSeconds = 8.32; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.85; FramesPerSecond = 20; Crop = 'crop=422:350:58:10'; PingPong = $false; MirrorForAlternation = $false }
     1824 = @{ File = 'movement-1824.mp4'; Url = 'https://videos.pexels.com/video-files/5363330/5363330-hd_720_1280_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/young-man-practicing-break-dance-5363330/'; LocalSourceFile = 'movement-1824-source.mp4'; LocalSourceSha256 = 'c5244d3edb828d368b7139f82160a6daec4e639d274af295415ff9518a70b0fe'; OriginalSourceSha256 = 'b2ff214247fc3469485a28ae1db3e44674ced0830b047ffd0bef3ca30c32550f'; OriginalSourceStartSeconds = 0.62; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.2; FramesPerSecond = 20; Crop = 'crop=720:704:0:410'; PingPong = $false; MirrorForAlternation = $false }
-    1825 = @{ File = 'movement-1825.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2006/DOD_107859565/DOD_107859565-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/756673/back-break-fall'; LocalSourceFile = 'movement-1825-source.mp4'; LocalSourceSha256 = '89f50f537ef991c59016b6d624887724db5755b37207b5c7f5900c130ff0925e'; OriginalSourceSha256 = 'e998ad33cbda80c06bcf53d9bb9ed1574f990bc0b21b8ac7ff2ec2c0876586e2'; OriginalSourceStartSeconds = 4.89; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.85; FramesPerSecond = 20; Crop = 'crop=768:564:216:12'; PingPong = $false; MirrorForAlternation = $false }
-    1826 = @{ File = 'movement-1826.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2006/DOD_107860583/DOD_107860583-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/756798/left-side-break-fall'; LocalSourceFile = 'movement-1826-source.mp4'; LocalSourceSha256 = '976ebc64cce63f409906cfcd047fd13b403199b5bad4eb927dd0eb593d9f8c3d'; OriginalSourceSha256 = '5fb698d85465d20e2bfd68154bc3cd76d64e4f9f37d10d47300e4d83aac01651'; OriginalSourceStartSeconds = 3.29; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.7; FramesPerSecond = 20; Crop = 'crop=686:570:256:6'; PingPong = $false; MirrorForAlternation = $false }
-    1827 = @{ File = 'movement-1827.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2112/DOD_108726516/DOD_108726516.mp4'; SourcePage = 'https://www.dvidshub.net/video/825274/2-minute-cross-leg-reverse-crunch'; LocalSourceFile = 'movement-1827-source.mp4'; LocalSourceSha256 = '68321d6a9de2c9ac8f0f7fee2fea2ad53b8fc3f832d275244b039b3bb6f04011'; OriginalSourceSha256 = 'b1cd479b0c090f6c40c8c76ec22907088aebe8980d2c94aa50053de6267dfef9'; OriginalSourceStartSeconds = 24.75; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 6.35; FramesPerSecond = 20; Crop = 'crop=820:382:332:252'; PingPong = $false; MirrorForAlternation = $false }
+    1825 = @{ File = 'movement-1825.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2006/DOD_107859565/DOD_107859565-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/756673/back-break-fall'; LocalSourceFile = 'movement-1825-source.mp4'; LocalSourceSha256 = '89f50f537ef991c59016b6d624887724db5755b37207b5c7f5900c130ff0925e'; OriginalSourceSha256 = 'e998ad33cbda80c06bcf53d9bb9ed1574f990bc0b21b8ac7ff2ec2c0876586e2'; OriginalSourceStartSeconds = 4.89; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.85; FramesPerSecond = 20; Crop = 'crop=594:528:302:46,eq=gamma=1.24:contrast=1.08'; PingPong = $false; MirrorForAlternation = $false }
+    1826 = @{ File = 'movement-1826.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2006/DOD_107860583/DOD_107860583-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/756798/left-side-break-fall'; LocalSourceFile = 'movement-1826-source.mp4'; LocalSourceSha256 = '976ebc64cce63f409906cfcd047fd13b403199b5bad4eb927dd0eb593d9f8c3d'; OriginalSourceSha256 = '5fb698d85465d20e2bfd68154bc3cd76d64e4f9f37d10d47300e4d83aac01651'; OriginalSourceStartSeconds = 3.29; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.7; FramesPerSecond = 20; Crop = 'crop=588:566:342:6,eq=gamma=1.24:contrast=1.08'; PingPong = $false; MirrorForAlternation = $false }
+    1827 = @{ File = 'movement-1827.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2112/DOD_108726516/DOD_108726516.mp4'; SourcePage = 'https://www.dvidshub.net/video/825274/2-minute-cross-leg-reverse-crunch'; LocalSourceFile = 'movement-1827-source.mp4'; LocalSourceSha256 = '68321d6a9de2c9ac8f0f7fee2fea2ad53b8fc3f832d275244b039b3bb6f04011'; OriginalSourceSha256 = 'b1cd479b0c090f6c40c8c76ec22907088aebe8980d2c94aa50053de6267dfef9'; OriginalSourceStartSeconds = 24.75; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 6.35; FramesPerSecond = 20; Crop = 'crop=752:368:384:264'; PingPong = $false; MirrorForAlternation = $false }
     1828 = @{ File = 'movement-1828.mp4'; Url = 'https://videos.pexels.com/video-files/7590850/7590850-sd_360_640_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-bending-her-body-7590850/'; LocalSourceFile = 'movement-1828-source.mp4'; LocalSourceSha256 = 'e42cfcc6e47c9d1a809f00125393e6e7048ec8f9e1990ee70da6cad1998cc5ea'; OriginalSourceSha256 = '05fb7a7b8f2f51fae810e6a46eb33dbf5c497abb1d94764eff70da1045090cc2'; OriginalSourceStartSeconds = 2.54; SourceWidth = 360; SourceHeight = 640; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=360:640:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1829 = @{ File = 'movement-1829.mp4'; Url = 'https://videos.pexels.com/video-files/7187044/7187044-sd_640_360_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-man-doing-stretching-in-the-soccer-field-7187044/'; LocalSourceFile = 'movement-1829-source.mp4'; LocalSourceSha256 = 'cadb47abea258b1dbd414cfc515272a30a1cde0cead855de70f15b63942d4b13'; OriginalSourceSha256 = 'd90585ac590126d771e2fee422842719a65b8ea8b35661929996f0ff3c3ca475'; OriginalSourceStartSeconds = 1.1; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.85; FramesPerSecond = 20; Crop = 'crop=468:276:96:62'; PingPong = $false; MirrorForAlternation = $false }
     1830 = @{ File = 'movement-1830.mp4'; Url = 'https://videos.pexels.com/video-files/6809432/6809432-sd_960_506_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-bending-her-body-6809432/'; LocalSourceFile = 'movement-1830-source.mp4'; LocalSourceSha256 = 'f8e684e58a7638eea8ea388d41e245486821cf69c9d01862998f6814284f0c3a'; OriginalSourceSha256 = '6ae9135ab7ff84a5e34da27bd1cf80ba638772581c966dd53fdd8d1cdc38977c'; OriginalSourceStartSeconds = 2.86; SourceWidth = 960; SourceHeight = 506; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.55; FramesPerSecond = 20; Crop = 'crop=826:506:0:0'; PingPong = $false; MirrorForAlternation = $false }
@@ -11405,10 +11507,10 @@
     1851 = @{ File = 'movement-1851.mp4'; Url = 'https://videos.pexels.com/video-files/8098077/8098077-sd_640_360_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-ballet-dance-8098077/'; LocalSourceFile = 'movement-1851-source.mp4'; LocalSourceSha256 = 'bf20a71bb182aac218534d77f098bf5de101faaf6b41a27831ff58808619531d'; OriginalSourceSha256 = 'c022bd0ce7f9d207b7c451d1faa8a342bb0350c1bd76611491eb262567efa895'; OriginalSourceStartSeconds = 3.08; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 1.85; FramesPerSecond = 20; Crop = 'crop=480:332:116:28'; PingPong = $false; MirrorForAlternation = $false }
     1852 = @{ File = 'movement-1852.mp4'; Url = 'https://videos.pexels.com/video-files/4536541/4536541-hd_1920_1080_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-yoga-4536541/'; LocalSourceFile = 'movement-1852-source.mp4'; LocalSourceSha256 = '9abab107873c487bb669b0e3ca6592b7e71e2958fd5a2490e84cba77e69eaa24'; OriginalSourceSha256 = '76abc10c7bd3479afe4e59fec30cd2d24ae0a9b9ee0299e82f4e6a63dfd1b72f'; OriginalSourceStartSeconds = 0.46; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 11.45; FramesPerSecond = 20; Crop = 'crop=1164:634:64:86'; PingPong = $false; MirrorForAlternation = $false }
     1853 = @{ File = 'movement-1853.mp4'; Url = 'https://videos.pexels.com/video-files/4536113/4536113-sd_640_360_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-yoga-4536113/'; LocalSourceFile = 'movement-1853-source.mp4'; LocalSourceSha256 = '3af2753945ed734bd00ed6ac1008796659787489b9de10e9b8f7a8fa5cadefe5'; OriginalSourceSha256 = '05684db2eb6babf1f8023251600dbf2334af78087105696f9002cc2d97be6345'; OriginalSourceStartSeconds = 0.15; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.5; FramesPerSecond = 20; Crop = 'crop=488:360:76:0'; PingPong = $false; MirrorForAlternation = $false }
-    1854 = @{ File = 'movement-1854.mp4'; Url = 'https://upload.wikimedia.org/wikipedia/commons/b/b7/A%C3%BAzinho.gif'; SourcePage = 'https://commons.wikimedia.org/wiki/File:A%C3%BAzinho.gif'; LocalSourceFile = 'movement-1854-source.mp4'; LocalSourceSha256 = 'be3cbfb4c52adffdcb9c655aca17366c8b403a8bfa6caed70e564a1ea373498c'; OriginalSourceSha256 = '5ea91d3d5d68207463c92d24c8afee752618420cd3837ae858fbaff96580d547'; OriginalSourceStartSeconds = 0.0; SourceWidth = 360; SourceHeight = 240; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.4; FramesPerSecond = 20; Crop = 'crop=360:182:0:48'; PingPong = $false; MirrorForAlternation = $false }
+    1854 = @{ File = 'movement-1854.mp4'; Url = 'https://upload.wikimedia.org/wikipedia/commons/b/b7/A%C3%BAzinho.gif'; SourcePage = 'https://commons.wikimedia.org/wiki/File:A%C3%BAzinho.gif'; LocalSourceFile = 'movement-1854-source.mp4'; LocalSourceSha256 = 'be3cbfb4c52adffdcb9c655aca17366c8b403a8bfa6caed70e564a1ea373498c'; OriginalSourceSha256 = '5ea91d3d5d68207463c92d24c8afee752618420cd3837ae858fbaff96580d547'; OriginalSourceStartSeconds = 0.0; SourceWidth = 360; SourceHeight = 240; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.4; FramesPerSecond = 20; Crop = 'crop=360:198:0:38,eq=contrast=1.22:brightness=-0.1:saturation=0.9,pad=360:360:0:80:white'; PingPong = $false; MirrorForAlternation = $false }
     1855 = @{ File = 'movement-1855.mp4'; Url = 'https://upload.wikimedia.org/wikipedia/commons/9/94/Crucifix-push-up.gif'; SourcePage = 'https://commons.wikimedia.org/wiki/File:Crucifix-push-up.gif'; LocalSourceFile = 'movement-1855-source.mp4'; LocalSourceSha256 = '65574d0ac182543eb76b7d37db61e2a3da9fbd79aa481ab0e000cf84fd77c526'; OriginalSourceSha256 = '846c338a3dc7c35336df461ce6fdc643f7c0463d5528ec9a2f22e117ded44882'; OriginalSourceStartSeconds = 1.14; SourceWidth = 478; SourceHeight = 352; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.75; FramesPerSecond = 15; Crop = 'crop=434:212:24:126'; PingPong = $false; MirrorForAlternation = $false }
     1856 = @{ File = 'movement-1856.mp4'; Url = 'https://videos.pexels.com/video-files/4158865/4158865-hd_1080_1920_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/man-sport-fitness-exercise-4158865/'; LocalSourceFile = 'movement-1856-source.mp4'; LocalSourceSha256 = '3becfe5e91284decdf5917c7e1f4b6f3d46f6e2ce7c9a9c75414cf74f06d9163'; OriginalSourceSha256 = '3f6831100663742a978038298fe8ae8b9ba65507781f7b9b29b536b22292758c'; OriginalSourceStartSeconds = 0.11; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.45; FramesPerSecond = 20; Crop = 'crop=648:1242:36:0'; PingPong = $false; MirrorForAlternation = $false }
-    1857 = @{ File = 'movement-1857.mp4'; Url = 'https://videos.pexels.com/video-files/3760964/3760964-sd_640_360_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/footage-of-a-woman-doing-a-yoga-3760964/'; LocalSourceFile = 'movement-1857-source.mp4'; LocalSourceSha256 = 'a04efea5f67eb255e3c9b907365a7e334e575cf4ac95e67b1310f33227d09597'; OriginalSourceSha256 = '9e8dc73bd35cbd995ae88502050c8e017f90826039d43108a2104373a3ac594c'; OriginalSourceStartSeconds = 3.86; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.05; FramesPerSecond = 20; Crop = 'crop=532:334:32:18'; PingPong = $false; MirrorForAlternation = $false }
+    1857 = @{ File = 'movement-1857.mp4'; Url = 'https://videos.pexels.com/video-files/3760964/3760964-sd_640_360_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/footage-of-a-woman-doing-a-yoga-3760964/'; LocalSourceFile = 'movement-1857-source.mp4'; LocalSourceSha256 = 'a04efea5f67eb255e3c9b907365a7e334e575cf4ac95e67b1310f33227d09597'; OriginalSourceSha256 = '9e8dc73bd35cbd995ae88502050c8e017f90826039d43108a2104373a3ac594c'; OriginalSourceStartSeconds = 3.86; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.05; FramesPerSecond = 20; Crop = 'crop=460:338:26:22'; PingPong = $false; MirrorForAlternation = $false }
     1858 = @{ File = 'movement-1858.mp4'; Url = 'https://videos.pexels.com/video-files/7671170/7671170-sd_640_360_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-practicing-yoga-7671170/'; LocalSourceFile = 'movement-1858-source.mp4'; LocalSourceSha256 = '0edb9001b51ee42355dd03bcb2c50f0b3bd44c1089ddb57d9b8b3c5332e9f1b3'; OriginalSourceSha256 = '0afc2b9b4d4716e93bac3991198ec1a4a92956302b67e6bd40d368255fd6d04b'; OriginalSourceStartSeconds = 5.51; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.15; FramesPerSecond = 20; Crop = 'crop=622:334:6:26'; PingPong = $false; MirrorForAlternation = $false }
     1859 = @{ File = 'movement-1859.mp4'; Url = 'https://videos.pexels.com/video-files/6800269/6800269-sd_960_506_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-acrobatic-6800269/'; LocalSourceFile = 'movement-1859-source.mp4'; LocalSourceSha256 = 'b622523e6383e2facdabaeff0f391f348326bac005cbd4602eee0fac2b1776fd'; OriginalSourceSha256 = '953ee5398e2cb9a18a8a18b6e2d61d98c791c19f481fe384561e7264dc4448bb'; OriginalSourceStartSeconds = 13.21; SourceWidth = 960; SourceHeight = 506; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=884:466:76:40'; PingPong = $false; MirrorForAlternation = $false }
     1860 = @{ File = 'movement-1860.mp4'; Url = 'https://videos.pexels.com/video-files/6952799/6952799-hd_1920_1080_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/pregnant-woman-exercising-6952799/'; LocalSourceFile = 'movement-1860-source.mp4'; LocalSourceSha256 = 'fc0bcb76cdde6e780ab6fe5d6203eedc4f608b6de47e7a069fb20d67afedb53a'; OriginalSourceSha256 = '3767b1a0309a2006126fc0d6607ef97b45238a538c807a97652b1dccd9c0014f'; OriginalSourceStartSeconds = 2.2; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 17.85; FramesPerSecond = 20; Crop = 'crop=896:712:204:0'; PingPong = $false; MirrorForAlternation = $false }
@@ -11429,11 +11531,11 @@
     1875 = @{ File = 'movement-1875.mp4'; Url = 'https://videos.pexels.com/video-files/6799571/6799571-uhd_2732_1440_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/side-view-of-man-doing-yoga-pose-6799571/'; LocalSourceFile = 'movement-1875-source.mp4'; LocalSourceSha256 = '8815edbf61957b8382b0b9cac774d6f7f40c77b12ac91dd699f4655897849e54'; OriginalSourceSha256 = '2f8ee66d3646306b18e40b7f6e0d132021bde79d9171648657e55d943d8ad3a3'; OriginalSourceStartSeconds = 25.28; SourceWidth = 1280; SourceHeight = 674; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.85; FramesPerSecond = 20; Crop = 'crop=600:472:244:196'; PingPong = $false; MirrorForAlternation = $false }
     1876 = @{ File = 'movement-1876.mp4'; Url = 'https://videos.pexels.com/video-files/6077607/6077607-sd_960_506_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-a-stretching-in-a-basketball-court-6077607/'; LocalSourceFile = 'movement-1876-source.mp4'; LocalSourceSha256 = 'd7f0ed37e0f2ae8f3e2c76b81a0859a4d2d6019f7c64aee59af65b835ebc0a87'; OriginalSourceSha256 = '252d47d4887568a11b8073cda6da68a2ad8ba5089785ec685aad368b3be9e3ff'; OriginalSourceStartSeconds = 1.12; SourceWidth = 960; SourceHeight = 506; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=632:390:20:10'; PingPong = $false; MirrorForAlternation = $false }
     1877 = @{ File = 'movement-1877.mp4'; Url = 'https://videos.pexels.com/video-files/8534990/8534990-sd_640_360_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-yoga-8534990/'; LocalSourceFile = 'movement-1877-source.mp4'; LocalSourceSha256 = '70141e49608c12d5a7da03de85ac03ea0aca4beecd27279c187293a1d3a23356'; OriginalSourceSha256 = 'c52262c66ce30c5e8f711c75ea7df71a2662e69d5a072f12f0d89d2f8e897895'; OriginalSourceStartSeconds = 19.08; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9.55; FramesPerSecond = 20; Crop = 'crop=492:356:52:0'; PingPong = $false; MirrorForAlternation = $false }
-    1878 = @{ File = 'movement-1878.mp4'; Url = 'https://videos.pexels.com/video-files/7590427/7590427-uhd_1440_2560_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-young-woman-doing-yoga-7590427/'; LocalSourceFile = 'movement-1878-source.mp4'; LocalSourceSha256 = 'accb23b2d8e6e135422e222f2a32e11e27defe6444031f4a73efbb0387905b61'; OriginalSourceSha256 = '8f866b511b36cf9fe21d329828de7280da38616ae01e59a9696a116f42f11b35'; OriginalSourceStartSeconds = 0.58; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.6; FramesPerSecond = 20; Crop = 'crop=720:1190:0:64'; PingPong = $false; MirrorForAlternation = $false }
+    1878 = @{ File = 'movement-1878.mp4'; Url = 'https://videos.pexels.com/video-files/7590427/7590427-uhd_1440_2560_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-young-woman-doing-yoga-7590427/'; LocalSourceFile = 'movement-1878-source.mp4'; LocalSourceSha256 = 'accb23b2d8e6e135422e222f2a32e11e27defe6444031f4a73efbb0387905b61'; OriginalSourceSha256 = '8f866b511b36cf9fe21d329828de7280da38616ae01e59a9696a116f42f11b35'; OriginalSourceStartSeconds = 0.58; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.6; FramesPerSecond = 20; Crop = 'crop=720:1080:0:134,eq=gamma=1.24:contrast=1.08'; PingPong = $false; MirrorForAlternation = $false }
     1879 = @{ File = 'movement-1879.mp4'; Url = 'https://videos.pexels.com/video-files/6022717/6022717-uhd_2560_1440_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/man-doing-stretching-6022717/'; LocalSourceFile = 'movement-1879-source.mp4'; LocalSourceSha256 = '861daafec28cbae0b9bc16da08672a7991b50aac4f03e071a043d3577b9e626a'; OriginalSourceSha256 = 'f01eff4e7803be73a3a96774cc1feffb3ddad3a06a555840e17193559d8fbfb8'; OriginalSourceStartSeconds = 3.98; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.2; FramesPerSecond = 20; Crop = 'crop=794:720:218:0'; PingPong = $false; MirrorForAlternation = $false }
-    1880 = @{ File = 'movement-1880.mp4'; Url = 'https://videos.pexels.com/video-files/7424171/7424171-uhd_2560_1440_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/dancing-woman-7424171/'; LocalSourceFile = 'movement-1880-source.mp4'; LocalSourceSha256 = '482fa8dabe8628b219292aee4d21e246bcfc6151aa38ff69a3f0088e05bb4439'; OriginalSourceSha256 = 'a23952827231d7aa8d18453359208b628fb38ecb3515a6e1d8e5205a955fed5d'; OriginalSourceStartSeconds = 9.1; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.2; FramesPerSecond = 20; Crop = 'crop=1000:720:140:0'; PingPong = $false; MirrorForAlternation = $false }
+    1880 = @{ File = 'movement-1880.mp4'; Url = 'https://videos.pexels.com/video-files/7424171/7424171-uhd_2560_1440_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/dancing-woman-7424171/'; LocalSourceFile = 'movement-1880-source.mp4'; LocalSourceSha256 = '482fa8dabe8628b219292aee4d21e246bcfc6151aa38ff69a3f0088e05bb4439'; OriginalSourceSha256 = 'a23952827231d7aa8d18453359208b628fb38ecb3515a6e1d8e5205a955fed5d'; OriginalSourceStartSeconds = 9.1; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.2; FramesPerSecond = 20; Crop = 'crop=890:720:226:0,pad=890:890:0:84:white'; PingPong = $false; MirrorForAlternation = $false }
     1881 = @{ File = 'movement-1881.mp4'; Url = 'https://videos.pexels.com/video-files/5928280/5928280-sd_640_360_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/person-doing-exercises-at-the-beach-5928280/'; LocalSourceFile = 'movement-1881-source.mp4'; LocalSourceSha256 = 'c13e81ed9950bd0bd7ca5758019cedcb631ac636358c955275c40c398fc3e413'; OriginalSourceSha256 = '44bd1ffbac07e526261b2a1962e4b5da59e73b41b7978c4119e3ba84d8a04281'; OriginalSourceStartSeconds = 1.82; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 11.65; FramesPerSecond = 20; Crop = 'crop=424:256:108:82'; PingPong = $false; MirrorForAlternation = $false }
-    1882 = @{ File = 'movement-1882.mp4'; Url = 'https://videos.pexels.com/video-files/7326283/7326283-sd_640_360_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-and-a-girl-in-a-synchronize-exercise-7326283/'; LocalSourceFile = 'movement-1882-source.mp4'; LocalSourceSha256 = 'c638fc95e212147a36e413fa442a50d9f23cdc2ed7f96e5290e7a27b699804e8'; OriginalSourceSha256 = '4ee532e4d0064e612be24f430d7b5e218fc76607608036bcf5c4503b1dbac861'; OriginalSourceStartSeconds = 0.27; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9.25; FramesPerSecond = 20; Crop = 'crop=538:342:76:18'; PingPong = $false; MirrorForAlternation = $false }
+    1882 = @{ File = 'movement-1882.mp4'; Url = 'https://videos.pexels.com/video-files/7326283/7326283-sd_640_360_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-and-a-girl-in-a-synchronize-exercise-7326283/'; LocalSourceFile = 'movement-1882-source.mp4'; LocalSourceSha256 = 'c638fc95e212147a36e413fa442a50d9f23cdc2ed7f96e5290e7a27b699804e8'; OriginalSourceSha256 = '4ee532e4d0064e612be24f430d7b5e218fc76607608036bcf5c4503b1dbac861'; OriginalSourceStartSeconds = 0.27; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9.25; FramesPerSecond = 20; Crop = 'crop=514:336:80:24,eq=contrast=1.12'; PingPong = $false; MirrorForAlternation = $false }
     1883 = @{ File = 'movement-1883.mp4'; Url = 'https://videos.pexels.com/video-files/7425486/7425486-uhd_2560_1440_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-man-doing-stretching-before-surfing-7425486/'; LocalSourceFile = 'movement-1883-source.mp4'; LocalSourceSha256 = 'eea9fa851d49023af2d69707fcd734a03626c708c724b859c627d41eda46e918'; OriginalSourceSha256 = '4293c9583ac22a990fe8905d3bb39734fab16cf73b13aad32f50dab1b8ef2d8f'; OriginalSourceStartSeconds = 9.34; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=664:656:116:0'; PingPong = $false; MirrorForAlternation = $false }
     1884 = @{ File = 'movement-1884.mp4'; Url = 'https://videos.pexels.com/video-files/8534313/8534313-uhd_2560_1440_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-footage-of-woman-doing-yoga-at-the-park-8534313/'; LocalSourceFile = 'movement-1884-source.mp4'; LocalSourceSha256 = '8abe02b950e6e948c0ca24e07b28e799193f3144ac2d15a1d257cedf6d77d903'; OriginalSourceSha256 = 'ea5286c9231f6cd954831a67429825728a82459393cba7342690bf50d054ac9c'; OriginalSourceStartSeconds = 56.15; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=562:510:308:202'; PingPong = $false; MirrorForAlternation = $false }
     1885 = @{ File = 'movement-1885.mp4'; Url = 'https://videos.pexels.com/video-files/7662727/7662727-sd_960_506_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-doing-yoga-exercise-7662727/'; LocalSourceFile = 'movement-1885-source.mp4'; LocalSourceSha256 = '5421fa7c31c9da8d2b92943b3d35a8964fcc42c2ae9037c6103349f080bffb2b'; OriginalSourceSha256 = 'd0a9c849600ed2e903dafd7281021ebd2239ce37f0730225972d36e0768a9f2a'; OriginalSourceStartSeconds = 0.13; SourceWidth = 960; SourceHeight = 506; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.55; FramesPerSecond = 20; Crop = 'crop=700:414:164:92'; PingPong = $false; MirrorForAlternation = $false }
@@ -11451,7 +11553,7 @@
     1897 = @{ File = 'movement-1897.mp4'; Url = 'https://videos.pexels.com/video-files/4712065/4712065-sd_534_960_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/video-of-woman-stretching-outdoors-4712065/'; LocalSourceFile = 'movement-1897-source.mp4'; LocalSourceSha256 = '21f9e2a8e29847ebc1c9d4f1b6c5efc920c59425c3c3b2467146949ea7a2b14b'; OriginalSourceSha256 = 'd26a9387c05bccd318c2859ac7ff935727641894fbe467f4297dac0bad4964ed'; OriginalSourceStartSeconds = 0.03; SourceWidth = 534; SourceHeight = 960; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 11.8; FramesPerSecond = 20; Crop = 'crop=534:662:0:192'; PingPong = $false; MirrorForAlternation = $false }
     1898 = @{ File = 'movement-1898.mp4'; Url = 'https://videos.pexels.com/video-files/6019955/6019955-hd_1080_1920_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-stretching-her-arms-and-legs-6019955/'; LocalSourceFile = 'movement-1898-source.mp4'; LocalSourceSha256 = 'acd8186d0c7c2010c2a772428189fb46b5dc4da059b72b1fda8f9d31a5f772ad'; OriginalSourceSha256 = '33406602262f2f273386972a5230ecf6b4f9480c0d606b560fc8a48c39fe52bf'; OriginalSourceStartSeconds = 12.78; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=648:1088:36:128'; PingPong = $false; MirrorForAlternation = $false }
     1899 = @{ File = 'movement-1899.mp4'; Url = 'https://videos.pexels.com/video-files/4106309/4106309-uhd_2560_1440_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-capturing-a-woman-doing-a-headstand-4106309/'; LocalSourceFile = 'movement-1899-source.mp4'; LocalSourceSha256 = 'a605af9d2b013207de649db66a9161f5d307ac6b893ad238199ddddc86ca3778'; OriginalSourceSha256 = 'd7dab0b5fead4cbef2fa712bf3dee8d5d83121176fc046caa0c162e932d4d9bf'; OriginalSourceStartSeconds = 8.09; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=486:462:244:230'; PingPong = $false; MirrorForAlternation = $false }
-    1900 = @{ File = 'movement-1900.mp4'; Url = 'https://videos.pexels.com/video-files/6023270/6023270-uhd_2560_1440_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-doing-yoga-6023270/'; LocalSourceFile = 'movement-1900-source.mp4'; LocalSourceSha256 = '6b9b0b96522b66ba3c517c157386b713ab8b7c6748d0439e1c539866f808fac7'; OriginalSourceSha256 = 'dbb9a4e5d72104a5a0b6ab76f423b4b04df05db8456386605e81ac5bb177de1f'; OriginalSourceStartSeconds = 1.24; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=1010:720:116:0'; PingPong = $false; MirrorForAlternation = $false }
+    1900 = @{ File = 'movement-1900.mp4'; Url = 'https://videos.pexels.com/video-files/6023270/6023270-uhd_2560_1440_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-doing-yoga-6023270/'; LocalSourceFile = 'movement-1900-source.mp4'; LocalSourceSha256 = '6b9b0b96522b66ba3c517c157386b713ab8b7c6748d0439e1c539866f808fac7'; OriginalSourceSha256 = 'dbb9a4e5d72104a5a0b6ab76f423b4b04df05db8456386605e81ac5bb177de1f'; OriginalSourceStartSeconds = 1.24; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=1100:720:36:0,eq=gamma=1.23:contrast=1.14:saturation=1.08'; PingPong = $false; MirrorForAlternation = $false }
     1901 = @{ File = 'movement-1901.mp4'; Url = 'https://videos.pexels.com/video-files/6437941/6437941-uhd_1440_2560_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-the-headstand-pose-6437941/'; LocalSourceFile = 'movement-1901-source.mp4'; LocalSourceSha256 = '3475181f99d20e04fa705fcf09c4e3f0b7e6d099c5875c40f6d55a3c67202ab1'; OriginalSourceSha256 = '28b6b035dea3a4edd79d63ca891fa8292393ed111d5ca978d4242ddd97c28ccb'; OriginalSourceStartSeconds = 6.88; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.85; FramesPerSecond = 20; Crop = 'crop=720:1280:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1902 = @{ File = 'movement-1902.mp4'; Url = 'https://videos.pexels.com/video-files/6452930/6452930-uhd_1440_2560_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-doing-stretching-6452930/'; LocalSourceFile = 'movement-1902-source.mp4'; LocalSourceSha256 = 'c9c7d3d9e9e745b0bc87b2bf077fcf068e10a5f0c5791a9c6ddea2af2a595458'; OriginalSourceSha256 = 'dc69d716e666433cc675100da9c1c04c0362158a37b925c9be205b7b2c24714a'; OriginalSourceStartSeconds = 4.78; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.85; FramesPerSecond = 20; Crop = 'crop=720:524:0:372'; PingPong = $false; MirrorForAlternation = $false }
     1903 = @{ File = 'movement-1903.mp4'; Url = 'https://videos.pexels.com/video-files/8480624/8480624-hd_1920_1080_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/people-exercising-together-8480624/'; LocalSourceFile = 'movement-1903-source.mp4'; LocalSourceSha256 = 'f4948d8d7ad8842aa8746a579a80843cec2fd41ec889ff0a3d2133b16c74d5ca'; OriginalSourceSha256 = '7f8155e100bd4be8eb4079fbb25fe3476dc1184fe573a3861d087786f0684af6'; OriginalSourceStartSeconds = 5.28; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=910:554:140:130'; PingPong = $false; MirrorForAlternation = $false }
@@ -11466,17 +11568,17 @@
     1912 = @{ File = 'movement-1912.mp4'; Url = 'https://videos.pexels.com/video-files/36524818/15487545_1280_720_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/peaceful-yoga-session-indoors-for-wellness-36524818/'; LocalSourceFile = 'movement-1912-source.mp4'; LocalSourceSha256 = 'e6f1d9cfa22ab09c655920eb472260a82aed42d8541f698e31e1349e894e2673'; OriginalSourceSha256 = '849819a0595d899fa005718448220c9dcfed1b04d7303d4bcd3862d76fa6eefe'; OriginalSourceStartSeconds = 28.84; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.35; FramesPerSecond = 20; Crop = 'crop=768:396:244:296'; PingPong = $false; MirrorForAlternation = $false }
     1913 = @{ File = 'movement-1913.mp4'; Url = 'https://videos.pexels.com/video-files/36524818/15487545_1280_720_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/peaceful-yoga-session-indoors-for-wellness-36524818/'; LocalSourceFile = 'movement-1913-source.mp4'; LocalSourceSha256 = 'f90bbb41ef3e8973dbf8cdb0e2da737b0991a8da6f36e7f2778485d8ff534f89'; OriginalSourceSha256 = '849819a0595d899fa005718448220c9dcfed1b04d7303d4bcd3862d76fa6eefe'; OriginalSourceStartSeconds = 34.04; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.35; FramesPerSecond = 20; Crop = 'crop=678:592:358:100'; PingPong = $false; MirrorForAlternation = $false }
     1914 = @{ File = 'movement-1914.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104816430/DOD_104816430-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/549288/box-tuck-jump-single-leg'; LocalSourceFile = 'movement-1914-source.mp4'; LocalSourceSha256 = 'c29b0a97fa2e118a9804484e72e910d386377a1e42bc937c2b649bdd93faf6fa'; OriginalSourceSha256 = '65dba1a1a0d7765e41ffd3a8bcc90473a66a46669b2430ddfb57138b59b3bf38'; OriginalSourceStartSeconds = 30.54; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.15; FramesPerSecond = 20; Crop = 'crop=492:576:266:0'; PingPong = $false; MirrorForAlternation = $false }
-    1915 = @{ File = 'movement-1915.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106173273/DOD_106173273-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/636810/alternating-plyo-pushups'; LocalSourceFile = 'movement-1915-source.mp4'; LocalSourceSha256 = '0d842d9800417f2d8c65281283cc3d938632893a806e691433719f4e8232bc04'; OriginalSourceSha256 = 'cfe80643a254cfdb4a7ca29515ada2c9ae1ec1c4ec41f683ef835f72d34241fc'; OriginalSourceStartSeconds = 8.91; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.55; FramesPerSecond = 20; Crop = 'crop=492:270:266:300'; PingPong = $false; MirrorForAlternation = $false }
+    1915 = @{ File = 'movement-1915.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106173273/DOD_106173273-1024x576-1769k.mp4'; SourcePage = 'https://www.dvidshub.net/video/636810/alternating-plyo-pushups'; LocalSourceFile = 'movement-1915-source.mp4'; LocalSourceSha256 = '0d842d9800417f2d8c65281283cc3d938632893a806e691433719f4e8232bc04'; OriginalSourceSha256 = 'cfe80643a254cfdb4a7ca29515ada2c9ae1ec1c4ec41f683ef835f72d34241fc'; OriginalSourceStartSeconds = 8.91; SourceWidth = 1024; SourceHeight = 576; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.55; FramesPerSecond = 20; Crop = 'crop=450:270:294:300,eq=gamma=1.3:brightness=0.018:contrast=1.085,pad=450:450:0:90:white'; PingPong = $false; MirrorForAlternation = $false }
     1916 = @{ File = 'movement-1916.mp4'; Url = 'https://videos.pexels.com/video-files/8534786/8534786-hd_1280_720_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/flexible-woman-doing-yoga-outdoors-8534786/'; LocalSourceFile = 'movement-1916-source.mp4'; LocalSourceSha256 = 'ce349a529ecf9796caf344562e3e8a16c4c403500c46fe52ea58fb6b1f6c7123'; OriginalSourceSha256 = '6161ee7abb8e180b0b3aeffdcc974f3506602013cd619236ffbb24749e9ed3d5'; OriginalSourceStartSeconds = 5.59; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9.05; FramesPerSecond = 20; Crop = 'crop=756:692:256:0'; PingPong = $false; MirrorForAlternation = $false }
     1917 = @{ File = 'movement-1917.mp4'; Url = 'https://videos.pexels.com/video-files/6799584/6799584-sd_506_960_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/man-doing-yoga-pose-6799584/'; LocalSourceFile = 'movement-1917-source.mp4'; LocalSourceSha256 = '8d245695318f930fadc726602655791a5338d838c3b7c6c911bdac258561b13e'; OriginalSourceSha256 = 'cb8a98fbf9420adf5c9ddb88d9d7188c7d73a6f088d46e949eddfe1cf7a7137b'; OriginalSourceStartSeconds = 0.26; SourceWidth = 506; SourceHeight = 960; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 0.9; FramesPerSecond = 20; Crop = 'crop=460:596:16:326'; PingPong = $false; MirrorForAlternation = $false }
-    1918 = @{ File = 'movement-1918.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/0711/DOD_100484510/DOD_100484510.mp4'; SourcePage = 'https://www.dvidshub.net/video/154454/fit-for-duty-power-house-core'; LocalSourceFile = 'movement-1918-source.mp4'; LocalSourceSha256 = '85b8d5024ad2cbaba806a1cffdfda2e9bdeb1d18485f6ba7abefde455f18b98c'; OriginalSourceSha256 = '43806b1369e277a9b38ca1eb0b8783d6083fa2e9b2ac92ceddc5756ac1b55b0e'; OriginalSourceStartSeconds = 273.48; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.75; FramesPerSecond = 15; Crop = 'crop=454:322:154:158'; PingPong = $false; MirrorForAlternation = $false }
+    1918 = @{ File = 'movement-1918.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/0711/DOD_100484510/DOD_100484510.mp4'; SourcePage = 'https://www.dvidshub.net/video/154454/fit-for-duty-power-house-core'; LocalSourceFile = 'movement-1918-source.mp4'; LocalSourceSha256 = '85b8d5024ad2cbaba806a1cffdfda2e9bdeb1d18485f6ba7abefde455f18b98c'; OriginalSourceSha256 = '43806b1369e277a9b38ca1eb0b8783d6083fa2e9b2ac92ceddc5756ac1b55b0e'; OriginalSourceStartSeconds = 273.48; SourceWidth = 640; SourceHeight = 480; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.75; FramesPerSecond = 15; Crop = 'crop=398:278:174:202,eq=gamma=1.14,pad=398:398:0:60:white'; PingPong = $false; MirrorForAlternation = $false }
     1919 = @{ File = 'movement-1919.mp4'; Url = 'https://videos.pexels.com/video-files/7322849/7322849-uhd_2560_1440_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-woman-practicing-ballet-7322849/'; LocalSourceFile = 'movement-1919-source.mp4'; LocalSourceSha256 = 'b3278c3e443fcc1db3caec1873fb5776320d7f0bdc4cb50967e1d5d50477d95e'; OriginalSourceSha256 = '705c8b4ed447fd5841fc55f416e5fe5a66e1ed3797268ddb9ba9e51e7db6ff1b'; OriginalSourceStartSeconds = 4.61; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.85; FramesPerSecond = 20; Crop = 'crop=1176:446:52:252'; PingPong = $false; MirrorForAlternation = $false }
     1920 = @{ File = 'movement-1920.mp4'; Url = 'https://videos.pexels.com/video-files/8449189/8449189-uhd_1440_2560_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-exercise-8449189/'; LocalSourceFile = 'movement-1920-source.mp4'; LocalSourceSha256 = 'a7a24f9dfe37872ee6a0e5472886e44426c061e4280fa5149f4f6347c309ea3f'; OriginalSourceSha256 = 'fabc93a624c273502b50d3bcefc76d480b459900ac6b64a8d5964ed1f3a90930'; OriginalSourceStartSeconds = 22.03; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 8.3; FramesPerSecond = 20; Crop = 'crop=692:1010:0:180'; PingPong = $false; MirrorForAlternation = $false }
     1921 = @{ File = 'movement-1921.mp4'; Url = 'https://videos.pexels.com/video-files/6800269/6800269-sd_960_506_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-acrobatic-6800269/'; LocalSourceFile = 'movement-1921-source.mp4'; LocalSourceSha256 = '27ea02d5b1d62971d41f93bf7f22071bf3781a697632ebbcffb23463cc413a9f'; OriginalSourceSha256 = '953ee5398e2cb9a18a8a18b6e2d61d98c791c19f481fe384561e7264dc4448bb'; OriginalSourceStartSeconds = 27.92; SourceWidth = 960; SourceHeight = 506; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.2; FramesPerSecond = 20; Crop = 'crop=826:506:106:0'; PingPong = $false; MirrorForAlternation = $false }
     1922 = @{ File = 'movement-1922.mp4'; Url = 'https://videos.pexels.com/video-files/4536552/4536552-hd_1080_1920_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-headstand-4536552/'; LocalSourceFile = 'movement-1922-source.mp4'; LocalSourceSha256 = '6e68e6ee74882f2a91238a8784e94b54adf76219fbf868ba08ca224cd55705e0'; OriginalSourceSha256 = '63340db746a992fc32b7e3eff867cf6ca469b4c4010ef79bb7a858463ff7bd4c'; OriginalSourceStartSeconds = 0.0; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 6.25; FramesPerSecond = 20; Crop = 'crop=670:1088:14:140'; PingPong = $false; MirrorForAlternation = $false }
     1923 = @{ File = 'movement-1923.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2602/DOD_111543237/DOD_111543237.mp4'; SourcePage = 'https://www.dvidshub.net/video/997297/marine-officer-candidate-school-pre-joining-program-warmup'; LocalSourceFile = 'movement-1923-source.mp4'; LocalSourceSha256 = 'ef51e0e19c51af382a48014e2ce9b330d1f8951278188b352922708b70591a3b'; OriginalSourceSha256 = '5ff40525917c55bc9d0ede09ca56995c7b866829538ec0325540eb84e7c0b6d6'; OriginalSourceStartSeconds = 79.08; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.75; FramesPerSecond = 20; Crop = 'crop=588:698:192:0'; PingPong = $false; MirrorForAlternation = $false }
     1924 = @{ File = 'movement-1924.mp4'; Url = 'https://d34w7g4gy10iej.cloudfront.net/video/2602/DOD_111543237/DOD_111543237.mp4'; SourcePage = 'https://www.dvidshub.net/video/997297/marine-officer-candidate-school-pre-joining-program-warmup'; LocalSourceFile = 'movement-1924-source.mp4'; LocalSourceSha256 = 'd4e6696d3af34c0af6d33856a4bf392fba055ab647877afc6a91d9d5f3aa18cd'; OriginalSourceSha256 = '5ff40525917c55bc9d0ede09ca56995c7b866829538ec0325540eb84e7c0b6d6'; OriginalSourceStartSeconds = 85.92; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.45; FramesPerSecond = 20; Crop = 'crop=570:576:570:94'; PingPong = $false; MirrorForAlternation = $false }
-    1925 = @{ File = 'movement-1925.mp4'; Url = 'https://videos.pexels.com/video-files/6800268/6800268-sd_506_960_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-flexible-woman-bending-backwards-6800268/'; LocalSourceFile = 'movement-1925-source.mp4'; LocalSourceSha256 = '1d09f721fe2c5ff3b383a77052d90fc86040be9d42746a918fcf60eb3f910f1b'; OriginalSourceSha256 = '816ba58e9a21b711b16dda9cd9cbe0011498600a49c44ca29026724dd35a150c'; OriginalSourceStartSeconds = 1.79; SourceWidth = 506; SourceHeight = 960; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 15.9; FramesPerSecond = 20; Crop = 'crop=454:874:46:38'; PingPong = $false; MirrorForAlternation = $false }
+    1925 = @{ File = 'movement-1925.mp4'; Url = 'https://videos.pexels.com/video-files/6800268/6800268-sd_506_960_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/a-flexible-woman-bending-backwards-6800268/'; LocalSourceFile = 'movement-1925-source.mp4'; LocalSourceSha256 = '1d09f721fe2c5ff3b383a77052d90fc86040be9d42746a918fcf60eb3f910f1b'; OriginalSourceSha256 = '816ba58e9a21b711b16dda9cd9cbe0011498600a49c44ca29026724dd35a150c'; OriginalSourceStartSeconds = 1.79; SourceWidth = 506; SourceHeight = 960; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 15.9; FramesPerSecond = 20; Crop = 'crop=506:856:0:72,eq=gamma=1.36:contrast=1.08'; PingPong = $false; MirrorForAlternation = $false }
     1926 = @{ File = 'movement-1926.mp4'; Url = 'https://videos.pexels.com/video-files/4804789/4804789-sd_640_360_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/man-doing-leg-exercise-4804789/'; LocalSourceFile = 'movement-1926-source.mp4'; LocalSourceSha256 = '594c338101d22bd1fd48b4359d0af75d7a83b4812e150c56e554c6679ebf573d'; OriginalSourceSha256 = '8cd3e3a9d230cd7546ab9906b71f8013758058d968a4c2534f5c962ae8f21677'; OriginalSourceStartSeconds = 10.18; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 13.8; FramesPerSecond = 20; Crop = 'crop=518:360:58:0'; PingPong = $false; MirrorForAlternation = $false }
     1927 = @{ File = 'movement-1927.mp4'; Url = 'https://videos.pexels.com/video-files/31794209/13544512_640_360_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/man-practicing-yoga-pose-in-industrial-setting-31794209/'; LocalSourceFile = 'movement-1927-source.mp4'; LocalSourceSha256 = '786298a00e81373f0f0e244f4fbffa3b28376b7c8855c76746dc8329d16f70eb'; OriginalSourceSha256 = '50bf707bb93b8cdac2f92402a60877fcf6d81632635880a59e442f18204f8781'; OriginalSourceStartSeconds = 25.1; SourceWidth = 640; SourceHeight = 360; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.2; FramesPerSecond = 20; Crop = 'crop=448:342:96:0'; PingPong = $false; MirrorForAlternation = $false }
     1928 = @{ File = 'movement-1928.mp4'; Url = 'https://videos.pexels.com/video-files/10039579/10039579-hd_1920_1080_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-exercising-in-gym-10039579/'; LocalSourceFile = 'movement-1928-source.mp4'; LocalSourceSha256 = 'aa82c1eedb4e4a05fa669cc35e9fce54bbebd07cbce450218d4880698f465444'; OriginalSourceSha256 = '7ee753f27f9210e71cc674bad98a5115b3546b7f963775ad0cb435be2de31548'; OriginalSourceStartSeconds = 6.1; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 4.3; FramesPerSecond = 20; Crop = 'crop=960:720:76:0'; PingPong = $false; MirrorForAlternation = $false }
@@ -11489,7 +11591,7 @@
     1935 = @{ File = 'movement-1935.mp4'; Url = 'https://videos.pexels.com/video-files/31834963/13562495_1440_2560_24fps.mp4'; SourcePage = 'https://www.pexels.com/video/calming-indoor-yoga-practice-in-warehouse-setting-31834963/'; LocalSourceFile = 'movement-1935-source.mp4'; LocalSourceSha256 = 'c6c8b49db27f207b89037665c61fa9591c9aa9da7d27e5b18d1bcbdd5aeeafda'; OriginalSourceSha256 = '9ce66ce0e13155ed9fa9f1c3b2d0d1bb7e0e12ca276b7d1a8519f8b170effd83'; OriginalSourceStartSeconds = 7.44; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9.2; FramesPerSecond = 20; Crop = 'crop=476:806:72:218'; PingPong = $false; MirrorForAlternation = $false }
     1936 = @{ File = 'movement-1936.mp4'; Url = 'https://videos.pexels.com/video-files/8233096/8233096-sd_960_506_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-yoga-over-a-match-8233096/'; LocalSourceFile = 'movement-1936-source.mp4'; LocalSourceSha256 = 'c6ae7b4eda032dfb71abc7d83f7d6aa7e9e37fd87e9b1249e5908022777a253f'; OriginalSourceSha256 = '8277d8783642621901dc49dc6aa615216976a628d54622418eef39d9ebd0e315'; OriginalSourceStartSeconds = 4.52; SourceWidth = 960; SourceHeight = 506; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 12.1; FramesPerSecond = 20; Crop = 'crop=806:470:144:36'; PingPong = $false; MirrorForAlternation = $false }
     1937 = @{ File = 'movement-1937.mp4'; Url = 'https://videos.pexels.com/video-files/6525511/6525511-hd_1080_1920_30fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-ab-workout-6525511/'; LocalSourceFile = 'movement-1937-source.mp4'; LocalSourceSha256 = 'dc9cfd92bb8c7bb50a4dd2b065483549aa051f58d0b7b18ce054801362ed5dee'; OriginalSourceSha256 = '71a79e862ed0761bd6cb726c4a976286d76dd0323168bc8cdd4b1724976ba2e7'; OriginalSourceStartSeconds = 0.68; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 2.5; FramesPerSecond = 20; Crop = 'crop=626:550:22:448'; PingPong = $false; MirrorForAlternation = $false }
-    1938 = @{ File = 'movement-1938.mp4'; Url = 'https://videos.pexels.com/video-files/8449190/8449190-uhd_1440_2560_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-exercise-8449190/'; LocalSourceFile = 'movement-1938-source.mp4'; LocalSourceSha256 = '0e4c59253b504eeee18047f9ec9b2a8f8ede938e72496e93edda8436973e6044'; OriginalSourceSha256 = 'fb2c2c9f8511c19e57cea27558964180cf62a5cc1fb004dcf961a0dd9a45a49d'; OriginalSourceStartSeconds = 25.74; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9.4; FramesPerSecond = 20; Crop = 'crop=720:794:0:460'; PingPong = $false; MirrorForAlternation = $false }
+    1938 = @{ File = 'movement-1938.mp4'; Url = 'https://videos.pexels.com/video-files/8449190/8449190-uhd_1440_2560_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-doing-exercise-8449190/'; LocalSourceFile = 'movement-1938-source.mp4'; LocalSourceSha256 = '0e4c59253b504eeee18047f9ec9b2a8f8ede938e72496e93edda8436973e6044'; OriginalSourceSha256 = 'fb2c2c9f8511c19e57cea27558964180cf62a5cc1fb004dcf961a0dd9a45a49d'; OriginalSourceStartSeconds = 25.74; SourceWidth = 720; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 9.4; FramesPerSecond = 20; Crop = 'crop=708:708:6:544,eq=gamma=1.08:contrast=1.02'; PingPong = $false; MirrorForAlternation = $false }
     1939 = @{ File = 'movement-1939.mp4'; Url = 'https://videos.pexels.com/video-files/12998282/12998282-hd_1280_720_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/women-practicing-yoga-12998282/'; LocalSourceFile = 'movement-1939-source.mp4'; LocalSourceSha256 = 'fd9b0a65d65763328c03977301683100c0aada53e2b96e2bcee70aa3bdd0be5c'; OriginalSourceSha256 = 'f6452d3fba81609a785b1ba21f738392a52d8657aeea6a4c3d84455f3b91a917'; OriginalSourceStartSeconds = 25.03; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 5.55; FramesPerSecond = 20; Crop = 'crop=1268:706:0:0'; PingPong = $false; MirrorForAlternation = $false }
     1940 = @{ File = 'movement-1940.mp4'; Url = 'https://videos.pexels.com/video-files/10222961/10222961-uhd_1440_2732_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/an-elderly-woman-doing-yoga-10222961/'; LocalSourceFile = 'movement-1940-source.mp4'; LocalSourceSha256 = '693290a7afbe60f06d2562a06c5643f575e76e9299b2b906a55664e0d5b191db'; OriginalSourceSha256 = '8270d0a0a0d3e5d5214fe66b247d1c153b897a14b9cc7386d70b6b30baf538b3'; OriginalSourceStartSeconds = 8.69; SourceWidth = 674; SourceHeight = 1280; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 7.95; FramesPerSecond = 20; Crop = 'crop=674:896:0:372'; PingPong = $false; MirrorForAlternation = $false }
     1941 = @{ File = 'movement-1941.mp4'; Url = 'https://videos.pexels.com/video-files/5025828/5025828-hd_1920_1080_25fps.mp4'; SourcePage = 'https://www.pexels.com/video/woman-exercising-outdoors-5025828/'; LocalSourceFile = 'movement-1941-source.mp4'; LocalSourceSha256 = '9a5447b35ec68ea67665fbb5c1cbb9783472d86fbedeaa24a999a6612d90f690'; OriginalSourceSha256 = '84c17c8b2198e52dfefedf79b287adadbd4bc4b572a20f596b5f3f686827c4e3'; OriginalSourceStartSeconds = 0.57; SourceWidth = 1280; SourceHeight = 720; Human = $true; Video = $true; StartSeconds = 0; DurationSeconds = 3.9; FramesPerSecond = 20; Crop = 'crop=998:612:154:80'; PingPong = $false; MirrorForAlternation = $false }

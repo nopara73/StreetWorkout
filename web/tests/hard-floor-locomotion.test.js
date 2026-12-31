@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
+import { reviewedAssetHash } from './catalog-review-history.js';
 import { WorkoutSession, createDefaultState, WORKOUT_MODIFIERS as M,
   RESOLUTIONS, CURRENT_CATALOG_REVISION, getSessionMovementId, getWorkoutCatalog,
   isCompatibleWithWorkoutModifiers } from '../workout.js';
@@ -35,7 +36,8 @@ for (const entry of review.entries) {
     if (entry.compatibility === 'Compatible')
       assert.equal(isCompatibleWithWorkoutModifiers(exercise, profile & ~M.Floor), exercise.onlyFeetTouchGround);
     const footage = readFileSync(new URL(`../../StreetWorkout/Assets/${entry.video}`, import.meta.url));
-    assert.equal(createHash('sha256').update(footage).digest('hex'), entry.videoSha256,
+    assert.equal(createHash('sha256').update(footage).digest('hex'),
+      reviewedAssetHash(entry.id, entry.video, entry.videoSha256),
       'A changed packaged demonstration requires a fresh surface review');
   });
 }

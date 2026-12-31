@@ -128,6 +128,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:accessibilityHeading="true"
+                android:breakStrategy="balanced"
                 android:ellipsize="end"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="start"
@@ -155,80 +156,87 @@
                 android:layout_height="260dp"
                 android:layout_gravity="center"
                 android:background="@drawable/media_card_background"
-                android:clipToOutline="true"
                 android:elevation="5dp"
                 android:outlineProvider="background"
                 android:padding="4dp">
 
-                <StreetWorkout.ExerciseVideoView
-                    android:id="@+id/exercise_video"
+                <FrameLayout
+                    android:id="@+id/exercise_media_content"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:importantForAccessibility="no" />
+                    android:background="@drawable/media_content_background">
 
-                <ImageView
-                    android:id="@+id/hold_frame_image"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@color/media_background"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitCenter"
-                    android:visibility="gone" />
-
-                <ImageView
-                    android:id="@+id/reaction_cue_indicator"
-                    android:layout_width="76dp"
-                    android:layout_height="76dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/reaction_cue_move_background"
-                    android:contentDescription="Move"
-                    android:elevation="7dp"
-                    android:padding="20dp"
-                    android:src="@drawable/ic_phase_active"
-                    android:visibility="gone" />
-
-                <View
-                    android:id="@+id/media_scrim"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@color/media_background" />
-
-                <ProgressBar
-                    android:id="@+id/media_loading_indicator"
-                    style="?android:attr/progressBarStyleLarge"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:indeterminate="true"
-                    android:indeterminateTint="@color/brand_graphite" />
-
-                <LinearLayout
-                    android:id="@+id/media_error_panel"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@color/media_background"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="20dp"
-                    android:visibility="gone">
-
-                    <TextView
+                    <StreetWorkout.ExerciseVideoView
+                        android:id="@+id/exercise_video"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:text="@string/media_error"
-                        android:textColor="@color/primary_text"
-                        android:textSize="16sp" />
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no" />
 
-                    <Button
-                        android:id="@+id/media_retry_button"
-                        style="@style/StreetWorkoutQuietButton"
-                        android:layout_width="wrap_content"
+                    <ImageView
+                        android:id="@+id/hold_frame_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@color/media_background"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/reaction_cue_indicator"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_gravity="top|start"
+                        android:layout_margin="8dp"
+                        android:background="@drawable/reaction_cue_move_background"
+                        android:contentDescription="Move"
+                        android:elevation="7dp"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_phase_active"
+                        android:visibility="gone" />
+
+                    <View
+                        android:id="@+id/media_scrim"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@color/media_background" />
+
+                    <ProgressBar
+                        android:id="@+id/media_loading_indicator"
+                        style="?android:attr/progressBarStyleLarge"
+                        android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:layout_marginTop="12dp"
-                        android:text="@string/media_retry" />
-                </LinearLayout>
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:indeterminate="true"
+                        android:indeterminateTint="@color/brand_graphite" />
+
+                    <LinearLayout
+                        android:id="@+id/media_error_panel"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@color/media_background"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="20dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/media_error"
+                            android:textColor="@color/primary_text"
+                            android:textSize="16sp" />
+
+                        <Button
+                            android:id="@+id/media_retry_button"
+                            style="@style/StreetWorkoutQuietButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/media_retry" />
+                    </LinearLayout>
+                </FrameLayout>
             </FrameLayout>
         </FrameLayout>
 

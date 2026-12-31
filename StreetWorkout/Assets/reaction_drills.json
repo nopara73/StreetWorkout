@@ -1146,14 +1146,14 @@
       "firstSide": "Left",
       "leadCue": "Push {side} first",
       "durationSeconds": 1.8,
-      "videoSha256": "78650659b20207665a54ae3eec7d7079fa1277ac259673e04a1bc7a7343fc718"
+      "videoSha256": "e141f80573ff37817afb3bc6505dfadb68d828968d59ae7f265a51263b284cc3"
     },
     {
       "exerciseId": 341,
       "firstSide": "Left",
       "leadCue": "Punch {side} first",
       "durationSeconds": 2.6,
-      "videoSha256": "3e55b00bb0f16fe7c44c6812ec323b27496904d0782748150a31c853694a086b"
+      "videoSha256": "9126a852171042b56930df5eac898b315041c52d05a215f7c90d03d9a2210791"
     },
     {
       "exerciseId": 507,
@@ -1167,28 +1167,28 @@
       "firstSide": "Right",
       "leadCue": "Curl the {side} heel first",
       "durationSeconds": 3.15,
-      "videoSha256": "ddad15c06115aaf0018485e09df2f76f3f0237e58d776edde6c0a9a5a231b77d"
+      "videoSha256": "ceb41a7452ae76e91888de2f675203fb91a672a857b994a621d9ec493c5a32df"
     },
     {
       "exerciseId": 831,
       "firstSide": "Right",
       "leadCue": "Lift the {side} knee first",
       "durationSeconds": 3.45,
-      "videoSha256": "4b683f8199182f90a1a642a45da6a1ba09126784d4dd5c10f564041846388959"
+      "videoSha256": "1bf9bf3f9fe807d551e69de62bc49b6b3639ae90aa8aed96467a9370d3868901"
     },
     {
       "exerciseId": 954,
       "firstSide": "Right",
       "leadCue": "Reach {side} first",
       "durationSeconds": 2.25,
-      "videoSha256": "a248a14f2fe4e8a01dedfb6c5eb568ee34e0c502c539ac8a67098a9798f74094"
+      "videoSha256": "ec5831a7e81734b77fbde574fb98375100a712d990da6b93550d228afd0d8ef5"
     },
     {
       "exerciseId": 960,
       "firstSide": "Right",
       "leadCue": "Tap the {side} heel first",
       "durationSeconds": 2.1,
-      "videoSha256": "6cecb82a783ef946c58bbd9af61c0027d3cf7d9262b92ee2eacbff03e3d65a8f"
+      "videoSha256": "d519f8f864aa874f5bad3d030f85ab4719ccc68d503a6703433d87d36bad3db3"
     }
   ]
 }

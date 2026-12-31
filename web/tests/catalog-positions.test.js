@@ -6,13 +6,73 @@ import { beforeSurfaceReview } from "./catalog-review-history.js";
 import { checkFixedPositionReviews, findPositionCoverageDeficiencies } from "../../tools/check-exercise-position-reviews.mjs";
 import { frozenWorkoutProtocols } from "../workout-protocol-history.js";
 import {
-  DEFAULT_WORKOUT_MODIFIERS, WORKOUT_MODIFIERS as M, WorkoutSession, canUseSingleDirection,
+  DEFAULT_WORKOUT_MODIFIERS, WORKOUT_MODIFIERS as M, RESOLUTIONS, WorkoutSession, canUseSingleDirection,
   createDefaultState, getSequenceBlockCount, getWorkoutBlockAccent, getWorkoutCatalog, getSessionMovementId,
   isCompatibleWithWorkoutModifiers,
 } from "../workout.js";
 
 const catalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/exercises.json", import.meta.url), "utf8"));
 const cases = JSON.parse(readFileSync(new URL("./fixtures/catalog-position-cases.json", import.meta.url), "utf8"));
+
+test("corrected training claims keep every valid slot and preserve movement feedback", () => {
+  const byId = revision => new Map(getWorkoutCatalog(catalog, revision).map(e => [e.id, e]));
+  const before = byId(115);
+  const current = byId(0);
+  const targets = exercise => [exercise.primaryCanonicalGroup, ...exercise.secondaryCanonicalGroups];
+  assert.deepEqual([...current.keys()], [...before.keys()]);
+  assert.deepEqual([...current.keys()].filter(id =>
+    targets(before.get(id)).join() !== targets(current.get(id)).join()), [124, 636, 914, 1087, 1163, 1165]);
+  assert.deepEqual(targets(current.get(124)), targets(current.get(636)));
+  assert.equal(before.get(914).primaryCanonicalGroup, "AbdominalWall");
+  assert.deepEqual(targets(current.get(914)), ["HipFlexors", "ShoulderAbductors"]);
+  assert.deepEqual(targets(current.get(834)), targets(current.get(914)));
+  assert.deepEqual(before.get(834).sequenceBlocks, current.get(834).sequenceBlocks);
+  assert.deepEqual(current.get(834).sequenceBlocks.map(b => b.exerciseId), [834, 834, 914, 914]);
+  assert.deepEqual(current.get(914).sequenceBlocks, []);
+  assert.equal(before.get(1087).sideSequence, "Continuous");
+  assert.equal(current.get(1087).sideSequence, "Alternating");
+  assert.deepEqual(before.get(1087).sequenceBlocks, current.get(1087).sequenceBlocks);
+
+  for (const [id, oldPrimary, newPrimary] of [
+    [124, "MedialAndDeepKneeExtensors", "MedialAndDeepKneeExtensors"],
+    [636, "GlutealExtensors", "MedialAndDeepKneeExtensors"],
+    [1087, "ShoulderAdductorsAndExtensors", "CalfDeepPosteriorLegAndPlantarFoot"],
+    [1163, "AbdominalWall", "GlutealExtensors"],
+    [1165, "HipAbductors", "MajorHipAdductors"],
+  ]) {
+    assert.equal(before.get(id).primaryCanonicalGroup, oldPrimary);
+    assert.equal(current.get(id).primaryCanonicalGroup, newPrimary);
+    assert.equal(getSessionMovementId(before.get(id)), getSessionMovementId(current.get(id)));
+    const slots = RESOLUTIONS.get(30).groups.filter(g =>
+      targets(before.get(id)).includes(g.canonicalGroups[0]));
+    const saved = createDefaultState();
+    saved.catalogRevision = 115;
+    saved.scores[id] = -4;
+    saved.lastKeptExerciseIds = [id];
+    saved.exerciseScoreAdjustmentsByPhase.PeakPerformance = { [id]: -3 };
+    for (const slot of slots) {
+      saved.selectedExerciseIds[slot.id] = id;
+      saved.keptExerciseRootIdsBySelectionGroupId[slot.id] = [id];
+      saved.exerciseScoreAdjustmentsBySelectionGroupId[slot.id] = { [id]: -2 };
+    }
+    const session = new WorkoutSession(catalog, saved);
+    session.reconcileCatalog();
+    const { state } = session;
+    for (const slot of slots) {
+      const valid = targets(current.get(id)).includes(slot.canonicalGroups[0]);
+      assert.equal(state.selectedExerciseIds[slot.id], valid ? id : undefined);
+      assert.deepEqual(state.keptExerciseRootIdsBySelectionGroupId[slot.id], valid ? [id] : undefined);
+      assert.deepEqual(state.exerciseScoreAdjustmentsBySelectionGroupId[slot.id], valid ? { [id]: -2 } : undefined);
+    }
+    const stillKept = targets(before.get(id)).some(group => targets(current.get(id)).includes(group));
+    assert.deepEqual(state.lastKeptExerciseIds, stillKept ? [id] : []);
+    assert.equal(state.exerciseScoreAdjustmentsByPhase.PeakPerformance[id], -3);
+    assert.equal(session.getScore(current.get(id)), -4);
+    const once = structuredClone(state);
+    session.reconcileCatalog();
+    assert.deepEqual(session.state, once);
+  }
+});
 
 test("expanded movement practice pool only applies to new workouts", () => {
   const prior = getWorkoutCatalog(catalog, 114);
@@ -88,7 +148,9 @@ test("the pose review changes only execution geometry and retains the historical
 });
 
 test("all catalog poses and runtime media have current independent reviews", async () => {
-  assert.deepEqual(await checkFixedPositionReviews(), { exercises: 1132, oppositeBlocks: 514, reactionClips: 50 });
+  assert.deepEqual(await checkFixedPositionReviews(), {
+    exercises: 1132, oppositeBlocks: 514, holdFrames: 227, reactionClips: 50,
+  });
 });
 
 test("the pose gate rejects alternating motion with a missing opposite linked/direction position", () => {
@@ -129,16 +191,16 @@ test("revision99 retains all changed protocols, including zero-block linked memb
   assert.deepEqual(getWorkoutCatalog(catalog, 107), beforeSurfaceCorrection);
 });
 
-for (const id of [103, 1144, 307]) for (const phase of ["Ready", "Movement", "Rest"])
-  test("revision99 preserves " + id + " at the " + phase + " command boundary", () => {
+for (const [revision, id] of [[99, 103], [99, 1144], [99, 307], [115, 124], [115, 636], [115, 914], [115, 1087], [115, 1163], [115, 1165], [115, 1299]])
+  for (const phase of ["Ready", "Movement", "Rest"])
+  test(`revision ${revision} preserves ${id} at the ${phase} command boundary`, () => {
     const now = Date.parse("2026-10-29T00:00:00Z");
-    const legacy = getWorkoutCatalog(catalog, 99);
+    const legacy = getWorkoutCatalog(catalog, revision);
     const state = createDefaultState();
-    for (const owner of legacy.filter(e => e.sequenceBlocks.some(b => b.exerciseId === id)))
-      for (const block of owner.sequenceBlocks) state.scores[block.exerciseId] = 100000;
+    const owner = legacy.find(e => e.sequenceBlocks.some(b => b.exerciseId === id));
+    for (const block of owner.sequenceBlocks) state.scores[block.exerciseId] = 100000;
     for (const scorePhase of ['Warmup','PeakPerformance','Fatigued'])
-      state.exerciseScoreAdjustmentsByPhase[scorePhase] = Object.fromEntries(legacy
-        .filter(e => e.sequenceBlocks.some(b => b.exerciseId === id)).map(e => [e.id,100000]));
+      state.exerciseScoreAdjustmentsByPhase[scorePhase] = { [owner.id]: 100000 };
     const old = new WorkoutSession(legacy, state, () => 0.4, () => now);
     old.initialize();
     old.startWorkout(60, M.Floor | M.Elevation | M.UpperBodyClothing);
@@ -153,9 +215,9 @@ for (const id of [103, 1144, 307]) for (const phase of ["Ready", "Movement", "Re
     }
     if (phase === "Movement") old.beginMovement(current, 28000, now + 28000);
     if (phase === "Rest") old.beginRest(current, now + 15000);
-    old.state.catalogRevision = 99;
+    old.state.catalogRevision = revision;
     old.state.activeCatalogRevision = 0;
-    old.state.keptExerciseRootIdsBySelectionGroupId[current.selectionGroupId ?? current.id] = [id];
+    old.state.keptExerciseRootIdsBySelectionGroupId[current.selectionGroupId ?? current.id] = [owner.id];
     const rounds = old.getActiveGroups();
     const saved = structuredClone(old.state);
     const restored = new WorkoutSession(catalog, saved, () => 0.8, () => now + 86400000);
@@ -165,12 +227,13 @@ for (const id of [103, 1144, 307]) for (const phase of ["Ready", "Movement", "Re
     assert.equal(restored.getNextGroup().id, current.id);
     assert.deepEqual(restored.state, beforeRead);
     restored.restoreAfterReopen();
-    assert.equal(restored.state.activeCatalogRevision, 99);
+    assert.equal(restored.state.activeCatalogRevision, revision);
     assert.deepEqual(restored.getActiveGroups(), rounds);
     for (const key of ["activeWorkoutSession", "workoutHistory", "scores", "keptExerciseRootIdsBySelectionGroupId", "outcomes"])
       assert.deepEqual(restored.state[key], saved[key], key);
-    assert.deepEqual(restored.exercisesById.get(id).sequenceBlocks,
-      legacy.find(e => e.id === id).sequenceBlocks);
+    const original = legacy.find(e => e.id === id);
+    for (const key of ["sequenceBlocks", "sideSequence", "directionSequence", "primaryCanonicalGroup", "secondaryCanonicalGroups"])
+      assert.deepEqual(restored.exercisesById.get(id)[key], original[key], key);
     if (phase === "Movement") {
       assert.equal(restored.state.pendingMovementPausedByUser, true);
       assert.equal(restored.state.pendingMovementMillisecondsRemaining, 28000);

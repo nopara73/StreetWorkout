@@ -27,7 +27,8 @@ public sealed class ContextResponseTests
     public void ThreeLevelRatingsAndWholeReactionDefinitionsMatchReviewedCatalog()
     {
         using var cases=JsonDocument.Parse(File.ReadAllText(Asset("context-response-cases.json")));
-        var ratings=Ratings();
+        // Check the same selection table a restored pre-admission workout uses.
+        var ratings=Ratings().ForSelection(cases.RootElement.GetProperty("previousRevision").GetInt32());
         var rows=ratings.Where(entry=>entry.Key<1741).OrderBy(entry=>entry.Key)
             .Select(entry=>new object[]{entry.Key,entry.Value,ratings.GetTrainingCharacteristics(entry.Key)!}).ToArray();
         Assert.Equal(cases.RootElement.GetProperty("previousRecordCount").GetInt32(),rows.Length);

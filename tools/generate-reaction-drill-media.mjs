@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import { resolveReactionDrills } from '../web/reaction-drills.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -14,6 +15,29 @@ resolveReactionDrills(document, catalog);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const check = process.argv.includes('--check');
 const additionsOnly = process.argv.includes('--additions-only');
+
+// A saved response task keeps its exact input even when an ordinary workout
+// gets a closer crop. Require both reviewed fingerprints and unchanged timing.
+let demonstrationReviews;
+function responseInput(action) {
+  const source = catalog.find(exercise => exercise.id === action.sourceId);
+  const current = path.join(assets, source.video);
+  const hash = sha(readFileSync(current));
+  if (hash === action.sourceVideoSha256) return current;
+
+  demonstrationReviews ??= JSON.parse(readFileSync(path.join(root,
+    'docs/catalog-audit/demonstration-review-2027-01-01.json'), 'utf8')).entries;
+  const review = demonstrationReviews.find(entry => entry.id === source.id);
+  const previous = path.join(root, 'tools/ReviewedReactionSources', path.basename(source.video));
+  if (review?.assets[source.video] !== hash ||
+      review.previousAssets[source.video] !== action.sourceVideoSha256 ||
+      !isDeepStrictEqual({ ...review.previousSource, Crop: review.source.Crop }, review.source) ||
+      !existsSync(previous) || sha(readFileSync(previous)) !== action.sourceVideoSha256) {
+    throw new Error(`Re-review changed reaction source ${action.sourceId}.`);
+  }
+  return previous;
+}
+
 for (const plan of document.continuousPlans ?? []) {
   const source = catalog.find(exercise => exercise.id === plan.exerciseId);
   const video = path.join(assets, source.video);
@@ -32,11 +56,7 @@ const targetFamilies = [
 ];
 for (const family of document.families) {
   for (const action of family.actions) {
-    const source = catalog.find(exercise => exercise.id === action.sourceId);
-    const input = path.join(assets, source.video);
-    if (sha(readFileSync(input)) !== action.sourceVideoSha256) {
-      throw new Error(`Re-review changed reaction source ${action.sourceId}.`);
-    }
+    const input = responseInput(action);
     if (!Number.isFinite(action.sourceStartSeconds) || action.sourceStartSeconds < 0 ||
         !Number.isFinite(action.previewSeconds) || action.previewSeconds < 0 ||
         action.previewSeconds >= action.durationSeconds) throw new Error('Invalid reviewed reaction segment.');

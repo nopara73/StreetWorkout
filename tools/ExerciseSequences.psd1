@@ -39,7 +39,7 @@
         '617' = @(617, 620)               # Forward, then backward side-leg circles on both sides
         '742' = @(742, 338)               # Triceps stretch, then triceps stretch with side bend
         '784' = @(784, 969, 1000)         # Mountain, chair, and standing forward-fold holds
-        '834' = @(834, 914)               # Diagonal knee-pull variations on both sides
+        '834' = @(834, 914)               # Two sets of diagonal knee drives on both sides
         '910' = @(910, 962)               # Pilates knee-lift twists followed by alternating knee taps
         '948' = @(948, 949)               # Natural wood-chop phases on both sides; one session-movement family
     }

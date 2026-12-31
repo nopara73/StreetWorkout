@@ -90,18 +90,24 @@ if ($exerciseDirectionSequences.ContainsKey(1) -or
 }
 Write-Output 'Execution overlay replaces stale sides/directions and preserves its source descriptor.'
 
-# The first combined side/direction protocol must contain the full Cartesian
-# product. Mirroring a side reverses a screen-clockwise cue as well as footage.
-$combined = @(New-ExerciseSequenceBlocks -ExerciseId 1299 `
-    -SideSequence 'ScreenLeftThenRight' `
-    -DirectionSequence 'ClockwiseThenCounterclockwise')
-if ($combined.Count -ne 4 -or
-    ($combined.directionCue -join ',') -ne 'Clockwise,Counterclockwise,Counterclockwise,Clockwise' -or
-    ($combined.sideCue -join ',') -ne 'ScreenLeft,ScreenLeft,ScreenRight,ScreenRight' -or
-    ($combined.mediaSegment -join ',') -ne 'FirstDirection,SecondDirection,FirstDirection,SecondDirection' -or
-    $combined[0].mirrorMedia -or $combined[1].mirrorMedia -or
-    -not $combined[2].mirrorMedia -or -not $combined[3].mirrorMedia) {
-    throw 'Combined sides and directions lost a phase or mislabeled mirrored motion.'
+# Mirroring a side reverses the screen direction. Check both the original
+# ankle-circle protocol and the counterclockwise start used from revision 116.
+$screenTurns = @{
+    ClockwiseThenCounterclockwise = 'Clockwise,Counterclockwise,Counterclockwise,Clockwise'
+    CounterclockwiseThenClockwise = 'Counterclockwise,Clockwise,Clockwise,Counterclockwise'
+}
+foreach ($direction in $screenTurns.Keys) {
+    $combined = @(New-ExerciseSequenceBlocks -ExerciseId 1299 `
+        -SideSequence 'ScreenLeftThenRight' `
+        -DirectionSequence $direction)
+    if ($combined.Count -ne 4 -or
+        ($combined.directionCue -join ',') -cne $screenTurns[$direction] -or
+        ($combined.sideCue -join ',') -cne 'ScreenLeft,ScreenLeft,ScreenRight,ScreenRight' -or
+        ($combined.mediaSegment -join ',') -cne 'FirstDirection,SecondDirection,FirstDirection,SecondDirection' -or
+        $combined[0].mirrorMedia -or $combined[1].mirrorMedia -or
+        -not $combined[2].mirrorMedia -or -not $combined[3].mirrorMedia) {
+        throw "Combined sides and directions lost a phase or mislabeled mirrored motion for $direction."
+    }
 }
 Write-Output 'Combined side/direction execution regression checks passed.'
 

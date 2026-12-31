@@ -167,6 +167,7 @@ let mediaGroup = null;
 let mediaExercise = null;
 let previewingUpcomingSequenceBlock = false;
 let mediaGeneration = 0;
+let decoderWaitTimer = null;
 let mediaReady = false;
 let mediaRecoveryTimer = null;
 let lastMovementPhase = null;
@@ -1478,14 +1479,25 @@ function restorePendingRest() {
   return true;
 }
 
+function formatSeconds(seconds) {
+  return seconds === 1 ? "1 second" : `${seconds} seconds`;
+}
+
+function renderCountdown(output, text) {
+  // <output> reflects its text in .value. Avoid two writes on every 100 ms tick.
+  if (output.textContent !== text) output.textContent = text;
+}
+
 function renderPersistedMovementCountdown() {
   const movementDuration = getMovementCountdownDurationMs(currentGroup);
   const state = getMovementPhaseState(
     movementRemaining,
     !session.isSequenceContinuationBlock(currentGroup),
   );
-  elements.movementCountdown.value = String(state.secondsRemaining);
-  elements.movementCountdown.textContent = String(state.secondsRemaining);
+  // A paused checkpoint needs its phase colors and mirroring immediately.
+  // Leave the playback, cue and timer entry handlers for an explicit resume.
+  renderMovementSurface(state.phase);
+  renderCountdown(elements.movementCountdown, String(state.secondsRemaining));
   elements.movementProgressFill.style.transform =
     `scaleX(${movementRemaining / movementDuration})`;
 }
@@ -1691,12 +1703,10 @@ function loadExerciseMedia(
     return;
   }
 
-  if (exercise.presentation === "Still") {
-    elements.video.hidden = true;
-    elements.holdFrame.onload = () => markMediaReady(generation);
-    elements.holdFrame.onerror = () => showMediaError(generation);
-    elements.holdFrame.src = assetUrl(getHoldFramePath(exercise));
-    elements.holdFrame.hidden = false;
+  const finishedHold = exercise.mode === "Hold" && !isUpcomingSequencePreview &&
+    session?.state.pendingRestGroupId === group.id && !session.isIntermediateSequenceBlock(group);
+  if (exercise.presentation === "Still" || finishedHold) {
+    loadHoldTarget(exercise, generation);
     return;
   }
 
@@ -1704,21 +1714,32 @@ function loadExerciseMedia(
   elements.video.preload = "auto";
   elements.video.loop = true;
   // Seek once on load. A later canplay can be a recovery mid-lap.
-  elements.video.onloadedmetadata = () => prepareSequenceMediaSegment();
-  elements.video.oncanplay = () => markMediaReady(generation, false);
-  elements.video.onplaying = () => markMediaReady(generation, true);
-  elements.video.onwaiting = () => handleVideoWaiting(generation);
+  elements.video.onloadedmetadata = () => {
+    if (exercise.mode === "Hold" && restoreHoldPosition(exercise, generation)) return;
+    prepareSequenceMediaSegment();
+  };
+  elements.video.oncanplay = () => {
+    if (!elements.video.hidden) markMediaReady(generation, false);
+  };
+  elements.video.onplaying = () => {
+    if (!elements.video.hidden) markMediaReady(generation, true);
+  };
+  elements.video.onwaiting = () => {
+    if (!elements.video.hidden) handleVideoWaiting(generation);
+  };
   elements.video.onstalled = () => {
     if (!elements.video.paused && elements.video.readyState < 3) {
       handleVideoWaiting(generation);
     }
   };
   elements.video.onprogress = () => {
-    if (!mediaReady && elements.video.readyState >= 3) {
+    if (!mediaReady && !elements.video.hidden && elements.video.readyState >= 3) {
       markMediaReady(generation, false);
     }
   };
-  elements.video.onerror = () => showMediaError(generation);
+  elements.video.onerror = () => {
+    if (!elements.video.hidden) showMediaError(generation);
+  };
   elements.video.onended = handleVideoEnded;
   elements.video.src = assetUrl(getExerciseVideoPath(
     exercise,
@@ -1727,7 +1748,32 @@ function loadExerciseMedia(
   elements.video.load();
 }
 
+function loadHoldTarget(exercise, generation) {
+  elements.video.hidden = true;
+  elements.holdFrame.onload = () => markMediaReady(generation);
+  elements.holdFrame.onerror = () => showMediaError(generation);
+  elements.holdFrame.src = assetUrl(getHoldFramePath(exercise));
+  elements.holdFrame.hidden = false;
+}
+
+function restoreHoldPosition(exercise, generation) {
+  const video = elements.video;
+  const duration = Math.round(video.duration * 1000);
+  if (generation !== mediaGeneration || restActive || !movementPauseReason ||
+      movementRemaining <= 0 || !Number.isFinite(duration) || duration <= 0) return false;
+  const elapsed = getMovementDurationMs() - movementRemaining;
+  if (elapsed < 0) return false;
+
+  // Only the approach moves. A resumed hold must never loop its setup.
+  lastMovementPhase = "Continuous";
+  video.loop = false;
+  if (elapsed >= duration) loadHoldTarget(exercise, generation);
+  else if (elapsed > 0) video.currentTime = elapsed / 1000;
+  return true;
+}
+
 function resetVideoElement() {
+  cancelDecoderWait();
   elements.video.oncanplay = null;
   elements.video.onloadedmetadata = null;
   elements.video.onplaying = null;
@@ -1749,6 +1795,7 @@ function markMediaReady(generation, playbackConfirmed = false) {
     return;
   }
   if (reactionDrillView && !reactionDrillView.ready) return;
+  cancelDecoderWait();
   if (reactionDrillView) playbackConfirmed = true;
   const newlyReady = !mediaReady;
   mediaReady = true;
@@ -1793,10 +1840,37 @@ function markMediaReady(generation, playbackConfirmed = false) {
   }
 }
 
-function handleVideoWaiting(generation) {
+function cancelDecoderWait() {
+  if (decoderWaitTimer === null) return;
+  clearTimeout(decoderWaitTimer);
+  decoderWaitTimer = null;
+}
+
+function handleVideoWaiting(generation, allowDecoderDelay = true) {
   if (generation !== mediaGeneration || mediaExercise?.presentation === "Still") {
     return;
   }
+  const video = elements.video;
+  if (video.readyState >= 3) return;
+  // The browser can signal waiting while it seeks back to frame zero of
+  // a fully cached loop. Give that seek one extra tick. Repeated events must
+  // not extend the deadline, and a missing byte range still pauses at once.
+  const buffered = video.buffered;
+  if (allowDecoderDelay && mediaReady && buffered.length === 1 &&
+      buffered.start(0) === 0 && buffered.end(0) >= video.duration) {
+    if (decoderWaitTimer !== null) return;
+    const loopSeek = video.loop && video.seeking && video.currentTime < 0.05;
+    const timer = setTimeout(() => {
+      if (decoderWaitTimer !== timer) return;
+      decoderWaitTimer = null;
+      if (mediaReady && !video.paused && !video.ended) {
+        handleVideoWaiting(generation, false);
+      }
+    }, (loopSeek ? 2 : 1) * TIMER_INTERVAL_MS);
+    decoderWaitTimer = timer;
+    return;
+  }
+  cancelDecoderWait();
   mediaReady = false;
   elements.startMovement.disabled = true;
   setPlaybackControlsEnabled(false);
@@ -1813,6 +1887,7 @@ function showMediaError(generation = mediaGeneration) {
   if (generation !== mediaGeneration) {
     return;
   }
+  cancelDecoderWait();
   clearMediaRecoveryTimer();
   mediaReady = false;
   elements.video.pause();
@@ -1915,8 +1990,7 @@ function updateMovement() {
     movementRemaining,
     !session.isSequenceContinuationBlock(currentGroup),
   );
-  elements.movementCountdown.value = String(state.secondsRemaining);
-  elements.movementCountdown.textContent = String(state.secondsRemaining);
+  renderCountdown(elements.movementCountdown, String(state.secondsRemaining));
   elements.movementProgressFill.style.transform =
     `scaleX(${movementRemaining / movementDuration})`;
 
@@ -1929,36 +2003,31 @@ function updateMovement() {
   }
 }
 
+function renderMovementSurface(phase) {
+  const preparing = phase === "Preparation";
+  elements.movePanel.classList.toggle("change", preparing);
+  elements.mediaCard.classList.toggle("resting", preparing);
+  const presentation = getMovementPresentation(currentGroup, phase, exerciseCatalog);
+  setMediaMirrored(!preparing && presentation.mirrorMedia);
+  setFullPhaseSurface(preparing ? "rest" : "move");
+  return presentation;
+}
+
 function applyMovementPhase(phase) {
   if (!currentExercise) {
     return;
   }
   const previousPhase = lastMovementPhase;
   lastMovementPhase = phase;
-  elements.movePanel.classList.toggle(
-    "change",
-    phase === "Preparation",
-  );
+  const presentation = renderMovementSurface(phase);
 
   if (phase === "Preparation") {
     clearReactionCue();
-    setMediaMirrored(false);
-    setFullPhaseSurface("rest");
-    elements.mediaCard.classList.add("resting");
     elements.video.pause();
     elements.status.textContent = "Prepare, 5 seconds.";
     return;
   }
 
-  const presentation = getMovementPresentation(currentGroup, phase);
-  const description = movementCueDescription(
-    presentation.sideCue,
-    presentation.directionCue,
-  );
-
-  elements.mediaCard.classList.remove("resting");
-  setMediaMirrored(presentation.mirrorMedia);
-  setFullPhaseSurface("move");
   restartMediaForPhase();
 
   const drillPlan = getActiveReactionPlan(currentExercise.id);
@@ -1970,9 +2039,7 @@ function applyMovementPhase(phase) {
       : isDirectionalReaction(drillPlan)
       ? "Follow the arrow. Complete one repetition, then reset. 45 seconds."
       : "Match the number. Complete the action, then reset. 45 seconds.")
-    : isCurrentReactionCueEnabled()
-    ? `${description}. Move on green; freeze on red. 45 seconds.`
-    : `${description}, 45 seconds.`;
+    : movementAnnouncement(presentation, isCurrentReactionCueEnabled());
 
   if (previousPhase === "Preparation") {
     playSound("start");
@@ -2128,8 +2195,9 @@ function prepareSequenceMediaSegment(force = false) {
       elements.video.currentTime = Math.min(position, Math.max(0, elements.video.duration - .01));
     return;
   }
-  if ((mediaGroup?.sequenceMediaSegment ?? "Full") === "Full" ||
-      !Number.isFinite(elements.video.duration)) {
+  // Ready and the between-block preview can be anywhere in the clip.
+  // Start every new block at the beginning, including the setup for a hold.
+  if (!Number.isFinite(elements.video.duration)) {
     return;
   }
   const segmentStart = 0;
@@ -2220,7 +2288,7 @@ function resumePausedMovementWhenVisible() {
     !session.isSequenceContinuationBlock(currentGroup),
   );
   if (
-    currentExercise.presentation === "Still" ||
+    !elements.holdFrame.hidden ||
     phaseState.phase === "Preparation"
   ) {
     resumeMovement();
@@ -2251,7 +2319,12 @@ function toggleMovementPlayback() {
       return;
     }
     resumeMovement();
-    elements.status.textContent = "Exercise resumed.";
+    if (movementRunning) {
+      const position = lastMovementPhase === "Continuous"
+        ? movementPosition(getMovementPresentation(currentGroup, lastMovementPhase, exerciseCatalog))
+        : "";
+      elements.status.textContent = position ? `Exercise resumed. ${position}.` : "Exercise resumed.";
+    }
     return;
   }
   if (!movementRunning) {
@@ -2316,8 +2389,7 @@ function completeMovement() {
     return;
   }
   stopMovementTimer(true);
-  elements.movementCountdown.value = "0";
-  elements.movementCountdown.textContent = "0";
+  renderCountdown(elements.movementCountdown, "0");
   elements.movementProgressFill.style.transform = "scaleX(0)";
   if (currentExercise?.mode === "Hold") {
     showReviewedHoldFrame();
@@ -2341,19 +2413,19 @@ function restStatusMessage() {
     ? Math.ceil(session.getPendingRestMillisecondsRemaining(Date.now()) / 1000)
     : 15;
   if (session?.state.pendingRestPausedByUser) {
-    return `Rest paused, ${seconds} seconds remaining.`;
+    return `Rest paused, ${formatSeconds(seconds)} remaining.`;
   }
   const nextBlock = currentGroup
     ? session?.getNextSequenceBlock(currentGroup) ?? null
     : null;
   if (nextBlock) {
     const nextExercise = session.getSelectedExercise(nextBlock);
-    const next = `Rest, ${seconds} seconds. Next block: ${nextExercise.name}.`;
+    const next = `Rest, ${formatSeconds(seconds)}. Next block: ${nextExercise.name}.`;
     return getSelectionKey(nextBlock) === getSelectionKey(currentGroup) && session.isSequenceContinuationBlock(nextBlock)
       ? next + " It starts automatically."
       : next;
   }
-  return `${seconds} seconds to meh. Swipe the exercise to respond, or pause the timer.`;
+  return `${formatSeconds(seconds)} to meh. Swipe the exercise to respond, or pause the timer.`;
 }
 
 function startRestTimer() {
@@ -2381,9 +2453,8 @@ function updateRest() {
   if (confirming) return;
   const remaining = session.getPendingRestMillisecondsRemaining(Date.now());
   const seconds = Math.ceil(remaining / 1000);
-  elements.restCountdown.value = String(seconds);
   const awaiting = feedbackView.active && !session.getPendingRestFeedback();
-  elements.restCountdown.textContent = `${seconds} seconds${awaiting ? " to meh" : ""}`;
+  renderCountdown(elements.restCountdown, formatSeconds(seconds) + (awaiting ? " to meh" : ""));
   elements.restProgressFill.style.transform = `scaleX(${remaining / REST_DURATION_MS})`;
   if (remaining <= 0) {
     completeRest();
@@ -2436,7 +2507,7 @@ function toggleRestPlayback() {
     persistState();
     renderRestPlaybackToggle();
     elements.status.textContent =
-      `Rest resumed, ${Math.ceil(remaining / 1000)} seconds remaining.`;
+      `Rest resumed, ${formatSeconds(Math.ceil(remaining / 1000))} remaining.`;
     startRestTimer();
     return;
   }
@@ -2448,7 +2519,7 @@ function toggleRestPlayback() {
   updateRest();
   renderRestPlaybackToggle();
   elements.status.textContent =
-    `Rest paused, ${Math.ceil(remaining / 1000)} seconds remaining.`;
+    `Rest paused, ${formatSeconds(Math.ceil(remaining / 1000))} remaining.`;
 }
 
 function renderRestPlaybackToggle() {
@@ -2572,11 +2643,9 @@ function resetMovementVisuals() {
   setWorkoutPhaseClass(null);
   elements.movePanel.classList.remove("change");
   elements.mediaCard.classList.remove("resting");
-  elements.movementCountdown.value = "45";
-  elements.movementCountdown.textContent = "45";
+  renderCountdown(elements.movementCountdown, "45");
   elements.movementProgressFill.style.transform = "scaleX(1)";
-  elements.restCountdown.value = "15";
-  elements.restCountdown.textContent = "15";
+  renderCountdown(elements.restCountdown, "15");
   elements.restProgressFill.style.transform = "scaleX(1)";
   setMediaMirrored(false);
 }
@@ -2601,7 +2670,7 @@ function setMediaMirrored(mirrored) {
   elements.holdFrame.style.setProperty("--media-scale-x", scale);
 }
 
-function movementCueDescription(sideCue, directionCue) {
+function movementPosition({ sideCue, directionCue }) {
   const labels = {
     ScreenLeft: "Left side",
     ScreenRight: "Right side",
@@ -2620,8 +2689,16 @@ function movementCueDescription(sideCue, directionCue) {
     Inward: "Inward",
     Outward: "Outward",
   };
-  const parts = [labels[sideCue], labels[directionCue]].filter(Boolean);
-  return parts.length > 0 ? parts.join(", ") : "Move";
+  return [labels[sideCue], labels[directionCue]].filter(Boolean).join(", ");
+}
+
+function movementAnnouncement(presentation, stopAndGo) {
+  const position = movementPosition(presentation);
+  if (stopAndGo) {
+    const instruction = "Move on green. Freeze on red. 45 seconds.";
+    return position ? `${position}. ${instruction}` : instruction;
+  }
+  return `${position || "Move"}, 45 seconds.`;
 }
 
 function playVideo() {

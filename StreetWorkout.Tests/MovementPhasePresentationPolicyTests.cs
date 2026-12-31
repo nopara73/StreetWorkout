@@ -5,6 +5,21 @@ namespace StreetWorkout.Tests;
 
 public sealed class MovementPhasePresentationPolicyTests
 {
+    [Theory]
+    [InlineData(47_891, 3_350, 0)]
+    [InlineData(45_000, 3_350, 0)]
+    [InlineData(44_250, 3_350, 750)]
+    [InlineData(41_651, 3_350, 3_349)]
+    [InlineData(41_650, 3_350, 3_350)]
+    [InlineData(41_650, 4_350, 3_350)]
+    [InlineData(23_123, 1_550, 1_550)]
+    [InlineData(1, 4_350, 4_350)]
+    public void RestoredHoldUsesOnlyTheCompletedWorkTime(int remaining, int duration, int expected)
+    {
+        Assert.Equal(expected,
+            MovementPhasePresentationPolicy.GetHoldPositionMilliseconds(remaining, duration));
+    }
+
     [Fact]
     public void Side_and_direction_cues_remain_independent()
     {

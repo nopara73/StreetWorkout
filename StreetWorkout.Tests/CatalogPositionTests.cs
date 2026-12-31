@@ -113,32 +113,36 @@ public sealed class CatalogPositionTests
             WorkoutCatalogPolicy.ForWorkout(catalog, CatalogMigrationRules.CurrentCatalogRevision));
     }
 
+    public static TheoryData<int, int, string> Checkpoints
+    {
+        get
+        {
+            var checkpoints = new TheoryData<int, int, string>();
+            foreach (var (revision, id) in new[]
+                     { (99, 103), (99, 1144), (99, 307), (115, 124), (115, 636), (115, 914), (115, 1087), (115, 1163), (115, 1165), (115, 1299) })
+                foreach (string phase in new[] { "Ready", "Movement", "Rest" })
+                    checkpoints.Add(revision, id, phase);
+            return checkpoints;
+        }
+    }
+
     [Theory]
-    [InlineData(103, "Ready")]
-    [InlineData(103, "Movement")]
-    [InlineData(103, "Rest")]
-    [InlineData(1144, "Ready")]
-    [InlineData(1144, "Movement")]
-    [InlineData(1144, "Rest")]
-    [InlineData(307, "Ready")]
-    [InlineData(307, "Movement")]
-    [InlineData(307, "Rest")]
-    public void Revision99RetainsFixedPositionAndLinkedCheckpointsBeforeInitialization(int id, string phase)
+    [MemberData(nameof(Checkpoints))]
+    public void RetainsOriginalPositionsClaimsAndCheckpointsBeforeInitialization(int revision, int id, string phase)
     {
         DateTimeOffset now = DateTimeOffset.Parse("2026-10-29T00:00:00Z");
         Exercise[] catalog = Catalog();
-        var legacy = WorkoutCatalogPolicy.ForWorkout(catalog, 99).ToArray();
+        var legacy = WorkoutCatalogPolicy.ForWorkout(catalog, revision).ToArray();
         // Selection scores belong to complete owning sequences, including
         // zero-block linked members; raise the whole sequence for this fixture.
-        HashSet<int> members = legacy.Where(e => e.SequenceBlocks.Any(b => b.ExerciseId == id))
-            .SelectMany(e => e.SequenceBlocks).Select(b => b.ExerciseId).ToHashSet();
+        Exercise owner = legacy.Single(e => e.SequenceBlocks.Any(b => b.ExerciseId == id));
+        HashSet<int> members = owner.SequenceBlocks.Select(b => b.ExerciseId).ToHashSet();
         foreach (Exercise exercise in legacy.Concat(catalog).Where(e => members.Contains(e.Id)))
             exercise.Score = 100000;
         var service = new ExerciseSessionService(legacy, new Random(1), () => now);
         var state = new WorkoutState();
         foreach (WorkoutExercisePhase scorePhase in new[] { WorkoutExercisePhase.Warmup, WorkoutExercisePhase.PeakPerformance, WorkoutExercisePhase.Fatigued })
-            state.ExerciseScoreAdjustmentsByPhase[scorePhase] = legacy.Where(e => e.SequenceBlocks.Any(b => b.ExerciseId == id))
-                .ToDictionary(e => e.Id, _ => 100000);
+            state.ExerciseScoreAdjustmentsByPhase[scorePhase] = new() { [owner.Id] = 100000 };
         service.Initialize(state);
         service.StartWorkout(state, 60, WorkoutModifiers.Floor | WorkoutModifiers.Elevation | WorkoutModifiers.UpperBodyClothing);
         WorkoutGroup current = service.GetActiveGroups(state).First(g => service.GetSelectedExercise(state, g).Id == id);
@@ -152,9 +156,9 @@ public sealed class CatalogPositionTests
         }
         if (phase == "Movement") service.BeginMovement(state, current, 28000, now.AddSeconds(28).ToUnixTimeMilliseconds());
         if (phase == "Rest") service.BeginRest(state, current, now.AddSeconds(15).ToUnixTimeMilliseconds());
-        state.CatalogRevision = 99;
+        state.CatalogRevision = revision;
         state.ActiveCatalogRevision = 0; // Legacy records infer the workout revision at every command boundary.
-        state.KeptExerciseRootIdsBySelectionGroupId[current.SelectionKey] = [id];
+        state.KeptExerciseRootIdsBySelectionGroupId[current.SelectionKey] = [owner.Id];
         WorkoutGroup[] rounds = service.GetActiveGroups(state).ToArray();
         string prior = JsonSerializer.Serialize(state);
         string history = JsonSerializer.Serialize(state.ActiveWorkoutSession);
@@ -165,13 +169,18 @@ public sealed class CatalogPositionTests
         Assert.Equal(current.Id, service.GetNextGroup(state)!.Id);
         Assert.Equal(prior, JsonSerializer.Serialize(state));
         service.RestoreAfterReopen(state);
-        Assert.Equal(99, state.ActiveCatalogRevision);
+        Assert.Equal(revision, state.ActiveCatalogRevision);
         Assert.Equal(rounds, service.GetActiveGroups(state));
         Assert.Equal(history, JsonSerializer.Serialize(state.ActiveWorkoutSession));
         Assert.Equal(keeps, JsonSerializer.Serialize(state.KeptExerciseRootIdsBySelectionGroupId));
         Assert.Equal(feedback, JsonSerializer.Serialize(state.ExerciseScoreAdjustmentsByPhase));
-        Assert.Equal(legacy.Single(e => e.Id == id).SequenceBlocks,
-            service.GetSelectedExercise(state, current).SequenceBlocks);
+        Exercise original = legacy.Single(e => e.Id == id);
+        Exercise restored = service.GetSelectedExercise(state, current);
+        Assert.Equal(original.SequenceBlocks, restored.SequenceBlocks);
+        Assert.Equal(original.SideSequence, restored.SideSequence);
+        Assert.Equal(original.DirectionSequence, restored.DirectionSequence);
+        Assert.Equal(original.PrimaryCanonicalGroup, restored.PrimaryCanonicalGroup);
+        Assert.Equal(original.SecondaryCanonicalGroups, restored.SecondaryCanonicalGroups);
         if (phase == "Movement")
         {
             Assert.True(state.PendingMovementPausedByUser);

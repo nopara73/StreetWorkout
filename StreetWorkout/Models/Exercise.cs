@@ -8,6 +8,7 @@ public sealed class Exercise
     private ExerciseSequenceBlock[] _sequenceBlocks = [];
     private ExerciseHardFloorCompatibility _hardFloorCompatibility = ExerciseHardFloorCompatibility.Unreviewed;
     private ExerciseShyCompatibility _shyCompatibility = ExerciseShyCompatibility.Unreviewed;
+    private CanonicalMuscleGroup _primaryCanonicalGroup;
     private CanonicalMuscleGroup[] _secondaryCanonicalGroups = [];
     public const int MinimumMuscularDemand = 0;
 
@@ -23,7 +24,8 @@ public sealed class Exercise
 
     public required string Video { get => _video; init => _video = value; }
 
-    public required CanonicalMuscleGroup PrimaryCanonicalGroup { get; init; }
+    public required CanonicalMuscleGroup PrimaryCanonicalGroup
+        { get => _primaryCanonicalGroup; init => _primaryCanonicalGroup = value; }
 
     public required CanonicalMuscleGroup[] SecondaryCanonicalGroups
         { get => _secondaryCanonicalGroups; init => _secondaryCanonicalGroups = value; }
@@ -99,12 +101,14 @@ public sealed class Exercise
         ExerciseSequenceBlock[] blocks, ExerciseShyCompatibility shy,
         CanonicalMuscleGroup[]? secondaryGroups = null,
         ExerciseDirectionSequence? directions = null, string? video = null,
-        ExerciseHardFloorCompatibility? hardFloorCompatibility = null)
+        ExerciseHardFloorCompatibility? hardFloorCompatibility = null,
+        CanonicalMuscleGroup? primaryGroup = null)
     {
         Exercise copy = (Exercise)MemberwiseClone();
         copy._sideSequence = sides;
         copy._sequenceBlocks = blocks;
         copy._shyCompatibility = shy;
+        copy._primaryCanonicalGroup = primaryGroup ?? _primaryCanonicalGroup;
         copy._secondaryCanonicalGroups = secondaryGroups ?? _secondaryCanonicalGroups;
         copy._directionSequence = directions ?? _directionSequence;
         copy._video = video ?? _video;

@@ -129,6 +129,7 @@ public partial class MainActivity : Activity
     private WorkoutBlockTimelineView _executionTimeline = null!;
     private FrameLayout _exerciseMediaArea = null!;
     private View _exerciseMediaCard = null!;
+    private FrameLayout _exerciseMediaContent = null!;
     private ExerciseVideoView _exerciseVideo = null!;
     private ImageView _holdFrameImage = null!;
     private ImageView _reactionCueIndicator = null!;
@@ -741,6 +742,10 @@ public partial class MainActivity : Activity
         _exerciseMediaArea = FindRequiredView<FrameLayout>(
             Resource.Id.exercise_media_area);
         _exerciseMediaCard = FindRequiredView<View>(Resource.Id.exercise_media_card);
+        _exerciseMediaContent = FindRequiredView<FrameLayout>(Resource.Id.exercise_media_content);
+        // The XML clipToOutline attribute is ignored before Android 12.
+        // Clip inside the phase border so the image cannot cover its corners.
+        _exerciseMediaContent.ClipToOutline = true;
         _exerciseVideo = FindRequiredView<ExerciseVideoView>(Resource.Id.exercise_video);
         _holdFrameImage = FindRequiredView<ImageView>(Resource.Id.hold_frame_image);
         _reactionCueIndicator = FindRequiredView<ImageView>(
@@ -1962,15 +1967,39 @@ public partial class MainActivity : Activity
 
     private void ResizeMediaCard()
     {
-        int caption = _feedbackEnabled ? DpInt(64) : 0;
-        int gutter = _feedbackEnabled ? DpInt(24) : 0;
-        int size = Math.Min(_exerciseMediaArea.Width - gutter, _exerciseMediaArea.Height - caption - gutter);
+        if (_feedbackSheet is null) return;
+        int width = _exerciseMediaArea.Width;
+        int height = _exerciseMediaArea.Height;
+        var card = _feedbackEnabled
+            ? ExerciseFeedbackPolicy.MeasureCard(width, height, Resources!.DisplayMetrics!.Density)
+            : new ExerciseFeedbackPolicy.CardLayout(Math.Min(width, height), 0, 0, false);
+        int size = card.DemoSize;
         if (size <= 0) return;
-        if (_feedbackSheet is not null && (_feedbackSheet.LayoutParameters?.Width != size ||
-            _feedbackSheet.LayoutParameters.Height != size + caption))
-            _feedbackSheet.LayoutParameters = new FrameLayout.LayoutParams(size, size + caption, GravityFlags.Center);
-        if (_exerciseMediaCard.LayoutParameters?.Width != size || _exerciseMediaCard.LayoutParameters.Height != size)
-            _exerciseMediaCard.LayoutParameters = new FrameLayout.LayoutParams(size, size, GravityFlags.Top | GravityFlags.CenterHorizontal);
+        Fit(_feedbackSheet, card.Width, card.Height, GravityFlags.Center);
+        Fit(_exerciseMediaCard, size, size,
+            card.Beside ? GravityFlags.Start | GravityFlags.CenterVertical : GravityFlags.Top);
+        if (_feedbackEnabled)
+            Fit(_feedbackCaption, card.CaptionWidth, card.CaptionHeight,
+                card.Beside ? GravityFlags.End : GravityFlags.Bottom);
+
+        static void Fit(View view, int width, int height, GravityFlags gravity)
+        {
+            if (view.LayoutParameters is FrameLayout.LayoutParams current &&
+                current.Width == width && current.Height == height && current.Gravity == gravity) return;
+            view.LayoutParameters = new FrameLayout.LayoutParams(width, height, gravity);
+        }
+
+        // Keep the freeze cue clear of the hands and torso in the paused pose.
+        int contentSize = size - _exerciseMediaCard.PaddingLeft - _exerciseMediaCard.PaddingRight;
+        int cueSize = Math.Clamp((int)Math.Round(contentSize * 0.17), DpInt(40), DpInt(72));
+        if (_reactionCueIndicator.LayoutParameters is FrameLayout.LayoutParams cue &&
+            (cue.Width != cueSize || cue.Height != cueSize))
+        {
+            cue.Width = cue.Height = cueSize;
+            _reactionCueIndicator.LayoutParameters = cue;
+            int padding = cueSize / 6;
+            _reactionCueIndicator.SetPadding(padding, padding, padding, padding);
+        }
     }
 
     private void ResizeCompletionHalo()
@@ -3202,10 +3231,33 @@ public partial class MainActivity : Activity
             if (_reactionDrillView is not null) return;
             _mediaReady = true;
             _activeMediaPlayer = mediaPlayer;
+            bool restoringHold = _workoutPhase == WorkoutPhase.Move &&
+                _lastMovementPhase == MovementPhase.Continuous && _countdownPaused &&
+                _mediaExercise?.Mode == ExerciseMode.Hold;
+            if (restoringHold)
+            {
+                // ShowNextExercise initially configures a looping Ready preview.
+                _loopExerciseVideo = false;
+                _freezeHoldAtEnd = true;
+            }
             try
             {
                 _activeMediaPlayer.Looping = _loopExerciseVideo;
                 _activeMediaPlayer.SetVolume(0f, 0f);
+                if (restoringHold && mediaPlayer.Duration > 0)
+                {
+                    int position = MovementPhasePresentationPolicy.GetHoldPositionMilliseconds(
+                        _countdownMillisecondsRemaining, mediaPlayer.Duration);
+                    if (position == mediaPlayer.Duration)
+                    {
+                        FreezeHoldOnFinalFrame();
+                        if (!_mediaReady) return;
+                    }
+                    else if (position > 0)
+                    {
+                        _exerciseVideo.SeekTo(position);
+                    }
+                }
             }
             catch (Java.Lang.IllegalStateException)
             {
@@ -3322,8 +3374,10 @@ public partial class MainActivity : Activity
             exercise.Mode == ExerciseMode.Hold && _workoutPhase == WorkoutPhase.Move;
         bool holdDuringRest =
             exercise.Mode == ExerciseMode.Hold &&
-            _workoutPhase == WorkoutPhase.Rest &&
-            !previewingUpcomingSequenceBlock;
+            !previewingUpcomingSequenceBlock &&
+            (_workoutPhase == WorkoutPhase.Rest ||
+                (_state.PendingRestGroupId == workoutGroup.Id &&
+                 !_sessionService.IsIntermediateSequenceBlock(_state, workoutGroup)));
         _mediaLoadGeneration++;
         _mediaReady = false;
         _loopExerciseVideo =
@@ -3372,14 +3426,14 @@ public partial class MainActivity : Activity
                             _activityResumed && _countdownActive && _lastMovementPhase == MovementPhase.Continuous)
                             UpdateReactionCue();
                     });
-                ((FrameLayout)_exerciseMediaCard).AddView(_reactionDrillView, 2,
+                _exerciseMediaContent.AddView(_reactionDrillView, 2,
                     new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.MatchParent));
             }
             catch (Exception) { ReleaseReactionDrillView(); ShowMediaError(); }
             return;
         }
 
-        if (usesStill)
+        if (usesStill || holdDuringRest)
         {
             ClearHoldFrame();
             _exerciseVideo.Pause();
@@ -3405,15 +3459,6 @@ public partial class MainActivity : Activity
                 ResumeCountdown();
                 SetPlaybackControlsAvailability(available: true);
             }
-            return;
-        }
-
-        if (holdDuringRest)
-        {
-            _exerciseVideo.Pause();
-            _mediaErrorPanel.Visibility = ViewStates.Gone;
-            _mediaLoadingIndicator.Visibility = ViewStates.Gone;
-            ShowHoldFrame(exercise.Id);
             return;
         }
 
@@ -4091,7 +4136,14 @@ public partial class MainActivity : Activity
             ResumeCountdown();
             SetPlaybackControlsAvailability(available: true);
             UpdatePlaybackActionVisual();
-            AnnouncePhaseForAccessibility(_countdownPanel, "Exercise resumed.");
+            if (_countdownActive)
+            {
+                string position = _lastMovementPhase == MovementPhase.Continuous
+                    ? GetMovementCueDescription(GetCurrentMovementPresentation(MovementPhase.Continuous), defaultCue: "")
+                    : "";
+                AnnouncePhaseForAccessibility(_countdownPanel,
+                    position.Length == 0 ? "Exercise resumed." : $"Exercise resumed. {position}.");
+            }
             return;
         }
 
@@ -4390,21 +4442,19 @@ public partial class MainActivity : Activity
                 _state,
                 _currentWorkoutGroup)) * 1_000;
 
+    private static string FormatSeconds(int seconds) =>
+        seconds == 1 ? "1 second" : $"{seconds} seconds";
+
     private string GetMovementCountdownDescription(
         MovementPhaseState state)
     {
-        if (state.Phase == MovementPhase.Preparation)
-        {
-            return $"Prepare, {state.SecondsRemaining} seconds remaining";
-        }
-
         return state.Phase switch
         {
             MovementPhase.Preparation =>
-                $"Prepare, {state.SecondsRemaining} seconds remaining",
+                $"Prepare, {FormatSeconds(state.SecondsRemaining)} remaining",
             MovementPhase.Continuous =>
                 $"{GetMovementCueDescription(GetCurrentMovementPresentation(state.Phase))}, " +
-                $"{state.SecondsRemaining} seconds remaining",
+                $"{FormatSeconds(state.SecondsRemaining)} remaining",
             MovementPhase.Complete => "Movement complete",
             _ => throw new ArgumentOutOfRangeException(nameof(state)),
         };
@@ -4459,8 +4509,7 @@ public partial class MainActivity : Activity
                         ? "Keep moving. Green chooses the first side of the next pair."
                         : $"{GetMovementCueDescription(presentation)}, 45 seconds. Respond to the displayed cue."
                     : IsCurrentReactionCueEnabled()
-                    ? $"{GetMovementCueDescription(presentation)}, 45 seconds. " +
-                        "Move on green. Freeze on red."
+                    ? GetStopAndGoDescription(presentation)
                     : $"{GetMovementCueDescription(presentation)}, 45 seconds.");
         }
         else
@@ -4784,17 +4833,21 @@ public partial class MainActivity : Activity
         return GetMovementPresentation(_currentWorkoutGroup, phase);
     }
 
-    private static MovementPhasePresentation GetMovementPresentation(
+    private MovementPhasePresentation GetMovementPresentation(
         WorkoutGroup workoutGroup,
         MovementPhase phase) =>
-        MovementPhasePresentationPolicy.GetPresentation(
-            workoutGroup.SequenceSideCue,
-            workoutGroup.SequenceDirectionCue,
-            workoutGroup.MirrorSequenceMedia,
-            phase);
+        MovementPhasePresentationPolicy.GetPresentation(workoutGroup, phase, _exerciseDatabase.Exercises);
+
+    private static string GetStopAndGoDescription(MovementPhasePresentation presentation)
+    {
+        const string instruction = "Move on green. Freeze on red. 45 seconds.";
+        string position = GetMovementCueDescription(presentation, defaultCue: "");
+        return position.Length == 0 ? instruction : $"{position}. {instruction}";
+    }
 
     private static string GetMovementCueDescription(
-        MovementPhasePresentation presentation)
+        MovementPhasePresentation presentation,
+        string defaultCue = "Move")
     {
         var parts = new List<string>(2);
         string? side = presentation.SideCue switch
@@ -4833,7 +4886,7 @@ public partial class MainActivity : Activity
         {
             parts.Add(direction);
         }
-        return parts.Count == 0 ? "Move" : string.Join(", ", parts);
+        return parts.Count == 0 ? defaultCue : string.Join(", ", parts);
     }
 
     private void RenderFullWorkoutPhase(int colorResource)
@@ -4947,7 +5000,7 @@ public partial class MainActivity : Activity
         int secondsRemaining = (int)Math.Ceiling(millisecondsRemaining / 1000d);
         if (_state.PendingRestPausedByUser)
         {
-            return $"Rest paused, {secondsRemaining} seconds remaining.";
+            return $"Rest paused, {FormatSeconds(secondsRemaining)} remaining.";
         }
 
         WorkoutGroup? nextBlock = _sessionService.GetNextSequenceBlock(
@@ -4958,14 +5011,14 @@ public partial class MainActivity : Activity
             Exercise nextExercise = _sessionService.GetSelectedExercise(
                 _state,
                 nextBlock);
-            string next = $"Rest, {secondsRemaining} seconds. Next block: {nextExercise.Name}.";
+            string next = $"Rest, {FormatSeconds(secondsRemaining)}. Next block: {nextExercise.Name}.";
             return nextBlock.SelectionKey == _currentWorkoutGroup.SelectionKey &&
                    _sessionService.IsSequenceContinuationBlock(_state, nextBlock)
                 ? next + " It starts automatically."
                 : next;
         }
 
-        return $"Rest, {secondsRemaining} seconds. " +
+        return $"{FormatSeconds(secondsRemaining)} to meh. " +
             "Swipe the exercise to respond, or pause the timer.";
     }
 
@@ -4983,6 +5036,7 @@ public partial class MainActivity : Activity
         else
         {
             _previewingUpcomingSequenceBlock = false;
+            SetExerciseMediaMirrored(GetCurrentMovementPresentation(MovementPhase.Continuous).MirrorMedia);
         }
         RenderExecutionTimeline(nextBlock);
         UpdateRestPlaybackActionVisual();
@@ -5065,12 +5119,12 @@ public partial class MainActivity : Activity
                 DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
         int secondsRemaining = (int)Math.Ceiling(millisecondsRemaining / 1000d);
         bool awaiting = _feedbackEnabled && ExerciseSessionService.GetPendingRestFeedback(_state) is null;
-        string secondsText = $"{secondsRemaining} seconds" + (awaiting ? " to meh" : "");
+        string secondsText = FormatSeconds(secondsRemaining) + (awaiting ? " to meh" : "");
         if (_restCountdownText.Text != secondsText)
         {
             _restCountdownText.Text = secondsText;
             _restCountdownText.ContentDescription =
-                $"Rest, {secondsRemaining} seconds remaining";
+                $"Rest, {FormatSeconds(secondsRemaining)} remaining";
         }
         _restProgress.Progress = (int)Math.Min(
             millisecondsRemaining,
@@ -5119,7 +5173,7 @@ public partial class MainActivity : Activity
                 (int)Math.Ceiling(millisecondsRemaining / 1000d);
             AnnouncePhaseForAccessibility(
                 _restPlaybackAction,
-                $"Rest resumed, {secondsRemaining} seconds remaining.");
+                $"Rest resumed, {FormatSeconds(secondsRemaining)} remaining.");
             return;
         }
 
@@ -5137,7 +5191,7 @@ public partial class MainActivity : Activity
             (int)Math.Ceiling(millisecondsRemaining / 1000d);
         AnnouncePhaseForAccessibility(
             _restPlaybackAction,
-            $"Rest paused, {pausedSecondsRemaining} seconds remaining.");
+            $"Rest paused, {FormatSeconds(pausedSecondsRemaining)} remaining.");
     }
 
     private void UpdateRestPlaybackActionVisual()

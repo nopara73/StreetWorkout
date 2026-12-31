@@ -7,6 +7,7 @@
     {"name": "uncommitted diagonal","points": [[10,10,null],[40,40,null],[20,-70,"easy"]]}
   ],
   "thresholds": [[200,72],[320,115.2],[500,180]],
+  "gestureThresholds": [[390,844,140.4],[844,390,140.4],[980,300,108],[640,245,88.2],[375,400,135],[320,320,115.2]],
   "responses": ["x","tick","easy","hard"],
   "phaseScoreAdjustments": {"x":-1,"tick":0,"easy":-1,"hard":0},
   "symbols": {"x":"💩","tick":"❤️","easy":"🥱","hard":"💀"},

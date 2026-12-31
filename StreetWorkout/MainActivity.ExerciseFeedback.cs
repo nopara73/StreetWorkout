@@ -46,12 +46,21 @@ public partial class MainActivity
         _exerciseMediaArea.RemoveView(_exerciseMediaCard);
         _feedbackSheet.AddView(_exerciseMediaCard);
         _exerciseMediaArea.AddView(_feedbackSheet, new FrameLayout.LayoutParams(-2, -2, GravityFlags.Center));
-        _feedbackCaption = new TextView(this) { Gravity = GravityFlags.Center, Visibility = ViewStates.Gone };
-        _feedbackCaption.SetTextSize(Android.Util.ComplexUnitType.Sp, 15);
+        _feedbackCaption = new TextView(this)
+        {
+            Gravity = GravityFlags.Center,
+            Visibility = ViewStates.Gone,
+            ImportantForAccessibility = ImportantForAccessibility.No, // Named by the actionable sheet.
+        };
+        _feedbackCaption.SetIncludeFontPadding(false);
+        if (OperatingSystem.IsAndroidVersionAtLeast(26))
+            _feedbackCaption.SetAutoSizeTextTypeUniformWithConfiguration(
+                12, 15, 1, (int)Android.Util.ComplexUnitType.Sp);
+        else
+            _feedbackCaption.SetTextSize(Android.Util.ComplexUnitType.Sp, 13);
         _feedbackCaption.SetTextColor(new Color(GetColor(Resource.Color.primary_text)));
-        _feedbackCaption.SetPadding(DpInt(12), DpInt(8), DpInt(12), DpInt(8));
-        _feedbackCaption.SetMaxLines(3);
-        _feedbackSheet.AddView(_feedbackCaption, new FrameLayout.LayoutParams(-1, DpInt(64), GravityFlags.Bottom));
+        _feedbackCaption.SetPadding(DpInt(10), DpInt(6), DpInt(10), DpInt(6));
+        _feedbackSheet.AddView(_feedbackCaption, new FrameLayout.LayoutParams(-1, -2, GravityFlags.Bottom));
         _feedbackSheet.SetAccessibilityDelegate(new FeedbackAccessibilityDelegate(this));
         foreach (ExerciseOutcome response in new[] { ExerciseOutcome.X, ExerciseOutcome.Tick,
                      ExerciseOutcome.TooEasy, ExerciseOutcome.TooHard })
@@ -128,6 +137,8 @@ public partial class MainActivity
             paper.SetCornerRadius(Dp(22));
             _feedbackSheet.Background = paper; _feedbackSheet.ClipToOutline = true;
             _feedbackSheet.Elevation = Dp(5);
+            // The sheet clips both the picture and its caption as a single card.
+            _exerciseMediaContent.ClipToOutline = false;
             _exerciseMediaCard.SetBackgroundColor(Color.Transparent);
             _exerciseMediaCard.Elevation = 0;
             _exerciseMediaCard.SetPadding(0, 0, 0, 0);
@@ -157,9 +168,10 @@ public partial class MainActivity
         _feedbackReceipt.ContentDescription = selected is { } response
             ? ExerciseFeedbackPolicy.Description(response) + ". Feedback saved. Undo available." : "";
         _feedbackUndo.Visibility = selected is null ? ViewStates.Invisible : ViewStates.Visible;
-        _feedbackSheet.ContentDescription = selected is null
-            ? "Exercise feedback. Swipe left for Meh, right for Love it, up for too easy, down for too hard."
+        string? guidance = selected is null
+            ? "Swipe left for Meh, right for Love it, up for too easy, down for too hard."
             : _feedbackReceipt.ContentDescription;
+        _feedbackSheet.ContentDescription = $"Feedback for {_feedbackCaption.Text}. {guidance}";
     }
 
     public override bool DispatchTouchEvent(MotionEvent? e)
@@ -224,9 +236,10 @@ public partial class MainActivity
                     _feedbackY / Dp(1), _feedbackDirection);
                 SetFeedbackSurface(_feedbackX * .85f, _feedbackY * .85f, 1,
                     FeedbackReducedMotion ? 0 : Math.Clamp(_feedbackX / _workoutScreen.Width * 8, -8, 8));
-                double progress = ExerciseFeedbackPolicy.Distance(_feedbackX / Dp(1), _feedbackY / Dp(1), _feedbackDirection)
-                    / ExerciseFeedbackPolicy.Threshold(_workoutScreen.Width / Dp(1));
-                PreviewFeedback(_feedbackDirection, progress);
+                double distance = ExerciseFeedbackPolicy.Distance(_feedbackX / Dp(1), _feedbackY / Dp(1), _feedbackDirection);
+                double progress = distance / ExerciseFeedbackPolicy.Threshold(
+                    _workoutScreen.Width / Dp(1), _workoutScreen.Height / Dp(1));
+                PreviewFeedback(_feedbackDirection, progress, distance);
                 if (e.ActionMasked == MotionEventActions.Up && progress >= 1 && _feedbackDirection is { } choice)
                     ChooseExerciseFeedback(choice);
             }
@@ -234,7 +247,7 @@ public partial class MainActivity
         }
     }
 
-    private void PreviewFeedback(ExerciseOutcome? direction, double progress)
+    private void PreviewFeedback(ExerciseOutcome? direction, double progress, double distance = 0)
     {
         var visual = ExerciseFeedbackPolicy.Visual(FeedbackReducedMotion ? 0 : progress,
             Math.Min(_workoutScreen.Width, _workoutScreen.Height) / Dp(1));
@@ -242,7 +255,7 @@ public partial class MainActivity
         {
             bool active = response == direction;
             hint.Alpha = direction is null ? 0 : active
-                ? (float)Math.Clamp(progress * ExerciseFeedbackPolicy.Threshold(_workoutScreen.Width / Dp(1)) / 22, 0, 1)
+                ? (float)Math.Clamp(distance / 22, 0, 1)
                 : (float)visual.Others;
             hint.TranslationZ = active ? Dp(16) : 0;
             hint.ScaleX = hint.ScaleY = active ? (float)visual.Size / 248 : .2f;
@@ -354,8 +367,9 @@ public partial class MainActivity
                 x = _feedbackX * .85f; y = 0;
                 rotation = Math.Clamp(_feedbackX / _workoutScreen.Width * 8, -8, 8);
                 SetFeedbackSurface(x, y, 1, rotation);
-                PreviewFeedback(ExerciseOutcome.X, Math.Abs(_feedbackX) / Dp(1) /
-                    ExerciseFeedbackPolicy.Threshold(_workoutScreen.Width / Dp(1)));
+                double distance = Math.Abs(_feedbackX) / Dp(1);
+                PreviewFeedback(ExerciseOutcome.X,
+                    distance / ExerciseFeedbackPolicy.Threshold(_workoutScreen.Width / Dp(1)), distance);
                 return;
             }
             if (!captured)
@@ -528,6 +542,7 @@ public partial class MainActivity
             _feedbackSheet.Elevation = 0;
             _feedbackCaption.Visibility = ViewStates.Gone;
             _exerciseName.Visibility = ViewStates.Visible;
+            _exerciseMediaContent.ClipToOutline = true;
             _exerciseMediaCard.Elevation = Dp(5);
             _exerciseMediaCard.SetPadding(DpInt(4), DpInt(4), DpInt(4), DpInt(4));
             _exerciseMediaArea.Post(ResizeMediaCard);

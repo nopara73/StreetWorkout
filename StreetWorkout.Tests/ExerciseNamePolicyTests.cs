@@ -85,7 +85,7 @@ public sealed class ExerciseNamePolicyTests
             .GetManifestResourceStream("StreetWorkout.ExerciseNames")!;
         using JsonDocument document = JsonDocument.Parse(stream);
         JsonElement names = document.RootElement.GetProperty("names");
-        Assert.Equal(710, names.GetArrayLength());
+        Assert.Equal(738, names.GetArrayLength());
         foreach (JsonElement entry in names.EnumerateArray())
         {
             int id = entry.GetProperty("id").GetInt32();
@@ -117,6 +117,34 @@ public sealed class ExerciseNamePolicyTests
         Assert.Throws<InvalidOperationException>(() => CatalogMigrationRules.ValidatePreservedCatalog(catalog, stored));
         stored[1255] = new("Narrow-Hand Push-Ups", "other.mp4", -4);
         Assert.Throws<InvalidOperationException>(() => CatalogMigrationRules.ValidatePreservedCatalog(catalog, stored));
+    }
+
+    [Fact]
+    public void Revision115TitlesStillResolveToTheirOwnStoredMovements()
+    {
+        Exercise[] catalog = Catalog();
+        var current = catalog.ToDictionary(e => e.Id);
+        var stored = catalog.ToDictionary(e => e.Id, e => new StoredExerciseSnapshot(e.Name, e.Video, -e.Id));
+        using var review = JsonDocument.Parse(File.ReadAllText(Path.Combine(
+            AppContext.BaseDirectory, "Assets", "exercise-name-review.json")));
+        var ids = new HashSet<int>();
+        foreach (JsonElement entry in review.RootElement.GetProperty("entries").EnumerateArray())
+        {
+            int id = entry.GetProperty("id").GetInt32();
+            string previous = entry.GetProperty("previousName").GetString()!;
+            string name = entry.GetProperty("name").GetString()!;
+            string video = entry.GetProperty("video").GetString()!;
+            Assert.True(ids.Add(id));
+            Assert.NotEqual(name, previous);
+            Assert.Equal(name, current[id].Name);
+            Assert.Equal(video, current[id].Video);
+            Assert.Equal(entry.GetProperty("identityName").GetString(), ExerciseNamePolicy.IdentityName(id, previous));
+            Assert.Equal(name, ExerciseNamePolicy.DisplayName(id, previous));
+            stored[id] = new(previous, video, -id);
+        }
+        Assert.Equal(115, ids.Count);
+        Assert.Equal(current.Keys.Order(), CatalogMigrationRules.ValidatePreservedCatalog(catalog, stored).Order());
+        Assert.All(stored, pair => Assert.Equal(-pair.Key, pair.Value.Score));
     }
 
     [Fact]

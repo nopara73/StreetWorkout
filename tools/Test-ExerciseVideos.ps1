@@ -162,6 +162,71 @@ if (@(Compare-Object ($expectedVideoNames | Sort-Object) `
 $directionTransforms = Import-PowerShellDataFile -LiteralPath (
     Join-Path $PSScriptRoot 'ExerciseDirectionMediaTransforms.psd1')
 
+$externalMedia = Import-PowerShellDataFile -LiteralPath (
+    Join-Path $PSScriptRoot 'ExternalExerciseMedia.psd1') -SkipLimitCheck
+
+function Get-PlaybackProbe {
+    param([string]$VideoPath, [string]$Filters)
+    $output = @(& ffmpeg -hide_banner -nostats -threads 1 -i $VideoPath `
+        -vf $Filters -an -f null - 2>&1)
+    if ($LASTEXITCODE -ne 0) { throw "Could not decode $VideoPath." }
+    return $output -join "`n"
+}
+
+function Test-PlaybackFrames {
+    param(
+        [string]$Label,
+        [string]$VideoPath,
+        [double]$Duration,
+        [bool]$CheckMotion,
+        [string]$Crop
+    )
+
+    # A single black frame can flash on every loop. Look inside the picture
+    # so light padding around a dark frame cannot hide it from blackframe.
+    $filters = 'crop=144:128,blackframe=amount=99:threshold=22'
+    if ($CheckMotion) { $filters = "$motionFreezeFilter,$filters" }
+    $probeText = Get-PlaybackProbe -VideoPath $VideoPath -Filters $filters
+    $blackFrames = [regex]::Matches($probeText, 'frame:(\d+) pblack:')
+    if ($blackFrames.Count) {
+        $failures.Add((
+            '{0}: {1} black frames, first at frame {2}' -f
+            $Label, $blackFrames.Count, $blackFrames[0].Groups[1].Value))
+    }
+    if (-not $CheckMotion -or $probeText -notmatch 'freeze_start:') { return }
+
+    # Confirm a potential freeze inside the picture. White padding dilutes
+    # the mean pixel change in slow floor exercises. Remove only the rows
+    # added by a known centered pad, keeping the same threshold and duration.
+    if ($Crop -match '^crop=(?<w>\d+):(?<h>\d+):\d+:\d+,pad=\k<w>:\k<w>:0:(?<y>\d+):white$' -and
+        [int]$Matches.h + 2 * [int]$Matches.y -eq [int]$Matches.w) {
+        # Round padding down to even rows, retaining the entire source.
+        $padding = 2 * [int][Math]::Floor(128 * [int]$Matches.y / [int]$Matches.w)
+        $height = 256 - 2 * $padding
+        $probeText = Get-PlaybackProbe -VideoPath $VideoPath `
+            -Filters "crop=256:$height,$motionFreezeFilter"
+    }
+
+    $culture = [Globalization.CultureInfo]::InvariantCulture
+    $maximumFreeze = 0.0
+    foreach ($match in [regex]::Matches($probeText, 'freeze_duration: ([0-9.]+)')) {
+        $maximumFreeze = [Math]::Max($maximumFreeze,
+            [double]::Parse($match.Groups[1].Value, $culture))
+    }
+    # A freeze at the end has no freeze_end or freeze_duration event.
+    $starts = [regex]::Matches($probeText, 'freeze_start: ([0-9.]+)')
+    $ends = [regex]::Matches($probeText, 'freeze_end: ([0-9.]+)')
+    if ($starts.Count -gt $ends.Count) {
+        $lastStart = [double]::Parse($starts[-1].Groups[1].Value, $culture)
+        $maximumFreeze = [Math]::Max($maximumFreeze, $Duration - $lastStart)
+    }
+    if ($maximumFreeze -ge $maximumMotionFreezeSeconds) {
+        $failures.Add((
+            '{0}: motion presentation contains a {1:0.###}-second freeze' -f
+            $Label, $maximumFreeze))
+    }
+}
+
 foreach ($exercise in $directionExercises) {
     if ($ExerciseIds.Count -gt 0 -and [int]$exercise.id -notin $ExerciseIds) { continue }
     $directionVideoPath = Join-Path $resolvedAssetsRoot (
@@ -212,6 +277,9 @@ foreach ($exercise in $directionExercises) {
         $failures.Add(
             "$($exercise.id): invalid directional codec, dimensions, audio, or duration")
     }
+
+    Test-PlaybackFrames -Label "$($exercise.id) opposite direction" `
+        -VideoPath $directionVideoPath -Duration $directionDuration -CheckMotion $true
 
     $directionKeyframeJson = & ffprobe `
         -v error `
@@ -304,69 +372,11 @@ try {
                 "$($exercise.id): reviewed workout-cadence duration regressed")
         }
 
-        if ([string]$exercise.mode -eq 'Repetition' -and
-            [string]$exercise.presentation -eq 'Motion') {
-            $freezeProbeOutput = @(& ffmpeg `
-                    -hide_banner `
-                    -nostats `
-                    -i $videoPath `
-                    -vf $motionFreezeFilter `
-                    -an `
-                    -f null `
-                    - 2>&1)
-            if ($LASTEXITCODE -ne 0) {
-                $failures.Add("$($exercise.id): motion-freeze probe failed")
-                continue
-            }
-
-            $freezeProbeText = $freezeProbeOutput -join "`n"
-            $freezeStarts = @(
-                [regex]::Matches(
-                    $freezeProbeText,
-                    'freeze_start: (?<value>[0-9.]+)') |
-                    ForEach-Object {
-                        [double]::Parse(
-                            $_.Groups['value'].Value,
-                            [Globalization.CultureInfo]::InvariantCulture)
-                    })
-            $freezeEnds = @(
-                [regex]::Matches(
-                    $freezeProbeText,
-                    'freeze_end: (?<value>[0-9.]+)') |
-                    ForEach-Object {
-                        [double]::Parse(
-                            $_.Groups['value'].Value,
-                            [Globalization.CultureInfo]::InvariantCulture)
-                    })
-            $freezeDurations = @(
-                [regex]::Matches(
-                    $freezeProbeText,
-                    'freeze_duration: (?<value>[0-9.]+)') |
-                    ForEach-Object {
-                        [double]::Parse(
-                            $_.Groups['value'].Value,
-                            [Globalization.CultureInfo]::InvariantCulture)
-                    })
-            $maximumFreeze = if ($freezeDurations.Count -gt 0) {
-                [double](
-                    $freezeDurations | Measure-Object -Maximum).Maximum
-            }
-            else {
-                0.0
-            }
-            if ($freezeStarts.Count -gt $freezeEnds.Count) {
-                $terminalFreeze = $duration - $freezeStarts[-1]
-                $maximumFreeze = [Math]::Max(
-                    $maximumFreeze,
-                    $terminalFreeze)
-            }
-            if ($maximumFreeze -ge $maximumMotionFreezeSeconds) {
-                $failures.Add(
-                    '{0}: motion presentation contains a {1:0.###}-second freeze' -f
-                    $exercise.id,
-                    $maximumFreeze)
-            }
-        }
+        $checkMotion = [string]$exercise.mode -eq 'Repetition' -and
+            [string]$exercise.presentation -eq 'Motion'
+        Test-PlaybackFrames -Label $exercise.id -VideoPath $videoPath `
+            -Duration $duration -CheckMotion $checkMotion `
+            -Crop $externalMedia[[int]$exercise.id].Crop
 
         if ([string]$exercise.mode -eq 'Hold') {
             $lastFramePath = Join-Path $tempRoot ('exercise_{0:D4}.png' -f [int]$exercise.id)
@@ -448,6 +458,8 @@ else {
 if ($failures.Count -gt 0) {
     throw ("$($failures.Count) exercise MP4 verification checks failed:`n" + ($failures -join "`n"))
 }
+
+& (Join-Path $PSScriptRoot 'Test-FieldExerciseMotion.ps1') -AssetsRoot $resolvedAssetsRoot -ExerciseIds $ExerciseIds
 
 Write-Output "Verified: $checkedCount / $mediaAuditCount MP4 assets; full catalog inventory: $($catalog.Count)"
 Write-Output 'Checked hold videos match their reviewed static targets'

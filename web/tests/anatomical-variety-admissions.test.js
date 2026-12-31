@@ -1,4 +1,4 @@
-import { beforeSurfaceReview } from "./catalog-review-history.js";
+import { beforeSurfaceReview, reviewedAssetHash } from "./catalog-review-history.js";
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -45,7 +45,8 @@ test('every changed exercise has an explicit current review and complete workout
     const assets = [e.video, ...(e.mode === 'Hold' ? [`exercise_hold_frames/exercise_${e.id}.png`] : [])];
     assert.deepEqual(Object.keys(entry.assets).sort(), assets.sort());
     for (const [asset, expected] of Object.entries(entry.assets))
-      assert.equal(hash(readFileSync(new URL('../../StreetWorkout/Assets/' + asset, import.meta.url))), expected, asset);
+      assert.equal(hash(readFileSync(new URL('../../StreetWorkout/Assets/' + asset, import.meta.url))),
+        reviewedAssetHash(entry.id, asset, expected), asset);
     assert.ok(entry.method.length > 0 && entry.observedAction.length > 0 && entry.anatomySources.length > 0);
     assert.ok(Number.isFinite(Date.parse(entry.reviewedAt)));
     assert.deepEqual(Object.keys(entry.checks).sort(), [...dimensions].sort());

@@ -4,7 +4,7 @@ import test from "node:test";
 import {createHash} from "node:crypto";
 import {parseFitnessRatings, inspectFitnessProfile, fitnessZones} from "../fitness-profile.js";
 import {findWorkoutVarietyDeficiencies, REQUIRED_WORKOUT_MOVEMENT_CHOICES} from "../workout-variety.js";
-import {WorkoutSession, createDefaultState, getResolution, WORKOUT_MODIFIERS} from "../workout.js";
+import {WorkoutSession, createDefaultState, fitnessRatingsForSelection, getResolution, WORKOUT_MODIFIERS} from "../workout.js";
 
 const cases = JSON.parse(readFileSync(new URL("./fixtures/post-filter-variety-cases.json", import.meta.url), "utf8"));
 // The integration method uses the production solver through the application
@@ -124,8 +124,9 @@ const actualCatalog = JSON.parse(readFileSync(new URL("../../StreetWorkout/Asset
 const actualRatingSource = JSON.parse(readFileSync(new URL("../../StreetWorkout/Assets/fitness_ratings.json", import.meta.url), "utf8"));
 const actualRatings = parseFitnessRatings(actualRatingSource);
 
-test("reviewed exercises retain their three-level ratings and training claims", () => {
-  const rows = catalogProfiles.existingRatingIds.map(id => [id, actualRatings.get(id), actualRatings.trainingCharacteristics.get(id)]);
+test("pre-admission workouts retain their reviewed three-level ratings and training claims", () => {
+  const previous = fitnessRatingsForSelection(actualRatings, catalogProfiles.previousRevision);
+  const rows = catalogProfiles.existingRatingIds.map(id => [id, previous.get(id), previous.trainingCharacteristics.get(id)]);
   assert.equal(createHash("sha256").update(JSON.stringify(rows)).digest("hex"), catalogProfiles.existingRatingsSha256);
 });
 

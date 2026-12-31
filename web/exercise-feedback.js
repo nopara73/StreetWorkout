@@ -9,7 +9,9 @@ export function feedbackDirection(x, y, previous = null) {
   if (vertical && ax <= ay * 1.2 || ay > ax * 1.2) return y >= 0 ? "hard" : "easy";
   return null;
 }
-export const feedbackThreshold = width => width * .36;
+// A gesture must fit along either axis, including in a landscape window.
+// The automatic horizontal swipe keeps its original width-based trajectory.
+export const feedbackThreshold = (width, height = width) => Math.min(width, height) * .36;
 export const feedbackDistance = (x, y, direction) => ({ x: -x, tick: x, easy: -y, hard: y })[direction] ?? 0;
 export function feedbackVisual(progress, shortEdge) {
   const p = Math.max(0, Math.min(1, progress));
@@ -58,6 +60,7 @@ export class ExerciseFeedbackView {
     this.surface = card.closest(".workout-screen");
     const sheet = document.createElement("div"); sheet.className = "feedback-sheet";
     this.caption = document.createElement("div"); this.caption.className = "feedback-caption";
+    this.caption.setAttribute("aria-hidden", "true"); // The focusable group includes the full name.
     card.replaceWith(sheet); sheet.append(card, this.caption); this.card = card = sheet;
     this.hints = document.createElement("div");
     this.hints.className = "feedback-hints";
@@ -108,7 +111,6 @@ export class ExerciseFeedbackView {
     this.card.tabIndex = active ? 0 : -1;
     if (active) {
       this.card.setAttribute("role", "group");
-      this.card.setAttribute("aria-label", "Exercise feedback. Swipe left for Meh, right for Love it, up for too easy, down for too hard.");
       this.caption.textContent = document.getElementById("exercise-name").textContent;
       this.render(selected);
       this.hintTimer = setInterval(() => this.nudge(), 4200);
@@ -125,8 +127,9 @@ export class ExerciseFeedbackView {
     this.footer.querySelector(".feedback-undo").hidden = !selected;
     this.actions.hidden = !!selected || !this.active;
     this.stage.classList.toggle("feedback-selected", !!selected);
-    this.card.setAttribute("aria-label", selected ? `${feedbackLabels[selected]}. Feedback saved. Undo available.` :
-      "Exercise feedback. Swipe left for Meh, right for Love it, up for too easy, down for too hard.");
+    const guidance = selected ? `${feedbackLabels[selected]}. Feedback saved. Undo available.` :
+      "Swipe left for Meh, right for Love it, up for too easy, down for too hard.";
+    this.card.setAttribute("aria-label", `Feedback for ${this.caption.textContent}. ${guidance}`);
   }
   pose(x = 0, y = 0) {
     return `translate3d(${x * .85}px,${y * .85}px,0) rotate(${this.reduced() ? 0 : Math.max(-8, Math.min(8, x / innerWidth * 8))}deg)`;
@@ -160,14 +163,15 @@ export class ExerciseFeedbackView {
     g.direction = feedbackDirection(g.x, g.y, g.direction);
     if (this.selected) return;
     this.surface.style.transform = this.pose(g.x, g.y);
-    this.preview(g.direction, feedbackDistance(g.x, g.y, g.direction) / feedbackThreshold(innerWidth));
+    const distance = feedbackDistance(g.x, g.y, g.direction);
+    this.preview(g.direction, distance / feedbackThreshold(innerWidth, innerHeight), distance);
   }
-  preview(direction, progress = 0) {
+  preview(direction, progress = 0, distance = 0) {
     this.stage.classList.toggle("feedback-dragging", !!direction);
     const visual = feedbackVisual(this.reduced() ? 0 : progress, Math.min(innerWidth, innerHeight));
     for (const hint of this.hints.children) {
       const active = hint.dataset.feedback === direction;
-      hint.style.opacity = !direction ? 0 : active ? clamp(progress * feedbackThreshold(innerWidth) / 22) : visual.others;
+      hint.style.opacity = !direction ? 0 : active ? clamp(distance / 22) : visual.others;
       hint.style.zIndex = active ? 2 : 1;
       const vectors = { x: [-1,0], tick: [1,0], easy: [0,-1], hard: [0,1] };
       const [vx, vy] = vectors[hint.dataset.feedback];
@@ -182,7 +186,7 @@ export class ExerciseFeedbackView {
     this.move(event); this.gesture = null;
     if (this.surface.hasPointerCapture(g.id)) this.surface.releasePointerCapture(g.id);
     this.stage.classList.remove("feedback-held");
-    if (!this.selected && g.direction && feedbackDistance(g.x, g.y, g.direction) >= feedbackThreshold(innerWidth))
+    if (!this.selected && g.direction && feedbackDistance(g.x, g.y, g.direction) >= feedbackThreshold(innerWidth, innerHeight))
       this.commit(g.direction, g);
     else { this.preview(null); this.surface.style.transform = ""; if (!this.selected) this.animate([{ transform: this.pose(g.x, g.y) }, { transform: this.pose() }]); }
     this.hooks.hold(false);
@@ -218,7 +222,7 @@ export class ExerciseFeedbackView {
       if (!await this.timeline(stampTiming.automatic, t => {
         g = { x: automaticMehX(t, innerWidth), y: 0 };
         this.surface.style.transform = this.pose(g.x, 0);
-        this.preview("x", Math.abs(g.x) / feedbackThreshold(innerWidth));
+        this.preview("x", Math.abs(g.x) / feedbackThreshold(innerWidth), Math.abs(g.x));
       })) return;
     }
     const initial = this.hintPose();

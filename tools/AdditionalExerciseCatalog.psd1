@@ -233,7 +233,7 @@
     1084 = @{ Name = 'Pilates Double-Leg Stretch'; Region = 'CORE'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorPilatesDoubleLegStretch' }
     1085 = @{ Name = 'Downward Dog to Knee Drive'; Region = 'CORE'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorDownwardDogtoKneeDrive' }
     1086 = @{ Name = 'Downward Dog Pose'; Region = 'LEGS'; Practice = 'Yoga'; MotionProfile = 'FloorDownwardDog' }
-    1087 = @{ Name = 'Plank to Downward Dog'; Region = 'SHOULDERS'; Practice = 'Floor mobility'; MotionProfile = 'FloorPlanktoDownwardDog' }
+    1087 = @{ Name = 'Plank to Downward Dog'; Region = 'LEGS'; Practice = 'Floor mobility'; MotionProfile = 'FloorPlanktoDownwardDog' }
     1088 = @{ Name = 'Tabletop Crunches'; Region = 'CORE'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorTabletopCrunches' }
     1089 = @{ Name = 'Fire Hydrants'; Region = 'HIPS'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorFireHydrants' }
     1090 = @{ Name = 'Prone Frog Hip Rotations'; Region = 'HIPS'; Practice = 'Floor mobility'; MotionProfile = 'FloorProneFrogHipRotations' }
@@ -309,7 +309,7 @@
     1160 = @{ Name = 'Glute Bridge with Straight-Leg Kicks'; Region = 'HIPS'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorGluteBridgewithStraightLegKicks' }
     1161 = @{ Name = 'Push-Ups with Shoulder Taps'; Region = 'CHEST'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorPushUpswithShoulderTaps' }
     1162 = @{ Name = 'Side V-Ups'; Region = 'CORE'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorSideVUps' }
-    1163 = @{ Name = 'Twisting Plank Knee Drives'; Region = 'CORE'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorTwistingPlankKneeDrives' }
+    1163 = @{ Name = 'Twisting Plank Knee Drives'; Region = 'HIPS'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorTwistingPlankKneeDrives' }
     1164 = @{ Name = 'Side Plank with Two-Way Leg Raise'; Region = 'HIPS'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorSidePlankwithTwoWayLegRaise' }
     1165 = @{ Name = 'Side Plank with Top-Leg Raises'; Region = 'HIPS'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorSidePlankwithTopLegRaises' }
     1166 = @{ Name = 'Straight-Arm Side Plank Knee Drives'; Region = 'CORE'; Practice = 'Bodyweight strength'; MotionProfile = 'FloorStraightArmSidePlankKneeDrives' }

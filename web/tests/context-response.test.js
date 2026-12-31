@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
-import {WorkoutSession,createDefaultState,getSessionMovementId,getWorkoutCatalog} from '../workout.js';
+import {WorkoutSession,createDefaultState,fitnessRatingsForSelection,getSessionMovementId,getWorkoutCatalog} from '../workout.js';
 import {parseFitnessRatings,FITNESS_DIMENSIONS} from '../fitness-profile.js';
 import {resolveReactionDrills} from '../reaction-drills.js';
+import {reviewedAssetHash} from './catalog-review-history.js';
 
 const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const catalog=read('../../StreetWorkout/Assets/exercises.json');
@@ -15,8 +16,10 @@ const cases=read('./fixtures/context-response-cases.json');
 const plans=resolveReactionDrills(document,catalog);
 
 test('context admissions match the three-level ratings, claims and frozen reaction definitions',()=>{
-  const rows=[...ratings].filter(([id])=>id<1741).sort(([a],[b])=>a-b)
-    .map(([id,levels])=>[id,levels,ratings.trainingCharacteristics.get(id)]);
+  // Check the same selection table a restored pre-admission workout uses.
+  const previous=fitnessRatingsForSelection(ratings,cases.previousRevision);
+  const rows=[...previous].filter(([id])=>id<1741).sort(([a],[b])=>a-b)
+    .map(([id,levels])=>[id,levels,previous.trainingCharacteristics.get(id)]);
   assert.equal(rows.length,cases.previousRecordCount);
   assert.equal(createHash('sha256').update(JSON.stringify(rows)).digest('hex'),cases.previousRatingsAndClaimsSha256);
   assert.deepEqual({version:document.version,
@@ -36,7 +39,12 @@ for(const entry of cases.families) test(`context family ${entry.family} uses exa
     const source=catalog.find(e=>e.id===action.sourceId);
     assert.ok(claims.every(group=>[source.primaryCanonicalGroup,...source.secondaryCanonicalGroups].includes(group)));
     const bytes=readFileSync(new URL('../../StreetWorkout/Assets/'+source.video,import.meta.url));
-    assert.equal(createHash('sha256').update(bytes).digest('hex'),action.sourceVideoSha256);
+    const current=reviewedAssetHash(source.id,source.video,action.sourceVideoSha256);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),current);
+    if(current!==action.sourceVideoSha256){
+      const input=readFileSync(new URL('../../tools/ReviewedReactionSources/'+source.video.split('/').at(-1),import.meta.url));
+      assert.equal(createHash('sha256').update(input).digest('hex'),action.sourceVideoSha256);
+    }
   }
   assert.deepEqual(ratings.get(entry.id)[8],[1,2,3]);
 });

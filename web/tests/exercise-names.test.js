@@ -32,7 +32,7 @@ test('Android stores unique exercise identities and restores reviewed display al
 });
 
 test('shared reviewed names are display aliases of the existing movements', () => {
-  assert.equal(policy.names.length, 710);
+  assert.equal(policy.names.length, 738);
   for (const entry of policy.names) {
     assert.equal(catalog.find(e => e.id === entry.id).name, entry.name);
     for (const name of [entry.identityName, entry.name, ...entry.previousNames]) {
@@ -40,6 +40,47 @@ test('shared reviewed names are display aliases of the existing movements', () =
       assert.equal(exerciseDisplayName(entry.id, name), entry.name);
     }
     assert.equal(exerciseIdentityName(entry.id, 'Unreviewed movement'), 'Unreviewed movement');
+  }
+});
+
+test('revision 115 titles reconcile to the same stored exercises and retain scores', async () => {
+  const review = await load('../../docs/catalog-audit/exercise-name-review-2027-01-01.json');
+  const renamed = new Map(review.entries.map(entry => [entry.id, entry]));
+  assert.equal(renamed.size, 115);
+  assert.equal(review.entries.length, renamed.size);
+  const state = createDefaultState();
+  state.catalogRevision = review.previousRevision;
+  for (const exercise of catalog) {
+    const { id, name, video } = exercise;
+    const entry = renamed.get(id);
+    if (entry) {
+      assert.equal(name, entry.name);
+      assert.equal(video, entry.video);
+      assert.notEqual(name, entry.previousName);
+      assert.equal(exerciseIdentityName(id, entry.previousName), entry.identityName);
+      assert.equal(exerciseDisplayName(id, entry.previousName), name);
+    }
+    state.catalogIdentities[id] = (entry?.previousName ?? name) + '\u001f' + video;
+    state.scores[id] = -id;
+  }
+  const restored = new WorkoutSession(catalog, state, () => 0);
+  restored.reconcileCatalog();
+  for (const exercise of catalog) assert.equal(restored.getScore(exercise), -exercise.id);
+});
+
+test('identical exercise footage has a consistent title across linked and standalone demonstrations', async () => {
+  const poses = await load('../../tools/ExercisePositionReviews.json');
+  const clips = new Map(poses.exercises.map(pose => [pose.id, pose.media]));
+  const titles = new Map();
+  for (const exercise of catalog) {
+    // A reaction prompt can intentionally give a different task to a familiar clip.
+    if (exercise.practice === 'Reaction training') continue;
+    const hash = clips.get(exercise.id)[exercise.video];
+    assert.ok(hash);
+    const key = exercise.mode + '/' + hash;
+    const matched = titles.get(key);
+    if (matched) assert.equal(exercise.name, matched.name, 'Shared footage ' + matched.id + ' and ' + exercise.id);
+    titles.set(key, exercise);
   }
 });
 

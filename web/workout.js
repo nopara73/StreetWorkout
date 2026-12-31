@@ -4,7 +4,7 @@ import { isContinuousTargetChoice, REVISION_112_LEG_TARGET_IDS } from "./reactio
 import {findWorkoutVarietyDeficiencies, REQUIRED_WORKOUT_MOVEMENT_CHOICES, WORKOUT_VARIETY_UNAVAILABLE_MESSAGE} from "./workout-variety.js";
 import "./light-cadence.js";
 import { copyProfileSnapshot } from "./completion-profile.js";
-import { calculateFitnessProfile, inspectFitnessProfile, FITNESS_EVIDENCE_VERSION, FITNESS_DIMENSIONS, FITNESS_LEVELS, fitnessZones,
+import { calculateFitnessProfile, inspectFitnessProfile, fitnessRatingsForWorkout, FITNESS_EVIDENCE_VERSION, FITNESS_DIMENSIONS, FITNESS_LEVELS, fitnessZones,
   isFitnessSequenceEligible, latestFitnessMovementDecisions, FITNESS_UNAVAILABLE_MESSAGE, orderFitnessCandidates } from "./fitness-profile.js";
 
 import "./workout-duration.js";
@@ -514,7 +514,8 @@ export const MINIMUM_LEGACY_HARD_PRIMARY_MUSCLES = 3;
 // Revision 113 gives each working leg its own block in squats and sweeps.
 // Revision 114 adds Animal Flow, gymnastics and Movement Culture exercises.
 // Revision 115 expands movement practice options for new workouts.
-export const CURRENT_CATALOG_REVISION = 115;
+// Revision 116 aligns labels, demonstrations and training claims with the visible movement.
+export const CURRENT_CATALOG_REVISION = 116;
 export const DIRECTIONAL_REACTION_REVISION = 111;
 export const STANDALONE_EXERCISE_ADMISSION_REVISION = 112;
 export const MOVEMENT_PRACTICE_REVISION = 114;
@@ -555,9 +556,10 @@ export function isReactionPlanAvailable(plan, revision) {
 }
 
 export function fitnessRatingsForSelection(ratings, revision) {
-  if (revision > 0 && revision < STANDALONE_EXERCISE_ADMISSION_REVISION) return ratings;
-  const current = ratings.withContinuousChoices ?? ratings;
-  if (revision !== STANDALONE_EXERCISE_ADMISSION_REVISION || !ratings.withContinuousChoices) return current;
+  const current = revision > 0 && revision < STANDALONE_EXERCISE_ADMISSION_REVISION
+    ? ratings : ratings.withContinuousChoices ?? ratings;
+  if (revision !== STANDALONE_EXERCISE_ADMISSION_REVISION || !ratings.withContinuousChoices)
+    return fitnessRatingsForWorkout(current, revision);
   // Only a saved revision 112 workout can still select the random leg targets.
   const legacy = new Map(current);
   const claims = new Map(current.trainingCharacteristics);
@@ -568,7 +570,7 @@ export function fitnessRatingsForSelection(ratings, revision) {
     claims.set(id, claims.get(id).with(reaction, true));
   }
   Object.defineProperty(legacy, "trainingCharacteristics", { value: claims });
-  return legacy;
+  return fitnessRatingsForWorkout(legacy, revision);
 }
 
 export function isReactionCueEnabled(exercise, activeCatalogRevision) {
@@ -611,7 +613,7 @@ const REUSED_SHY_AUDIT_EXERCISE_IDS = new Set([202, 204, 205]);
 // Anatomy migrations revalidate only saved slot preferences containing an
 // exercise whose training claims changed. They never erase the exercise's
 // global or phase score merely because a secondary association was fixed.
-const TRAINING_CLAIM_ASSOCIATION_CHANGES_BY_REVISION = new Map([
+export const TRAINING_CLAIM_ASSOCIATION_CHANGES_BY_REVISION = new Map([
   [67, new Set([
     31, 41, 56, 94, 95, 98, 99, 100, 113, 114, 115, 118, 119, 120, 126,
     129, 133, 134, 135, 137, 143, 144, 146, 149, 151, 153, 154, 159, 166,
@@ -671,6 +673,7 @@ const TRAINING_CLAIM_ASSOCIATION_CHANGES_BY_REVISION = new Map([
     913, 914, 915, 916, 919, 939, 943, 948, 949, 954, 958, 960, 962,
     969, 971, 973, 986, 987, 993, 996, 997, 998, 999, 1000,
   ])],
+  [116, new Set([124, 636, 914, 1087, 1163, 1165])],
 ]);
 export const LAST_CUMULATIVE_CATALOG_REVISION = 3;
 export const SCOPED_CATALOG_INVALIDATIONS_BY_REVISION = new Map([
@@ -4042,7 +4045,7 @@ export function getMovementPhaseState(
   };
 }
 
-export function getMovementPresentation(group, phase) {
+export function getMovementPresentation(group, phase, packagedCatalog = null) {
   if (phase === "Complete") {
     return {
       sideCue: "None",
@@ -4050,9 +4053,24 @@ export function getMovementPresentation(group, phase) {
       mirrorMedia: false,
     };
   }
+  // Match the actual packaged clip without changing a saved sequence or
+  // applying a correction to a different side, segment or legacy full video.
+  let directionCue = group?.sequenceDirectionCue ?? "None";
+  if (directionCue !== "None" && (group?.sequenceMediaSegment ?? "Full") !== "Full" &&
+      group.exerciseOverrideId > 0) {
+    const clip = packagedCatalog?.find(e => e.id === group.exerciseOverrideId)
+      ?.sequenceBlocks[group.sequenceBlockIndex];
+    if (clip && clip.exerciseId === group.exerciseOverrideId &&
+        clip.mediaSegment === group.sequenceMediaSegment &&
+        clip.sideCue === group.sequenceSideCue &&
+        clip.mirrorMedia === group.mirrorSequenceMedia &&
+        clip.directionCue && clip.directionCue !== "None") {
+      directionCue = clip.directionCue;
+    }
+  }
   return {
     sideCue: group?.sequenceSideCue ?? "None",
-    directionCue: group?.sequenceDirectionCue ?? "None",
+    directionCue,
     mirrorMedia: group?.mirrorSequenceMedia === true,
   };
 }
@@ -4992,6 +5010,9 @@ export function getWorkoutCatalog(catalog, activeRevision, singleDirectionExerci
     catalog = catalog.map(exercise => {
       const frozen = snapshot.exercises.find(p => p.id === exercise.id);
       const hardFloorCompatibility = snapshot.hardFloorCompatibility?.[exercise.id];
+      const claims = snapshot.trainingClaims?.[exercise.id];
+      if (claims) exercise = { ...exercise, primaryCanonicalGroup: claims.primaryCanonicalGroup,
+        secondaryCanonicalGroups: [...claims.secondaryCanonicalGroups] };
       if (frozen) exercise = { ...exercise, ...frozen, sequenceBlocks: frozen.sequenceBlocks.map(b => ({ ...b })) };
       return hardFloorCompatibility === undefined ? exercise : { ...exercise, hardFloorCompatibility };
     });

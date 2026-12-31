@@ -86,7 +86,7 @@
             StartSeconds = 0
             DurationSeconds = 2.0
             FramesPerSecond = 20
-            Crop = 'crop=400:360:100:0,pad=400:400:0:20:color=black'
+            Crop = 'crop=324:324:132:32'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -146,7 +146,7 @@
             StartSeconds = 0
             DurationSeconds = 4.0
             FramesPerSecond = 20
-            Crop = 'crop=400:360:100:0,pad=400:400:0:20:color=black'
+            Crop = 'crop=360:360:122:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -206,7 +206,7 @@
             StartSeconds = 0
             DurationSeconds = 2.0
             FramesPerSecond = 20
-            Crop = 'crop=400:360:120:0,pad=400:400:0:20:color=black'
+            Crop = 'crop=360:360:156:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -236,7 +236,7 @@
             StartSeconds = 0
             DurationSeconds = 1.6
             FramesPerSecond = 20
-            Crop = 'crop=720:720:270:0'
+            Crop = 'crop=632:632:368:52'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -386,7 +386,7 @@
             StartSeconds = 0
             DurationSeconds = 2.1
             FramesPerSecond = 20
-            Crop = 'crop=640:360:0:0,pad=640:640:0:140'
+            Crop = 'crop=434:360:80:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -447,7 +447,7 @@
             StartSeconds = 0
             DurationSeconds = 1.55
             FramesPerSecond = 20
-            Crop = 'crop=400:360:130:0,pad=400:400:0:20:color=black'
+            Crop = 'crop=310:340:174:18'
             MirrorForAlternation = $false
         }
     }
@@ -506,7 +506,7 @@
             StartSeconds = 0
             DurationSeconds = 7.6
             FramesPerSecond = 20
-            Crop = 'crop=400:360:100:0,pad=400:400:0:20:color=black'
+            Crop = 'crop=348:348:178:10'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -536,7 +536,7 @@
             StartSeconds = 0
             DurationSeconds = 5.3
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60:color=black'
+            Crop = 'crop=402:360:108:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -553,7 +553,7 @@
         Presentation = 'Still'
         HoldFramePercent = 50
         Media = @{
-            Crop = 'crop=400:360:130:0,pad=400:400:0:20:color=black'
+            Crop = 'crop=358:310:134:50'
             LocalSourceSha256 = '7e9a20fb57effccf56ffe4020c16298f5a676cf6db5b1fcb7f53e74d002504dc'
             LocalSourceFile = 'catalog-audit-0117-67.55-1.25.mp4'
             SourceHeight = 360
@@ -596,7 +596,7 @@
             StartSeconds = 0
             DurationSeconds = 1.05
             FramesPerSecond = 20
-            Crop = 'crop=400:360:140:0,pad=400:400:0:20:color=black'
+            Crop = 'crop=360:360:154:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -626,7 +626,7 @@
             StartSeconds = 0
             DurationSeconds = 2.53
             FramesPerSecond = 20
-            Crop = 'crop=800:720:250:0,pad=800:800:0:40:color=black'
+            Crop = 'crop=668:668:410:36'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -656,7 +656,7 @@
             StartSeconds = 0
             DurationSeconds = 4.4
             FramesPerSecond = 20
-            Crop = 'crop=840:720:300:0,pad=840:840:0:60:color=black'
+            Crop = 'crop=720:720:250:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -746,7 +746,7 @@
             StartSeconds = 0
             DurationSeconds = 3.65
             FramesPerSecond = 20
-            Crop = 'crop=440:360:100:0,pad=440:440:0:40:black'
+            Crop = 'crop=382:360:138:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -764,7 +764,7 @@
         HoldFramePercent = 0
         Media = @{
             PingPong = $false
-            Crop = 'crop=800:720:220:0,pad=800:800:0:40:black'
+            Crop = 'crop=716:716:172:2'
             LocalSourceSha256 = 'cd96b2c78eef4664df8d2b5cb00d1d25c46efcc41b80bc19ce6960d1af7c0150'
             LocalSourceFile = 'catalog-audit-0159-5.75-2.68.mp4'
             SourceHeight = 720
@@ -806,7 +806,7 @@
             StartSeconds = 0
             DurationSeconds = 2.03
             FramesPerSecond = 20
-            Crop = 'crop=400:360:100:0,pad=400:400:0:20:black'
+            Crop = 'crop=360:360:152:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -836,7 +836,7 @@
             StartSeconds = 0
             DurationSeconds = 11.25
             FramesPerSecond = 20
-            Crop = 'crop=800:720:200:0,pad=800:800:0:40:black'
+            Crop = 'crop=700:700:256:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -866,7 +866,7 @@
             StartSeconds = 0
             DurationSeconds = 4.7
             FramesPerSecond = 20
-            Crop = 'crop=900:720:250:0,pad=900:900:0:90:black'
+            Crop = 'crop=802:720:220:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -896,7 +896,7 @@
             StartSeconds = 0
             DurationSeconds = 2.01
             FramesPerSecond = 20
-            Crop = 'crop=400:360:100:0,pad=400:400:0:20:black'
+            Crop = 'crop=350:350:126:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -956,7 +956,7 @@
             StartSeconds = 0
             DurationSeconds = 5.3
             FramesPerSecond = 20
-            Crop = 'crop=1120:720:0:0,pad=1120:1120:0:200:black'
+            Crop = 'crop=1118:720:122:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -986,7 +986,7 @@
             StartSeconds = 0
             DurationSeconds = 5.1
             FramesPerSecond = 20
-            Crop = 'crop=560:360:40:0,pad=560:560:0:100:black'
+            Crop = 'crop=494:300:96:60'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1016,7 +1016,7 @@
             StartSeconds = 0
             DurationSeconds = 1.24
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60:black'
+            Crop = 'crop=360:360:154:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1076,7 +1076,7 @@
             StartSeconds = 0
             DurationSeconds = 1.2
             FramesPerSecond = 20
-            Crop = 'crop=480:360:50:0,pad=480:480:0:60:black'
+            Crop = 'crop=360:360:64:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1166,7 +1166,7 @@
             StartSeconds = 0
             DurationSeconds = 7.45
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60:color=black'
+            Crop = 'crop=492:360:76:0,eq=gamma=.93+.71/(1+exp(-19*(t-4.88))):contrast=1+.47/(1+exp(-19*(t-4.88))):brightness=.107/(1+exp(-19*(t-4.88))):eval=frame'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1196,7 +1196,7 @@
             StartSeconds = 0
             DurationSeconds = 3.12
             FramesPerSecond = 20
-            Crop = 'crop=880:720:0:0,pad=880:880:0:80:black'
+            Crop = 'crop=802:720:98:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1226,7 +1226,7 @@
             StartSeconds = 0
             DurationSeconds = 10.15
             FramesPerSecond = 20
-            Crop = 'crop=720:720:280:0'
+            Crop = 'crop=398:592:442:128'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1256,7 +1256,7 @@
             StartSeconds = 0
             DurationSeconds = 3.2
             FramesPerSecond = 20
-            Crop = 'crop=450:360:90:0,pad=450:450:0:45:color=black'
+            Crop = 'crop=274:274:182:48'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1304,7 +1304,7 @@
         HoldFramePercent = 0
         Media = @{
             PingPong = $false
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60:black'
+            Crop = 'crop=350:350:116:10'
             LocalSourceSha256 = 'ba43aa77963fd17e8c3b23979b520ed1aa47216d480cab4ea1f367e3cd615b5f'
             LocalSourceFile = 'catalog-audit-0199-3.38-2.36.mp4'
             SourceHeight = 360
@@ -1343,10 +1343,10 @@
             Human = $true
             Youtube = $true
             Video = $true
-            StartSeconds = 0
-            DurationSeconds = 2.33
+            StartSeconds = 0.233
+            DurationSeconds = 2.097
             FramesPerSecond = 20
-            Crop = 'crop=400:360:120:0,pad=400:400:0:20:black'
+            Crop = 'crop=366:314:146:46,eq=gamma=1.24+.245/(1+exp(-9*(t-.34)))-.595/(1+exp(-26*(t-0.657))):brightness=.036-.042/(1+exp(-26*(t-0.657))):eval=frame'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1435,7 +1435,7 @@
             StartSeconds = 0
             DurationSeconds = 3.68
             FramesPerSecond = 20
-            Crop = 'crop=880:720:200:0,pad=880:880:0:80:black'
+            Crop = 'crop=646:646:292:72'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1465,7 +1465,7 @@
             StartSeconds = 0
             DurationSeconds = 3.9
             FramesPerSecond = 20
-            Crop = 'crop=ih:ih:(iw-ih)/2:0'
+            Crop = 'crop=260:316:190:28,pad=316:316:28:0:white'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1495,7 +1495,7 @@
             StartSeconds = 0
             DurationSeconds = 1.6
             FramesPerSecond = 20
-            Crop = 'crop=900:720:250:0,pad=900:900:0:90:black'
+            Crop = 'crop=740:586:258:18'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1555,7 +1555,7 @@
             StartSeconds = 0
             DurationSeconds = 1.6
             FramesPerSecond = 20
-            Crop = 'crop=900:720:250:0,pad=900:900:0:90:black'
+            Crop = 'crop=740:586:258:18'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1585,7 +1585,7 @@
             StartSeconds = 0
             DurationSeconds = 7.15
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60:black'
+            Crop = 'crop=360:360:122:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1615,7 +1615,7 @@
             StartSeconds = 0
             DurationSeconds = 8.25
             FramesPerSecond = 20
-            Crop = 'crop=360:360:90:0'
+            Crop = 'crop=302:268:66:46'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1645,7 +1645,7 @@
             StartSeconds = 0
             DurationSeconds = 1.6
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60:black'
+            Crop = 'crop=426:360:78:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1675,7 +1675,7 @@
             StartSeconds = 0
             DurationSeconds = 1.6
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60:black'
+            Crop = 'crop=320:320:146:22'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1705,7 +1705,7 @@
             StartSeconds = 0
             DurationSeconds = 4.0
             FramesPerSecond = 20
-            Crop = 'crop=800:720:200:0,pad=800:800:0:40:black'
+            Crop = 'crop=720:720:280:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1735,7 +1735,7 @@
             StartSeconds = 0
             DurationSeconds = 1.38
             FramesPerSecond = 20
-            Crop = 'crop=880:720:200:0,pad=880:880:0:80:black'
+            Crop = 'crop=688:688:190:12'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1795,7 +1795,7 @@
             StartSeconds = 0
             DurationSeconds = 7.15
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60:black'
+            Crop = 'crop=360:360:122:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1855,7 +1855,7 @@
             StartSeconds = 0
             DurationSeconds = 1.25
             FramesPerSecond = 20
-            Crop = 'crop=960:720:0:0,pad=960:960:0:120:black'
+            Crop = 'crop=658:658:252:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -1975,7 +1975,7 @@
             StartSeconds = 0
             DurationSeconds = 2.5
             FramesPerSecond = 20
-            Crop = 'crop=480:360:20:0,pad=480:480:0:60:black'
+            Crop = 'crop=326:326:84:32,eq=gamma=1.22:contrast=1.05'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2005,7 +2005,7 @@
             StartSeconds = 0
             DurationSeconds = 1.6
             FramesPerSecond = 20
-            Crop = 'crop=560:360:40:0,pad=560:560:0:100:black'
+            Crop = 'crop=308:292:166:68'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2035,7 +2035,7 @@
             StartSeconds = 0
             DurationSeconds = 1.6
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60:black'
+            Crop = 'crop=358:358:134:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2095,7 +2095,7 @@
             StartSeconds = 0
             DurationSeconds = 2.6
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60:black'
+            Crop = 'crop=540:360:24:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2125,7 +2125,7 @@
             StartSeconds = 0
             DurationSeconds = 1.45
             FramesPerSecond = 20
-            Crop = 'crop=ih:ih:iw-ih:0'
+            Crop = 'crop=624:624:590:30'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2185,7 +2185,7 @@
             StartSeconds = 0
             DurationSeconds = 4.2
             FramesPerSecond = 20
-            Crop = 'crop=320:240:0:0,pad=320:320:0:40'
+            Crop = 'crop=212:212:56:20'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2215,7 +2215,7 @@
             StartSeconds = 0
             DurationSeconds = 1.6
             FramesPerSecond = 20
-            Crop = 'crop=800:720:120:0,pad=800:800:0:40:black'
+            Crop = 'crop=720:720:198:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2245,7 +2245,7 @@
             StartSeconds = 0
             DurationSeconds = 2.4
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60:black'
+            Crop = 'crop=352:352:168:8'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2275,7 +2275,7 @@
             StartSeconds = 0
             DurationSeconds = 3.12
             FramesPerSecond = 20
-            Crop = 'crop=900:720:150:0,pad=900:900:0:90:black'
+            Crop = 'crop=716:716:232:4'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2333,7 +2333,7 @@
             StartSeconds = 0
             DurationSeconds = 1.78
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+            Crop = 'crop=394:360:128:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2363,7 +2363,7 @@
             StartSeconds = 0
             DurationSeconds = 4
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+            Crop = 'crop=360:360:138:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2423,7 +2423,7 @@
             StartSeconds = 0
             DurationSeconds = 2.8
             FramesPerSecond = 20
-            Crop = 'crop=900:720:220:0,pad=900:900:0:90'
+            Crop = 'crop=1020:720:194:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2440,7 +2440,7 @@
         Presentation = 'Motion'
         HoldFramePercent = 0
         Media = @{
-            Crop = 'crop=360:640:0:0,pad=640:640:140:0'
+            Crop = 'crop=360:500:0:106'
             SourceHeight = 640
             SourceWidth = 360
             LocalSourceSha256 = '85929a980a11a426c81814476454ad89031117c7e2691d96d7c8af95deac357a'
@@ -2483,7 +2483,7 @@
             StartSeconds = 0
             DurationSeconds = 1.6
             FramesPerSecond = 20
-            Crop = 'crop=900:720:190:0,pad=900:900:0:90'
+            Crop = 'crop=748:720:300:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2513,7 +2513,7 @@
             StartSeconds = 0
             DurationSeconds = 1.95
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+            Crop = 'crop=360:360:158:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2543,7 +2543,7 @@
             StartSeconds = 0
             DurationSeconds = 1.6
             FramesPerSecond = 20
-            Crop = 'crop=960:720:200:0,pad=960:960:0:120'
+            Crop = 'crop=654:654:316:58'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2664,7 +2664,7 @@
             StartSeconds = 0
             DurationSeconds = 1.65
             FramesPerSecond = 20
-            Crop = 'crop=800:720:240:0,pad=800:800:0:40'
+            Crop = 'crop=690:690:326:12'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2750,7 +2750,7 @@
             StartSeconds = 0
             DurationSeconds = 1.09
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+            Crop = 'crop=360:360:146:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2898,7 +2898,7 @@
             StartSeconds = 0
             DurationSeconds = 1.32
             FramesPerSecond = 20
-            Crop = 'crop=480:480:72:0,pad=480:480:0:0'
+            Crop = 'crop=252:456:174:8,eq=gamma=1.32:contrast=1.07'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2928,7 +2928,7 @@
             StartSeconds = 0
             DurationSeconds = 2.0
             FramesPerSecond = 20
-            Crop = 'crop=480:360:160:0,pad=480:480:0:60'
+            Crop = 'crop=356:356:182:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2958,7 +2958,7 @@
             StartSeconds = 0
             DurationSeconds = 1.0
             FramesPerSecond = 20
-            Crop = 'crop=800:720:240:0,pad=800:800:0:40'
+            Crop = 'crop=702:702:270:2'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -2988,7 +2988,7 @@
             StartSeconds = 0
             DurationSeconds = 1.15
             FramesPerSecond = 20
-            Crop = 'crop=560:360:40:0,pad=560:560:0:100'
+            Crop = 'crop=364:360:142:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3108,7 +3108,7 @@
             StartSeconds = 0
             DurationSeconds = 6.5
             FramesPerSecond = 20
-            Crop = 'crop=640:640:290:50'
+            Crop = 'crop=522:522:368:96'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3138,7 +3138,7 @@
             StartSeconds = 0
             DurationSeconds = 2.4
             FramesPerSecond = 20
-            Crop = 'crop=480:360:40:0,pad=480:480:0:60'
+            Crop = 'crop=360:360:108:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3198,7 +3198,7 @@
             StartSeconds = 0
             DurationSeconds = 3.4
             FramesPerSecond = 20
-            Crop = 'crop=900:720:220:0,pad=900:900:0:90'
+            Crop = 'crop=884:720:194:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3228,7 +3228,7 @@
             StartSeconds = 0
             DurationSeconds = 1.35
             FramesPerSecond = 20
-            Crop = 'crop=960:720:280:0,pad=960:960:0:120'
+            Crop = 'crop=702:702:332:18'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3256,7 +3256,7 @@
             StartSeconds = 0
             DurationSeconds = 7.35
             FramesPerSecond = 20
-            Crop = 'crop=1280:720:0:0'
+            Crop = 'crop=734:710:2:4'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3436,7 +3436,7 @@
             StartSeconds = 0
             DurationSeconds = 1.3
             FramesPerSecond = 20
-            Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+            Crop = 'crop=720:720:264:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3466,7 +3466,7 @@
             StartSeconds = 0
             DurationSeconds = 1.4
             FramesPerSecond = 20
-            Crop = 'crop=960:720:160:0,pad=960:960:0:120'
+            Crop = 'crop=720:720:264:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3496,7 +3496,7 @@
             StartSeconds = 0
             DurationSeconds = 2.35
             FramesPerSecond = 20
-            Crop = 'crop=360:360:140:0'
+            Crop = 'crop=218:290:218:48'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3646,7 +3646,7 @@
             StartSeconds = 0
             DurationSeconds = 5.85
             FramesPerSecond = 20
-            Crop = 'crop=440:360:100:0,pad=440:440:0:40'
+            Crop = 'crop=346:346:142:10'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3676,7 +3676,7 @@
             StartSeconds = 0
             DurationSeconds = 1.9
             FramesPerSecond = 20
-            Crop = 'crop=430:360:45:0'
+            Crop = 'crop=416:360:112:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3706,7 +3706,7 @@
             StartSeconds = 0
             DurationSeconds = 1.22
             FramesPerSecond = 20
-            Crop = 'crop=480:360:80:0,pad=480:480:0:60'
+            Crop = 'crop=426:360:56:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3824,7 +3824,7 @@
             StartSeconds = 0
             DurationSeconds = 3.3
             FramesPerSecond = 20
-            Crop = 'crop=440:360:120:0,pad=440:440:0:40'
+            Crop = 'crop=386:340:132:12'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3885,7 +3885,7 @@
             StartSeconds = 0
             DurationSeconds = 1.42
             FramesPerSecond = 20
-            Crop = 'crop=440:360:100:0,pad=440:440:0:40'
+            Crop = 'crop=360:360:126:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3915,7 +3915,7 @@
             StartSeconds = 0
             DurationSeconds = 9.5
             FramesPerSecond = 20
-            Crop = 'crop=400:360:80:0,pad=400:400:0:20'
+            Crop = 'crop=358:358:132:0,eq=contrast=1-.236/(1+exp(-32*(t-5.3)))+.236/(1+exp(-23*(t-6.257))):brightness=.01-.146/(1+exp(-32*(t-5.3)))+.146/(1+exp(-23*(t-6.257))):eval=frame'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -3945,7 +3945,7 @@
             StartSeconds = 0
             DurationSeconds = 5.9
             FramesPerSecond = 20
-            Crop = 'crop=440:360:120:0,pad=440:440:0:40'
+            Crop = 'crop=400:360:126:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -4065,7 +4065,7 @@
             StartSeconds = 0
             DurationSeconds = 4.6
             FramesPerSecond = 20
-            Crop = 'crop=900:720:150:0,pad=900:900:0:90:color=black'
+            Crop = 'crop=720:720:222:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -4521,7 +4521,7 @@
             StartSeconds = 0
             DurationSeconds = 5.4
             FramesPerSecond = 20
-            Crop = 'crop=620:680:100:40'
+            Crop = 'crop=318:318:314:64'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -4551,7 +4551,7 @@
             StartSeconds = 0
             DurationSeconds = 4.45
             FramesPerSecond = 20
-            Crop = 'crop=560:680:90:40'
+            Crop = 'crop=348:348:194:76'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -5107,7 +5107,7 @@
             StartSeconds = 0
             DurationSeconds = 1.4
             FramesPerSecond = 20
-            Crop = 'crop=720:720:280:0'
+            Crop = 'crop=636:636:198:42,eq=gamma=1.28:contrast=1.05'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -5217,7 +5217,7 @@
             StartSeconds = 0
             DurationSeconds = 1.36
             FramesPerSecond = 20
-            Crop = 'crop=480:480:80:0'
+            Crop = 'crop=590:456:12:8,eq=gamma=.96:contrast=1.12'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -5351,7 +5351,7 @@
             StartSeconds = 0
             DurationSeconds = 2.45
             FramesPerSecond = 20
-            Crop = 'crop=720:720:520:0'
+            Crop = 'crop=666:656:558:6'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -5521,7 +5521,7 @@
             StartSeconds = 0
             DurationSeconds = 5.5
             FramesPerSecond = 20
-            Crop = 'crop=900:720:100:0'
+            Crop = 'crop=636:608:122:96,eq=gamma=1.14:contrast=1.04'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -5801,7 +5801,7 @@
             StartSeconds = 0
             DurationSeconds = 3.2
             FramesPerSecond = 20
-            Crop = 'crop=900:720:180:0'
+            Crop = 'crop=704:602:214:0,eq=gamma=1.22:contrast=1.04'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -6173,7 +6173,7 @@
             StartSeconds = 0
             DurationSeconds = 3.2
             FramesPerSecond = 20
-            Crop = 'crop=800:500:210:30,pad=800:800:0:150:color=black'
+            Crop = 'crop=612:502:338:24'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -6375,7 +6375,7 @@
             StartSeconds = 0
             DurationSeconds = 5.4
             FramesPerSecond = 20
-            Crop = 'crop=720:720:280:0'
+            Crop = 'crop=588:588:278:108'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -6568,7 +6568,7 @@
         Presentation = 'Motion'
         HoldFramePercent = 0
         Media = @{
-            Crop = 'crop=600:480:0:0,pad=600:600:0:60:color=black'
+            Crop = 'crop=548:480:0:0'
             SourceHeight = 480
             SourceWidth = 640
             LocalSourceSha256 = 'd4c758878e04539e6b1215894162767b75aa58ad0d3ad2bbafce089a896d5d41'
@@ -6839,7 +6839,7 @@
             StartSeconds = 0
             DurationSeconds = 5.7
             FramesPerSecond = 20
-            Crop = 'crop=ih:ih:(iw-ih)/2:0'
+            Crop = 'crop=720:720:180:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -7095,7 +7095,7 @@
             StartSeconds = 0
             DurationSeconds = 3.7
             FramesPerSecond = 20
-            Crop = 'crop=720:720:280:0'
+            Crop = 'crop=616:672:302:32,eq=gamma=1.18:contrast=1.03'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -7125,7 +7125,7 @@
             StartSeconds = 0
             DurationSeconds = 1.35
             FramesPerSecond = 20
-            Crop = 'crop=800:720:320:0,pad=800:800:0:40:black'
+            Crop = 'crop=720:720:344:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -7185,7 +7185,7 @@
             StartSeconds = 0
             DurationSeconds = 1
             FramesPerSecond = 20
-            Crop = 'crop=ih:ih:(iw-ih)/2:0'
+            Crop = 'crop=130:130:256:46,eq=gamma=1.25:contrast=1.05'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -7215,7 +7215,7 @@
             StartSeconds = 0
             DurationSeconds = 2.5
             FramesPerSecond = 20
-            Crop = 'crop=1170:720:30:0,pad=1170:1170:0:225:color=black'
+            Crop = 'crop=1170:720:30:0,pad=1170:1170:0:224:white'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -7245,7 +7245,7 @@
             StartSeconds = 0
             DurationSeconds = 2.7
             FramesPerSecond = 20
-            Crop = 'crop=iw:ih:0:0'
+            Crop = 'crop=360:360:160:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -7395,7 +7395,7 @@
             StartSeconds = 0
             DurationSeconds = 1
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=792:720:206:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -7425,7 +7425,7 @@
             StartSeconds = 0
             DurationSeconds = 6.5
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:iw-ih*4/3:0'
+            Crop = 'crop=348:360:290:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -7486,7 +7486,7 @@
             StartSeconds = 0
             DurationSeconds = 11.5
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=578:600:354:70'
             MirrorForAlternation = $false
         }
     }
@@ -7545,7 +7545,7 @@
             StartSeconds = 0
             DurationSeconds = 1.45
             FramesPerSecond = 20
-            Crop = 'crop=430:360:45:0'
+            Crop = 'crop=328:360:154:0,pad=360:360:16:0:white'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -7675,8 +7675,8 @@
         Name = 'Curtsy Lunge to Alternating Side Crunch'
         Practice = 'Bodyweight conditioning'
         MotionProfile = 'CurtsyLungeSideCrunch'
-        Primary = 'GlutealExtensors'
-        Secondary = @('MedialAndDeepKneeExtensors', 'LateralKneeExtensors', 'HipFlexors', 'HipAbductors', 'AbdominalWall', 'ShoulderAbductors')
+        Primary = 'MedialAndDeepKneeExtensors'
+        Secondary = @('LateralKneeExtensors', 'GlutealExtensors', 'HipAbductors', 'HipFlexors', 'AbdominalWall', 'ShoulderAbductors')
         SideSequence = 'Alternating'
         Mode = 'Repetition'
         Presentation = 'Motion'
@@ -7696,7 +7696,7 @@
             StartSeconds = 0
             DurationSeconds = 7.1
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=488:614:396:38,pad=614:614:62:0:white'
             MirrorForAlternation = $false
         }
     }
@@ -7726,7 +7726,7 @@
             StartSeconds = 0
             DurationSeconds = 3.2
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=648:648:308:10'
             MirrorForAlternation = $false
         }
     }
@@ -7755,7 +7755,7 @@
             StartSeconds = 0
             DurationSeconds = 2.68
             FramesPerSecond = 20
-            Crop = 'crop=800:720:220:0,pad=800:800:0:40:black'
+            Crop = 'crop=716:716:172:2'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -7786,7 +7786,7 @@
             StartSeconds = 0
             DurationSeconds = 5.3
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=620:620:330:32'
             MirrorForAlternation = $false
         }
     }
@@ -7873,7 +7873,7 @@
             StartSeconds = 0
             DurationSeconds = 2.0
             FramesPerSecond = 20
-            Crop = 'crop=ih:ih:(iw-ih)/2:0'
+            Crop = 'crop=516:516:350:122,eq=gamma=1.13:contrast=1.07'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -8053,7 +8053,7 @@
             StartSeconds = 0
             DurationSeconds = 1
             FramesPerSecond = 20
-            Crop = 'crop=ih:ih:(iw-ih)/2:0'
+            Crop = 'crop=612:612:290:94'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -8253,7 +8253,7 @@
             StartSeconds = 0
             DurationSeconds = 1.15
             FramesPerSecond = 20
-            Crop = 'crop=ih:ih:(iw-ih)/2:0'
+            Crop = 'crop=200:322:240:38,pad=322:322:60:0:white'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -8433,7 +8433,7 @@
             StartSeconds = 0
             DurationSeconds = 5.15
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=548:548:390:76'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -8463,7 +8463,7 @@
             StartSeconds = 0
             DurationSeconds = 2.75
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=608:608:372:54'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -8523,7 +8523,7 @@
             StartSeconds = 0
             DurationSeconds = 1
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=254:212:220:148,eq=gamma=1.26:contrast=1.05'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -8583,7 +8583,7 @@
             StartSeconds = 0
             DurationSeconds = 4.2
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=628:574:274:92'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -8992,7 +8992,7 @@
             Video = $true
             StartSeconds = 0
             DurationSeconds = 1.2
-            Crop = 'crop=360:360:140:0'
+            Crop = 'crop=308:360:184:0,pad=360:360:26:0:white'
             FramesPerSecond = 20
             PingPong = $false
             MirrorForAlternation = $false
@@ -9022,7 +9022,7 @@
             Video = $true
             StartSeconds = 0
             DurationSeconds = 1.4
-            Crop = 'crop=720:720:170:0'
+            Crop = 'crop=414:608:320:96,pad=608:608:96:0:white'
             FramesPerSecond = 20
             PingPong = $false
             MirrorForAlternation = $false
@@ -9112,7 +9112,7 @@
             Video = $true
             StartSeconds = 0
             DurationSeconds = 1.4
-            Crop = 'crop=720:720:230:0'
+            Crop = 'crop=484:672:356:48,eq=gamma=1.19:contrast=1.09,pad=672:672:94:0:white'
             FramesPerSecond = 20
             PingPong = $false
             MirrorForAlternation = $false
@@ -9315,7 +9315,7 @@
             StartSeconds = 0
             DurationSeconds = 2.6
             FramesPerSecond = 20
-            Crop = 'crop=720:720:120:0'
+            Crop = 'crop=366:450:296:166'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -9515,7 +9515,7 @@
             StartSeconds = 0
             DurationSeconds = 7.35
             FramesPerSecond = 20
-            Crop = 'crop=1280:720:0:0'
+            Crop = 'crop=734:710:2:4'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -9537,13 +9537,15 @@
             File = 'alternating-karate-rising-blocks.mp4'
             Url = 'https://www.youtube.com/watch?v=dfz0foQoB2Y'
             SourcePage = 'https://www.youtube.com/watch?v=dfz0foQoB2Y'
+            SourceWidth = 1280
+            SourceHeight = 720
             Human = $true
             Youtube = $true
             Video = $true
             StartSeconds = 0
-            DurationSeconds = 4.1
+            DurationSeconds = 2.0
             FramesPerSecond = 20
-            Crop = 'crop=720:720:280:0'
+            Crop = 'crop=644:644:328:4'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -9565,13 +9567,15 @@
             File = 'alternating-karate-outside-blocks.mp4'
             Url = 'https://www.youtube.com/watch?v=oWfBeuzs51Q'
             SourcePage = 'https://www.youtube.com/watch?v=oWfBeuzs51Q'
+            SourceWidth = 1280
+            SourceHeight = 720
             Human = $true
             Youtube = $true
             Video = $true
-            StartSeconds = 0
-            DurationSeconds = 3.1
+            StartSeconds = 0.95
+            DurationSeconds = 1.5
             FramesPerSecond = 20
-            Crop = 'crop=720:720:280:0'
+            Crop = 'crop=506:654:376:56'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -9601,7 +9605,7 @@
             StartSeconds = 0
             DurationSeconds = 2.05
             FramesPerSecond = 20
-            Crop = 'crop=360:360:60:0'
+            Crop = 'crop=298:308:134:0,eq=gamma=1.26:contrast=1.04'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -9630,7 +9634,7 @@
             StartSeconds = 0
             DurationSeconds = 10.2
             FramesPerSecond = 20
-            Crop = 'crop=900:720:190:0'
+            Crop = 'crop=702:702:300:4'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -9766,15 +9770,15 @@
             LocalSourceFile = 'catalog-audit-0552-20.65-3.2.mp4'
             SourceHeight = 360
             SourceWidth = 480
-            Crop = 'crop=300:310:100:20'
+            Crop = 'crop=262:266:110:46'
             File = 'lateral-arm-raise-calf-raise.mp4'
             Url = 'https://www.youtube.com/watch?v=7UMWzT4lnek'
             SourcePage = 'https://www.youtube.com/watch?v=7UMWzT4lnek'
             Human = $true
             Youtube = $true
             Video = $true
-            StartSeconds = 0
-            DurationSeconds = 3.2
+            StartSeconds = 0.1
+            DurationSeconds = 3.0
             FramesPerSecond = 20
             PingPong = $false
             MirrorForAlternation = $false
@@ -10015,7 +10019,7 @@
             StartSeconds = 0
             DurationSeconds = 4.2
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=356:356:194:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -10135,7 +10139,7 @@
             StartSeconds = 0
             DurationSeconds = 2.75
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=294:294:214:46'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -10165,7 +10169,7 @@
             StartSeconds = 0
             DurationSeconds = 1
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=320:360:212:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -10225,7 +10229,7 @@
             StartSeconds = 0
             DurationSeconds = 7.8
             FramesPerSecond = 20
-            Crop = 'crop=720:720:300:0'
+            Crop = 'crop=520:616:470:104,pad=616:616:48:0:white'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -10313,7 +10317,7 @@
             StartSeconds = 0
             DurationSeconds = 2.05
             FramesPerSecond = 20
-            Crop = 'crop=ih:ih:(iw-ih)/2:0'
+            Crop = 'crop=252:276:220:0'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -10462,7 +10466,7 @@
             Video = $true
             StartSeconds = 0
             DurationSeconds = 1.4
-            Crop = 'crop=720:720:40:0'
+            Crop = 'crop=556:720:124:0,pad=720:720:82:0:white'
             FramesPerSecond = 20
             PingPong = $false
             MirrorForAlternation = $false
@@ -10493,7 +10497,7 @@
             StartSeconds = 0
             DurationSeconds = 2.4
             FramesPerSecond = 20
-            Crop = 'crop=ih*4/3:ih:(iw-ih*4/3)/2:0'
+            Crop = 'crop=334:308:198:36'
             PingPong = $false
             MirrorForAlternation = $false
         }
@@ -10644,7 +10648,7 @@
             StartSeconds = 0
             DurationSeconds = 1.6
             FramesPerSecond = 20
-            Crop = 'crop=ih:ih:(iw-ih)/2:0'
+            Crop = 'crop=196:276:260:78,eq=gamma=1.18:contrast=1.04'
             PingPong = $false
             MirrorForAlternation = $false
         }

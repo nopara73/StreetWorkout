@@ -146,6 +146,13 @@
       ]
     },
     {
+      "id": 100,
+      "identityName": "Bent-Knee Leg Swing with Pause",
+      "name": "Step-Back to Knee Drive with Pause",
+      "sourceName": "Bent-Knee Leg Swing with Pause",
+      "previousNames": []
+    },
+    {
       "id": 101,
       "identityName": "Bodyweight Squat",
       "name": "Bodyweight Squat",
@@ -173,9 +180,16 @@
       ]
     },
     {
+      "id": 105,
+      "identityName": "Wide Turned-Out Squat",
+      "name": "Second-Position Demi-Plié",
+      "sourceName": "Wide Turned-Out Squat",
+      "previousNames": []
+    },
+    {
       "id": 107,
       "identityName": "Wide Plie Squats",
-      "name": "Wide Plie Squats",
+      "name": "Wide Plié Squats",
       "sourceName": "Wide Plie Squats",
       "previousNames": [
         "Wide Turned-Out Squats with Hands on Hips"
@@ -256,7 +270,7 @@
     {
       "id": 120,
       "identityName": "Split Squat Pulse",
-      "name": "Split Squat Pulse",
+      "name": "Split Squat Pulses",
       "sourceName": "Split Squat Pulse",
       "previousNames": [
         "Small Stationary Lunge Bends"
@@ -274,7 +288,7 @@
     {
       "id": 124,
       "identityName": "Alternating Curtsy Lunge with Side Crunch",
-      "name": "Alternating Curtsy Lunge with Side Crunch",
+      "name": "Alternating Curtsy Lunges to Side Crunches",
       "sourceName": "Alternating Curtsy Lunge with Side Crunch",
       "previousNames": [
         "Cross-Behind Lunge with Side Knee-to-Elbow"
@@ -409,7 +423,7 @@
     {
       "id": 153,
       "identityName": "Wall-Supported Standing Hip Extension",
-      "name": "Wall-Supported Standing Hip Extension",
+      "name": "Wall-Supported Glute Kickback",
       "sourceName": "Wall-Supported Standing Hip Extension",
       "previousNames": [
         "Hands on Wall, Raise One Leg Backward"
@@ -427,7 +441,7 @@
     {
       "id": 156,
       "identityName": "Alternating Curtsy-Lunge-to-Squat",
-      "name": "Alternating Curtsy-Lunge-to-Squat",
+      "name": "Alternating Curtsy Lunges with Squats",
       "sourceName": "Alternating Curtsy-Lunge-to-Squat",
       "previousNames": [
         "Cross-Behind Lunge, Then Squat"
@@ -436,7 +450,7 @@
     {
       "id": 159,
       "identityName": "Standing Fire-Hydrant Kick",
-      "name": "Standing Fire-Hydrant Kick",
+      "name": "Standing Fire Hydrant with Side Kick",
       "sourceName": "Standing Fire-Hydrant Kick",
       "previousNames": [
         "Lift Bent Knee Sideways, Then Kick"
@@ -625,7 +639,7 @@
     {
       "id": 184,
       "identityName": "Split-Squat Pulse",
-      "name": "Split-Squat Pulse",
+      "name": "Split Squat Pulses",
       "sourceName": "Split-Squat Pulse",
       "previousNames": [
         "Small Stationary Lunge Bends"
@@ -659,9 +673,16 @@
       ]
     },
     {
+      "id": 188,
+      "identityName": "Narrow Turned-Out Shallow Squat",
+      "name": "First-Position Demi-Plié",
+      "sourceName": "Narrow Turned-Out Shallow Squat",
+      "previousNames": []
+    },
+    {
       "id": 190,
       "identityName": "Ballet Grand Plie",
-      "name": "Ballet Grand Plie",
+      "name": "First-Position Grand Plié",
       "sourceName": "Ballet Grand Plie",
       "previousNames": [
         "Deep Turned-Out Squat with Heel Lift"
@@ -769,7 +790,7 @@
     {
       "id": 204,
       "identityName": "Jab-Cross-Hook-Uppercut Combo",
-      "name": "Jab-Cross-Hook-Uppercut Combo",
+      "name": "Jab, Cross, Hook and Uppercut Combo",
       "sourceName": "Jab-Cross-Hook-Uppercut Combo",
       "previousNames": [
         "Two Straight Punches, Curved Punch, Upward Punch"
@@ -778,7 +799,7 @@
     {
       "id": 205,
       "identityName": "Jab-Cross-Speed-Bag Combo",
-      "name": "Jab-Cross-Speed-Bag Combo",
+      "name": "Jab, Cross and Speed Bag Combo",
       "sourceName": "Jab-Cross-Speed-Bag Combo",
       "previousNames": [
         "Straight Punches, Then Small Fist Circles"
@@ -814,7 +835,7 @@
     {
       "id": 214,
       "identityName": "Single-Arm Wrist Circles",
-      "name": "Single-Arm Wrist Circles",
+      "name": "Single-Arm Inward Wrist Circles",
       "sourceName": "Single-Arm Wrist Circles",
       "previousNames": [
         "Circle One Wrist"
@@ -864,6 +885,13 @@
       "previousNames": [
         "Raise Bent Forearm across Forehead to Block"
       ]
+    },
+    {
+      "id": 223,
+      "identityName": "Controlled Wrist Circles",
+      "name": "Single-Arm Inward Wrist Circles",
+      "sourceName": "Controlled Wrist Circles",
+      "previousNames": []
     },
     {
       "id": 224,
@@ -922,7 +950,7 @@
     {
       "id": 232,
       "identityName": "Extended Side Angle Hold",
-      "name": "Extended Side Angle Hold",
+      "name": "Extended Side Angle Pose with Forearm on Thigh",
       "sourceName": "Extended Side Angle Hold",
       "previousNames": [
         "Hold Wide Lunge with Top Arm Reaching Overhead"
@@ -1030,7 +1058,7 @@
     {
       "id": 252,
       "identityName": "Internally Rotated Double Calf Raise",
-      "name": "Internally Rotated Double Calf Raise",
+      "name": "Toes-In Calf Raises",
       "sourceName": "Internally Rotated Double Calf Raise",
       "previousNames": [
         "Toes In, Raise Both Heels"
@@ -1039,7 +1067,7 @@
     {
       "id": 253,
       "identityName": "Parallel Double Calf Raise",
-      "name": "Parallel Double Calf Raise",
+      "name": "Parallel Calf Raises",
       "sourceName": "Parallel Double Calf Raise",
       "previousNames": [
         "Feet Parallel, Raise Both Heels"
@@ -1048,7 +1076,7 @@
     {
       "id": 254,
       "identityName": "Turned-Out Double Calf Raise",
-      "name": "Turned-Out Double Calf Raise",
+      "name": "Toes-Out Calf Raises",
       "sourceName": "Turned-Out Double Calf Raise",
       "previousNames": [
         "Toes Out, Raise Both Heels"
@@ -1066,11 +1094,18 @@
     {
       "id": 256,
       "identityName": "Overhead Side-Stretch Hold",
-      "name": "Overhead Side-Stretch Hold",
+      "name": "Overhead Side Bend Hold",
       "sourceName": "Overhead Side-Stretch Hold",
       "previousNames": [
         "Hold Overhead Reach with Side Bend"
       ]
+    },
+    {
+      "id": 257,
+      "identityName": "Finger Spreading with Arms Held Forward",
+      "name": "Finger Spreads with Arms Extended",
+      "sourceName": "Finger Spreading with Arms Held Forward",
+      "previousNames": []
     },
     {
       "id": 258,
@@ -1271,6 +1306,13 @@
       ]
     },
     {
+      "id": 289,
+      "identityName": "Fist Opening and Closing with Arms Held Forward",
+      "name": "Fist Clenches with Arms Extended",
+      "sourceName": "Fist Opening and Closing with Arms Held Forward",
+      "previousNames": []
+    },
+    {
       "id": 291,
       "identityName": "Inward Knife-Hand Strikes",
       "name": "Inward Knife-Hand Strikes",
@@ -1325,6 +1367,13 @@
       ]
     },
     {
+      "id": 302,
+      "identityName": "Marching Forward Arm Circles",
+      "name": "March with Forward Arm Circles",
+      "sourceName": "Marching Forward Arm Circles",
+      "previousNames": []
+    },
+    {
       "id": 303,
       "identityName": "Alternating Arm-Circle Squat with Cross Tap",
       "name": "Alternating Arm-Circle Squat with Cross Tap",
@@ -1332,6 +1381,13 @@
       "previousNames": [
         "Squat with Arm Circles and Cross-Body Taps"
       ]
+    },
+    {
+      "id": 304,
+      "identityName": "Marching Backward Arm Circles",
+      "name": "March with Backward Arm Circles",
+      "sourceName": "Marching Backward Arm Circles",
+      "previousNames": []
     },
     {
       "id": 305,
@@ -1345,7 +1401,7 @@
     {
       "id": 307,
       "identityName": "Self-Resisted Neck Flexion Isometric",
-      "name": "Self-Resisted Neck Flexion Isometric",
+      "name": "Self-Resisted Neck Flexion Hold",
       "sourceName": "Self-Resisted Neck Flexion Isometric",
       "previousNames": [
         "Press Forehead into Hands and Hold"
@@ -1354,7 +1410,7 @@
     {
       "id": 308,
       "identityName": "Self-Resisted Neck Side-Bend Isometric",
-      "name": "Self-Resisted Neck Side-Bend Isometric",
+      "name": "Self-Resisted Neck Side Bend Hold",
       "sourceName": "Self-Resisted Neck Side-Bend Isometric",
       "previousNames": [
         "Press Side of Head into Hand and Hold"
@@ -1363,7 +1419,7 @@
     {
       "id": 309,
       "identityName": "Self-Resisted Neck Rotation Hold with Head Turned",
-      "name": "Self-Resisted Neck Rotation Hold with Head Turned",
+      "name": "Self-Resisted Neck Rotation Hold",
       "sourceName": "Self-Resisted Neck Rotation Hold with Head Turned",
       "previousNames": [
         "Hold Head Turned against Your Hand"
@@ -1372,7 +1428,7 @@
     {
       "id": 310,
       "identityName": "Self-Resisted Neck Extension Isometric",
-      "name": "Self-Resisted Neck Extension Isometric",
+      "name": "Self-Resisted Neck Extension Hold",
       "sourceName": "Self-Resisted Neck Extension Isometric",
       "previousNames": [
         "Press Back of Head into Hands and Hold"
@@ -1417,10 +1473,11 @@
     {
       "id": 329,
       "identityName": "Standing Shoulder CAR",
-      "name": "Standing Controlled Arm Circles",
+      "name": "Controlled Single-Arm Circles",
       "sourceName": "Standing Shoulder CAR",
       "previousNames": [
-        "Slow Full Circles with One Straight Arm"
+        "Slow Full Circles with One Straight Arm",
+        "Standing Controlled Arm Circles"
       ]
     },
     {
@@ -1489,7 +1546,7 @@
     {
       "id": 393,
       "identityName": "Single-Leg Deadlift to Runner March",
-      "name": "Single-Leg Deadlift to Runner March",
+      "name": "Single-Leg Deadlift to Knee Drive",
       "sourceName": "Single-Leg Deadlift to Runner March",
       "previousNames": [
         "Single-Leg Forward Bend, Then High Knee"
@@ -1550,6 +1607,13 @@
       ]
     },
     {
+      "id": 413,
+      "identityName": "March in Place with Sideward Eye Shifts Between Thumbs",
+      "name": "March with Gaze Shifts Between Thumbs",
+      "sourceName": "March in Place with Sideward Eye Shifts Between Thumbs",
+      "previousNames": []
+    },
+    {
       "id": 414,
       "identityName": "Tiptoe Fixed-Thumb Head Turns",
       "name": "Tiptoe Fixed-Thumb Head Turns",
@@ -1584,6 +1648,13 @@
       "previousNames": [
         "Jump Feet Out and In with Front Claps"
       ]
+    },
+    {
+      "id": 422,
+      "identityName": "Turn Head Left and Right",
+      "name": "Head Turns to One Side",
+      "sourceName": "Turn Head Left and Right",
+      "previousNames": []
     },
     {
       "id": 424,
@@ -1822,7 +1893,7 @@
     {
       "id": 459,
       "identityName": "Goal Post Jacks",
-      "name": "Goal Post Jacks",
+      "name": "Goalpost Jacks",
       "sourceName": "Goal Post Jacks",
       "previousNames": [
         "Jump Feet Out and In, Open and Close Bent Arms"
@@ -1840,7 +1911,7 @@
     {
       "id": 462,
       "identityName": "Two-Foot Fake Jump Rope",
-      "name": "Two-Foot Fake Jump Rope",
+      "name": "Two-Foot Imaginary Jump Rope",
       "sourceName": "Two-Foot Fake Jump Rope",
       "previousNames": [
         "Bounce on Both Feet and Circle Wrists"
@@ -1849,7 +1920,7 @@
     {
       "id": 463,
       "identityName": "Fake Jump Rope with High Knees",
-      "name": "Fake Jump Rope with High Knees",
+      "name": "Imaginary Jump Rope with High Knees",
       "sourceName": "Fake Jump Rope with High Knees",
       "previousNames": [
         "High-Knee Bounces with Wrist Circles"
@@ -1858,7 +1929,7 @@
     {
       "id": 464,
       "identityName": "Fake Jump Rope with Heel Taps",
-      "name": "Fake Jump Rope with Heel Taps",
+      "name": "Imaginary Jump Rope with Heel Taps",
       "sourceName": "Fake Jump Rope with Heel Taps",
       "previousNames": [
         "Bounce with Heel Taps and Wrist Circles"
@@ -1964,6 +2035,13 @@
       ]
     },
     {
+      "id": 480,
+      "identityName": "Three-Part Arm Inhale with Forceful Fold Exhale",
+      "name": "Breath of Joy (Three-Part Inhale, Ha Exhale)",
+      "sourceName": "Three-Part Arm Inhale with Forceful Fold Exhale",
+      "previousNames": []
+    },
+    {
       "id": 485,
       "identityName": "Alternating Back Taps with Rowing Arms",
       "name": "Alternating Back Taps with Rowing Arms",
@@ -2056,7 +2134,7 @@
     {
       "id": 502,
       "identityName": "Standing Levator-Scapulae Stretch",
-      "name": "Standing Levator-Scapulae Stretch",
+      "name": "Standing Levator Scapulae Stretch",
       "sourceName": "Standing Levator-Scapulae Stretch",
       "previousNames": [
         "Hand on Head, Gently Look Down toward Armpit"
@@ -2065,7 +2143,7 @@
     {
       "id": 503,
       "identityName": "Overhead-Assisted Upper-Trapezius Stretch",
-      "name": "Overhead-Assisted Upper-Trapezius Stretch",
+      "name": "Assisted Upper Trapezius Stretch",
       "sourceName": "Overhead-Assisted Upper-Trapezius Stretch",
       "previousNames": [
         "Hand on Head, Tilt Ear toward Shoulder"
@@ -2074,7 +2152,7 @@
     {
       "id": 504,
       "identityName": "Hands-on-Head Posterior-Neck Stretch",
-      "name": "Hands-on-Head Posterior-Neck Stretch",
+      "name": "Neck Flexion Stretch with Hands on Head",
       "sourceName": "Hands-on-Head Posterior-Neck Stretch",
       "previousNames": [
         "Hands Behind Head, Gently Bend Chin Down"
@@ -2101,7 +2179,7 @@
     {
       "id": 510,
       "identityName": "Clasped-Hands Chest-Opening Forward-Fold Hold",
-      "name": "Clasped-Hands Chest-Opening Forward-Fold Hold",
+      "name": "Forward Fold with Hands Clasped Behind",
       "sourceName": "Clasped-Hands Chest-Opening Forward-Fold Hold",
       "previousNames": [
         "Fold Forward with Hands Clasped Behind Back"
@@ -2137,7 +2215,7 @@
     {
       "id": 517,
       "identityName": "Standing Breath of Joy with Ha Exhale",
-      "name": "Standing Breath of Joy with Ha Exhale",
+      "name": "Breath of Joy (Three-Part Inhale, Ha Exhale)",
       "sourceName": "Standing Breath of Joy with Ha Exhale",
       "previousNames": [
         "Inhale with Arm Sweeps, Bend and Exhale Ha"
@@ -2153,6 +2231,13 @@
       ]
     },
     {
+      "id": 521,
+      "identityName": "Stretch and Scrunch Face",
+      "name": "Facial Stretches and Scrunches",
+      "sourceName": "Stretch and Scrunch Face",
+      "previousNames": []
+    },
+    {
       "id": 522,
       "identityName": "Tutting Box Sequence",
       "name": "Tutting Box Sequence",
@@ -2162,9 +2247,16 @@
       ]
     },
     {
+      "id": 523,
+      "identityName": "Pass an Arm Wave from Hand to Hand",
+      "name": "Hand-to-Hand Arm Wave",
+      "sourceName": "Pass an Arm Wave from Hand to Hand",
+      "previousNames": []
+    },
+    {
       "id": 524,
       "identityName": "Front Double-Biceps Posing",
-      "name": "Front Double-Biceps Posing",
+      "name": "Front Double Biceps Pose",
       "sourceName": "Front Double-Biceps Posing",
       "previousNames": [
         "Bend Elbows, Raise Arms and Tighten Upper Arms"
@@ -2173,7 +2265,7 @@
     {
       "id": 525,
       "identityName": "Front Lat-Spread Posing",
-      "name": "Front Lat-Spread Posing",
+      "name": "Front Lat Spread Pose",
       "sourceName": "Front Lat-Spread Posing",
       "previousNames": [
         "Fists at Waist, Widen Upper Back"
@@ -2182,7 +2274,7 @@
     {
       "id": 526,
       "identityName": "Side-Chest Posing",
-      "name": "Side-Chest Posing",
+      "name": "Side Chest Pose",
       "sourceName": "Side-Chest Posing",
       "previousNames": [
         "Stand Sideways, Clasp Hands and Tighten Chest"
@@ -2191,7 +2283,7 @@
     {
       "id": 527,
       "identityName": "Side-Triceps Posing",
-      "name": "Side-Triceps Posing",
+      "name": "Side Triceps Pose",
       "sourceName": "Side-Triceps Posing",
       "previousNames": [
         "Clasp Hands Behind Back, Straighten and Tighten Arms"
@@ -2200,7 +2292,7 @@
     {
       "id": 528,
       "identityName": "Abdominals-and-Thighs Posing",
-      "name": "Abdominals-and-Thighs Posing",
+      "name": "Abs and Thighs Pose",
       "sourceName": "Abdominals-and-Thighs Posing",
       "previousNames": [
         "Hands Behind Head, Tighten Belly and Thigh"
@@ -2227,10 +2319,11 @@
     {
       "id": 531,
       "identityName": "Single-Arm Shoulder CAR",
-      "name": "Single-Arm Controlled Circles",
+      "name": "Controlled Single-Arm Circles",
       "sourceName": "Single-Arm Shoulder CAR",
       "previousNames": [
-        "Slow Full Circles with One Straight Arm"
+        "Slow Full Circles with One Straight Arm",
+        "Single-Arm Controlled Circles"
       ]
     },
     {
@@ -2281,7 +2374,7 @@
     {
       "id": 537,
       "identityName": "Alternating Single-Leg Deadlifts to Runner March",
-      "name": "Alternating Single-Leg Deadlifts to Runner March",
+      "name": "Alternating Single-Leg Deadlifts to Knee Drives",
       "sourceName": "Alternating Single-Leg Deadlifts to Runner March",
       "previousNames": [
         "One-Leg Forward Bend, Then High Knee"
@@ -2317,7 +2410,7 @@
     {
       "id": 542,
       "identityName": "Standing Bird-Dog Reach",
-      "name": "Standing Bird-Dog Reach",
+      "name": "Standing Bird Dog",
       "sourceName": "Standing Bird-Dog Reach",
       "previousNames": [
         "Stand on One Leg, Reach Other Leg and Opposite Arm"
@@ -2335,7 +2428,7 @@
     {
       "id": 544,
       "identityName": "Standing Overhead Slam",
-      "name": "Standing Overhead Slam",
+      "name": "Bodyweight Overhead Slams",
       "sourceName": "Standing Overhead Slam",
       "previousNames": [
         "Swing Both Arms Down from Overhead"
@@ -2398,7 +2491,7 @@
     {
       "id": 551,
       "identityName": "Squat to Overhead Reach and Calf Raise",
-      "name": "Squat to Overhead Reach and Calf Raise",
+      "name": "Squat to Calf Raise with Overhead Reach",
       "sourceName": "Squat to Overhead Reach and Calf Raise",
       "previousNames": [
         "Squat, Reach Overhead and Raise Heels"
@@ -2416,7 +2509,7 @@
     {
       "id": 555,
       "identityName": "Heel Raise with Walking Arms",
-      "name": "Heel Raise with Walking Arms",
+      "name": "Calf Raises with Marching Arms",
       "sourceName": "Heel Raise with Walking Arms",
       "previousNames": [
         "Raise Heels and Swing Arms as if Walking"
@@ -2443,7 +2536,7 @@
     {
       "id": 561,
       "identityName": "Tiptoe Turn with Head Spot",
-      "name": "Tiptoe Turn with Head Spot",
+      "name": "Tiptoe Turns with Spotting",
       "sourceName": "Tiptoe Turn with Head Spot",
       "previousNames": [
         "Turn on Tiptoes, Return Eyes to Same Spot"
@@ -2497,7 +2590,7 @@
     {
       "id": 569,
       "identityName": "Unsupported Single-Leg Straight-Knee Calf Raise",
-      "name": "Unsupported Single-Leg Straight-Knee Calf Raise",
+      "name": "Straight-Knee Single-Leg Calf Raises",
       "sourceName": "Unsupported Single-Leg Straight-Knee Calf Raise",
       "previousNames": [
         "One Straight Leg, Raise Heel without Support"
@@ -2506,7 +2599,7 @@
     {
       "id": 570,
       "identityName": "Calf Raise with Arm Reach and Fist Close",
-      "name": "Calf Raise with Arm Reach and Fist Close",
+      "name": "Calf Raises with Forward Reach and Fist Squeeze",
       "sourceName": "Calf Raise with Arm Reach and Fist Close",
       "previousNames": [
         "Raise Heels, Reach Arms Forward and Close Fists"
@@ -2533,7 +2626,7 @@
     {
       "id": 573,
       "identityName": "Backs-of-Hands Wrist Stretch",
-      "name": "Backs-of-Hands Wrist Stretch",
+      "name": "Wrist Stretch with Backs of Hands Together",
       "sourceName": "Backs-of-Hands Wrist Stretch",
       "previousNames": [
         "Press Backs of Hands Together and Hold"
@@ -2569,7 +2662,7 @@
     {
       "id": 580,
       "identityName": "Wall Angel",
-      "name": "Wall Angel",
+      "name": "Wall Angels",
       "sourceName": "Wall Angel",
       "previousNames": [
         "Back on Wall, Slide Arms Up and Down"
@@ -2650,7 +2743,7 @@
     {
       "id": 591,
       "identityName": "Shadow Boxing",
-      "name": "Shadow Boxing",
+      "name": "Shadowboxing",
       "sourceName": "Shadow Boxing",
       "previousNames": [
         "Punch Freely in Front of You"
@@ -2704,7 +2797,7 @@
     {
       "id": 615,
       "identityName": "Alternating Hamstring Curl with Prayer-to-Open Arms",
-      "name": "Alternating Hamstring Curl with Prayer-to-Open Arms",
+      "name": "Alternating Hamstring Curls with Arm Openers",
       "sourceName": "Alternating Hamstring Curl with Prayer-to-Open Arms",
       "previousNames": [
         "Lift Heels Behind, Open and Close Arms"
@@ -2794,7 +2887,7 @@
     {
       "id": 636,
       "identityName": "Curtsy Lunge to Alternating Side Crunch",
-      "name": "Curtsy Lunge to Alternating Side Crunch",
+      "name": "Alternating Curtsy Lunges to Side Crunches",
       "sourceName": "Curtsy Lunge to Alternating Side Crunch",
       "previousNames": [
         "Cross-Behind Lunge, Then Side Knee-to-Elbow"
@@ -2810,6 +2903,20 @@
       ]
     },
     {
+      "id": 648,
+      "identityName": "Standing Back-Leg Lift",
+      "name": "Standing Rear Leg Lifts with Forward Reach",
+      "sourceName": "Standing Back-Leg Lift",
+      "previousNames": []
+    },
+    {
+      "id": 649,
+      "identityName": "Standing Side-Leg Raise with Knee Extension",
+      "name": "Standing Fire Hydrant with Side Kick",
+      "sourceName": "Standing Side-Leg Raise with Knee Extension",
+      "previousNames": []
+    },
+    {
       "id": 654,
       "identityName": "Alternating Side Leg Lifts and Heel Curls",
       "name": "Alternating Side Leg Lifts and Heel Curls",
@@ -2821,7 +2928,7 @@
     {
       "id": 666,
       "identityName": "Ballet Arabesque",
-      "name": "Ballet Arabesque",
+      "name": "Ballet Arabesque Lifts",
       "sourceName": "Ballet Arabesque",
       "previousNames": [
         "Balance on One Leg, Extend Other Leg Behind"
@@ -2830,7 +2937,7 @@
     {
       "id": 677,
       "identityName": "Standing Goalpost Arm Hold",
-      "name": "Standing Goalpost Arm Hold",
+      "name": "Goalpost Arm Hold",
       "sourceName": "Standing Goalpost Arm Hold",
       "previousNames": [
         "Hold Arms Out with Elbows Bent Up"
@@ -2902,7 +3009,7 @@
     {
       "id": 712,
       "identityName": "Standing Arms-Back Chest-Opener Hold",
-      "name": "Standing Arms-Back Chest-Opener Hold",
+      "name": "Chest Stretch with Hands Clasped Behind",
       "sourceName": "Standing Arms-Back Chest-Opener Hold",
       "previousNames": [
         "Hold Arms Straight behind You to Stretch Chest"
@@ -2911,7 +3018,7 @@
     {
       "id": 740,
       "identityName": "Clasped-Hand Upper-Back Stretch",
-      "name": "Clasped-Hand Upper-Back Stretch",
+      "name": "Upper Back Stretch with Hands Clasped",
       "sourceName": "Clasped-Hand Upper-Back Stretch",
       "previousNames": [
         "Join Hands in Front and Round Upper Back"
@@ -2947,7 +3054,7 @@
     {
       "id": 745,
       "identityName": "One-Arm Curl Against Other Hand",
-      "name": "One-Arm Curl Against Other Hand",
+      "name": "Self-Resisted Biceps Curls",
       "sourceName": "One-Arm Curl Against Other Hand",
       "previousNames": [
         "Bend Elbow against Other Hand"
@@ -2956,7 +3063,7 @@
     {
       "id": 746,
       "identityName": "Staggered Calf-and-Ankle Stretch",
-      "name": "Staggered Calf-and-Ankle Stretch",
+      "name": "Staggered-Stance Calf Stretch",
       "sourceName": "Staggered Calf-and-Ankle Stretch",
       "previousNames": [
         "One Foot Back, Keep Heel Down and Lean Forward"
@@ -2990,6 +3097,13 @@
       ]
     },
     {
+      "id": 751,
+      "identityName": "Standing Neck Half Rolls",
+      "name": "Standing Neck Half-Circles",
+      "sourceName": "Standing Neck Half Rolls",
+      "previousNames": []
+    },
+    {
       "id": 752,
       "identityName": "Straight-Arm Wrist Stretch",
       "name": "Straight-Arm Wrist Stretch",
@@ -2997,6 +3111,20 @@
       "previousNames": [
         "Arm Straight, Bend Wrist Down with Other Hand"
       ]
+    },
+    {
+      "id": 755,
+      "identityName": "Outward Wrist Circles",
+      "name": "Single-Arm Outward Wrist Circles",
+      "sourceName": "Outward Wrist Circles",
+      "previousNames": []
+    },
+    {
+      "id": 756,
+      "identityName": "Outward Controlled Wrist Circles",
+      "name": "Single-Arm Outward Wrist Circles",
+      "sourceName": "Outward Controlled Wrist Circles",
+      "previousNames": []
     },
     {
       "id": 784,
@@ -3010,7 +3138,7 @@
     {
       "id": 790,
       "identityName": "Most-Muscular Posing, Hands on Thighs",
-      "name": "Most-Muscular Posing, Hands on Thighs",
+      "name": "Most Muscular Pose with Hands on Thighs",
       "sourceName": "Most-Muscular Posing, Hands on Thighs",
       "previousNames": [
         "Hands on Thighs, Tighten Arms and Chest"
@@ -3028,7 +3156,7 @@
     {
       "id": 804,
       "identityName": "Alternating Arms-Spread Torso Twist",
-      "name": "Alternating Arms-Spread Torso Twist",
+      "name": "Standing Torso Twists with Elbows Out",
       "sourceName": "Alternating Arms-Spread Torso Twist",
       "previousNames": [
         "Arms Wide, Alternate Upper-Body Turns"
@@ -3055,7 +3183,7 @@
     {
       "id": 825,
       "identityName": "Alternating Deadlift with Body Twist",
-      "name": "Alternating Deadlift with Body Twist",
+      "name": "Deadlifts with Alternating Torso Twists",
       "sourceName": "Alternating Deadlift with Body Twist",
       "previousNames": [
         "Bend Forward, Stand and Turn Body to Side"
@@ -3064,7 +3192,7 @@
     {
       "id": 831,
       "identityName": "Alternating Knee-Up Reverse Fly",
-      "name": "Alternating Knee-Up Reverse Fly",
+      "name": "Reverse Fly with Alternating Knee Raises",
       "sourceName": "Alternating Knee-Up Reverse Fly",
       "previousNames": [
         "Raise Knee and Sweep Arms Out to Sides"
@@ -3073,7 +3201,7 @@
     {
       "id": 834,
       "identityName": "Single-Side Diagonal Knee Drive with Overhead Pull",
-      "name": "Single-Side Diagonal Knee Drive with Overhead Pull",
+      "name": "Diagonal Knee Drives with Overhead Pull",
       "sourceName": "Single-Side Diagonal Knee Drive with Overhead Pull",
       "previousNames": [
         "Lift Knee Diagonally and Pull Arms Down"
@@ -3091,11 +3219,18 @@
     {
       "id": 836,
       "identityName": "Alternating Side-Step Squat with Back Squeeze",
-      "name": "Alternating Side-Step Squat with Back Squeeze",
+      "name": "Side-Step Squats with Shoulder Blade Squeeze",
       "sourceName": "Alternating Side-Step Squat with Back Squeeze",
       "previousNames": [
         "Side-Step Squats, Pull Elbows Back"
       ]
+    },
+    {
+      "id": 845,
+      "identityName": "Overhead Side-Bend Hold",
+      "name": "Overhead Side Bend Hold",
+      "sourceName": "Overhead Side-Bend Hold",
+      "previousNames": []
     },
     {
       "id": 884,
@@ -3136,7 +3271,7 @@
     {
       "id": 905,
       "identityName": "Wide-Plié Alternating Side Bend",
-      "name": "Wide-Plié Alternating Side Bend",
+      "name": "Alternating Side Bends in a Wide Plié",
       "sourceName": "Wide-Plié Alternating Side Bend",
       "previousNames": [
         "Wide Turned-Out Squat with Alternating Side Bends"
@@ -3163,7 +3298,7 @@
     {
       "id": 914,
       "identityName": "Single-Side Diagonal Knee Pull-Down",
-      "name": "Single-Side Diagonal Knee Pull-Down",
+      "name": "Diagonal Knee Drives with Overhead Pull",
       "sourceName": "Single-Side Diagonal Knee Pull-Down",
       "previousNames": [
         "Lift Knee Diagonally toward Hands"
@@ -3172,7 +3307,7 @@
     {
       "id": 915,
       "identityName": "Single-Side Split-Stance Knee Drive with Overhead Reach",
-      "name": "Single-Side Split-Stance Knee Drive with Overhead Reach",
+      "name": "Split-Stance Knee Drives with Overhead Reach",
       "sourceName": "Single-Side Split-Stance Knee Drive with Overhead Reach",
       "previousNames": [
         "Step Back and Lift Knee with Overhead Arm Reaches"
@@ -3181,7 +3316,7 @@
     {
       "id": 916,
       "identityName": "Standing Pelvic-Tilt Repetitions",
-      "name": "Standing Pelvic-Tilt Repetitions",
+      "name": "Standing Pelvic Tilts",
       "sourceName": "Standing Pelvic-Tilt Repetitions",
       "previousNames": [
         "Flatten and Arch Lower Back while Standing"
@@ -3208,7 +3343,7 @@
     {
       "id": 943,
       "identityName": "Alternating Knee-Up Arms Raise",
-      "name": "Alternating Knee-Up Arms Raise",
+      "name": "Alternating Knee Raises with Overhead Reach",
       "sourceName": "Alternating Knee-Up Arms Raise",
       "previousNames": [
         "Alternate Knee Lifts and Arm Raises"
@@ -3217,7 +3352,7 @@
     {
       "id": 948,
       "identityName": "Standing Wood Chop",
-      "name": "Standing Wood Chop",
+      "name": "Standing High-to-Low Wood Chop",
       "sourceName": "Standing Wood Chop",
       "previousNames": [
         "Joined Hands, Swing Down across Body"
@@ -3242,6 +3377,13 @@
       ]
     },
     {
+      "id": 958,
+      "identityName": "Standing Overhead Side-Stretch Hold",
+      "name": "Overhead Side Bend Hold",
+      "sourceName": "Standing Overhead Side-Stretch Hold",
+      "previousNames": []
+    },
+    {
       "id": 962,
       "identityName": "Alternating Standing Knee Taps",
       "name": "Alternating Standing Knee Taps",
@@ -3253,25 +3395,39 @@
     {
       "id": 969,
       "identityName": "Chair-Pose Hold",
-      "name": "Chair-Pose Hold",
+      "name": "Chair Pose",
       "sourceName": "Chair-Pose Hold",
       "previousNames": [
         "Hold Shallow Squat with Arms Overhead"
       ]
     },
     {
+      "id": 971,
+      "identityName": "Wide-Squat Alternating Knee Raise",
+      "name": "Wide Squats with Alternating Knee Raises",
+      "sourceName": "Wide-Squat Alternating Knee Raise",
+      "previousNames": []
+    },
+    {
       "id": 973,
       "identityName": "Alternating Reverse-Lunge Torso Twist",
-      "name": "Alternating Reverse-Lunge Torso Twist",
+      "name": "Alternating Reverse Lunges with a Twist",
       "sourceName": "Alternating Reverse-Lunge Torso Twist",
       "previousNames": [
         "Step Back into Lunge and Turn Upper Body"
       ]
     },
     {
+      "id": 986,
+      "identityName": "Deep-Squat Side-to-Side Shift",
+      "name": "Side-to-Side Shifts in a Deep Squat",
+      "sourceName": "Deep-Squat Side-to-Side Shift",
+      "previousNames": []
+    },
+    {
       "id": 987,
       "identityName": "Wide-Plié Alternating Heel Lifts",
-      "name": "Wide-Plié Alternating Heel Lifts",
+      "name": "Alternating Heel Raises in a Wide Plié",
       "sourceName": "Wide-Plié Alternating Heel Lifts",
       "previousNames": [
         "Wide Turned-Out Squat, Alternate Heel Lifts"
@@ -3280,7 +3436,7 @@
     {
       "id": 993,
       "identityName": "Standing Stomach Vacuum, Then Release",
-      "name": "Standing Stomach Vacuum, Then Release",
+      "name": "Standing Stomach Vacuum and Release",
       "sourceName": "Standing Stomach Vacuum, Then Release",
       "previousNames": [
         "Draw Belly In, Hold, Then Release"
@@ -3332,6 +3488,13 @@
       ]
     },
     {
+      "id": 1005,
+      "identityName": "Breathe Into Belly Through Nose, Out Through Mouth",
+      "name": "Belly Breathing (Nose In, Mouth Out)",
+      "sourceName": "Breathe Into Belly Through Nose, Out Through Mouth",
+      "previousNames": []
+    },
+    {
       "id": 1006,
       "identityName": "Palm-Up Diagonal Curl Across Chest",
       "name": "Palm-Up Diagonal Curl Across Chest",
@@ -3341,9 +3504,16 @@
       ]
     },
     {
+      "id": 1009,
+      "identityName": "Lunge Sideways and Reach Both Arms Overhead",
+      "name": "Alternating Side Lunges with Overhead Reach",
+      "sourceName": "Lunge Sideways and Reach Both Arms Overhead",
+      "previousNames": []
+    },
+    {
       "id": 1010,
       "identityName": "Roll Torso Side to Side with Overhead Arm Sweeps",
-      "name": "Roll Torso Side to Side with Overhead Arm Sweeps",
+      "name": "Standing Torso Rolls with Overhead Arm Sweeps",
       "sourceName": "Roll Torso Side to Side with Overhead Arm Sweeps",
       "previousNames": [
         "Bend and Roll Upper Body Side to Side, Sweep Arms"
@@ -3404,6 +3574,13 @@
       ]
     },
     {
+      "id": 1025,
+      "identityName": "Standing Back Claps",
+      "name": "Alternating Arm Crossovers",
+      "sourceName": "Standing Back Claps",
+      "previousNames": []
+    },
+    {
       "id": 1026,
       "identityName": "Alternating Teacup Arm Circles",
       "name": "Alternating Teacup Arm Circles",
@@ -3424,7 +3601,7 @@
     {
       "id": 1028,
       "identityName": "Chair-Pose Thigh Squeeze Hold",
-      "name": "Chair-Pose Thigh Squeeze Hold",
+      "name": "Chair Pose with Thigh Squeeze",
       "sourceName": "Chair-Pose Thigh Squeeze Hold",
       "previousNames": [
         "Hold Shallow Squat and Squeeze Thighs Together"
@@ -3442,7 +3619,7 @@
     {
       "id": 1031,
       "identityName": "Chair Squats with Thigh Squeeze",
-      "name": "Chair Squats with Thigh Squeeze",
+      "name": "Narrow Squats with Thigh Squeeze",
       "sourceName": "Chair Squats with Thigh Squeeze",
       "previousNames": [
         "Shallow Squats with Thighs Squeezed Together"
@@ -3604,7 +3781,7 @@
     {
       "id": 1058,
       "identityName": "Lying 90-Degree Hamstring Extensions",
-      "name": "Lying 90-Degree Hamstring Extensions",
+      "name": "Active 90/90 Hamstring Stretch",
       "sourceName": "Lying 90-Degree Hamstring Extensions",
       "previousNames": [
         "On Back, Hold Thigh Up and Straighten Knee"
@@ -3856,7 +4033,7 @@
     {
       "id": 1087,
       "identityName": "Plank to Downward Dog",
-      "name": "Plank to Downward Dog",
+      "name": "Downward Dog Heel Pedals",
       "sourceName": "Plank to Downward Dog",
       "previousNames": [
         "Hands Down, Shift from Straight Body to Hips High"
@@ -4252,7 +4429,7 @@
     {
       "id": 1133,
       "identityName": "Downward Dog Calf Stretch",
-      "name": "Downward Dog Calf Stretch",
+      "name": "Split-Stance Calf Stretch with Hands Down",
       "sourceName": "Downward Dog Calf Stretch",
       "previousNames": [
         "Hands Down, Hips High, Press Heels toward Floor"
@@ -4342,7 +4519,7 @@
     {
       "id": 1148,
       "identityName": "Lying Knee-Over-Side Stretch",
-      "name": "Lying Knee-Over-Side Stretch",
+      "name": "Lying Figure-Four Stretch with Twist",
       "sourceName": "Lying Knee-Over-Side Stretch",
       "previousNames": [
         "On Back, Pull Bent Knee across Body and Hold"
@@ -4396,7 +4573,7 @@
     {
       "id": 1154,
       "identityName": "Russian Twists with Feet Down",
-      "name": "Russian Twists with Feet Down",
+      "name": "Roll-Ups with Alternating Twists",
       "sourceName": "Russian Twists with Feet Down",
       "previousNames": [
         "Sit Leaning Back, Feet Down, Turn Upper Body"
@@ -4468,7 +4645,7 @@
     {
       "id": 1163,
       "identityName": "Twisting Plank Knee Drives",
-      "name": "Twisting Plank Knee Drives",
+      "name": "Downward Dog Leg Sweeps",
       "sourceName": "Twisting Plank Knee Drives",
       "previousNames": [
         "Hands Down, Pull Knee toward Opposite Elbow"
@@ -4486,7 +4663,7 @@
     {
       "id": 1165,
       "identityName": "Side Plank with Top-Leg Raises",
-      "name": "Side Plank with Top-Leg Raises",
+      "name": "Side Plank with Bottom-Leg Raises",
       "sourceName": "Side Plank with Top-Leg Raises",
       "previousNames": [
         "Side Hold on Forearm, Lift and Lower Top Leg"
@@ -4801,7 +4978,7 @@
     {
       "id": 1201,
       "identityName": "Lying Head-Lift Rotations",
-      "name": "Lying Head-Lift Rotations",
+      "name": "Lying Head Turns with Chin Tucked",
       "sourceName": "Lying Head-Lift Rotations",
       "previousNames": [
         "On Back, Lift Head and Turn Side to Side"
@@ -4828,7 +5005,7 @@
     {
       "id": 1204,
       "identityName": "Lying Chin-Tuck Head Hold",
-      "name": "Lying Chin-Tuck Head Hold",
+      "name": "Head-Lift Hold with Chin Tucked",
       "sourceName": "Lying Chin-Tuck Head Hold",
       "previousNames": [
         "On Back, Chin Tucked, Hold Head off Floor"
@@ -5026,7 +5203,7 @@
     {
       "id": 1229,
       "identityName": "Extended Side-Angle Pose",
-      "name": "Extended Side-Angle Pose",
+      "name": "Extended Side Angle Pose",
       "sourceName": "Extended Side-Angle Pose",
       "previousNames": [
         "Wide Lunge, Reach Top Arm Overhead"
@@ -5044,7 +5221,7 @@
     {
       "id": 1231,
       "identityName": "Six-Inch Leg Hold",
-      "name": "Six-Inch Leg Hold",
+      "name": "Straight-Leg Hold with Shoulders Raised",
       "sourceName": "Six-Inch Leg Hold",
       "previousNames": [
         "On Back, Hold Straight Legs Just off Floor"
@@ -5285,7 +5462,7 @@
     {
       "id": 1258,
       "identityName": "Push-Ups with Cross-Body Leg Kick",
-      "name": "Push-Ups with Cross-Body Leg Kick",
+      "name": "Push-Ups with Cross-Body Kicks",
       "sourceName": "Push-Ups with Cross-Body Leg Kick",
       "previousNames": [
         "Push Up, Then Kick One Leg across Body"
@@ -5326,6 +5503,13 @@
       "previousNames": [
         "Lower Chest to Floor, Lift Hands, Push Back Up"
       ]
+    },
+    {
+      "id": 1263,
+      "identityName": "Walking Push-Ups",
+      "name": "Lateral Walking Push-Ups",
+      "sourceName": "Walking Push-Ups",
+      "previousNames": []
     },
     {
       "id": 1265,
@@ -6388,6 +6572,20 @@
       "previousNames": [
         "On Back, Feet on Wall, Knees toward Armpits"
       ]
+    },
+    {
+      "id": 1937,
+      "identityName": "Kneeling Forearm Kickbacks",
+      "name": "Kneeling Leg Kickbacks on Forearms",
+      "sourceName": "Kneeling Forearm Kickbacks",
+      "previousNames": []
+    },
+    {
+      "id": 1938,
+      "identityName": "Headstand Straddle Closures",
+      "name": "Headstand Straddle to Legs Together",
+      "sourceName": "Headstand Straddle Closures",
+      "previousNames": []
     }
   ],
   "reactionLabels": [

@@ -1,4 +1,4 @@
-import { beforeSurfaceReview, beforeReactionLabelReview, beforeReactionLabelReviewSource } from "./catalog-review-history.js";
+import { beforeSurfaceReview, beforeReactionLabelReview, beforeReactionLabelReviewSource, reviewedAssetHash } from "./catalog-review-history.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -57,7 +57,8 @@ test("anatomy corrections remain bound to reviewed movements and media", () => {
     for (const [asset, expected] of Object.entries(entry.assets)) {
       const data = readFileSync(new URL("../../StreetWorkout/Assets/" + asset, import.meta.url));
       const content = asset === "reaction_drills.json" ? beforeReactionLabelReviewSource(data.toString("utf8").replaceAll("\r\n", "\n")) : data;
-      assert.equal(createHash("sha256").update(content).digest("hex"), expected, asset);
+      assert.equal(createHash("sha256").update(content).digest("hex"),
+        reviewedAssetHash(entry.id, asset, expected), asset);
     }
     assert.deepEqual(Object.keys(entry.checks).sort(), ["Metadata", "FullLoop", "Crop", "LoopSeam", "PlaybackSpeed", "Mirroring", "Travel", "HoldFrame", "Equipment", "Workout"].sort());
     for (const [dimension, check] of Object.entries(entry.checks)) {

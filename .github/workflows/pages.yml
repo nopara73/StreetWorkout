@@ -30,7 +30,17 @@ on:
       - "tools/generate-reaction-drill-media.mjs"
       - "tools/CatalogReviewEvidence.ps1"
       - "tools/Test-CatalogReviewEvidence.ps1"
+      - "tools/Test-DemonstrationReview.ps1"
+      - "tools/Test-FieldExerciseMotion.ps1"
+      - "tools/HoldExerciseFrames.psd1"
+      - "docs/catalog-audit/demonstration-review-2027-01-01.json"
+      - "docs/catalog-audit/evidence/2027-01-01-demonstrations/**"
+      - "docs/catalog-audit/exercise-name-review-2027-01-01.json"
+      - "tools/ReviewedSourceMedia/**"
+      - "tools/ReviewedReactionSources/**"
+      - "StreetWorkout/Assets/exercise_gifs/**"
       - "tools/ExactExerciseMediaCopies.psd1"
+      - "tools/ExactExerciseMediaTransforms.psd1"
       - "docs/catalog-audit/evidence/2026-10-31-context-response/**"
       - "docs/catalog-audit/reaction-protocols-through106.json"
       - "docs/catalog-audit/reaction-protocols-through110.json"
@@ -54,10 +64,8 @@ on:
       - "tools/Test-PostFilterVarietyAdmissions.ps1"
       - "docs/catalog-audit/post-filter-variety-review-2026-10-31.json"
       - "docs/catalog-audit/evidence/2026-10-31-post-filter-variety/**"
-      - "tools/ReviewedSourceMedia/post-filter-*-source.mp4"
       - "tools/ExternalExerciseMedia.psd1"
       - "tools/VerifiedExerciseDemos.psd1"
-      - "tools/ReviewedSourceMedia/variety-*-source.mp4"
       - "StreetWorkout/Assets/exercise_videos/**"
       - "StreetWorkout/Assets/exercise_direction_videos/**"
       - "StreetWorkout/Assets/exercise_hold_frames/**"
@@ -165,9 +173,17 @@ jobs:
             /StreetWorkout/Assets/reaction_previews/**
             /StreetWorkout/ReactionDrillView.cs
             /tools/generate-reaction-drill-media.mjs
+            /tools/ReviewedReactionSources/**
             /tools/CatalogReviewEvidence.ps1
             /tools/Test-CatalogReviewEvidence.ps1
+            /tools/Test-DemonstrationReview.ps1
+            /tools/Test-FieldExerciseMotion.ps1
+            /tools/HoldExerciseFrames.psd1
+            /docs/catalog-audit/demonstration-review-2027-01-01.json
+            /docs/catalog-audit/evidence/2027-01-01-demonstrations/**
+            /docs/catalog-audit/exercise-name-review-2027-01-01.json
             /tools/ExactExerciseMediaCopies.psd1
+            /tools/ExactExerciseMediaTransforms.psd1
             /docs/catalog-audit/evidence/2026-10-31-context-response/**
             /docs/catalog-audit/reaction-protocols-through106.json
             /docs/catalog-audit/reaction-protocols-through110.json
@@ -268,9 +284,9 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
-      - name: Set up response media verification
+      - name: Set up exercise media verification
         run: |
-          if ! command -v ffprobe >/dev/null; then
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
             sudo apt-get update
             sudo apt-get install --no-install-recommends -y ffmpeg
           fi
@@ -281,6 +297,15 @@ jobs:
       - name: Validate catalog review evidence contracts
         shell: pwsh
         run: ./tools/Test-CatalogReviewEvidence.ps1
+
+      - name: Verify reviewed demonstration sources, holds and workout evidence
+        shell: pwsh
+        run: |
+          $media = ./tools/Test-DemonstrationReview.ps1 -ListMediaPaths
+          $media | Sort-Object -Unique | git sparse-checkout add --stdin
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to check out reviewed media.' }
+          ./tools/Test-DemonstrationReview.ps1
+          ./tools/Test-FieldExerciseMotion.ps1
 
       - name: Validate canonical generation sources
         shell: pwsh

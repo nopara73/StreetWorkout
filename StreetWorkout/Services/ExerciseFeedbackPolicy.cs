@@ -4,6 +4,33 @@ namespace StreetWorkout.Services;
 
 public static class ExerciseFeedbackPolicy
 {
+    public readonly record struct CardLayout(int DemoSize, int CaptionWidth, int CaptionHeight, bool Beside)
+    {
+        public int Width => Beside ? DemoSize + CaptionWidth : DemoSize;
+        public int Height => Beside ? CaptionHeight : DemoSize + CaptionHeight;
+    }
+
+    // Measure the space between the workout header and controls, in pixels.
+    // A short window leaves too little width for the name below a square demo.
+    public static CardLayout MeasureCard(int width, int height, float density)
+    {
+        int Dp(int value) => (int)Math.Round(value * density);
+        int availableWidth = width - Dp(16);
+        int availableHeight = height - Dp(16);
+        if (availableWidth <= 0 || availableHeight <= 0) return default;
+
+        if (width >= Dp(200) && height <= Dp(236))
+        {
+            int side = Math.Min((int)Math.Round(width * .45), availableHeight);
+            int rowHeight = Math.Min(availableHeight, Math.Max(side, Dp(120)));
+            return new(side, Math.Min(availableWidth - side, Dp(204)), rowHeight, true);
+        }
+
+        int caption = Math.Min(Dp(72), availableHeight / 2);
+        int size = Math.Min(availableWidth, availableHeight - caption);
+        return new(size, size, caption, false);
+    }
+
     public static bool IsResponse(ExerciseOutcome value) => value is
         ExerciseOutcome.X or ExerciseOutcome.Tick or ExerciseOutcome.TooEasy or ExerciseOutcome.TooHard;
 
@@ -23,7 +50,10 @@ public static class ExerciseFeedbackPolicy
         return null;
     }
 
+    // Keep the gesture reachable after rotation. The timed demonstration of
+    // a left swipe still uses the full width for its horizontal travel.
     public static double Threshold(double width) => width * .36;
+    public static double Threshold(double width, double height) => Threshold(Math.Min(width, height));
     public static (double Travel, double Size, double Others) Visual(double progress, double shortEdge)
     {
         double p = Math.Clamp(progress, 0, 1);

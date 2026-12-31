@@ -7,7 +7,7 @@ space and equipment you have, then shows one movement at a time. Keep your
 favorites or swap an exercise. Your choices shape the next workout.
 
 [**Start a workout**](https://nopara73.github.io/StreetWorkout/) ·
-[How it works](#how-it-works) · [Android setup](#build-and-verify)
+[Exercise catalog](EXERCISE_CATALOG.md) · [How it works](#how-it-works) · [Android setup](#build-and-verify)
 
 No account or equipment is required. Progress stays on your device. The
 Android app runs offline on Android 7.0 (API 24) and newer. The web app saves
@@ -45,7 +45,9 @@ The independent catalog and explicit variety audits still require five distinct
 movement families; partial-profile shortages remain visible there. These checks
 also cover added slots and explicit edits. Saved workouts retain their progress
 on reopen. The [post-filter review](docs/catalog-audit/post-filter-variety-review-2026-10-31.json)
-records the reviewed demonstrations and unchanged existing ratings.
+records the demonstrations and ratings used at the time. The
+[training review](docs/ACSM_FITNESS_CEILING_SCORING.md#revision-116-demonstration-review)
+explains the five changes for new workouts.
 
 Choosing a shorter session therefore coarsens the body map instead of cutting
 the end off a longer routine. The default 5-minute partition has five broad
@@ -129,24 +131,27 @@ choice from consuming the only exercise capable of filling a later group.
 
 ### Personalization stays inside anatomical guardrails
 
-Tap the large **heart** during the final rest for an exercise sequence to retain
-the whole sequence. Let that decision rest expire, or press **Next** during any
-block, to reject it. Keeping stores the sequence root against its stable
-anatomical workout slot. A rejection applies one `-1` adjustment to the
-sequence root only in the phase where the rejection occurs: blocks 1–15
-are **warmup**, blocks 16–45 are **peak performance**, and blocks 46 onward are
-**fatigued**. It does not alter the sequence members' catalog scores or penalize
-the movement in either of the other two phases.
+At the final rest, the card shows the exercise you just finished. Swipe
+anywhere away from the controls to rate the whole sequence. On the web, the
+arrow keys work when the card has focus.
+
+| Swipe | Response | What changes |
+| --- | --- | --- |
+| Right | Love it | Saves a Keep for the sequence in this workout slot. |
+| Left | Meh | Gives the movement one downvote in the current phase. |
+| Up | Too easy | Records difficulty, removes the family's Keeps and gives one downvote in this phase. |
+| Down | Too hard | Records difficulty and removes the family's Keeps without a downvote. |
+
+If the timer runs out, the app records **Meh**. A downvote subtracts one point
+in the phase where it happens. Blocks 1–15 are **warmup**, blocks 16–45 are
+**peak performance**, and blocks 46 onward are **fatigued**. The other phases
+and the individual exercises' catalog scores stay unchanged.
 Every downvote counts equally from the first one. Votes on aliases of a
 movement count together in the same phase. A two-block exercise with one
 downvote has the same cost as a one-block exercise with two downvotes.
 Extra sets count for the time they take. Covering several anatomical slots
 with the same blocks does not multiply their cost. Shuffle and Next both
-count. Intermediate block rests do not score or offer the heart.
-
-“Too easy” also applies that phase-local `-1` downvote while retaining its
-difficulty evidence. “Too hard” updates difficulty evidence without a downvote.
-Both difficulty responses remove the movement family's saved Keeps.
+count. Intermediate rests carry no vote.
 
 The [fitness profile](docs/FITNESS_PROFILE.md) shows ten abilities on three
 rings. The chart keeps fractional estimates, so each new response can move an
@@ -378,9 +383,9 @@ profiles keep all their controls.
   softly prefers them when all stronger selection priorities tie;
 - **Locomotion**, off by default, cycles through no travel, room-length travel,
   and field-sized travel. Each state admits movements needing that much space
-  or less. The catalog contains 26 distinct room-length movements and five
-  field-length movements; generation, Android, web, and CI enforce minimums of
-  25 and five, counting each session movement once. In-place running remains
+  or less. The travel audit finds 30 distinct room-length movements and nine
+  field-length movements in its reference setup. The minimums are 25 and
+  five, counting each session movement once. In-place running remains
   available without travel space. Silence and other filters still apply;
 - **Mirror**, disabled by default, cycles through no mirror, tall mirror, and
   compact mirror. A compact mirror shows roughly the upper body; a tall mirror
@@ -415,14 +420,14 @@ instead has two direct catalog invariants: at least 20 distinct
 wall-required session movements that do not require sole contact, plus at least
 five distinct sole-contact wall movements. Sides, directions, sequence blocks,
 repeated sets, aliases, and names cannot multiply either count. The current
-audited inventory contains 25 base-wall movements and five sole-wall movements.
+audited inventory contains 37 base-wall movements and 21 sole-wall movements.
 
 For every existing non-Wall modifier pair and real UI state, each applicable
 anatomical slot must offer at least five distinct approved selectable movements
-at 3, 5, 7, 10 and 15 minutes. Setup offers all supported durations through 90 minutes.
-Unfinished sessions remain resumable, with their original progress and history.
-Settings can shorten or extend a session while preserving completed work and the
-whole current atomic selection. The original one-choice invariant remains for historical resolutions. Every supported duration must
+at 3, 5, 7, 10 and 15 minutes. Longer unfinished sessions retain their
+original progress and history. Settings preserve completed work and the whole
+current sequence. The one-choice invariant still applies at historical
+resolutions. Every supported duration must
 admit a complete atomic lineup.
 Distinct movements are preferred; a complete movement may repeat in separately
 tracked slots when no distinct lineup fits. Sides, directions and atomic
@@ -453,9 +458,8 @@ Shy's ordinary-observer review boundary and exhaustive catalog partition are
 recorded in [`docs/SHY_MODE_AUDIT.md`](docs/SHY_MODE_AUDIT.md).
 Hard-floor classifications and their review criteria are
 recorded in [`docs/HARD_FLOOR_COMPATIBILITY_AUDIT.md`](docs/HARD_FLOOR_COMPATIBILITY_AUDIT.md).
-Wall's three-state contract, separate direct floors, and reviewed 30-movement
-inventory are recorded in
-[`docs/WALL_EQUIPMENT_AUDIT.md`](docs/WALL_EQUIPMENT_AUDIT.md).
+The [Wall equipment audit](docs/WALL_EQUIPMENT_AUDIT.md) documents the
+three states and separate minimums at the time Wall was introduced.
 
 The 2026-08-29 full-loop integrity audit exposed real gaps after false inherited
 anatomy was removed: 178 pairwise deficiencies, 112 hard-floor category
@@ -465,15 +469,13 @@ its exact historical deficits are retained in
 no relationship or muscle assignment may be inflated to hide a gap. The
 hierarchical policy makes the live contract both meaningful and achievable:
 broad regions protect real variety, fine buckets protect reachability, and
-demand checks report broad light/hard availability. The current ledger records zero pairwise, hard-floor and complete-lineup
-deficits. Demand and distinct-lineup counts remain diagnostics. One pre-existing
-Silence/Hard Floor materiality gap remains: 13 excluded movements versus the
-14 required by the five-percent rule. The owner accepted this exact deficit on
-27 September 2026: baseline 268, filtered 255, seven affected groups with three
-required. Android tests and the web build reject every other materiality
-deficit, including any change to these counts or modifier profiles.
-The reproducible ledger is
-[`docs/catalog-audit/modifier_coverage_deficits_current.json`](docs/catalog-audit/modifier_coverage_deficits_current.json).
+demand checks report broad light/hard availability. Revision 116 has no pairwise, hard-floor, materiality or
+complete-lineup deficits. The separate demand inventory reports ten gaps in
+demand-2 choices across nine modifier profiles. They affect two regions,
+“Head, neck and upper limbs” and “Torso and pelvic complex”. The
+[current ledger](docs/catalog-audit/modifier_coverage_deficits_current.json)
+records the profiles, slot inventories and previously accepted exceptions.
+
 Updating the ledger never changes an exercise's eligibility or waives a gate.
 
 The pairwise guarantees grow quadratically with the number of quota-bearing
@@ -531,12 +533,11 @@ starting from the current setup. Existing workouts retain their saved order.
 Every retained catalog record has an explicit scheduling verdict in
 `tools/ExerciseSequences.psd1`: it is either a member of exactly one mandatory
 sequence or is deliberately listed as standalone. Generation rejects implicit
-standalone defaults, orphans, overlaps, and hidden members used as roots. The
-current semantic audit yields 458 schedulable roots from 508 exercise records:
-291 one-block, 128 two-block, 28 three-block, and 11 four-block roots.
-Forty-three roots couple multiple named exercise records, including 17
-exact alternating integrations. These counts are pinned audit results, not
-quotas; an awkward block must not be added merely to increase a bucket.
+standalone defaults, orphans, overlaps, and hidden members used as roots. The 1,106 records available to new workouts form 1,065 sequence roots.
+Of these, 557 take one block, 470 take two, 12 take three and 26 take four.
+Thirty-five sequences combine multiple named records. The
+[catalog guide](EXERCISE_CATALOG.md) explains how variants share a session
+movement ID and how the planner counts them for variety.
 
 There is no duration-based sequence exclusion. The solver counts every block
 against exact workout capacity. In a 30-minute-or-shorter workout, the number of
@@ -562,11 +563,12 @@ from the block actually performed.
 
 ## What a workout looks like
 
-The first block of a sequence begins with five seconds of quiet preparation.
+Long-press the exercise name to copy it. The first block of a sequence begins
+with five seconds of quiet preparation.
 Every continuation block starts automatically after its preceding 15-second rest
 without another preparation phase or Start action. Every block then runs for the
-full 45 seconds. Intermediate rests hide the heart and remain neutral; only the
-final rest presents the one shared Keep/reject decision.
+full 45 seconds. Only the final rest shows the exercise feedback card. It
+keeps the name and demonstration together so you can rate the sequence.
 
 Red means movement and blue means rest. Every active work block keeps the full
 red movement surface, including side-specific sequences; side identity stays in
@@ -594,15 +596,20 @@ movement valid for that anatomical slot and modifier profile; an alias of the
 rejected movement is not a replacement. They do not re-rank the pool toward the
 normal automatic-selection winner. Completed timer allocations stay locked
 while still-unstarted allocations are safely
-recomputed around the replacement. Anatomical group routing remains internal
-rather than appearing as a potentially misleading exercise label. A large
-heart is the shared Keep action during rest.
+recomputed around the replacement. The title identifies the demonstrated
+movement. The planner tracks the anatomical slot separately.
 
-Repetition demonstrations run at normal speed. Hold demonstrations loop during
-the preview, play once when work begins, and then remain on a reviewed target
-frame for the rest of the hold. Start, side-change, rest, and completion use
-distinct whistle cues; the Silence modifier controls exercise selection, not
-those cues.
+Repetition demonstrations run at normal speed. For stop-and-go exercises
+a green play symbol and a red pause symbol appear in the upper corner,
+keeping the pose visible during a freeze. Continuous choice drills show
+the next lead cue above the demonstration.
+
+Most holds show the reviewed target from the start. Six show how to enter the
+pose before settling on the target image. Reopening one of these holds picks
+up at the saved point in the approach or shows the target if you already
+reached it. The target stays visible during feedback. Whistles mark the start, side
+change, rest and completion. Silence filters exercises by the sound of
+performing them. It leaves the whistles enabled.
 
 If movement media buffers or the app is backgrounded, movement time pauses. The
 active round, exact remaining movement time, and user-pause state are committed
@@ -643,9 +650,13 @@ Catalog generation rejects missing or duplicate identities, unknown anatomical
 assignments, fake variation suffixes, incomplete modifier reviews, impossible
 lineups, constraint violations, unapproved media and movements without an
 explicit side decision. See [EXERCISE_CATALOG.md](EXERCISE_CATALOG.md) and
-[DEMONSTRATION_AUDIT.md](DEMONSTRATION_AUDIT.md). The complete current full-loop
-ledger is documented in
-[`docs/CATALOG_DEMONSTRATION_INTEGRITY_AUDIT.md`](docs/CATALOG_DEMONSTRATION_INTEGRITY_AUDIT.md).
+[DEMONSTRATION_AUDIT.md](DEMONSTRATION_AUDIT.md). The
+[revision 116 review](docs/catalog-audit/demonstration-review-2027-01-01.json)
+links each revised demonstration to its source, previous version and
+[workout captures](docs/catalog-audit/evidence/2027-01-01-demonstrations).
+The [name review](docs/catalog-audit/exercise-name-review-2027-01-01.json)
+records 115 display changes, preserving the original IDs for scores,
+history and Keeps.
 
 ## Persistence and upgrades
 
@@ -820,7 +831,7 @@ The training-claim audit pins every secondary association to meaningful work,
 not incidental activation, and rejects a catalog that leaves any canonical
 muscle group without genuine direct primary work.
 
-Regenerate the human-media and muscle-group audit:
+Regenerate the demonstration and muscle-group audit with this command.
 
 ```powershell
 .\tools\Write-DemonstrationAudit.ps1

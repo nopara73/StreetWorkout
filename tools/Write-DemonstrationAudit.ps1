@@ -97,24 +97,22 @@ if ($missingDirectMappings.Count -gt 0 -or
 if ($otherExternalCount -ne 0 -or $posecodeIds.Count -ne 0 -or
     $svgIds.Count -ne 0 -or
     @($internalAnatomyIds | Where-Object {
-            -not $externalMedia[$_].AuthoritativeAnatomicalVisualization
+            -not $externalMedia[$_].AuthoritativeAnatomicalVisualization -or $externalMedia[$_].Human
         }).Count -ne 0) {
     throw 'Every retained direct demonstration must be reviewed human footage or an explicitly approved internal-anatomy exception.'
 }
 
-$directSourceIds = @(
-    $externalIds + $internalAnatomyIds + $posecodeIds + $svgIds)
 $unverifiedCopySources = @(
     $exactMediaCopies.Values |
         ForEach-Object { [int]$_ } |
-        Where-Object { $_ -notin $directSourceIds })
+        Where-Object { $_ -notin $humanExternalIds })
 $unverifiedTransformSources = @(
     $exactMediaTransforms.Values |
         ForEach-Object { [int]$_.Source } |
-        Where-Object { $_ -notin $directSourceIds })
+        Where-Object { $_ -notin $humanExternalIds })
 if ($unverifiedCopySources.Count -gt 0 -or
     $unverifiedTransformSources.Count -gt 0) {
-    throw 'A retained copy or transform points to a discarded source.'
+    throw 'A retained copy or transform requires a reviewed human source.'
 }
 
 $invalidAssignments = @($catalog | Where-Object {
@@ -160,11 +158,27 @@ if ($assignmentDrift.Count -gt 0) {
 $lines = [System.Collections.Generic.List[string]]::new()
 $lines.Add('# Street Workout demonstration quality audit')
 $lines.Add('')
-$lines.Add('Street Workout now ships a strictly human-demonstrated exercise catalog.')
-$lines.Add(('All **{0}** bundled exercises show an actual person performing the movement.' -f
-        $catalog.Count))
-$lines.Add('Synthetic, schematic, anatomical, and 3D demonstrations are excluded from')
-$lines.Add('both the runtime catalog and the application package.')
+$humanCount = $humanExternalIds.Count + $copyIds.Count + $transformIds.Count
+$stills = @($catalog | Where-Object presentation -eq 'Still').Count
+$movingHolds = @($catalog | Where-Object { $_.mode -eq 'Hold' -and $_.presentation -eq 'Motion' }).Count
+$directions = @($catalog | Where-Object directionSequence -ne 'None').Count
+$lines.Add(('Of **{0}** bundled exercise records, **{1}** show a person performing the movement.' -f
+        $catalog.Count, $humanCount))
+foreach ($id in $internalAnatomyIds) {
+    $exercise = $catalog | Where-Object id -eq $id
+    $lines.Add(('[{0}]({1}) ({2}) uses a reviewed medical visualization' -f
+            $exercise.name, $externalMedia[$id].SourcePage, $id))
+    $lines.Add('because an exterior view cannot show the muscle contracting and releasing.')
+}
+$lines.Add('')
+$lines.Add(('The package includes {0} hold images. For {1} holds the image is visible' -f
+        ($stills + $movingHolds), $stills))
+$lines.Add(('throughout. The other {0} show the entry before settling on the image.' -f $movingHolds))
+$lines.Add(('{0} records include a second direction video.' -f $directions))
+$lines.Add('')
+$lines.Add('The table counts all bundled records, including those retained for older')
+$lines.Add('workouts. A record can contribute to several groups, with one primary assignment.')
+$lines.Add('For distinct selectable movements, see the [coverage ledger](docs/catalog-audit/modifier_coverage_deficits_current.json).')
 $lines.Add('')
 $lines.Add('| Canonical muscle group | Primary exercises | All meaningful assignments |')
 $lines.Add('| --- | ---: | ---: |')
@@ -186,20 +200,21 @@ foreach ($canonicalGroup in $canonicalGroups) {
 $lines.Add('')
 $lines.Add('## Retained source quality')
 $lines.Add('')
-$lines.Add(('- Direct human-footage demonstrations: **{0}**' -f $humanExternalIds.Count))
-$lines.Add(('- Exact copies of human footage: **{0}**' -f $copyIds.Count))
-$lines.Add(('- Exact deterministic transforms of human footage: **{0}**' -f $transformIds.Count))
+$lines.Add('| Source | Records |')
+$lines.Add('| --- | ---: |')
+$lines.Add(('| Direct human footage | {0} |' -f $humanExternalIds.Count))
+$lines.Add(('| Exact copies of reviewed human footage | {0} |' -f $copyIds.Count))
+$lines.Add(('| Exact transforms of reviewed human footage | {0} |' -f $transformIds.Count))
+$lines.Add(('| Approved internal anatomy visualizations | {0} |' -f $internalAnatomyIds.Count))
 $lines.Add('')
-$lines.Add('Copy and transform targets are retained only when their reviewed source is')
-$lines.Add('human footage and the target movement has identical mechanics. This rule is')
-$lines.Add('validated by the catalog generator and this audit script.')
+$lines.Add('The [source inventory](tools/VerifiedExerciseDemos.psd1) lists each exercise once.')
+$lines.Add('Copies and transforms require a direct human source and a review of the final movement.')
 $lines.Add('')
-$lines.Add('The retained ID inventory is in `tools/VerifiedExerciseDemos.psd1`; source,')
-$lines.Add('copy, and transform mappings live in the corresponding media manifests.')
+$lines.Add('## Review records')
 $lines.Add('')
-$lines.Add('The complete 2026-08-29 demonstration-to-metadata review, including one')
-$lines.Add('ledger row for every pre-audit exercise and every exact correction, is in')
-$lines.Add('`docs/CATALOG_DEMONSTRATION_INTEGRITY_AUDIT.md`.')
+$lines.Add('- The [revision 116 review](docs/catalog-audit/demonstration-review-2027-01-01.json) links the previous and current media, generator settings and timed workout checks.')
+$lines.Add('- [Workout captures](docs/catalog-audit/evidence/2027-01-01-demonstrations) show the setup, movement and transition for each revised exercise.')
+$lines.Add('- [The August 2026 review](docs/CATALOG_DEMONSTRATION_INTEGRITY_AUDIT.md) documents the earlier inventory and corrections.')
 
 $lines | Set-Content -LiteralPath $OutputPath -Encoding utf8
 Write-Output "Audit: $([IO.Path]::GetFullPath($OutputPath))"
