@@ -52,6 +52,19 @@ body.feedback-input { touch-action: none; user-select: none; -webkit-user-select
 .feedback-stage.feedback-held .feedback-sheet { cursor: grabbing; box-shadow: 0 16px 36px #12141630; }
 .feedback-stage.feedback-selected .feedback-sheet { cursor: default; }
 .feedback-hints { position: fixed; inset: 0; pointer-events: none; z-index: 950; }
+/* Use the same small offline fallback as Android when a system font lacks
+   a response. Browsers without bitmap font support keep their own emoji. */
+@supports font-tech(color-CBDT) {
+  @font-face {
+    font-family: "Workout Feedback";
+    src: url("./assets/feedback-symbols.ttf") format("truetype");
+    font-display: swap;
+    unicode-range: U+2764, U+FE0F, U+1F480, U+1F4A9, U+1F971;
+  }
+}
+.feedback-hint, .feedback-burst > span, .feedback-receipt.emoji {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Workout Feedback", sans-serif;
+}
 .feedback-hint {
   position: absolute; display: grid; place-items: center; color: var(--graphite);
   width: 300px; height: 300px; padding: 0;

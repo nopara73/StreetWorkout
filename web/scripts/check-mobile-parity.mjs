@@ -12,6 +12,8 @@ const sourceTargets = [
   "StreetWorkout/Assets/workout_durations.json",
   "StreetWorkout/Assets/catalog_protocol_history.json",
   "StreetWorkout/Assets/exercise_names.json",
+  "StreetWorkout/Assets/feedback-symbols.ttf",
+  "StreetWorkout/Assets/feedback-symbols-OFL.txt",
   "StreetWorkout/MainActivity.cs",
   "StreetWorkout/MainActivity.ExerciseFeedback.cs",
   // Oura is intentionally Android-only (owner decision, docs/OURA_RECOVERY.md).
@@ -106,9 +108,9 @@ async function collectSourceFiles(target) {
 }
 
 function isParitySource(file) {
-  return /\.(?:cs|csproj|png|xml|json)$/i.test(file);
+  return /\.(?:cs|csproj|png|xml|json|ttf|txt)$/i.test(file);
 }
 
 function isTextSource(file) {
-  return /\.(?:cs|csproj|xml|json)$/i.test(file);
+  return /\.(?:cs|csproj|xml|json|txt)$/i.test(file);
 }

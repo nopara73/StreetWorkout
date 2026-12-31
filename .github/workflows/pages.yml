@@ -16,6 +16,8 @@ on:
       - "StreetWorkout/Assets/exercises.json"
       - "StreetWorkout/Assets/exercise_names.json"
       - "StreetWorkout/Assets/exercise-media-credits.txt"
+      - "StreetWorkout/Assets/feedback-symbols.ttf"
+      - "StreetWorkout/Assets/feedback-symbols-OFL.txt"
       - "tools/generate-exercise-names.mjs"
       - "tools/ExerciseDisplayNames.ps1"
       - "tools/Test-ExerciseDisplayNames.ps1"
@@ -161,6 +163,8 @@ jobs:
             /StreetWorkout/Assets/exercises.json
             /StreetWorkout/Assets/exercise_names.json
             /StreetWorkout/Assets/exercise-media-credits.txt
+            /StreetWorkout/Assets/feedback-symbols.ttf
+            /StreetWorkout/Assets/feedback-symbols-OFL.txt
             /tools/generate-exercise-names.mjs
             /tools/ExerciseDisplayNames.ps1
             /tools/Test-ExerciseDisplayNames.ps1

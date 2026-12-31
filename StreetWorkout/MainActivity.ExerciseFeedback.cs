@@ -16,7 +16,8 @@ public partial class MainActivity
     private float _feedbackStartX, _feedbackStartY, _feedbackX, _feedbackY;
     private int _feedbackPointer = -1, _feedbackEpoch;
     private ExerciseOutcome? _feedbackDirection;
-    private readonly Dictionary<ExerciseOutcome, TextView> _feedbackHints = [];
+    private readonly Dictionary<ExerciseOutcome, ImageView> _feedbackHints = [];
+    private readonly Dictionary<ExerciseOutcome, Bitmap> _feedbackSymbols = [];
     private FrameLayout _feedbackSheet = null!;
     private TextView _feedbackCaption = null!;
     private LinearLayout _feedbackFooter = null!;
@@ -24,7 +25,7 @@ public partial class MainActivity
     private Button _feedbackUndo = null!;
     private FrameLayout _feedbackBurst = null!;
     private View _feedbackBurstWash = null!;
-    private TextView _feedbackBurstEmoji = null!;
+    private ImageView _feedbackBurstEmoji = null!;
     private StampMarksView _feedbackStampMarks = null!;
     private bool _feedbackDeparting;
     private Android.Animation.ValueAnimator? _feedbackBurstAnimator;
@@ -62,23 +63,13 @@ public partial class MainActivity
         _feedbackCaption.SetPadding(DpInt(10), DpInt(6), DpInt(10), DpInt(6));
         _feedbackSheet.AddView(_feedbackCaption, new FrameLayout.LayoutParams(-1, -2, GravityFlags.Bottom));
         _feedbackSheet.SetAccessibilityDelegate(new FeedbackAccessibilityDelegate(this));
+        int symbolBox = DpInt(ExerciseFeedbackPolicy.SymbolBoxDp);
         foreach (ExerciseOutcome response in new[] { ExerciseOutcome.X, ExerciseOutcome.Tick,
                      ExerciseOutcome.TooEasy, ExerciseOutcome.TooHard })
         {
-            var hint = new TextView(this) { Text = ExerciseFeedbackPolicy.Symbol(response),
-                Gravity = GravityFlags.Center, Alpha = 0,
+            var hint = new ImageView(this) { Alpha = 0,
                 ImportantForAccessibility = ImportantForAccessibility.No };
-            hint.SetTextSize(Android.Util.ComplexUnitType.Dip, 248);
-            hint.SetIncludeFontPadding(false);
-            hint.SetTextColor(new Color(GetColor(Resource.Color.primary_text)));
-            hint.SetPadding(0, 0, 0, 0);
-            var gravity = response switch {
-                ExerciseOutcome.X => GravityFlags.Left | GravityFlags.CenterVertical,
-                ExerciseOutcome.Tick => GravityFlags.Right | GravityFlags.CenterVertical,
-                ExerciseOutcome.TooEasy => GravityFlags.Top | GravityFlags.CenterHorizontal,
-                _ => GravityFlags.Bottom | GravityFlags.CenterHorizontal,
-            };
-            var layout = new FrameLayout.LayoutParams(DpInt(300), DpInt(300), GravityFlags.Center);
+            var layout = new FrameLayout.LayoutParams(symbolBox, symbolBox, GravityFlags.Center);
             ((FrameLayout)_workoutScreen).AddView(hint, layout);
             _feedbackHints.Add(response, hint);
         }
@@ -105,14 +96,42 @@ public partial class MainActivity
         _feedbackBurstWash = new View(this);
         _feedbackBurstWash.SetBackgroundColor(Color.Rgb(211, 239, 100));
         _feedbackBurst.AddView(_feedbackBurstWash, new FrameLayout.LayoutParams(-1, -1));
-        _feedbackBurstEmoji = new TextView(this) { Gravity = GravityFlags.Center };
-        _feedbackBurstEmoji.SetTextSize(Android.Util.ComplexUnitType.Dip, 248);
-        _feedbackBurstEmoji.SetIncludeFontPadding(false);
-        _feedbackBurstEmoji.SetTextColor(new Color(GetColor(Resource.Color.primary_text)));
+        _feedbackBurstEmoji = new ImageView(this);
         _feedbackStampMarks = new StampMarksView(this);
         _feedbackBurst.AddView(_feedbackStampMarks, new FrameLayout.LayoutParams(-1, -1));
-        _feedbackBurst.AddView(_feedbackBurstEmoji, new FrameLayout.LayoutParams(DpInt(300), DpInt(300), GravityFlags.Center));
+        _feedbackBurst.AddView(_feedbackBurstEmoji, new FrameLayout.LayoutParams(symbolBox, symbolBox, GravityFlags.Center));
         FindRequiredView<FrameLayout>(Resource.Id.app_root).AddView(_feedbackBurst, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    // Older Android renderers can drop large color glyphs when a TextView
+    // rotates. Draw each once at a bounded pixel size, then transform the bitmap.
+    // The 248/300 ratio keeps the same visible size at every screen density.
+    private void PrepareFeedbackSymbols()
+    {
+        if (_feedbackSymbols.Count != 0) return;
+        const int pixels = 150;
+        Typeface? fallback = null;
+        foreach (var (response, hint) in _feedbackHints)
+        {
+            string symbol = ExerciseFeedbackPolicy.Symbol(response);
+            using var paint = new Paint(PaintFlags.AntiAlias | PaintFlags.FilterBitmap)
+            {
+                TextAlign = Paint.Align.Center,
+                TextSize = pixels * (float)ExerciseFeedbackPolicy.SymbolSizeDp / ExerciseFeedbackPolicy.SymbolBoxDp,
+                Color = new Color(GetColor(Resource.Color.primary_text))
+            };
+            if (!paint.HasGlyph(symbol))
+            {
+                fallback ??= Typeface.CreateFromAsset(Assets!, "feedback-symbols.ttf");
+                paint.SetTypeface(fallback);
+            }
+            Bitmap image = Bitmap.CreateBitmap(pixels, pixels, Bitmap.Config.Argb8888!);
+            using var canvas = new Canvas(image);
+            canvas.DrawText(symbol, pixels / 2f, (pixels - paint.Ascent() - paint.Descent()) / 2f, paint);
+            _feedbackSymbols.Add(response, image);
+            hint.SetImageBitmap(image);
+        }
+        if (fallback is not null) _feedbackReceipt.Typeface = fallback;
     }
 
     private void ShowExerciseFeedback(bool enabled)
@@ -129,6 +148,7 @@ public partial class MainActivity
             ? ImportantForAccessibility.Yes : ImportantForAccessibility.No;
         if (enabled)
         {
+            PrepareFeedbackSymbols();
             RenderFullWorkoutPhase(Resource.Color.screen_background);
             _exerciseMediaCard.Animate()?.Cancel();
             _exerciseMediaCard.Alpha = _exerciseMediaCard.ScaleX = _exerciseMediaCard.ScaleY = 1;
@@ -258,7 +278,7 @@ public partial class MainActivity
                 ? (float)Math.Clamp(distance / 22, 0, 1)
                 : (float)visual.Others;
             hint.TranslationZ = active ? Dp(16) : 0;
-            hint.ScaleX = hint.ScaleY = active ? (float)visual.Size / 248 : .2f;
+            hint.ScaleX = hint.ScaleY = active ? (float)visual.Size / ExerciseFeedbackPolicy.SymbolSizeDp : .2f;
             hint.Rotation = active ? -9 * (float)Math.Clamp(progress, 0, 1) : 0;
             hint.TranslationX = response is ExerciseOutcome.X or ExerciseOutcome.Tick
                 ? (response == ExerciseOutcome.X ? -1 : 1) * _workoutScreen.Width * .32f * (1 - (float)visual.Travel) : 0;
@@ -359,7 +379,7 @@ public partial class MainActivity
         float rotation = Math.Clamp(_feedbackX / _workoutScreen.Width * 8, -8, 8);
         float initialX = 0, initialY = 0, initialScale = 1.04f;
         bool captured = false;
-        _feedbackBurstEmoji.Text = ExerciseFeedbackPolicy.Symbol(response);
+        _feedbackBurstEmoji.SetImageBitmap(_feedbackSymbols[response]);
         RunFeedbackAnimation(lead + duration, t => {
             if (t < lead)
             {
@@ -375,7 +395,7 @@ public partial class MainActivity
             if (!captured)
             {
                 captured = true;
-                TextView hint = _feedbackHints[response];
+                ImageView hint = _feedbackHints[response];
                 initialX = hint.TranslationX / Dp(1); initialY = hint.TranslationY / Dp(1);
                 initialScale = hint.Alpha > 0 ? hint.ScaleX : .2f;
                 PreviewFeedback(null, 0);

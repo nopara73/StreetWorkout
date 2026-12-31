@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,10 +23,36 @@ test("feedback swipes cover the screen while controls and bounded emoji sizes re
   assert.match(native, /content.SetClipChildren\(false\);[\s\S]*content.SetClipToPadding\(false\)/);
   assert.match(css, /\.exercise-media-area.feedback-stage[^}]*overflow: visible/);
   assert.match(view, /feedbackVisual/);
-  assert.match(native, /SetTextSize\(Android.Util.ComplexUnitType.Dip, 248\)/);
-  assert.match(css, /font-size: 248px/);
   assert.doesNotMatch(css.match(/\.feedback-hint \{[^}]+\}/)[0], /border-radius|background:/);
+});
 
+test("rotated rating hints and confirmations keep their size and share an offline emoji fallback", async () => {
+  const root = new URL("../../", import.meta.url);
+  const read = file => readFile(new URL(file, root), "utf8");
+  const { symbolSize } = JSON.parse(await read("web/tests/fixtures/exercise-feedback-cases.json"));
+  const policy = await read("StreetWorkout/Services/ExerciseFeedbackPolicy.cs");
+  const native = await read("StreetWorkout/MainActivity.ExerciseFeedback.cs");
+  const css = await read("web/styles.css");
+  assert.deepEqual(symbolSize, { font: 248, box: 300 });
+  assert.ok(policy.includes("SymbolSizeDp = " + symbolSize.font));
+  assert.ok(policy.includes("SymbolBoxDp = " + symbolSize.box));
+  assert.match(native, /symbolBox = DpInt\(ExerciseFeedbackPolicy\.SymbolBoxDp\)/);
+  assert.match(native, /TextSize = pixels \* \(float\)ExerciseFeedbackPolicy\.SymbolSizeDp \/ ExerciseFeedbackPolicy\.SymbolBoxDp/);
+  assert.match(native, /if \(!paint\.HasGlyph\(symbol\)\)[\s\S]*Typeface\.CreateFromAsset\(Assets!, "feedback-symbols\.ttf"\)/);
+  assert.match(native, /canvas\.DrawText\(symbol,[\s\S]*hint\.SetImageBitmap\(image\)/);
+  assert.match(native, /_feedbackBurstEmoji\.SetImageBitmap\(_feedbackSymbols\[response\]\)/);
+  for (const selector of [".feedback-hint", ".feedback-burst > span"]) {
+    const rules = css.split(selector + " {")[1].split("}")[0];
+    assert.ok(rules.includes("font-size: " + symbolSize.font + "px"), selector);
+    assert.ok(rules.includes("width: " + symbolSize.box + "px"), selector);
+    assert.ok(rules.includes("height: " + symbolSize.box + "px"), selector);
+  }
+  assert.match(css, /@supports font-tech\(color-CBDT\)[\s\S]*\.\/assets\/feedback-symbols\.ttf/);
+  assert.match(css, /\.feedback-hint, \.feedback-burst > span, \.feedback-receipt\.emoji \{[^}]*"Workout Feedback"/);
+  const subset = await readFile(new URL("StreetWorkout/Assets/feedback-symbols.ttf", root));
+  assert.equal(createHash("sha256").update(subset).digest("hex"),
+    "d655a99aca8feae7cddd68423918d0d3bd686b542076d8c5d0e98ecc80cddd18");
+  assert.match(await read("StreetWorkout/Assets/feedback-symbols-OFL.txt"), /SIL OPEN FONT LICENSE Version 1\.1/);
 });
 
 test("feedback confirms through a full-screen emoji and advances independently of remaining rest", async () => {

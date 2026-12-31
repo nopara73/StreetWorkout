@@ -174,16 +174,26 @@ const lightWorkoutIconName = fingerprintedName(
   "png",
   lightWorkoutIconSource,
 );
+const mobileAssets = path.join(repositoryRoot, "StreetWorkout", "Assets");
+const feedbackFont = await readFile(path.join(mobileAssets, "feedback-symbols.ttf"));
+const feedbackFontName = fingerprintedName("feedback-symbols", "ttf", feedbackFont);
+await writeFile(path.join(outputRoot, "assets", feedbackFontName), feedbackFont);
+await copyInto(
+  path.join(mobileAssets, "feedback-symbols-OFL.txt"),
+  path.join(outputRoot, "feedback-symbols-OFL.txt"),
+);
 const stylesTemplate = await readFile(path.join(webRoot, "styles.css"), "utf8");
 const stylesSource = stylesTemplate
+  .replaceAll("./assets/feedback-symbols.ttf", `./assets/${feedbackFontName}`)
   .replaceAll("./assets/ic_hard_floor.png", `./assets/${hardFloorIconName}`)
   .replaceAll("./assets/ic_wall_no_sole.png", `./assets/${wallNoSoleIconName}`)
   .replaceAll("./assets/ic_light_workout.png", `./assets/${lightWorkoutIconName}`);
 if (stylesSource === stylesTemplate ||
+    !stylesSource.includes(`./assets/${feedbackFontName}`) ||
     stylesSource.includes("./assets/ic_hard_floor.png") ||
     stylesSource.includes("./assets/ic_wall_no_sole.png") ||
     stylesSource.includes("./assets/ic_light_workout.png")) {
-  throw new Error("Could not fingerprint the modifier icons.");
+  throw new Error("Could not fingerprint the feedback font or modifier icons.");
 }
 const stylesOutputName = fingerprintedName("styles", "css", stylesSource);
 await writeFile(path.join(outputRoot, stylesOutputName), stylesSource, "utf8");

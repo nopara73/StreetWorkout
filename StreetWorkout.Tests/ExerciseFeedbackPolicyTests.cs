@@ -6,6 +6,18 @@ namespace StreetWorkout.Tests;
 
 public sealed class ExerciseFeedbackPolicyTests
 {
+    [Fact]
+    public void Feedback_hints_and_stamp_share_the_reviewed_symbol_size()
+    {
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,
+            "Assets", "exercise-feedback-cases.json")));
+        var size = fixture.RootElement.GetProperty("symbolSize");
+        Assert.Equal(ExerciseFeedbackPolicy.SymbolBoxDp, size.GetProperty("box").GetInt32());
+        Assert.Equal(ExerciseFeedbackPolicy.SymbolSizeDp, size.GetProperty("font").GetInt32());
+        Assert.Equal(1.04 * ExerciseFeedbackPolicy.SymbolSizeDp,
+            ExerciseFeedbackPolicy.Visual(1, 360).Size, 8);
+    }
+
     [Theory]
     [InlineData(335, 184, 151, 168, true)]
     [InlineData(210, 187, 94, 100, true)]

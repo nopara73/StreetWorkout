@@ -4,6 +4,9 @@ namespace StreetWorkout.Services;
 
 public static class ExerciseFeedbackPolicy
 {
+    public const int SymbolSizeDp = 248;
+    public const int SymbolBoxDp = 300;
+
     public readonly record struct CardLayout(int DemoSize, int CaptionWidth, int CaptionHeight, bool Beside)
     {
         public int Width => Beside ? DemoSize + CaptionWidth : DemoSize;
@@ -58,7 +61,7 @@ public static class ExerciseFeedbackPolicy
     {
         double p = Math.Clamp(progress, 0, 1);
         double travel = p * p * (3 - 2 * p);
-        return (travel, 248 * (.2 + .84 * travel), 0);
+        return (travel, SymbolSizeDp * (.2 + .84 * travel), 0);
     }
     public const int AutomaticMilliseconds = 1270, StampMilliseconds = 1700, RevealMilliseconds = 420;
     public const int ReducedMilliseconds = 900, ReducedRevealMilliseconds = 180;

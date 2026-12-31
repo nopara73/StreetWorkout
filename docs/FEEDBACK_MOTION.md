@@ -21,6 +21,19 @@ The emoji uses a 248 px/dp font in a 300 px/dp box. Settled scale is
 underlying workout at 80% opacity. These deliberately replace the former opaque
 wash and 640 ms pulse.
 
+On Android 9, rotating a large color glyph can make it disappear. Android now
+draws each symbol once into a 150 px square at the same 248/300 ratio. The
+hint and confirmation scale and rotate that image. The four images together
+use 360,000 bytes of pixel data. They load on the first feedback screen.
+
+Use the system emoji when available. For devices missing a symbol such as
+🥱, Android and browsers supporting color bitmap fonts share a
+[four-symbol subset](../StreetWorkout/Assets/feedback-symbols.ttf) of Noto
+Color Emoji 2.051. The [license and source](../StreetWorkout/Assets/feedback-symbols-OFL.txt)
+ship alongside it. FontTools 4.61.1 preserved the color bitmaps for U+2764
+with U+FE0F, U+1F480, U+1F4A9 and U+1F971. The subset family is Workout
+Feedback. The app never contacts a font service.
+
 Timeout first performs a 240 ms anticipation, 850 ms left swipe and 180 ms hold,
 then the same Stamp. It does not run the swipe and confirmation simultaneously.
 Reduced motion keeps a stationary confirmation for 900 ms and fades to the next
@@ -34,3 +47,7 @@ twice. The confirmation's clock is independent of the remaining rest duration.
 `web/tests/fixtures/exercise-feedback-cases.json` pins the approved timing and
 poses for both platforms. Renderer checks also cover timeout, reversal, hold,
 pause, interruption and advancement, including small and landscape screens.
+For a device check, drag far enough in each direction to see the enlarged
+symbol over the frozen exercise. Return to the centre before changing direction.
+Release once and check that the same symbol stays visible through confirmation
+and that the workout records exactly one response.
