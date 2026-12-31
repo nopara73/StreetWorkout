@@ -168,7 +168,6 @@ public partial class MainActivity : Activity
     private ReactionDrill? _reactionDrill;
     private ReactionDrillView? _reactionDrillView;
     private VideoErrorListener? _videoErrorListener;
-    private VideoInfoListener? _videoInfoListener;
     private Android.Graphics.Bitmap? _holdFrameBitmap;
     private bool _countdownActive;
     private bool _countdownPaused;
@@ -611,7 +610,6 @@ public partial class MainActivity : Activity
         _activeMediaPlayer = null;
         _videoPreparedListener = null;
         _videoErrorListener = null;
-        _videoInfoListener = null;
         _durationSeekBar.SetAccessibilityDelegate(null);
         _durationSeekAccessibilityDelegate?.Dispose();
         _durationSeekAccessibilityDelegate = null;
@@ -3282,21 +3280,14 @@ public partial class MainActivity : Activity
             ApplyCurrentMediaPlaybackState();
             if (_restActive && !_previewingUpcomingSequenceBlock && _state.PendingRestMediaPositionMilliseconds > 0)
                 _exerciseVideo.SeekTo(Math.Min(_state.PendingRestMediaPositionMilliseconds, Math.Max(0, mediaPlayer.Duration - 1)));
-
-            SetStartAvailability(available: true);
-            int preparedGeneration = _mediaLoadGeneration;
-            _exerciseVideo.PostDelayed(
-                () =>
-                {
-                    if (_mediaReady &&
-                        preparedGeneration == _mediaLoadGeneration &&
-                        _mediaErrorPanel.Visibility != ViewStates.Visible)
-                    {
-                        RevealExerciseMedia();
-                    }
-                },
-                250L);
         });
+        _exerciseVideo.FirstFramePresented += (_, _) =>
+        {
+            if (_activityDestroyed || !_mediaReady || _reactionDrillView is not null ||
+                _mediaErrorPanel.Visibility == ViewStates.Visible) return;
+            SetStartAvailability(available: true);
+            RevealExerciseMedia();
+        };
         _exerciseVideo.SetOnPreparedListener(_videoPreparedListener);
         _videoErrorListener = new VideoErrorListener(() =>
         {
@@ -3304,16 +3295,6 @@ public partial class MainActivity : Activity
             return true;
         });
         _exerciseVideo.SetOnErrorListener(_videoErrorListener);
-        _videoInfoListener = new VideoInfoListener(mediaInfo =>
-        {
-            if (mediaInfo == Android.Media.MediaInfo.VideoRenderingStart)
-            {
-                RevealExerciseMedia();
-            }
-
-            return false;
-        });
-        _exerciseVideo.SetOnInfoListener(_videoInfoListener);
         _exerciseVideo.Completion += (_, _) =>
         {
             if (_mediaWorkoutGroup?.SequenceMediaSegment !=
@@ -5599,18 +5580,6 @@ public partial class MainActivity : Activity
             int extra)
         {
             return onError();
-        }
-    }
-
-    private sealed class VideoInfoListener(Func<Android.Media.MediaInfo, bool> onInfo)
-        : Java.Lang.Object, Android.Media.MediaPlayer.IOnInfoListener
-    {
-        public bool OnInfo(
-            Android.Media.MediaPlayer? mediaPlayer,
-            Android.Media.MediaInfo what,
-            int extra)
-        {
-            return onInfo(what);
         }
     }
 

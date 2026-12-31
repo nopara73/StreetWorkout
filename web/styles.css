@@ -1291,11 +1291,12 @@ button.modifier-tile:not(:disabled):active {
 .media-scrim {
   display: grid;
   place-items: center;
+  /* Cover the previous exercise immediately when its title changes. */
   opacity: 1;
-  transition: opacity 160ms ease;
 }
 
 .media-scrim.revealed {
+  transition: opacity 160ms ease;
   opacity: 0;
   pointer-events: none;
 }

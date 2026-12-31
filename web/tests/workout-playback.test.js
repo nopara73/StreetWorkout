@@ -195,6 +195,30 @@ function replayFixture() {
   return { calls, context, downloads, video, seek };
 }
 
+test("old video callbacks cannot uncover a new exercise or enable its start button", () => {
+  const { context, video } = replayFixture();
+  const events = [];
+  Object.assign(context, { activeWorkoutSetup: false, document: { hidden: false } });
+  context.elements.mediaScrim.classList = {
+    remove: () => events.push("cover"), add: () => events.push("reveal"),
+  };
+  vm.runInNewContext(functionSource("markMediaReady") + "\n" + functionSource("prepareSequenceMediaSegment"), context);
+  const oldReady = video.oncanplay, oldPlayback = video.onplaying;
+  video.oncanplay();
+  assert.equal(context.elements.startMovement.disabled, false);
+  context.loadExerciseMedia({ mode: "Repetition" }, { sequenceMediaSegment: "FirstDirection" });
+  oldReady();
+  oldPlayback();
+  video.onloadedmetadata();
+  assert.equal(context.elements.startMovement.disabled, true);
+  assert.equal(context.mediaReady, false);
+  assert.deepEqual(events, ["reveal", "cover"]);
+  video.oncanplay();
+  assert.equal(context.elements.startMovement.disabled, false);
+  assert.equal(context.mediaReady, true);
+  assert.deepEqual(events, ["reveal", "cover", "reveal"]);
+});
+
 test("a repeated rewind to zero switches the exact directional clip to local replay", async () => {
   const { calls, context, downloads, video, seek } = replayFixture();
   const previousSeek = video.onseeking;

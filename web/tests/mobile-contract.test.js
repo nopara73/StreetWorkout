@@ -93,6 +93,22 @@ test("moving videos and held poses support the same mirrored side on both platfo
   assert.match(webStyles, /scaleX\(var\(--media-scale-x, 1\)\)/);
 });
 
+test("a replacement video stays covered until the current player supplies a frame", async () => {
+  const root = new URL("../../", import.meta.url);
+  const view = await readFile(new URL("StreetWorkout/ExerciseVideoView.cs", root), "utf8");
+  const activity = await readFile(new URL("StreetWorkout/MainActivity.cs", root), "utf8");
+  const css = await readFile(new URL("web/styles.css", root), "utf8");
+  const frames = view.slice(view.indexOf("public void OnSurfaceTextureUpdated"));
+  assert.match(view, /player\.Prepared \+=[\s\S]*_awaitingFirstFrame = true/);
+  assert.match(frames, /_awaitingFirstFrame = false;[\s\S]*ReferenceEquals\(_player, player\)[\s\S]*FirstFramePresented\?\.Invoke/);
+  const setup = activity.slice(activity.indexOf("private void ConfigureVideoView()"),
+    activity.indexOf("private void LoadExerciseMedia("));
+  assert.match(setup, /FirstFramePresented \+=[\s\S]*SetStartAvailability\(available: true\);[\s\S]*RevealExerciseMedia\(\);/);
+  assert.doesNotMatch(setup, /VideoRenderingStart|_exerciseVideo\.PostDelayed/);
+  assert.doesNotMatch(css.match(/\.media-scrim \{([^}]+)\}/)[1], /transition:/);
+  assert.match(css, /\.media-scrim\.revealed \{[^}]*transition: opacity/);
+});
+
 test("continuous side cues keep their space when the last target disappears", async () => {
   const root = new URL("../../", import.meta.url);
   const native = await readFile(new URL("StreetWorkout/ReactionDrillView.cs", root), "utf8");

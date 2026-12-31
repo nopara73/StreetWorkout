@@ -21,7 +21,7 @@ public sealed class ExerciseVideoView : TextureView, TextureView.ISurfaceTexture
     private int _videoHeight;
     private MediaPlayer.IOnPreparedListener? _preparedListener;
     private MediaPlayer.IOnErrorListener? _errorListener;
-    private MediaPlayer.IOnInfoListener? _infoListener;
+    private bool _awaitingFirstFrame;
 
     public ExerciseVideoView(Context context) : this(context, null) { }
 
@@ -33,10 +33,10 @@ public sealed class ExerciseVideoView : TextureView, TextureView.ISurfaceTexture
 
     public event EventHandler? Completion;
     public event EventHandler? SurfaceLost;
+    public event EventHandler? FirstFramePresented;
 
     public void SetOnPreparedListener(MediaPlayer.IOnPreparedListener listener) => _preparedListener = listener;
     public void SetOnErrorListener(MediaPlayer.IOnErrorListener listener) => _errorListener = listener;
-    public void SetOnInfoListener(MediaPlayer.IOnInfoListener listener) => _infoListener = listener;
 
     public void SetVideoPath(string path)
     {
@@ -92,6 +92,7 @@ public sealed class ExerciseVideoView : TextureView, TextureView.ISurfaceTexture
         {
             if (!ReferenceEquals(_player, player)) return;
             _prepared = true;
+            _awaitingFirstFrame = true;
             _videoWidth = player.VideoWidth;
             _videoHeight = player.VideoHeight;
             FitVideo();
@@ -112,11 +113,6 @@ public sealed class ExerciseVideoView : TextureView, TextureView.ISurfaceTexture
             if (ReferenceEquals(_player, player)) _prepared = false;
             args.Handled = !ReferenceEquals(_player, player) ||
                 (_errorListener?.OnError(player, args.What, args.Extra) ?? false);
-        };
-        player.Info += (_, args) =>
-        {
-            args.Handled = ReferenceEquals(_player, player) &&
-                (_infoListener?.OnInfo(player, args.What, args.Extra) ?? false);
         };
         try
         {
@@ -145,6 +141,7 @@ public sealed class ExerciseVideoView : TextureView, TextureView.ISurfaceTexture
         MediaPlayer? player = _player;
         _player = null;
         _prepared = false;
+        _awaitingFirstFrame = false;
         if (player is not null)
         {
             player.Release();
@@ -161,7 +158,21 @@ public sealed class ExerciseVideoView : TextureView, TextureView.ISurfaceTexture
     }
 
     public void OnSurfaceTextureSizeChanged(SurfaceTexture surface, int width, int height) => FitVideo();
-    public void OnSurfaceTextureUpdated(SurfaceTexture surface) { }
+    public void OnSurfaceTextureUpdated(SurfaceTexture surface)
+    {
+        // A reused texture can still display the previous exercise after Prepare
+        // and even after the decoder starts. Wait for a texture update, including
+        // the frame produced by a paused seek. Notify views outside this draw.
+        if (!_awaitingFirstFrame || !_prepared || _player is not { } player)
+            return;
+
+        _awaitingFirstFrame = false;
+        Post(() =>
+        {
+            if (_prepared && ReferenceEquals(_player, player))
+                FirstFramePresented?.Invoke(this, EventArgs.Empty);
+        });
+    }
 
     public bool OnSurfaceTextureDestroyed(SurfaceTexture surface)
     {
