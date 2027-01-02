@@ -346,6 +346,11 @@ public partial class MainActivity : Activity
             {
                 ShowDurationSelection();
             }
+            else
+            {
+                // Early edits happened before the planner was available.
+                QueueWorkoutPreparation();
+            }
 
             if (_startWorkoutWhenReady)
             {
@@ -3930,7 +3935,7 @@ public partial class MainActivity : Activity
         _countdownPausedByUser = _state.PendingMovementPausedByUser || !_activityResumed;
         _automaticSequenceStartPending =
             !_countdownPausedByUser &&
-            _sessionService.IsSequenceContinuationBlock(_state, pendingGroup) &&
+            _currentWorkoutGroup.IsSequenceContinuation &&
             millisecondsRemaining == GetCurrentMovementDurationMilliseconds();
         _countdownPausedForMediaError =
             !_countdownPausedByUser && !_mediaReady;
@@ -4412,9 +4417,7 @@ public partial class MainActivity : Activity
     {
         MovementPhaseState state = MovementPhaseSchedule.GetState(
             boundedMilliseconds,
-            includePreparation: !_sessionService.IsSequenceContinuationBlock(
-                _state,
-                _currentWorkoutGroup));
+            includePreparation: !_currentWorkoutGroup.IsSequenceContinuation);
         string secondsText = state.SecondsRemaining.ToString();
         if (_countdownText.Text != secondsText ||
             state.Phase != _lastMovementPhase)
@@ -4432,9 +4435,7 @@ public partial class MainActivity : Activity
 
     private int GetCurrentCountdownDurationMilliseconds() =>
         MovementPhaseSchedule.GetCountdownDurationSeconds(
-            includePreparation: !_sessionService.IsSequenceContinuationBlock(
-                _state,
-                _currentWorkoutGroup)) * 1_000;
+            includePreparation: !_currentWorkoutGroup.IsSequenceContinuation) * 1_000;
 
     private static string FormatSeconds(int seconds) =>
         seconds == 1 ? "1 second" : $"{seconds} seconds";

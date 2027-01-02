@@ -170,3 +170,24 @@ for (const response of ["tick", "x", "easy", "hard", null]) {
     assert.equal(state.completionFitnessProfileSnapshot, null);
   });
 }
+
+test("Ready checks only until the first feasible replacement and Shuffle still ranks all choices", () => {
+  const session = new WorkoutSession(catalog, createDefaultState(), () => 0.4, () => now);
+  session.initialize();
+  session.startWorkout(3);
+  const current = session.getNextGroup();
+  const before = structuredClone(session.state);
+  const tryCandidate = session.tryGetShuffleCandidate.bind(session);
+  let valid = 0;
+  session.tryGetShuffleCandidate = (...args) => {
+    const result = tryCandidate(...args);
+    if (result) valid++;
+    return result;
+  };
+  assert.equal(session.canShuffleNextExercise(current), true);
+  assert.equal(valid, 1);
+  assert.deepEqual(session.state, before);
+  valid = 0;
+  assert.ok(session.shuffleNextExercise(current));
+  assert.ok(valid > 1);
+});

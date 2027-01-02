@@ -91,6 +91,11 @@ public sealed class SharedCoverageTests
             Assert.Equal(WorkoutMuscleBalancePolicy.CompareWorkoutLoad(Projected(left), Projected(right)),
                 WorkoutMuscleBalancePolicy.CompareProjectedRegionalLoad(WorkoutMuscleBalancePolicy.CreateRegionalLoad(current),
                     WorkoutMuscleBalancePolicy.CreateRegionalLoad(left), WorkoutMuscleBalancePolicy.CreateRegionalLoad(right)));
+            var beforeSwap = muscles.ToDictionary(m => m, m => current[m] + right[m]);
+            Assert.Equal(WorkoutMuscleBalancePolicy.CompareWorkoutLoad(Projected(left), Projected(right)),
+                WorkoutMuscleBalancePolicy.CompareProjectedRegionalLoad(WorkoutMuscleBalancePolicy.CreateRegionalLoad(beforeSwap),
+                    WorkoutMuscleBalancePolicy.CreateRegionalLoad(left), WorkoutMuscleBalancePolicy.CreateRegionalLoad(right),
+                    replacingRight: true));
         }
     }
     private static Exercise Exercise(int id, CanonicalMuscleGroup primary, CanonicalMuscleGroup[] secondary, int blocks) => new()

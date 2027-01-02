@@ -1800,7 +1800,7 @@ export function createWorkoutSchedule(
         }));
         continue;
       }
-      rounds.push(Object.freeze({
+      const round = {
         ...blockGroup,
         id: `${anchor.id}.set${setNumber}.block${blockIndex + 1}`,
         order: rounds.length + 1,
@@ -1814,7 +1814,12 @@ export function createWorkoutSchedule(
         sequenceDirectionCue: block.directionCue ?? "None",
         mirrorSequenceMedia: block.mirrorMedia === true,
         sequenceMediaSegment: block.mediaSegment ?? "Full",
-      }));
+      };
+      // Keep schedule adjacency out of saved rounds and round identity checks.
+      Object.defineProperty(round, "isSequenceContinuation", {
+        value: rounds.length > 0 && getSelectionKey(rounds.at(-1)) === anchor.id,
+      });
+      rounds.push(Object.freeze(round));
     }
   }
   if (rounds.length !== minutes - unfilledHardFloorBlocks ||
@@ -1977,6 +1982,10 @@ export function getSequenceMembers(root, exercisesById) {
   if (!Array.isArray(root?.sequenceBlocks) || root.sequenceBlocks.length === 0) {
     return [];
   }
+  if (root.sequenceBlocks.length === 1) {
+    const only = exercisesById.get(root.sequenceBlocks[0].exerciseId);
+    return only ? [only] : [];
+  }
   const members = new Map();
   for (const block of root.sequenceBlocks) {
     const member = exercisesById.get(block.exerciseId);
@@ -1999,13 +2008,20 @@ function getSequenceCanonicalCoverage(root, exercisesById, group) {
 }
 
 function isSequenceSelectable(root, exercisesById, group) {
-  const members = getSequenceMembers(root, exercisesById);
+  return membersCoverGroup(getSequenceMembers(root, exercisesById), group);
+}
+
+function membersCoverGroup(members, group) {
   if (members.length === 0) return false;
-  const trained = new Set(members.flatMap((member) => [
-    member.primaryCanonicalGroup, ...(member.secondaryCanonicalGroups ?? []),
-  ]));
-  return group.canonicalGroups.filter((muscle) => trained.has(muscle)).length >=
-    getRequiredCanonicalCoverage(group);
+  let needed = getRequiredCanonicalCoverage(group);
+  for (const muscle of group.canonicalGroups) {
+    for (const member of members) {
+      if (member.primaryCanonicalGroup !== muscle && !member.secondaryCanonicalGroups?.includes(muscle)) continue;
+      if (--needed === 0) return true;
+      break;
+    }
+  }
+  return false;
 }
 
 function getSequencePrimaryGroups(root, exercisesById, groups) {
@@ -2026,8 +2042,10 @@ function getSequencePlacementOptions(root, exercisesById, groups, includeSharedC
   if (!Array.isArray(root?.sequenceBlocks) || root.sequenceBlocks.length === 0) {
     return [];
   }
-  const eligibleAnchors = groups.filter((group) =>
-    isSequenceSelectable(root, exercisesById, group));
+  const members = getSequenceMembers(root, exercisesById);
+  const eligibleAnchors = groups.filter(group => membersCoverGroup(members, group));
+  if (eligibleAnchors.length === 0) return [];
+  if (eligibleAnchors.length === 1) return [eligibleAnchors];
   const primaryGroups = getSequencePrimaryGroups(root, exercisesById, groups);
   const canClaimMultiplePrimarySlots = primaryGroups.length > 1 &&
     primaryGroups.every((primaryGroup) => eligibleAnchors.some((anchor) =>
@@ -2472,11 +2490,12 @@ export function createRegionalMuscleLoad(load) {
 }
 
 // Exact projected ratios, without per-candidate group Maps or result objects.
-export function compareProjectedRegionalLoad(current, left, right) {
+export function compareProjectedRegionalLoad(current, left, right, replacingRight = false) {
   for (let r = 0; r < current.length; r++) {
     let leftMin = Infinity, leftMax = 0, rightMin = Infinity, rightMax = 0;
     for (let g = 0; g < current[r].length; g++) {
-      const a = current[r][g] + left[r][g], b = current[r][g] + right[r][g];
+      const baseline = current[r][g] - (replacingRight ? right[r][g] : 0);
+      const a = baseline + left[r][g], b = baseline + right[r][g];
       leftMin = Math.min(leftMin, a); leftMax = Math.max(leftMax, a);
       rightMin = Math.min(rightMin, b); rightMax = Math.max(rightMax, b);
     }
@@ -2567,8 +2586,9 @@ function calculateMuscleBalanceAfterCanonicalDelta(
 }
 
 export function isSequenceContinuationRound(group) {
-  return (group?.setNumber ?? 1) > 1 ||
-    (group?.sequenceBlockIndex ?? 0) > 0;
+  // Scheduled sets can be separated by other exercises in a circuit.
+  return group?.isSequenceContinuation ??
+    ((group?.setNumber ?? 1) > 1 || (group?.sequenceBlockIndex ?? 0) > 0);
 }
 
 export function isSequenceRound(group) {
@@ -6318,7 +6338,8 @@ export class WorkoutSession {
     if (!SUPPORTED_MINUTES.includes(this.state.activeWorkoutMinutes)) {
       return [];
     }
-    return this.createActiveWorkoutSchedule(this.getEffectiveSetCounts());
+    return this.getValidAllocatedSchedule() ??
+      this.createActiveWorkoutSchedule(this.chooseLongWorkoutAllocation().setCountsBySelectionGroupId);
   }
 
   getSelectedSequencePlacements() {
@@ -6484,18 +6505,14 @@ export class WorkoutSession {
     if (!group) {
       return false;
     }
-    const activeGroups = this.getActiveGroups();
-    const groupIndex = activeGroups.findIndex((activeGroup) =>
-      activeGroup.id === group.id);
-    return groupIndex > 0 &&
-      getSelectionKey(activeGroups[groupIndex - 1]) === getSelectionKey(group);
+    return isSequenceContinuationRound(this.getActiveGroups().find(round => round.id === group.id));
   }
 
   canShuffleNextExercise(group) {
     this.useWorkoutCatalog();
-    return this.getNextGroup()?.id === group.id &&
-      !this.isSequenceContinuationBlock(group) &&
-      this.getCompatibleShuffleCandidates(group).length > 0;
+    const next = this.getNextGroup();
+    return next?.id === group.id && !isSequenceContinuationRound(next) &&
+      this.getCompatibleShuffleCandidates(next, { firstOnly: true }).length > 0;
   }
 
   shuffleNextExercise(group) {
@@ -6612,14 +6629,13 @@ export class WorkoutSession {
     return owners;
   }
 
-  getCompatibleShuffleCandidates(currentRound) {
-    const activeRounds = this.getActiveGroups();
+  getCompatibleShuffleCandidates(currentRound, { firstOnly = false } = {}) {
+    const activeRounds = this.getValidAllocatedSchedule();
     const selectionGroupId = getSelectionKey(currentRound);
     if (
-      activeRounds.some((round) =>
+      !activeRounds || activeRounds.some((round) =>
         getSelectionKey(round) === selectionGroupId &&
-        this.state.outcomes[round.id] !== undefined) ||
-      !this.isLongWorkoutAllocationValid()
+        this.state.outcomes[round.id] !== undefined)
     ) {
       return [];
     }
@@ -6699,7 +6715,11 @@ export class WorkoutSession {
         selectionGroupId,
         declined,
       );
-      if (replacement) candidates.push(replacement);
+      if (replacement) {
+        candidates.push(replacement);
+        // Ready only needs one witness. Shuffle itself ranks the full list.
+        if (firstOnly) break;
+      }
     }
     return candidates;
   }
@@ -6790,11 +6810,9 @@ export class WorkoutSession {
 
   getPendingMovementGroup() {
     this.useWorkoutCatalog();
-    const pendingGroup = this.getActiveGroups().find(
-      (group) => group.id === this.state.pendingMovementGroupId,
-    );
-    if (!pendingGroup ||
-        this.getNextGroup()?.id !== pendingGroup.id ||
+    if (!this.state.pendingMovementGroupId) return null;
+    const pendingGroup = this.getNextGroup();
+    if (!pendingGroup || pendingGroup.id !== this.state.pendingMovementGroupId ||
         this.state.outcomes[pendingGroup.id] !== undefined ||
         !Number.isSafeInteger(this.state.pendingMovementMillisecondsRemaining) ||
         this.state.pendingMovementMillisecondsRemaining <= 0 ||
@@ -6895,7 +6913,7 @@ export class WorkoutSession {
     }
     if (!Number.isSafeInteger(millisecondsRemaining) ||
         millisecondsRemaining <= 0 ||
-        millisecondsRemaining > getMovementCountdownDurationMs(group)) {
+        millisecondsRemaining > getMovementCountdownDurationMs(nextGroup)) {
       throw new RangeError("Movement time remaining is invalid.");
     }
     if ((!allowPausedDeadline &&
@@ -8390,12 +8408,12 @@ export class WorkoutSession {
     const groups = activeGroups.length > 0
       ? activeGroups
       : this.getResolutionGroupsForGroup(group);
-    return this.getSequencePlacementOptions(exercise, groups).some((option) =>
-      option.some((candidate) => sameStringSet(
-        candidate.canonicalGroups,
-        group.canonicalGroups,
-      ))) && this.getSequenceExercises(exercise).every((member) =>
-      this.isCompatibleWithModifiers(member, modifiers));
+    // All eligible anchors occur in the placement list, including shared ones.
+    const members = this.getSequenceExercises(exercise);
+    return membersCoverGroup(members, group) &&
+      members.every(member => this.isCompatibleWithModifiers(member, modifiers)) &&
+      groups.some(candidate => candidate === group ||
+        sameStringSet(candidate.canonicalGroups, group.canonicalGroups));
   }
 
   isSelectable(exercise, group, modifiers) {
@@ -8940,7 +8958,7 @@ export class WorkoutSession {
   }
 
   normalizeActiveLongWorkoutAllocation() {
-    if (!this.isLongWorkoutAllocationValid()) {
+    if (!this.getValidAllocatedSchedule()) {
       this.setActiveLongWorkoutAllocation();
     }
   }
@@ -9115,17 +9133,17 @@ export class WorkoutSession {
     this.setEditedSelectionOrder(this.state.activeSelectionGroupOrder.filter(id => protectedIds.has(id)));
   }
 
-  isLongWorkoutAllocationValid() {
+  getValidAllocatedSchedule() {
     if (Object.keys(this.state.activeDirectionPartnerExerciseIds).length !== 0 ||
         this.state.activeFullSideRoundIds.length !== 0) {
-      return false;
+      return null;
     }
 
     let placements;
     try {
       placements = this.getSelectedSequencePlacements();
     } catch {
-      return false;
+      return null;
     }
     const actualSetCounts = new Map(Object.entries(
       this.state.activeSetCountsBySelectionGroupId,
@@ -9134,7 +9152,7 @@ export class WorkoutSession {
         placements.some((placement) =>
           !Number.isInteger(actualSetCounts.get(placement.anchor.id)) ||
           actualSetCounts.get(placement.anchor.id) < 1)) {
-      return false;
+      return null;
     }
 
     const expectedExtraSetGroups = [...actualSetCounts]
@@ -9144,17 +9162,16 @@ export class WorkoutSession {
       this.state.activeExtraSetSelectionGroupIds,
       expectedExtraSetGroups,
     )) {
-      return false;
+      return null;
     }
 
     try {
-      const rounds = this.createActiveWorkoutSchedule(actualSetCounts);
       // This is an active-workout snapshot. Re-ranking it after a Keep or
       // downvote would move already scheduled blocks and orphan their results.
       // New phase feedback is applied when the next allocation is created.
-      return rounds.length === this.state.activeWorkoutMinutes - this.state.activeUnfilledHardFloorBlocks;
+      return this.createActiveWorkoutSchedule(actualSetCounts);
     } catch {
-      return false;
+      return null;
     }
   }
 
@@ -9422,18 +9439,6 @@ export class WorkoutSession {
       exercise.id,
       getSequencePlacementOptions(exercise, this.exercisesById, groups, this.state.activeCoverageAccountingVersion > 0),
     ]));
-    const sequenceLoadByRootId = new Map();
-    const getSequenceLoad = (root) => {
-      if (!sequenceLoadByRootId.has(root.id)) {
-        sequenceLoadByRootId.set(
-          root.id,
-          calculateCanonicalMuscleLoadEighthUnits(
-            root.sequenceBlocks.map(block => this.exercisesById.get(block.exerciseId)),
-          ),
-        );
-      }
-      return sequenceLoadByRootId.get(root.id);
-    };
     const selectionScoreByRootAndGroup = new Map();
     const getCachedSelectionScore = (root, groupId) => {
       const key = `${root.id}:${groupId}`;
@@ -9523,6 +9528,8 @@ export class WorkoutSession {
       const currentAllocationHasOneSetPerPlacement = [
         ...currentAllocation.setCountsBySelectionGroupId.values(),
       ].every((setCount) => setCount === 1);
+      const currentRegionalLoad = currentAllocationHasOneSetPerPlacement && this.state.activeCoverageAccountingVersion > 0
+        ? createRegionalMuscleLoad(currentCanonicalLoad) : null;
       const currentSidedBlocks = getScheduledSidedBlockCount(currentPlacements, currentAllocation.setCountsBySelectionGroupId);
       const sidedBudget = Math.max(this.getActiveSidedBlockBudget(), getScheduledSidedBlockCount(
         currentPlacements.filter(p => lockedSelectionGroupIds.has(p.anchor.id)), currentAllocation.setCountsBySelectionGroupId));
@@ -9550,6 +9557,11 @@ export class WorkoutSession {
                   getCanonicalCoverage(member, group) * 2 < group.canonicalGroups.length))) continue;
           const removedPlacements = [...new Set(option.map((group) =>
             placementByGroupId.get(group.id)))];
+          // Equal-length swaps of single sets leave every other load unchanged.
+          if (currentRegionalLoad && removedPlacements.length === 1 &&
+              candidate.sequenceBlocks.length === removedPlacements[0].root.sequenceBlocks.length &&
+              compareProjectedRegionalLoad(currentRegionalLoad, this.getSequenceMuscleLoad(candidate).regional,
+                this.getSequenceMuscleLoad(removedPlacements[0].root).regional, true) <= 0) continue;
           if (removedPlacements.reduce((total, placement) =>
             total + placement.coveredGroups.length, 0) !== option.length ||
               removedPlacements.some((placement) =>
@@ -9625,7 +9637,7 @@ export class WorkoutSession {
                 currentAllocation.setCountsBySelectionGroupId.get(
                   removed.anchor.id,
                 ) ?? 1;
-              for (const [muscle, load] of getSequenceLoad(removed.root)) {
+              for (const [muscle, load] of this.getSequenceMuscleLoad(removed.root).canonical) {
                 canonicalLoadDelta.set(
                   muscle,
                   (canonicalLoadDelta.get(muscle) ?? 0) -
@@ -9633,7 +9645,7 @@ export class WorkoutSession {
                 );
               }
             }
-            for (const [muscle, load] of getSequenceLoad(candidate)) {
+            for (const [muscle, load] of this.getSequenceMuscleLoad(candidate).canonical) {
               canonicalLoadDelta.set(
                 muscle,
                 (canonicalLoadDelta.get(muscle) ?? 0) +
@@ -9693,7 +9705,7 @@ export class WorkoutSession {
               if (setCountDelta === 0) {
                 continue;
               }
-              for (const [muscle, load] of getSequenceLoad(placement.root)) {
+              for (const [muscle, load] of this.getSequenceMuscleLoad(placement.root).canonical) {
                 canonicalLoadDelta.set(
                   muscle,
                   (canonicalLoadDelta.get(muscle) ?? 0) + load * setCountDelta,
@@ -9702,7 +9714,7 @@ export class WorkoutSession {
             }
             const candidateSetCount =
               candidateAllocation.setCountsBySelectionGroupId.get(anchor.id) ?? 1;
-            for (const [muscle, load] of getSequenceLoad(candidate)) {
+            for (const [muscle, load] of this.getSequenceMuscleLoad(candidate).canonical) {
               canonicalLoadDelta.set(
                 muscle,
                 (canonicalLoadDelta.get(muscle) ?? 0) + load * candidateSetCount,
@@ -10046,12 +10058,6 @@ export class WorkoutSession {
       allocation.setCountsBySelectionGroupId,
     );
     this.state.activeUnfilledHardFloorBlocks = allocation.unfilledBlocks;
-  }
-
-  getEffectiveSetCounts() {
-    return this.isLongWorkoutAllocationValid()
-      ? new Map(Object.entries(this.state.activeSetCountsBySelectionGroupId))
-      : this.chooseLongWorkoutAllocation().setCountsBySelectionGroupId;
   }
 
   normalizeOutcomes() {
@@ -10945,9 +10951,8 @@ export class WorkoutSession {
   }
 
   createCurrentSelectionSnapshots(session = null) {
-    const setCounts = this.getEffectiveSetCounts();
     const scheduledBlocksBySelection = new Map();
-    for (const group of this.createActiveWorkoutSchedule(setCounts)) {
+    for (const group of this.getActiveGroups()) {
       const id = getSelectionKey(group);
       const blocks = scheduledBlocksBySelection.get(id) ?? [];
       blocks.push(group);
@@ -10967,7 +10972,7 @@ export class WorkoutSession {
         ),
       ),
       sequenceBlockCount: placement.root.sequenceBlocks.length,
-      setCount: Math.max(1, setCounts.get(placement.anchor.id) ?? 1),
+      setCount: scheduledBlocksBySelection.get(placement.anchor.id)[0].setCount ?? 1,
       ...(this.state.activeSetupOrderVersion === CIRCUIT_ORDER_VERSION ? {
         setStartBlockOrders: scheduledBlocksBySelection.get(placement.anchor.id)
           .filter(round => (round.sequenceBlockIndex ?? 0) === 0).map(round => round.order),

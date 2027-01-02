@@ -156,3 +156,11 @@ for (const profile of catalogProfiles.profiles) test(`actual catalog has five fe
   }
 });
 
+
+test("disjoint one-block pools prove complete choices without a solver run for each one", () => {
+  const candidates = Array.from({length: 15}, (_, id) => ({
+    exerciseId: id + 1, movementId: id + 1, coverageMask: 1n << BigInt(id % 3), blockCount: 1,
+  }));
+  const unexpectedSolve = () => assert.fail("The disjoint pools already prove feasibility");
+  assert.deepEqual(findWorkoutVarietyDeficiencies(3, 5, candidates, unexpectedSolve), []);
+});

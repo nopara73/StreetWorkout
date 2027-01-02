@@ -208,6 +208,32 @@ public sealed class WorkoutSetupOrderTests
     }
 
     [Fact]
+    public void RepeatedStartsUseTheActualPreviousRoundAndKeepTheCheckpoint()
+    {
+        var (service, state, _) = CircuitWorkout(WorkoutSchedulePolicy.CircuitOrderVersion);
+        for (int i = 0; i < 5; i++) CompleteBlock(service, state);
+        var current = service.GetNextGroup(state)!;
+        Assert.Equal(2, current.SetNumber);
+        Assert.False(current.IsSequenceContinuation);
+        string log = JsonSerializer.Serialize(state.ActiveWorkoutSession);
+        for (int i = 0; i < 3; i++)
+        {
+            service.BeginMovement(state, current, 50_000, DateTimeOffset.UtcNow.AddSeconds(50).ToUnixTimeMilliseconds());
+            service.PauseMovement(state, current, 47_000, pausedByUser: true);
+            Assert.Equal(current.Id, state.PendingMovementGroupId);
+            Assert.Equal(47_000, state.PendingMovementMillisecondsRemaining);
+        }
+        Assert.Equal(log, JsonSerializer.Serialize(state.ActiveWorkoutSession));
+        CompleteBlock(service, state);
+        var continuation = service.GetNextGroup(state)!;
+        Assert.True(continuation.IsSequenceContinuation);
+        Assert.Throws<InvalidOperationException>(() => service.BeginMovement(state, current, 45_000, 1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => service.BeginMovement(state, continuation, 50_000, 1));
+        service.BeginMovement(state, continuation, 45_000, 1);
+        Assert.Equal(continuation.Id, state.PendingMovementGroupId);
+    }
+
+    [Fact]
     public void ShorteningACircuitKeepsCompletedSetsAndAllSetsOfThePausedExercise()
     {
         var (service, state, _) = CircuitWorkout(WorkoutSchedulePolicy.CircuitOrderVersion);

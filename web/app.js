@@ -41,6 +41,7 @@ import {
   getWorkoutExecutionTimeline,
   isModifierMetadataComplete,
   isSessionMovementMetadataValid,
+  isSequenceContinuationRound,
   isReactionCueEnabled,
   parseStoredState,
   withMirrorEquipment,
@@ -1437,7 +1438,7 @@ function restorePendingMovement() {
     : "restore";
   automaticSequenceStartPending =
     movementPauseReason !== "user" &&
-    session.isSequenceContinuationBlock(currentGroup) &&
+    isSequenceContinuationRound(currentGroup) &&
     movementRemaining === getMovementDurationMs(currentGroup);
   session.pauseMovement(
     currentGroup,
@@ -1493,7 +1494,7 @@ function renderPersistedMovementCountdown() {
   const movementDuration = getMovementCountdownDurationMs(currentGroup);
   const state = getMovementPhaseState(
     movementRemaining,
-    !session.isSequenceContinuationBlock(currentGroup),
+    !isSequenceContinuationRound(currentGroup),
   );
   // A paused checkpoint needs its phase colors and mirroring immediately.
   // Leave the playback, cue and timer entry handlers for an explicit resume.
@@ -2073,7 +2074,7 @@ function updateMovement() {
   const movementDuration = getMovementCountdownDurationMs(currentGroup);
   const state = getMovementPhaseState(
     movementRemaining,
-    !session.isSequenceContinuationBlock(currentGroup),
+    !isSequenceContinuationRound(currentGroup),
   );
   renderCountdown(elements.movementCountdown, String(state.secondsRemaining));
   elements.movementProgressFill.style.transform =
@@ -2375,7 +2376,7 @@ function resumePausedMovementWhenVisible() {
 
   const phaseState = getMovementPhaseState(
     movementRemaining,
-    !session.isSequenceContinuationBlock(currentGroup),
+    !isSequenceContinuationRound(currentGroup),
   );
   if (
     !elements.holdFrame.hidden ||

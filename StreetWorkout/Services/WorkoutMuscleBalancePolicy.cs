@@ -96,14 +96,16 @@ public static class WorkoutMuscleBalancePolicy
 
     // Compare the same projected regional ratios without allocating ninety
     // group dictionaries for every candidate in every additional set.
-    internal static int CompareProjectedRegionalLoad(int[][] current, int[][] left, int[][] right)
+    internal static int CompareProjectedRegionalLoad(int[][] current, int[][] left, int[][] right,
+        bool replacingRight = false)
     {
         for (int r = 0; r < current.Length; r++)
         {
             int leftMin = int.MaxValue, leftMax = 0, rightMin = int.MaxValue, rightMax = 0;
             for (int g = 0; g < current[r].Length; g++)
             {
-                int a = current[r][g] + left[r][g], b = current[r][g] + right[r][g];
+                int baseline = current[r][g] - (replacingRight ? right[r][g] : 0);
+                int a = baseline + left[r][g], b = baseline + right[r][g];
                 leftMin = Math.Min(leftMin, a); leftMax = Math.Max(leftMax, a);
                 rightMin = Math.Min(rightMin, b); rightMax = Math.Max(rightMax, b);
             }

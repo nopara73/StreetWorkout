@@ -921,11 +921,9 @@ public sealed partial class ExerciseSessionService
     public IReadOnlyList<WorkoutGroup> GetActiveGroups(WorkoutState state)
     {
         UseWorkoutCatalog(state);
-        return IsValidWorkoutMinutes(state.ActiveWorkoutMinutes)
-            ? CreateWorkoutSchedule(
-                state,
-                GetEffectiveSetCounts(state))
-            : [];
+        if (!IsValidWorkoutMinutes(state.ActiveWorkoutMinutes)) return [];
+        return GetValidAllocatedSchedule(state) ??
+            CreateWorkoutSchedule(state, ChooseLongWorkoutAllocation(state).SetCountsBySelectionGroupId);
     }
 
     public Exercise GetSelectedExercise(WorkoutState state, WorkoutGroup group)
@@ -1008,15 +1006,8 @@ public sealed partial class ExerciseSessionService
         UseWorkoutCatalog(state);
         ArgumentNullException.ThrowIfNull(group);
 
-        IReadOnlyList<WorkoutGroup> activeGroups = GetActiveGroups(state);
-        int groupIndex = activeGroups
-            .Select((activeGroup, index) => (activeGroup, index))
-            .Where(entry => entry.activeGroup.Id == group.Id)
-            .Select(entry => entry.index)
-            .DefaultIfEmpty(-1)
-            .Single();
-        return groupIndex > 0 &&
-            activeGroups[groupIndex - 1].SelectionKey == group.SelectionKey;
+        return GetActiveGroups(state).SingleOrDefault(round => round.Id == group.Id)
+            ?.IsSequenceContinuation == true;
     }
 
     public bool CanShuffleNextExercise(
@@ -1026,9 +1017,9 @@ public sealed partial class ExerciseSessionService
         UseWorkoutCatalog(state);
         ArgumentNullException.ThrowIfNull(group);
 
-        return GetNextGroup(state)?.Id == group.Id &&
-            !IsSequenceContinuationBlock(state, group) &&
-            GetCompatibleShuffleCandidates(state, group).Count > 0;
+        return GetNextGroup(state) is { IsSequenceContinuation: false } next &&
+            next.Id == group.Id &&
+            GetCompatibleShuffleCandidates(state, next, firstOnly: true).Count > 0;
     }
 
     public ShuffledExerciseResult? ShuffleNextExercise(
@@ -1326,7 +1317,7 @@ public sealed partial class ExerciseSessionService
         // conservatively from the last stored time instead of crediting an
         // exercise that may not have been performed while StreetWorkout was absent.
         long maximum = MovementPhaseSchedule.GetCountdownDurationSeconds(
-            includePreparation: !IsSequenceContinuationBlock(state, group)) * 1_000L;
+            includePreparation: !group.IsSequenceContinuation) * 1_000L;
         return Math.Clamp(remaining, 1L, maximum);
     }
 
@@ -1742,13 +1733,13 @@ public sealed partial class ExerciseSessionService
 
     private List<ShuffleCandidate> GetCompatibleShuffleCandidates(
         WorkoutState state,
-        WorkoutGroup currentRound)
+        WorkoutGroup currentRound,
+        bool firstOnly = false)
     {
-        IReadOnlyList<WorkoutGroup> activeRounds = GetActiveGroups(state);
-        if (activeRounds.Any(round =>
+        IReadOnlyList<WorkoutGroup>? activeRounds = GetValidAllocatedSchedule(state);
+        if (activeRounds is null || activeRounds.Any(round =>
                 round.SelectionKey == currentRound.SelectionKey &&
-                state.Outcomes.ContainsKey(round.Id)) ||
-            !IsLongWorkoutAllocationValid(state))
+                state.Outcomes.ContainsKey(round.Id)))
         {
             return [];
         }
@@ -1835,6 +1826,9 @@ public sealed partial class ExerciseSessionService
                     out ShuffleCandidate? replacement, assignments, circuitPrefix, currentRound.SelectionKey, declined))
             {
                 candidates.Add(replacement);
+                // Ready needs only proof that Shuffle is possible. An actual
+                // shuffle still compares every feasible replacement.
+                if (firstOnly) break;
             }
         }
 
@@ -3075,13 +3069,14 @@ public sealed partial class ExerciseSessionService
         {
             resolutionGroups = GetResolutionGroupsForGroup(group);
         }
-        WorkoutGroup[][] placementOptions = GetSequencePlacementOptions(
-            exercise,
-            resolutionGroups);
-        return placementOptions.Any(option => option.Any(candidate =>
-                candidate.CanonicalGroups.SetEquals(group.CanonicalGroups))) &&
-            GetSequenceExercises(exercise).All(member =>
-                IsCompatibleWithModifiers(member, modifiers));
+        // Every eligible anchor occurs in at least one placement. While the
+        // planner is visiting those exact groups, avoid rebuilding the list
+        // of all possible placements just to check a single anchor.
+        Exercise[] members = GetSequenceExercises(exercise);
+        if (!WorkoutSequencePolicy.IsSelectable(members, group) ||
+            !members.All(member => IsCompatibleWithModifiers(member, modifiers))) return false;
+        return resolutionGroups.Any(candidate => ReferenceEquals(candidate, group) ||
+            candidate.CanonicalGroups.SetEquals(group.CanonicalGroups));
     }
 
     private Exercise GetSequenceRoot(Exercise exercise)
@@ -4083,8 +4078,7 @@ public sealed partial class ExerciseSessionService
         WorkoutState state,
         WorkoutSessionLog? session = null)
     {
-        IReadOnlyDictionary<string, int> setCounts = GetEffectiveSetCounts(state);
-        var scheduledBlocksBySelection = CreateWorkoutSchedule(state, setCounts)
+        var scheduledBlocksBySelection = GetActiveGroups(state)
             .ToLookup(group => group.SelectionKey, StringComparer.Ordinal);
         return GetScheduleOrderedPlacements(
                 state,
@@ -4104,9 +4098,7 @@ public sealed partial class ExerciseSessionService
                     WorkoutExercisePhasePolicy.FromOneBasedBlockOrder(
                         scheduledBlocksBySelection[placement.Anchor.Id].Last().Order)),
                 SequenceBlockCount = placement.Root.SequenceBlocks.Length,
-                SetCount = Math.Max(
-                    1,
-                    setCounts.GetValueOrDefault(placement.Anchor.Id, 1)),
+                SetCount = scheduledBlocksBySelection[placement.Anchor.Id].First().SetCount,
                 SetStartBlockOrders = UsesCircuits(state) ? scheduledBlocksBySelection[placement.Anchor.Id]
                     .Where(round => round.SequenceBlockIndex == 0).Select(round => round.Order).ToArray() : null,
                 WasKeptAtWorkoutStart = session is null
@@ -4152,18 +4144,18 @@ public sealed partial class ExerciseSessionService
 
     private void NormalizeActiveLongWorkoutAllocation(WorkoutState state)
     {
-        if (!IsLongWorkoutAllocationValid(state))
+        if (GetValidAllocatedSchedule(state) is null)
         {
             SetActiveLongWorkoutAllocation(state);
         }
     }
 
-    private bool IsLongWorkoutAllocationValid(WorkoutState state)
+    private IReadOnlyList<WorkoutGroup>? GetValidAllocatedSchedule(WorkoutState state)
     {
         if (state.ActiveDirectionPartnerExerciseIds.Count != 0 ||
             state.ActiveFullSideRoundIds.Count != 0)
         {
-            return false;
+            return null;
         }
 
         SelectedSequencePlacement[] placements =
@@ -4174,7 +4166,7 @@ public sealed partial class ExerciseSessionService
                 state.ActiveSetCountsBySelectionGroupId.GetValueOrDefault(
                     placement.Anchor.Id) < 1))
         {
-            return false;
+            return null;
         }
 
         HashSet<string> expectedExtraSetGroups =
@@ -4185,24 +4177,21 @@ public sealed partial class ExerciseSessionService
         if (!state.ActiveExtraSetSelectionGroupIds.SetEquals(
                 expectedExtraSetGroups))
         {
-            return false;
+            return null;
         }
 
         try
         {
-            IReadOnlyList<WorkoutGroup> rounds = CreateWorkoutSchedule(
-                state,
-                state.ActiveSetCountsBySelectionGroupId);
             // The allocation is an active-workout snapshot. Recomputing its
             // preference ranking after a Keep or downvote can move already
             // scheduled blocks and orphan their outcomes. Structural validity
             // is enough; new phase feedback applies when the next allocation
             // is created.
-            return rounds.Count == state.ActiveWorkoutMinutes - state.ActiveUnfilledHardFloorBlocks;
+            return CreateWorkoutSchedule(state, state.ActiveSetCountsBySelectionGroupId, placements);
         }
         catch (InvalidOperationException)
         {
-            return false;
+            return null;
         }
     }
 
@@ -5270,15 +5259,14 @@ public sealed partial class ExerciseSessionService
             return null;
         }
 
-        WorkoutGroup? pendingGroup = GetActiveGroups(state)
-            .SingleOrDefault(group => group.Id == pendingGroupId);
-        if (pendingGroup is null || GetNextGroup(state)?.Id != pendingGroup.Id)
+        WorkoutGroup? pendingGroup = GetNextGroup(state);
+        if (pendingGroup is null || pendingGroup.Id != pendingGroupId)
         {
             return null;
         }
 
         long maximum = MovementPhaseSchedule.GetCountdownDurationSeconds(
-            includePreparation: !IsSequenceContinuationBlock(state, pendingGroup)) *
+            includePreparation: !pendingGroup.IsSequenceContinuation) *
             1_000L;
         if (state.PendingMovementMillisecondsRemaining > maximum ||
             state.PendingMovementEndsAtUnixMilliseconds < 0)
@@ -5305,14 +5293,15 @@ public sealed partial class ExerciseSessionService
         long endsAtUnixMilliseconds,
         bool allowPausedDeadline)
     {
-        if (GetNextGroup(state)?.Id != group.Id)
+        WorkoutGroup? next = GetNextGroup(state);
+        if (next?.Id != group.Id)
         {
             throw new InvalidOperationException(
                 $"{group.DisplayName} is not the next workout group.");
         }
 
         long maximum = MovementPhaseSchedule.GetCountdownDurationSeconds(
-            includePreparation: !IsSequenceContinuationBlock(state, group)) * 1_000L;
+            includePreparation: !next.IsSequenceContinuation) * 1_000L;
         if (millisecondsRemaining <= 0 || millisecondsRemaining > maximum)
         {
             throw new ArgumentOutOfRangeException(nameof(millisecondsRemaining));
@@ -6036,23 +6025,6 @@ public sealed partial class ExerciseSessionService
                 exercise => exercise.Id,
                 exercise => WorkoutSequencePolicy.GetPlacementOptions(exercise, _exercisesById, groups,
                     includeSharedCoverage: state.ActiveCoverageAccountingVersion > 0));
-        var sequenceLoadByRootId =
-            new Dictionary<int, IReadOnlyDictionary<CanonicalMuscleGroup, int>>();
-        IReadOnlyDictionary<CanonicalMuscleGroup, int> GetSequenceLoad(
-            Exercise root)
-        {
-            if (!sequenceLoadByRootId.TryGetValue(
-                    root.Id,
-                    out IReadOnlyDictionary<CanonicalMuscleGroup, int>? load))
-            {
-                load = WorkoutMuscleBalancePolicy
-                    .CalculateCanonicalLoadEighthUnits(
-                        root.SequenceBlocks.Select(block => _exercisesById[block.ExerciseId]));
-                sequenceLoadByRootId[root.Id] = load;
-            }
-
-            return load;
-        }
         var selectionScoreByRootAndGroup =
             new Dictionary<(int RootId, string GroupId), int>();
         int GetCachedSelectionScore(Exercise root, string groupId)
@@ -6174,6 +6146,8 @@ public sealed partial class ExerciseSessionService
                 .SetCountsBySelectionGroupId
                 .Values
                 .All(setCount => setCount == 1);
+            var currentRegionalLoad = currentAllocationHasOneSetPerPlacement && state.ActiveCoverageAccountingVersion > 0
+                ? WorkoutMuscleBalancePolicy.CreateRegionalLoad(currentCanonicalLoad) : null;
             int currentSidedBlocks = GetScheduledSidedBlockCount(currentPlacements, currentAllocation.SetCountsBySelectionGroupId);
             int sidedBudget = Math.Max(GetSidedBlockBudget(state), GetScheduledSidedBlockCount(
                 currentPlacements.Where(p => lockedSelectionGroupIds.Contains(p.Anchor.Id)), currentAllocation.SetCountsBySelectionGroupId));
@@ -6209,6 +6183,14 @@ public sealed partial class ExerciseSessionService
                         .Select(group => placementByGroupId[group.Id])
                         .Distinct()
                         .ToArray();
+                    // For an equal-length one-for-one swap the set counts cannot
+                    // change. Compare the exact ratios before building a full evaluation.
+                    if (currentRegionalLoad is not null && removedPlacements.Length == 1 &&
+                        candidate.SequenceBlocks.Length == removedPlacements[0].Root.SequenceBlocks.Length &&
+                        WorkoutMuscleBalancePolicy.CompareProjectedRegionalLoad(currentRegionalLoad,
+                            GetSequenceMuscleLoad(candidate).Regional,
+                            GetSequenceMuscleLoad(removedPlacements[0].Root).Regional, replacingRight: true) <= 0)
+                        continue;
                     if (removedPlacements.Sum(placement =>
                             placement.CoveredGroups.Count) != option.Length ||
                         removedPlacements.Any(placement =>
@@ -6299,7 +6281,7 @@ public sealed partial class ExerciseSessionService
                                  removedPlacements)
                         {
                             foreach ((CanonicalMuscleGroup muscle, int load) in
-                                     GetSequenceLoad(removed.Root))
+                                     GetSequenceMuscleLoad(removed.Root).Canonical)
                             {
                                 int removedSetCount = currentAllocation
                                     .SetCountsBySelectionGroupId
@@ -6310,7 +6292,7 @@ public sealed partial class ExerciseSessionService
                             }
                         }
                         foreach ((CanonicalMuscleGroup muscle, int load) in
-                                 GetSequenceLoad(candidate))
+                                 GetSequenceMuscleLoad(candidate).Canonical)
                         {
                             candidateCanonicalLoad[muscle] =
                                 candidateCanonicalLoad.GetValueOrDefault(muscle) +
@@ -6386,7 +6368,7 @@ public sealed partial class ExerciseSessionService
                             }
 
                             foreach ((CanonicalMuscleGroup muscle, int load) in
-                                     GetSequenceLoad(placement.Root))
+                                     GetSequenceMuscleLoad(placement.Root).Canonical)
                             {
                                 candidateCanonicalLoad[muscle] =
                                     candidateCanonicalLoad.GetValueOrDefault(
@@ -6397,7 +6379,7 @@ public sealed partial class ExerciseSessionService
                             .SetCountsBySelectionGroupId
                             .GetValueOrDefault(anchor.Id, 1);
                         foreach ((CanonicalMuscleGroup muscle, int load) in
-                                 GetSequenceLoad(candidate))
+                                 GetSequenceMuscleLoad(candidate).Canonical)
                         {
                             candidateCanonicalLoad[muscle] =
                                 candidateCanonicalLoad.GetValueOrDefault(muscle) +
@@ -6846,14 +6828,6 @@ public sealed partial class ExerciseSessionService
         state.ActiveFullSideRoundIds.Clear();
     }
 
-    private IReadOnlyDictionary<string, int> GetEffectiveSetCounts(
-        WorkoutState state)
-    {
-        return IsLongWorkoutAllocationValid(state)
-            ? state.ActiveSetCountsBySelectionGroupId
-            : ChooseLongWorkoutAllocation(state).SetCountsBySelectionGroupId;
-    }
-
     private static bool UsesCircuits(WorkoutState state) =>
         state.ActiveSetupOrderVersion == WorkoutSchedulePolicy.CircuitOrderVersion;
 
@@ -6931,11 +6905,12 @@ public sealed partial class ExerciseSessionService
 
     private IReadOnlyList<WorkoutGroup> CreateWorkoutSchedule(
         WorkoutState state,
-        IReadOnlyDictionary<string, int> setCountsBySelectionGroupId)
+        IReadOnlyDictionary<string, int> setCountsBySelectionGroupId,
+        SelectedSequencePlacement[]? selectedPlacements = null)
     {
         var rounds = new List<WorkoutGroup>(state.ActiveWorkoutMinutes);
         SelectedSequencePlacement[] placements = GetScheduleOrderedPlacements(
-            state, GetSelectedSequencePlacements(state));
+            state, selectedPlacements ?? GetSelectedSequencePlacements(state));
         foreach (var (placement, setNumber, setCount) in
                  GetScheduledSets(state, placements, setCountsBySelectionGroupId))
         {
@@ -6974,6 +6949,7 @@ public sealed partial class ExerciseSessionService
                         $"block{blockIndex + 1}",
                     Order = rounds.Count + 1,
                     SelectionGroupId = placement.Anchor.Id,
+                    IsSequenceContinuation = rounds.Count > 0 && rounds[^1].SelectionKey == placement.Anchor.Id,
                     ExerciseOverrideId = block.ExerciseId,
                     SequenceBlockIndex = blockIndex,
                     SequenceBlockCount = placement.Root.SequenceBlocks.Length,

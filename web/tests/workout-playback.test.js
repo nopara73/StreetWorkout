@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
-import { getMovementDurationMs, getMovementPhaseState, getMovementPresentation } from "../workout.js";
+import { getMovementDurationMs, getMovementPhaseState, getMovementPresentation, isSequenceContinuationRound } from "../workout.js";
 
 const source = await readFile(new URL("../app.js", import.meta.url), "utf8");
 function functionSource(name) {
@@ -55,7 +55,7 @@ test("cold reopening renders the saved phase and mirror without entering or star
     const classList = { toggle(name, enabled) { classes[name] = enabled; } };
     const context = {
       currentGroup: { mirrorSequenceMedia: true }, exerciseCatalog: [], movementRemaining: remaining,
-      session: { isSequenceContinuationBlock: () => false },
+      isSequenceContinuationRound,
       getMovementPhaseState, getMovementPresentation, getMovementCountdownDurationMs: () => 50000,
       setFullPhaseSurface(value) { context.surface = value; },
       setMediaMirrored(value) { context.mirrored = value; },
@@ -77,15 +77,14 @@ test("pausing between timer updates displays the saved second and progress immed
     [47891, false, "3", "rest"], [45000, false, "45", "move"],
     [43100, true, "44", "move"], [-10, true, "1", "move"],
   ]) {
-    const saved = [], currentGroup = { mirrorSequenceMedia: true };
+    const saved = [], currentGroup = { mirrorSequenceMedia: true, isSequenceContinuation: continuation };
     const classList = { toggle() {} };
     const duration = continuation ? 45000 : 50000;
     const context = {
       currentGroup, exerciseCatalog: [], movementRunning: true,
       movementEndsAt: 100000 + remaining, performance: { now: () => 100000 },
       lastMovementPhase: "Preparation", movementTimer: 1, mediaReady: true,
-      session: { isSequenceContinuationBlock: () => continuation,
-        pauseMovement: (...args) => saved.push(args) },
+      isSequenceContinuationRound, session: { pauseMovement: (...args) => saved.push(args) },
       getMovementPhaseState, getMovementPresentation, getMovementCountdownDurationMs: () => duration,
       clearInterval() {}, clearReactionCue() {}, setPlaybackControlsEnabled() {},
       setFullPhaseSurface(value) { context.surface = value; },

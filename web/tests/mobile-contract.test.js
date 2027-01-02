@@ -2631,11 +2631,11 @@ test("web movement and rest timing match the mobile workout contract", () => {
   );
   assert.match(
     mainActivity,
-    /GetCountdownDurationSeconds\([\s\S]*includePreparation: !_sessionService\.IsSequenceContinuationBlock/,
+    /GetCountdownDurationSeconds\([\s\S]*includePreparation: !_currentWorkoutGroup\.IsSequenceContinuation/,
   );
   assert.match(
     webApp,
-    /getMovementPhaseState\([\s\S]*!session\.isSequenceContinuationBlock/,
+    /getMovementPhaseState\([\s\S]*!isSequenceContinuationRound\(currentGroup\)/,
   );
   assert.equal(
     REST_DURATION_MS / 1000,
@@ -3002,3 +3002,14 @@ function scopedCatalogInvalidations(
   ]);
 }
 import { exerciseDisplayName } from "../exercise-names.js";
+
+test("Ready stops at the first valid replacement and timer ticks never rebuild schedules", () => {
+  assert.match(sessionService, /GetCompatibleShuffleCandidates\(state, next, firstOnly: true\)/);
+  assert.match(sessionService, /candidates\.Add\(replacement\);[\s\S]*if \(firstOnly\) break;/);
+  const clock = methodBody(mainActivity, "private void UpdateMoveCountdown(", "private static string FormatSeconds(");
+  assert.doesNotMatch(clock, /GetActiveGroups|IsSequenceContinuationBlock/);
+  assert.match(clock, /includePreparation: !_currentWorkoutGroup\.IsSequenceContinuation/);
+  const tick = methodBody(webApp, "function updateMovement()", "function renderMovementSurface(");
+  assert.doesNotMatch(tick, /getActiveGroups|isSequenceContinuationBlock/);
+  assert.match(tick, /!isSequenceContinuationRound\(currentGroup\)/);
+});

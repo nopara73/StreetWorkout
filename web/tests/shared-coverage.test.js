@@ -56,5 +56,8 @@ test('allocation projection exactly matches full balance evaluation',()=>{
   const current=load(0),left=load(1),right=load(2);
   const projected=extra=>calculateMuscleBalanceEvaluation(new Map(muscles.map(m=>[m,current.get(m)+extra.get(m)])));
   assert.equal(compareProjectedRegionalLoad(createRegionalMuscleLoad(current),createRegionalMuscleLoad(left),createRegionalMuscleLoad(right)),compareWorkoutLoad(projected(left),projected(right)));
+  const beforeSwap = new Map(muscles.map(m => [m, current.get(m) + right.get(m)]));
+  assert.equal(compareProjectedRegionalLoad(createRegionalMuscleLoad(beforeSwap), createRegionalMuscleLoad(left),
+    createRegionalMuscleLoad(right), true), compareWorkoutLoad(projected(left), projected(right)));
  }
 });

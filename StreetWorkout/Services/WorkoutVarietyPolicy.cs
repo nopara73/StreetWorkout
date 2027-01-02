@@ -24,6 +24,28 @@ internal static class WorkoutVarietyPolicy
         if (groupCount < 1 || groupCount > 63 || workoutMinutes < 1 || required < 1)
             throw new ArgumentOutOfRangeException(nameof(groupCount));
 
+        // Disjoint pools of complete, unsided one-block movements prove every
+        // choice fits together. Any chosen movement can fill spare minutes.
+        // If greedy reservation fails, use the full solver as before.
+        if (workoutMinutes >= groupCount && sidedBlockBudget >= 0)
+        {
+            var reserved = new HashSet<int>();
+            for (int index = 0; index < groupCount; index++)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                ulong bit = 1UL << index;
+                int needed = (groupsToValidate & bit) == 0 ? 1 : required;
+                foreach (var candidate in sourceCandidates)
+                {
+                    if (candidate.CoverageMask == bit && candidate.BlockCount == 1 &&
+                        candidate.SidedBlocks == 0 && reserved.Add(candidate.MovementId) &&
+                        --needed == 0) break;
+                }
+                if (needed > 0) break;
+                if (index == groupCount - 1) return [];
+            }
+        }
+
         AtomicSequenceCandidate[] candidates = sourceCandidates.Select(candidate => candidate with
         {
             UtilitiesByGroup = new BigInteger[groupCount],

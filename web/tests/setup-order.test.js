@@ -4,7 +4,7 @@ import test from "node:test";
 import {
   orderPlacementsBySetup, orderSelectedSequencePlacementsForSchedule, getSequenceSetup,
   WorkoutSession, createDefaultState, parseStoredState, WORKOUT_MODIFIERS, CURRENT_CATALOG_REVISION,
-  getResolution, getSelectionKey, getWorkoutDisplayProgress,
+  getResolution, getSelectionKey, getWorkoutDisplayProgress, getMovementCountdownDurationMs, isSequenceContinuationRound,
 } from "../workout.js";
 
 const cases = JSON.parse(readFileSync(new URL("./fixtures/setup-order-cases.json", import.meta.url)));
@@ -382,4 +382,34 @@ test("turning off Floor keeps completed circuit work and regroups future sets", 
   session = reopenCircuit(session);
   assert.deepEqual(session.getActiveGroups(), after);
   assert.deepEqual(session.state.activeWorkoutSession.blocks, blocks);
+});
+
+test("repeated starts use one schedule check and keep preparation after a circuit transition", () => {
+  const session = circuitWorkout(2);
+  for (let i = 0; i < 5; i++) completeBlock(session);
+  const current = session.getNextGroup();
+  assert.equal(current.setNumber, 2);
+  assert.equal(isSequenceContinuationRound(current), false);
+  assert.equal(getMovementCountdownDurationMs(current), 50_000);
+  const log = structuredClone(session.state.activeWorkoutSession);
+  let schedules = 0;
+  const build = session.createActiveWorkoutSchedule.bind(session);
+  session.createActiveWorkoutSchedule = (...args) => { schedules++; return build(...args); };
+  for (let i = 0; i < 3; i++) {
+    schedules = 0;
+    session.beginMovement(current, 50_000, Date.now() + 50_000);
+    assert.equal(schedules, 1);
+    session.pauseMovement(current, 47_000, true);
+    assert.equal(session.state.pendingMovementGroupId, current.id);
+    assert.equal(session.state.pendingMovementMillisecondsRemaining, 47_000);
+  }
+  assert.deepEqual(session.state.activeWorkoutSession, log);
+  completeBlock(session);
+  const continuation = session.getNextGroup();
+  assert.equal(isSequenceContinuationRound(continuation), true);
+  assert.equal(getMovementCountdownDurationMs(continuation), 45_000);
+  assert.throws(() => session.beginMovement(current, 45_000, 1), /not the next/);
+  assert.throws(() => session.beginMovement(continuation, 50_000, 1), RangeError);
+  session.beginMovement(continuation, 45_000, 1);
+  assert.equal(session.state.pendingMovementGroupId, continuation.id);
 });

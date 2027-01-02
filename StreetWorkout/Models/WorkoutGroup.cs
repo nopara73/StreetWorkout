@@ -20,6 +20,10 @@ public sealed record WorkoutGroup(
 {
     public string SelectionKey => SelectionGroupId ?? Id;
 
+    // The previous scheduled round determines whether to skip preparation.
+    // A later set in a circuit can follow a different exercise.
+    public bool IsSequenceContinuation { get; init; }
+
     public bool IsSequenceRound => SequenceBlockCount > 1;
 
     public bool HasRepeatedSets => SetCount > 1;

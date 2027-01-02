@@ -61,6 +61,9 @@ public static class WorkoutSequencePolicy
             return [];
         }
 
+        if (root.SequenceBlocks.Length == 1)
+            return exercisesById.TryGetValue(root.SequenceBlocks[0].ExerciseId, out Exercise? only) ? [only] : [];
+
         var members = new List<Exercise>();
         var seenIds = new HashSet<int>();
         foreach (ExerciseSequenceBlock block in root.SequenceBlocks)
@@ -214,9 +217,12 @@ public static class WorkoutSequencePolicy
             return [];
         }
 
+        Exercise[] members = GetMembers(root, exercisesById);
         WorkoutGroup[] eligibleAnchors = groups
-            .Where(group => IsSelectable(root, exercisesById, group))
+            .Where(group => IsSelectable(members, group))
             .ToArray();
+        if (eligibleAnchors.Length == 0) return [];
+        if (eligibleAnchors.Length == 1) return [eligibleAnchors];
         WorkoutGroup[] primaryGroups = GetPrimaryCoverageGroups(
             root,
             exercisesById,
@@ -243,11 +249,21 @@ public static class WorkoutSequencePolicy
     public static bool IsSelectable(
         Exercise root,
         IReadOnlyDictionary<int, Exercise> exercisesById,
-        WorkoutGroup group)
+        WorkoutGroup group) => IsSelectable(GetMembers(root, exercisesById), group);
+
+    internal static bool IsSelectable(Exercise[] members, WorkoutGroup group)
     {
-        Exercise[] members = GetMembers(root, exercisesById);
-        return members.Length > 0 &&
-            group.CanonicalGroups.Count(muscle => members.Any(member => member.Trains(muscle))) >=
-                WorkoutCoveragePolicy.GetRequiredCanonicalCoverage(group);
+        if (members.Length == 0) return false;
+        int needed = WorkoutCoveragePolicy.GetRequiredCanonicalCoverage(group);
+        foreach (CanonicalMuscleGroup muscle in group.CanonicalGroups)
+        {
+            foreach (Exercise member in members)
+            {
+                if (!member.Trains(muscle)) continue;
+                if (--needed == 0) return true;
+                break;
+            }
+        }
+        return false;
     }
 }

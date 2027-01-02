@@ -9,6 +9,24 @@ export function findWorkoutVarietyDeficiencies(groupCount, minutes, sourceCandid
   if (!Number.isInteger(groupCount) || groupCount < 1 || groupCount > 63 ||
       !Number.isInteger(minutes) || minutes < 1 || !Number.isInteger(required) || required < 1)
     throw new RangeError("Invalid workout variety requirement.");
+  // Disjoint one-block pools give each choice a complete lineup with
+  // repeatable, unsided work. Fall back to the solver for all other cases.
+  if (minutes >= groupCount && sidedBlockBudget >= 0) {
+    const reserved = new Set();
+    for (let index = 0; index < groupCount; index++) {
+      const bit = 1n << BigInt(index);
+      let needed = (groupsToValidate & bit) === 0n ? 1 : required;
+      for (const candidate of sourceCandidates) {
+        if (candidate.coverageMask !== bit || candidate.blockCount !== 1 ||
+            candidate.sidedBlocks || reserved.has(candidate.movementId)) continue;
+        reserved.add(candidate.movementId);
+        if (--needed === 0) break;
+      }
+      if (needed > 0) break;
+      if (index === groupCount - 1) return [];
+    }
+  }
+
   const candidates = sourceCandidates.map(candidate => ({...candidate,
     utilitiesByGroup: Array(groupCount).fill(0n)}));
   const families = new Map();
